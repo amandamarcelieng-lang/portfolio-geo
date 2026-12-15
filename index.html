@@ -20,7 +20,7 @@
 <header class="nav">
   <a class="logo" href="#topo"><span class="dot"></span>amanda.geo</a>
   <nav class="menu">
-    <a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#trilhas">Áreas</a>
+    <a href="#sobre">Sobre</a><a href="#trilhas">Projetos</a>
   </nav>
   <a class="btn btn-sm" href="#contato">Contato</a>
 </header>
@@ -31,7 +31,7 @@
     <span class="eyebrow"><i></i>Engenharia ambiental · Saneamento · Dados</span>
     <h1>Engenharia ambiental com <em>dados</em> e mapas</h1>
     <p class="lead">Assistente técnica de engenharia em saneamento e estudante de Engenharia Ambiental e Sanitária. Uno a rotina técnica de contratos, resíduos e projetos com análise de dados e geoprocessamento.</p>
-    <div class="actions"><a class="btn" href="#projetos">Ver projetos →</a><a class="btn btn-ghost" href="#contato">Falar comigo</a></div>
+    <div class="actions"><a class="btn" href="#trilhas">Ver projetos →</a><a class="btn btn-ghost" href="#contato">Falar comigo</a></div>
   </div>
   <div class="map-card rvcard">
     <div class="chips"><span><i style="background:#7ff0ff"></i>Hidrografia</span><span><i style="background:#4fe3a1"></i>Faixa de APP</span><span><i style="background:#fff"></i>Ponto de monitoramento</span></div>
@@ -82,35 +82,13 @@
   </div>
 </section>
 
-<section id="projetos" class="sec">
-  <p class="kicker">Projetos</p>
-  <h2>Projetos e <em>estudos</em></h2>
-    <a class="feature" href="rcc.html">
-    <div class="fbody"><small>Ferramenta · Resíduos sólidos</small><h3>Do resíduo ao MTR</h3><p>Classificador em sim ou não que chega ao código da Lista Brasileira (IBAMA) e diz se o resíduo é perigoso. Depois, ticket de pesagem, minuta de MTR e organizador com os prazos da norma do INEA.</p><div class="tags" style="margin-top:4px"><span>JavaScript</span><span>IN IBAMA 13/2012</span><span>NOP-INEA-35</span></div><span class="btn btn-sm" style="align-self:flex-start">Abrir o classificador →</span></div>
-    <div class="fart img"><img src="img/mtr.jpg" alt="Resultado do classificador: código 20 01 21, lâmpadas fluorescentes, resíduo perigoso" loading="lazy"></div>
-  </a>
-    <a class="feature" href="mapa-app.html">
-    <div class="fbody"><small>Projeto acadêmico · Geoprocessamento</small><h3>Ocupação da faixa de APP</h3><p>Análise espacial em Python que gera a faixa de proteção de 30 m ao longo de um curso de água e mede quantas edificações estão dentro dela. Área de estudo fictícia, método pronto para dados reais.</p><div class="tags" style="margin-top:4px"><span>Python</span><span>GeoPandas</span><span>Shapely</span></div><span class="btn btn-sm" style="align-self:flex-start">Ver o mapa →</span></div>
-    <div class="fart img"><img src="img/app.jpg" alt="Mapa com curso de água, faixa de APP em verde e edificações dentro da faixa em vermelho" loading="lazy"></div>
-  </a>
-    <a class="feature" href="dimensionador.html">
-    <div class="fbody"><small>Ferramenta · Engenharia sanitária</small><h3>Dimensionador de saneamento</h3><p>Da população de dois censos até as vazões de água e esgoto e o volume do reservatório. Calculadora na página e em formato de planilha, com as fórmulas à mostra, e busca de população por município no IBGE.</p><div class="tags" style="margin-top:4px"><span>JavaScript</span><span>Excel</span><span>Python</span></div><span class="btn btn-sm" style="align-self:flex-start">Abrir a ferramenta →</span></div>
-    <div class="fart img"><img src="img/dimensionador.jpg" alt="Resultados do dimensionador: vazões de água e esgoto e volume do reservatório" loading="lazy"></div>
-  </a>
-    <a class="feature" href="rede-agua.html">
-    <div class="fbody"><small>Projeto acadêmico · Simulação hidráulica</small><h3>Rede de distribuição de água</h3><p>Simulação no EPANET (via Python) de uma rede fictícia em dois cenários, apresentada como prancha técnica: o antes com falhas de pressão e o depois com diâmetros ajustados.</p><div class="tags" style="margin-top:4px"><span>Python</span><span>EPANET</span><span>SVG</span></div><span class="btn btn-sm" style="align-self:flex-start">Ver a prancha →</span></div>
-    <div class="fart img"><img src="img/rede.jpg" alt="Prancha da rede de distribuição de água com pressões em cada nó" loading="lazy"></div>
-  </a>
-  <p style="margin:-8px 0 24px;color:var(--muted);font-size:15px">Também: <a href="licencas.html" style="color:var(--green);font-weight:600">painel de licenças e condicionantes →</a> · <a href="perdas.html" style="color:var(--green);font-weight:600">estudo das perdas de água em Niterói (SNIS 2022) →</a> <span style="opacity:.8">· Dados SNIS, JavaScript</span></p>
-  
-  <p class="note" style="margin-top:22px">Projetos acadêmicos, com dados fictícios ou públicos e sem responsabilidade técnica. Cada página mostra o problema, os dados, o método, as ferramentas e as limitações.</p>
-</section>
 
 <section class="sec" id="trilhas">
-  <p class="kicker reveal">Mapa do portfólio</p>
+  <p class="kicker reveal">Projetos e estudos</p>
   <h2 class="reveal">Tudo o que uma engenheira ambiental e sanitarista <em>faz</em></h2>
   <p class="lead" style="margin-top:-16px">"Pronto" é projeto concluído. "Modelo" é estrutura montada, à espera de dados reais ou do painel final. "Planejado" fica recolhido.</p>
   <div class="grid3"><article class="card trail"><small class="g">Água, esgoto e drenagem</small><h3>Saneamento e recursos hídricos</h3><ul><li><span class="st ok">Pronto</span><a href="dimensionador.html">Dimensionador de água e esgoto</a><span class="tl">Ferramentas: JavaScript · Excel</span></li><li><span class="st ok">Pronto</span><a href="rede-agua.html">Simulação hidráulica de rede (EPANET)</a><span class="tl">Ferramentas: Python · EPANET</span></li><li><span class="st ok">Pronto</span><a href="perdas.html">Estudo de perdas de água em Niterói</a><span class="tl">Ferramentas: Dados SNIS · JavaScript</span></li><li><span class="st ok">Pronto</span><a href="drenagem.html">Vazão de projeto: racional e SWMM</a><span class="tl">Ferramentas: Python · SWMM · Manning</span></li></ul><details class="more"><summary>Planejado (2)</summary><ul><li><span class="st pl">Planejado</span>Calculadora de perdas e plano de metas</li><li><span class="st pl">Planejado</span>Dimensionamento de ETE de pequeno porte</li></ul></details></article><article class="card trail"><small class="g">Licenças, prazos e conformidade</small><h3>Licenciamento e gestão ambiental</h3><ul><li><span class="st ok">Pronto</span><a href="licencas.html">Painel de licenças e condicionantes</a><span class="tl">Ferramentas: JavaScript · SVG</span></li></ul><details class="more"><summary>Planejado (2)</summary><ul><li><span class="st pl">Planejado</span>Checklist de estudos por tipologia de atividade</li><li><span class="st pl">Planejado</span>Indicadores de gestão ambiental (ISO 14001)</li></ul></details></article><article class="card trail"><small class="g">Inventário e metas</small><h3>Clima e carbono</h3><ul><li><span class="st md">Modelo</span><a href="ghg.html">Inventário de GEE por escopo</a><span class="tl">Ferramentas: JavaScript</span></li></ul><details class="more"><summary>Planejado (1)</summary><ul><li><span class="st pl">Planejado</span>Emissões do saneamento (esgoto e efluentes)</li></ul></details></article><article class="card trail"><small class="g">Monitoramento e enquadramento</small><h3>Qualidade da água</h3><ul><li><span class="st ok">Pronto</span><a href="qualidade-agua.html">Comparador com a CONAMA 357</a><span class="tl">Ferramentas: JavaScript · CONAMA 357</span></li></ul><details class="more"><summary>Planejado (2)</summary><ul><li><span class="st pl">Planejado</span>Calculadora do IQA</li><li><span class="st pl">Planejado</span>Balneabilidade das praias de Niterói (dados do INEA)</li></ul></details></article><article class="card trail"><small class="g">Gestão e controle</small><h3>Resíduos sólidos</h3><ul><li><span class="st ok">Pronto</span><a href="residuos.html">Controle de manifestos com alertas</a><span class="tl">Ferramentas: JavaScript · SVG</span></li><li><span class="st ok">Pronto</span><a href="mtr-gerador.html">Gerador e organizador de minutas de MTR</a><span class="tl">Ferramentas: JavaScript · CONAMA 307</span></li><li><span class="st ok">Pronto</span><a href="rcc.html">Classificador de resíduos e código do MTR</a><span class="tl">Ferramentas: JavaScript · Lista Brasileira (IBAMA) · CONAMA 307</span></li><li><span class="st md">Modelo</span><a href="pgrs.html">Estrutura de um PGRS</a><span class="tl">Ferramentas: JavaScript</span></li></ul></article><article class="card trail"><small class="g">Mapas e análise espacial</small><h3>Geoprocessamento e meio ambiente</h3><ul><li><span class="st ok">Pronto</span><a href="mapa-app.html">Ocupação da faixa de APP</a><span class="tl">Ferramentas: Python · GeoPandas · Shapely</span></li><li><span class="st md">Modelo</span><a href="qgis.html">Faixa de APP no QGIS</a><span class="tl">Ferramentas: QGIS · GeoPackage</span></li></ul><details class="more"><summary>Planejado (2)</summary><ul><li><span class="st pl">Planejado</span>Uso e cobertura do solo de Niterói (MapBiomas)</li><li><span class="st ok">Pronto</span><a href="geoprocessamento/padronizador_camadas.py">Padronizador de camadas em Python</a><span class="tl">Ferramentas: Python · GeoPandas · Shapely</span></li></ul></details></article><article class="card trail"><small class="g">AutoCAD e ArcGIS</small><h3>Desenho técnico e projeto</h3><ul><li><span class="st ok">Pronto</span><a href="rede-agua.html">Pranchas técnicas de rede e implantação</a><span class="tl">Ferramentas: SVG · EPANET</span></li></ul><details class="more"><summary>Planejado (2)</summary><ul><li><span class="st ok">Pronto</span><a href="rede-agua/cadastro_rede.gpkg">Cadastro técnico de rede em SIG (GeoPackage)</a><span class="tl">Ferramentas: Python · GeoPandas · QGIS/ArcGIS</span></li><li><span class="st ok">Pronto</span><a href="rede-agua/rede_cenario_B.dxf">Planta da rede em DXF, gerada por Python</a><span class="tl">Ferramentas: Python · ezdxf · AutoCAD</span></li></ul></details></article><article class="card trail"><small class="g">Python, painéis e IA</small><h3>Dados e inteligência artificial</h3><ul><li><span class="st wip">Em andamento</span><a href="perdas.html">Painéis interativos na web</a><span class="tl">Ferramentas: JavaScript · SVG</span></li><li><span class="st md">Modelo</span><a href="power-bi.html">Painel de saneamento em Power BI</a><span class="tl">Ferramentas: Power BI · DAX</span></li></ul><details class="more"><summary>Planejado (2)</summary><ul><li><span class="st pl">Planejado</span>Leitura de laudos e documentos com IA</li><li><span class="st pl">Planejado</span>Assistente de consulta à legislação ambiental</li></ul></details></article></div>
+  <p class="note" style="margin-top:22px">Projetos acadêmicos, com dados fictícios ou públicos e sem responsabilidade técnica. Cada página mostra o problema, os dados, o método, as ferramentas e as limitações.</p>
 </section>
 <section id="contato" class="sec">
   <div class="cta">
