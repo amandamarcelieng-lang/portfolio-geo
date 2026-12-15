@@ -20,7 +20,7 @@
 <header class="nav">
   <a class="logo" href="#topo"><span class="dot"></span>amanda.geo</a>
   <nav class="menu">
-    <a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#projetos">Projetos</a><a href="#trilhas">Áreas</a><a href="#mercado">Mercado</a><a href="#stack">Stack</a><a href="#metodo">Método</a>
+    <a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#projetos">Projetos</a><a href="#trilhas">Áreas</a>
   </nav>
   <a class="btn btn-sm" href="#contato">Contato</a>
 </header>
@@ -67,17 +67,6 @@
   </div>
 </section>
 
-<section id="metodo" class="sec">
-  <p class="kicker">Método</p>
-  <h2>Do dado bruto à <em>decisão</em></h2>
-  <div class="grid4">
-    <article class="card"><b class="num" style="--c:#3da5ff">01</b><h3>Coletar</h3><p>Dados abertos do SIGeo Niterói, IBGE, INEA e MapBiomas, com fonte e data registradas.</p></article>
-    <article class="card"><b class="num" style="--c:#4fe3a1">02</b><h3>Tratar</h3><p>Padronização de camadas, CRS único (SIRGAS 2000 / UTM 23S) e checagem de geometrias.</p></article>
-    <article class="card"><b class="num" style="--c:#f2c14e">03</b><h3>Analisar</h3><p>Buffer, sobreposição e estatísticas por bairro ou bacia com GeoPandas.</p></article>
-    <article class="card"><b class="num" style="--c:#7ff0bd">04</b><h3>Comunicar</h3><p>Mapas claros, tabelas e um relatório curto que qualquer pessoa consegue ler.</p></article>
-  </div>
-</section>
-
 <section id="projetos" class="sec">
   <p class="kicker">Projetos</p>
   <h2>Projetos e <em>estudos</em></h2>
@@ -90,75 +79,19 @@
     <div class="fart"><div class="big" style="color:#fff">6 → 0<small>nós abaixo de 10 mca<br>(cenário A → B)</small></div></div>
   </a>
   <p style="margin:-8px 0 24px;color:var(--muted);font-size:15px">Também: <a href="perdas.html" style="color:var(--green);font-weight:600">estudo das perdas de água em Niterói (SNIS 2022) →</a> <span style="opacity:.8">· Dados SNIS, JavaScript</span></p>
-  <div class="grid3">
-    <article class="proj">
-      <div class="art a1"><span class="status">Em construção</span><i></i><i></i><i></i></div>
-      <div class="body"><small>Automação</small><h3>Padronizador de camadas</h3><p>Script em Python que lê shapefiles de origens diferentes, reprojeta, corrige geometrias e padroniza os atributos.</p><div class="tags"><span>Python</span><span>GeoPandas</span></div></div>
-    </article>
-    <article class="proj">
-      <div class="art a2"><span class="status">Em construção</span><svg viewBox="0 0 400 220" preserveAspectRatio="none"><path d="M-10 190 C80 140 120 210 200 150 S330 90 400 70" stroke="#4fe3a1" stroke-opacity=".2" stroke-width="34" fill="none"/><path d="M-10 190 C80 140 120 210 200 150 S330 90 400 70" stroke="#3da5ff" stroke-width="7" stroke-linecap="round" fill="none"/></svg></div>
-      <div class="body"><small>Análise espacial</small><h3>APPs e uso do solo em Niterói</h3><p>Buffer ao redor dos cursos d’água e cruzamento com uso do solo para medir ocupação de faixas de APP.</p><div class="tags"><span>Buffer</span><span>Overlay</span><span>MapBiomas</span></div></div>
-    </article>
-    <article class="proj">
-      <div class="art a3"><span class="status">Em construção</span><svg viewBox="0 0 400 220" preserveAspectRatio="none"><path d="M-10 80 C90 110 130 50 230 100 S360 140 410 110" stroke="#dff2ee" stroke-opacity=".6" stroke-width="3" fill="none"/><circle cx="80" cy="140" r="9" fill="#4fe3a1" stroke="#fff" stroke-width="2"/><circle cx="160" cy="130" r="9" fill="#4fe3a1" stroke="#fff" stroke-width="2"/><circle cx="240" cy="160" r="9" fill="#f2c14e" stroke="#fff" stroke-width="2"/><circle cx="320" cy="170" r="9" fill="#ff6b6b" stroke="#fff" stroke-width="2"/></svg></div>
-      <div class="body"><small>Mapa interativo</small><h3>Balneabilidade e saneamento</h3><p>Mapa web com os pontos de monitoramento das praias e a classificação mais recente do INEA.</p><div class="tags"><span>Folium</span><span>INEA</span><span>SIGeo</span></div></div>
-    </article>
-
-    <article class="proj">
-      <div class="art a4"><span class="status">Em construção</span><svg viewBox="0 0 400 220" preserveAspectRatio="none"><g fill="#fff" fill-opacity=".14"><rect x="40" y="40" width="320" height="26" rx="8"/><rect x="40" y="82" width="320" height="26" rx="8"/><rect x="40" y="124" width="320" height="26" rx="8"/><rect x="40" y="166" width="320" height="26" rx="8"/></g><g fill="#4fe3a1"><circle cx="62" cy="53" r="6"/><circle cx="62" cy="95" r="6"/><circle cx="62" cy="179" r="6"/></g><circle cx="62" cy="137" r="6" fill="#f2c14e"/></svg></div>
-      <div class="body"><small>Gestão e controle</small><h3>Controle de manifestos de resíduos (MTR)</h3><p>Planilha que consolida os manifestos emitidos no portal do INEA e acompanha pendências por unidade e período.</p><div class="tags"><span>Planilhas</span><span>INEA</span><span>Resíduos</span></div></div>
-    </article>
-    <article class="proj">
-      <div class="art a5"><span class="status">Em construção</span><svg viewBox="0 0 400 220" preserveAspectRatio="none"><g fill="#3da5ff" fill-opacity=".85"><rect x="50" y="120" width="42" height="70" rx="6"/><rect x="118" y="90" width="42" height="100" rx="6"/><rect x="186" y="60" width="42" height="130" rx="6"/></g><g fill="#4fe3a1"><rect x="254" y="100" width="42" height="90" rx="6"/><rect x="322" y="70" width="42" height="120" rx="6"/></g><path d="M40 190H370" stroke="#fff" stroke-opacity=".4" stroke-width="2"/></svg></div>
-      <div class="body"><small>Contratos</small><h3>Acompanhamento de medições</h3><p>Painel de controle que cruza medições, valores e prazos de contratos de serviços para apoiar a validação.</p><div class="tags"><span>Contratos</span><span>Planilhas</span><span>Gestão</span></div></div>
-    </article>
-    <article class="proj">
-      <div class="art a6"><span class="status">Em construção</span><svg viewBox="0 0 400 220" preserveAspectRatio="none"><g stroke="#fff" stroke-opacity=".18"><path d="M0 55H400M0 110H400M0 165H400M80 0V220M160 0V220M240 0V220M320 0V220"/></g><path d="M40 170 L120 80 L220 110 L350 40" stroke="#4fe3a1" stroke-width="4" fill="none" stroke-linejoin="round"/><g fill="#06182a" stroke="#fff" stroke-width="2"><rect x="32" y="162" width="16" height="16"/><rect x="112" y="72" width="16" height="16"/><rect x="212" y="102" width="16" height="16"/><rect x="342" y="32" width="16" height="16"/></g></svg></div>
-      <div class="body"><small>Cartografia</small><h3>Base para projetos de saneamento</h3><p>Integração de desenhos em AutoCAD com camadas do ArcGIS para projetos e estudos de engenharia ambiental.</p><div class="tags"><span>AutoCAD</span><span>ArcGIS</span><span>Projeto</span></div></div>
-    </article>
-  </div>
+  
+  <p class="note" style="margin-top:22px">Projetos acadêmicos, com dados fictícios ou públicos e sem responsabilidade técnica. Cada página mostra o problema, os dados, o método, as ferramentas e as limitações.</p>
 </section>
 
 <section class="sec" id="trilhas">
   <p class="kicker reveal">Mapa do portfólio</p>
   <h2 class="reveal">Tudo o que uma engenheira ambiental e sanitarista <em>faz</em></h2>
-  <p class="lead" style="margin-top:-16px">Oito áreas, com o que já está pronto e o que vem a seguir. O que aparece como "Planejado" ainda não existe e vai sendo publicado aos poucos.</p>
-  <div class="grid3"><article class="card trail"><small class="g">Água, esgoto e drenagem</small><h3>Saneamento e recursos hídricos</h3><ul><li><span class="st ok">Pronto</span><a href="dimensionador.html">Dimensionador de água e esgoto</a><span class="tl">Ferramentas: JavaScript · Excel</span></li><li><span class="st ok">Pronto</span><a href="rede-agua.html">Simulação hidráulica de rede (EPANET)</a><span class="tl">Ferramentas: Python · EPANET</span></li><li><span class="st ok">Pronto</span><a href="perdas.html">Estudo de perdas de água em Niterói</a><span class="tl">Ferramentas: Dados SNIS · JavaScript</span></li><li><span class="st pl">Planejado</span>Calculadora de perdas e plano de metas</li><li><span class="st pl">Planejado</span>Dimensionamento de ETE de pequeno porte</li></ul></article><article class="card trail"><small class="g">Licenças, prazos e conformidade</small><h3>Licenciamento e gestão ambiental</h3><ul><li><span class="st ok">Pronto</span><a href="licencas.html">Painel de licenças e condicionantes</a><span class="tl">Ferramentas: JavaScript · SVG</span></li><li><span class="st pl">Planejado</span>Checklist de estudos por tipologia de atividade</li><li><span class="st pl">Planejado</span>Indicadores de gestão ambiental (ISO 14001)</li></ul></article><article class="card trail"><small class="g">Inventário e metas</small><h3>Clima e carbono</h3><ul><li><span class="st pl">Planejado</span>Calculadora de inventário de GEE</li><li><span class="st pl">Planejado</span>Emissões do saneamento (esgoto e efluentes)</li><li><span class="st pl">Planejado</span>Painel de metas de redução</li></ul></article><article class="card trail"><small class="g">Monitoramento e enquadramento</small><h3>Qualidade da água</h3><ul><li><span class="st pl">Planejado</span>Calculadora do IQA</li><li><span class="st pl">Planejado</span>Balneabilidade das praias de Niterói (dados do INEA)</li><li><span class="st pl">Planejado</span>Comparação com a CONAMA 357 em Python</li></ul></article><article class="card trail"><small class="g">Gestão e controle</small><h3>Resíduos sólidos</h3><ul><li><span class="st pl">Planejado</span>Controle de manifestos (MTR) com alertas, dados fictícios</li><li><span class="st pl">Planejado</span>Plano de gerenciamento de resíduos (modelo)</li></ul></article><article class="card trail"><small class="g">Mapas e análise espacial</small><h3>Geoprocessamento e meio ambiente</h3><ul><li><span class="st pl">Planejado</span>Uso e cobertura do solo de Niterói (MapBiomas)</li><li><span class="st pl">Planejado</span>Delimitação de bacia e APPs com modelo digital do terreno</li><li><span class="st pl">Planejado</span>Padronizador de camadas em Python</li></ul></article><article class="card trail"><small class="g">AutoCAD e ArcGIS</small><h3>Desenho técnico e projeto</h3><ul><li><span class="st ok">Pronto</span><a href="rede-agua.html">Pranchas técnicas de rede e implantação</a><span class="tl">Ferramentas: SVG · EPANET</span></li><li><span class="st pl">Planejado</span>Cadastro técnico de rede em SIG</li><li><span class="st pl">Planejado</span>Automação de plantas com Python</li></ul></article><article class="card trail"><small class="g">Python, painéis e IA</small><h3>Dados e inteligência artificial</h3><ul><li><span class="st wip">Em andamento</span><a href="perdas.html">Painéis interativos na web</a><span class="tl">Ferramentas: JavaScript · SVG</span></li><li><span class="st pl">Planejado</span>Painel em Power BI com dados fictícios de saneamento<span class="tl">Ferramentas: Power BI, Power Query, DAX</span></li><li><span class="st pl">Planejado</span>Leitura de laudos e documentos com IA</li><li><span class="st pl">Planejado</span>Assistente de consulta à legislação ambiental</li></ul></article></div>
-</section>
-<section class="sec" id="mercado">
-  <p class="kicker reveal">Demanda do mercado</p>
-  <h2 class="reveal">O que o mercado está <em>pedindo</em></h2>
-  <p class="lead" style="margin-top:-16px">Os projetos deste portfólio seguem quatro movimentos que aparecem na legislação, nos estudos do setor e nas vagas abertas.</p>
-  <div class="grid4 demand">
-    <article class="card sm"><small class="g">Saneamento e perdas</small><h3>Metas até 2033</h3><p>O Marco Legal fixa 99% de água e 90% de esgoto até 2033, e 25% de perdas na distribuição até 2034. Os estudos apontam que o ritmo atual de investimento não basta para cumprir.</p><p class="resp">Responde: Dimensionador, Rede de água, Perdas</p><p class="src"><a href="https://legis.senado.leg.br/sdleg-getter/documento/download/ca46fdf4-bc5e-4ec1-a2ac-2951503d84f8">Senado</a> · <a href="https://www.conjur.com.br/2026-jul-16/investimento-em-saneamento-e-insuficiente-para-cumprir-meta-ate-2033//?print=1">Conjur</a></p></article>
-    <article class="card sm"><small class="g">Clima e carbono</small><h3>Inventário de emissões</h3><p>A Lei 15.042/2024 criou o mercado regulado de carbono. Instalações que emitem acima de 10 mil tCO2e por ano devem fazer inventário e plano de monitoramento, e cerca de 5 mil empresas devem entrar na regulação.</p><p class="resp">Responde: Calculadora de GEE (planejada)</p><p class="src"><a href="https://kpmg.com/br/pt/home/insights/2025/01/regulacao-mercado-carbono-kpmg.html">KPMG</a> · <a href="https://blog.itau.com.br/ibba/road-to-cop-30-mercado-regulado-de-carbono">Itaú BBA</a></p></article>
-    <article class="card sm"><small class="g">Licenciamento</small><h3>Nova lei geral</h3><p>A Lei Geral do Licenciamento Ambiental (15.190/2025) passou a valer em fevereiro de 2026, com modalidades por risco e condicionantes proporcionais aos impactos. Quem tem licença precisa controlar prazos e exigências.</p><p class="resp">Responde: Painel de licenças e condicionantes</p><p class="src"><a href="https://analise.com/noticias/lei-geral-do-licenciamento-ambiental-entra-em-vigor-cercada-de-incertezas">Análise</a> · <a href="https://legis.senado.leg.br/norma/41198421/publicacao/41809308">Senado</a></p></article>
-    <article class="card sm"><small class="g">Dados e geo nas vagas</small><h3>O que as vagas pedem</h3><p>Vagas ambientais citam acompanhamento de licenças e condicionantes, ISO 14001, Power BI e familiaridade com QGIS e ArcGIS em estudos de saneamento e recursos hídricos.</p><p class="resp">Responde: Painéis, Geoprocessamento, Mapa de áreas</p><p class="src"><a href="https://www.vagas.com.br/vagas-de-engenharia-ambiental">Vagas.com</a></p></article>
-  </div>
-</section>
-<section class="sec" id="stack">
-  <p class="kicker reveal">Ferramentas</p>
-  <h2 class="reveal">A <em>stack</em> do portfólio</h2>
-  <p class="lead" style="margin-top:-16px">O que já aparece nos projetos e o que entra a seguir.</p>
-  <div class="grid3">
-    <article class="card sm"><small class="g">Já usadas nos projetos</small><h3>No portfólio</h3><div class="used"><span>Python</span><span>WNTR / EPANET</span><span>Excel (fórmulas)</span><span>JavaScript e SVG</span><span>Figma</span><span>GitHub Pages</span><span>Claude (IA)</span></div></article>
-    <article class="card sm"><small class="g">Projeto e desenho</small><h3>Na formação e no trabalho</h3><div class="used"><span>AutoCAD</span><span>ArcGIS</span><span>Planilhas técnicas</span></div></article>
-    <article class="card sm"><small class="g">Entram a seguir</small><h3>Mercado de dados</h3><div class="used"><span>Power BI</span><span>Power Query</span><span>DAX</span><span>QGIS</span><span>SQL</span></div></article>
-  </div>
-</section>
-<section id="documentacao" class="sec">
-  <p class="kicker">Documentação</p>
-  <h2>Como cada projeto é <em>documentado</em></h2>
-  <p class="lead" style="margin-top:-16px">Projetos acadêmicos, com dados fictícios ou públicos e sem responsabilidade técnica. O foco é mostrar o método.</p>
-  <div class="grid5">
-    <article class="card sm"><b class="g">01</b><h3>Objetivo</h3><p>A pergunta do estudo, por exemplo: quanto da faixa de APP está ocupada?</p></article>
-    <article class="card sm"><b class="g">02</b><h3>Dados</h3><p>Fontes como SIGeo, IBGE e INEA, sempre com data e licença.</p></article>
-    <article class="card sm"><b class="g">03</b><h3>Método</h3><p>Passo a passo em Python, do arquivo bruto ao mapa final.</p></article>
-    <article class="card sm"><b class="g">04</b><h3>Resultados</h3><p>Mapa, tabela e uma leitura em poucas linhas.</p></article>
-    <article class="card sm"><b class="g">05</b><h3>Limitações</h3><p>Escala, datas dos dados e o que ficou de fora.</p></article>
-  </div>
-</section>
+  <p class="lead" style="margin-top:-16px">O que já está pronto em cada área. O que ainda vem fica recolhido em "Planejado".</p>
+  <div class="grid3"><article class="card trail"><small class="g">Água, esgoto e drenagem</small><h3>Saneamento e recursos hídricos</h3><ul><li><span class="st ok">Pronto</span><a href="dimensionador.html">Dimensionador de água e esgoto</a><span class="tl">Ferramentas: JavaScript · Excel</span></li><li><span class="st ok">Pronto</span><a href="rede-agua.html">Simulação hidráulica de rede (EPANET)</a><span class="tl">Ferramentas: Python · EPANET</span></li><li><span class="st ok">Pronto</span><a href="perdas.html">Estudo de perdas de água em Niterói</a><span class="tl">Ferramentas: Dados SNIS · JavaScript</span></li></ul><details class="more"><summary>Planejado (2)</summary><ul><li><span class="st pl">Planejado</span>Calculadora de perdas e plano de metas</li><li><span class="st pl">Planejado</span>Dimensionamento de ETE de pequeno porte</li></ul></details><ul style="display:none"></ul></article><article class="card trail"><small class="g">Licenças, prazos e conformidade</small><h3>Licenciamento e gestão ambiental</h3><ul><li><span class="st ok">Pronto</span><a href="licencas.html">Painel de licenças e condicionantes</a><span class="tl">Ferramentas: JavaScript · SVG</span></li></ul><details class="more"><summary>Planejado (2)</summary><ul><li><span class="st pl">Planejado</span>Checklist de estudos por tipologia de atividade</li><li><span class="st pl">Planejado</span>Indicadores de gestão ambiental (ISO 14001)</li></ul></details><ul style="display:none"></ul></article><article class="card trail"><small class="g">AutoCAD e ArcGIS</small><h3>Desenho técnico e projeto</h3><ul><li><span class="st ok">Pronto</span><a href="rede-agua.html">Pranchas técnicas de rede e implantação</a><span class="tl">Ferramentas: SVG · EPANET</span></li></ul><details class="more"><summary>Planejado (2)</summary><ul><li><span class="st pl">Planejado</span>Cadastro técnico de rede em SIG</li><li><span class="st pl">Planejado</span>Automação de plantas com Python</li></ul></details><ul style="display:none"></ul></article><article class="card trail"><small class="g">Python, painéis e IA</small><h3>Dados e inteligência artificial</h3><ul><li><span class="st wip">Em andamento</span><a href="perdas.html">Painéis interativos na web</a><span class="tl">Ferramentas: JavaScript · SVG</span></li></ul><details class="more"><summary>Planejado (3)</summary><ul><li><span class="st pl">Planejado</span>Painel em Power BI com dados fictícios de saneamento<span class="tl">Ferramentas: Power BI, Power Query, DAX</span></li><li><span class="st pl">Planejado</span>Leitura de laudos e documentos com IA</li><li><span class="st pl">Planejado</span>Assistente de consulta à legislação ambiental</li></ul></details><ul style="display:none"></ul></article></div>
+  <p class="note" style="margin-top:22px">Áreas a caminho, ainda sem projeto publicado:</p>
+  <div class="used"><span>Clima e carbono</span><span>Qualidade da água</span><span>Resíduos sólidos</span><span>Geoprocessamento e meio ambiente</span></div>
 
+</section>
 <section id="contato" class="sec">
   <div class="cta">
     <h2>Vamos <em>conversar</em>?</h2>
