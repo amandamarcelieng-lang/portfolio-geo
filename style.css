@@ -264,3 +264,9 @@ body::after{background:#5aa9ff;opacity:.32}
 .st.ok{background:rgba(15,154,107,.14);color:#0b7a53}
 .st.wip{background:rgba(43,125,233,.14);color:#1d5fc0}
 .st.pl{background:rgba(20,40,60,.07);color:var(--muted)}
+
+/* ferramentas utilizadas */
+.used{display:flex;gap:10px;flex-wrap:wrap}
+.used span{padding:9px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;box-shadow:0 1px 2px rgba(20,40,60,.05)}
+.used span:last-child{background:rgba(43,125,233,.08);border-color:rgba(43,125,233,.25);color:#1d5fc0}
+.tl{font-size:12.5px;color:var(--muted);font-weight:500}
