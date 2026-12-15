@@ -7,3 +7,4 @@
 - Não publicar CPF, códigos de registro nem dados pessoais dos certificados.
 - Contato (LinkedIn, e-mail, currículo) só entra no site quando ela passar o dado; os botões estão comentados em `index.html`.
 - Ícones: só de linha, em uma cor (azul iOS). Sem emojis coloridos.
+- Ao publicar, trocar o ?v= de style.css e dos .js (cache do GitHub Pages dura 10 min e mistura página nova com CSS antigo).
