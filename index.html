@@ -33,22 +33,24 @@
     <p class="lead">Assistente técnica de engenharia em saneamento e estudante de Engenharia Ambiental e Sanitária. Uno a rotina técnica de contratos, resíduos e projetos com análise de dados e geoprocessamento.</p>
     <div class="actions"><a class="btn" href="#projetos">Ver projetos →</a><a class="btn btn-ghost" href="#contato">Falar comigo</a></div>
   </div>
-  <div class="map-card rvcard" aria-hidden="true">
-    <div class="chips"><span><i style="background:#7ff0ff"></i>Hidrografia</span><span><i style="background:#4fe3a1"></i>Faixa de APP</span><span><i style="background:#f2c14e"></i>Pontos de praia</span></div>
+  <div class="map-card rvcard">
+    <div class="chips"><span><i style="background:#7ff0ff"></i>Hidrografia</span><span><i style="background:#4fe3a1"></i>Faixa de APP</span><span><i style="background:#fff"></i>Ponto de monitoramento</span></div>
     <svg id="contours" viewBox="0 0 560 540" preserveAspectRatio="none"></svg>
     <svg class="rv" viewBox="0 0 560 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs><linearGradient id="rvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6f8ff"/><stop offset="1" stop-color="#7ff0ff"/></linearGradient></defs>
-      <path class="rv-sea" d="M0 440 C 120 415, 260 455, 360 428 S 500 415, 560 432 L560 540 L0 540 Z"/>
-      <path class="rv-surf" d="M0 440 C 120 415, 260 455, 360 428 S 500 415, 560 432"/>
-      <path class="rv-app" d="M60 105 C 140 125, 120 185, 210 195 S 330 175, 320 245 S 200 295, 225 350 S 395 350, 432 420"/>
-      <path class="rv-app t" d="M530 150 C 475 180, 470 235, 400 248 S 335 232, 322 244"/>
-      <path class="rv-trib" d="M530 150 C 475 180, 470 235, 400 248 S 335 232, 322 244"/>
-      <path class="rv-main" d="M60 105 C 140 125, 120 185, 210 195 S 330 175, 320 245 S 200 295, 225 350 S 395 350, 432 420"/>
-      <path class="rv-flow" d="M60 105 C 140 125, 120 185, 210 195 S 330 175, 320 245 S 200 295, 225 350 S 395 350, 432 420"/>
-      <g class="rv-beach"><circle cx="44" cy="434" r="4.5"/><circle cx="119" cy="432" r="4.5"/><circle cx="195" cy="435" r="4.5"/><circle cx="268" cy="438" r="4.5"/><circle cx="335" cy="433" r="4.5"/><circle cx="471" cy="414" r="4.5"/><circle cx="534" cy="425" r="4.5"/></g>
-      <g class="rv-pin" transform="translate(432 420)"><circle class="p1" r="9"/><circle class="p2" r="9"/><circle r="6.5" fill="#fff"/><circle r="3.2" fill="#0a84ff"/></g>
+      <defs><linearGradient id="rvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9f3ff"/></linearGradient>
+      <filter id="rvb2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter><filter id="rvb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+      <path class="rv-app" filter="url(#rvb2)" d="M70 140 C 140 150, 150 215, 225 205 S 340 175, 330 255 S 215 300, 235 355 S 390 360, 420 400"/>
+      <path class="rv-main" pathLength="100" d="M70 140 C 140 150, 150 215, 225 205 S 340 175, 330 255 S 215 300, 235 355 S 390 360, 420 400"/>
+      <path class="rv-flow" d="M70 140 C 140 150, 150 215, 225 205 S 340 175, 330 255 S 215 300, 235 355 S 390 360, 420 400"/>
     </svg>
-    <div class="coords"><b>22°53′ S · 43°07′ W — Niterói, RJ</b><span>Esquema ilustrativo, sem escala</span></div>
+    <div class="hs-layer" id="hs-layer">
+      <svg class="hs-lines" id="hs-lines"></svg>
+      <button type="button" class="hs" data-x="70" data-y="140" data-dx="10" data-dy="70"><i class="hs-dot"></i><span class="hs-lab">Nascente</span><span class="hs-tip">Onde o curso d'água começa, em geral numa encosta. Proteger a nascente protege o rio inteiro.</span></button>
+      <button type="button" class="hs" data-x="330" data-y="255" data-dx="40" data-dy="52"><i class="hs-dot app"></i><span class="hs-lab">Faixa de APP</span><span class="hs-tip">Vegetação nas margens que o Código Florestal manda preservar. A largura da faixa depende da largura do rio.</span></button>
+      <button type="button" class="hs" data-x="500" data-y="215" data-dx="0" data-dy="-44"><i class="hs-dot line"></i><span class="hs-lab">Curvas de nível</span><span class="hs-tip">Linhas de mesma altitude. Mostram o relevo e para onde a água escorre.</span></button>
+      <button type="button" class="hs" data-x="420" data-y="400" data-dx="-80" data-dy="34"><i class="hs-dot mon"></i><span class="hs-lab">Foz</span><span class="hs-tip">Onde o rio encontra o mar, uma lagoa ou outro rio. Ponto comum de monitoramento da qualidade da água.</span></button>
+    </div>
+    <div class="coords"><b>22°53′ S · 43°07′ W — Niterói, RJ</b><span>SIRGAS 2000 / UTM 23S</span></div>
   </div>
 </section>
 
@@ -110,6 +112,6 @@
 
 <footer><span>amanda.geo · Niterói, RJ</span><span>Design e site por Amanda · feitos no Figma e publicados no GitHub Pages, com apoio do Claude (IA)</span></footer>
 <script src="site.js"></script>
-<script src="contours.js"></script>
+<script src="contours.js"></script><script src="rio.js"></script>
 </body>
 </html>
