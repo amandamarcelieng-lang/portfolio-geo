@@ -39,3 +39,7 @@ python geoprocessamento/analise_app.py
 Os limites da CONAMA 357, a faixa de APP (Código Florestal) e o conteúdo do PGRS (Lei 12.305/2010) devem ser conferidos no texto original antes de qualquer uso. Os códigos de resíduos vêm da IN IBAMA 13/2012 e os prazos do MTR, da NOP-INEA-35 (Resolução CONEMA 79/2018).
 
 Design e site feitos por mim, no Figma, com apoio do Claude (IA).
+
+## Hidrografia e bacias de Niterói (dados reais)
+
+`bacias.html` + `geoprocessamento/hidrografia_niteroi.py`: extrai a hidrografia e os nomes das bacias do Mapa 6 da Revisão do Plano Diretor de Niterói (Prefeitura de Niterói, 2019), georreferencia pela grade UTM impressa (SIRGAS 2000 / 23S, EPSG:31983) e gera GeoPackage e GeoJSON em `geoprocessamento/dados/`. Precisão de figura de mapa; o PDF original não é redistribuído.

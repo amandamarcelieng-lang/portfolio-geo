@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidrografia e bacias de Niterói · amanda.geo</title>
+<meta name="description" content="Hidrografia e nomes das bacias de Niterói extraídos do Mapa 6 do Plano Diretor e georreferenciados em Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%234fe3a1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dash">
+<header class="nav">
+  <a class="logo" href="index.html"><span class="dot"></span>amanda.geo</a>
+  <a class="btn btn-sm btn-ghost" href="index.html#trilhas">← Voltar aos projetos</a>
+</header>
+<main class="wrap">
+  <p class="kicker">Projeto · Geoprocessamento · dados reais</p>
+  <h1 class="dh">Hidrografia e bacias de <em>Niterói</em></h1>
+  <p class="lead">Extraí a rede de drenagem e os nomes das bacias do <b>Mapa 6 da Revisão do Plano Diretor de Niterói</b> (Prefeitura de Niterói, 2019), que é um PDF vetorial, e georreferenciei tudo com a grade de coordenadas impressa no próprio mapa. O resultado abre no QGIS e no ArcGIS. Projeto acadêmico, sem responsabilidade técnica.</p>
+  <section class="panel">
+    <div class="kpis k4 compact">
+      <article class="kpi"><small>Trechos de curso d'água</small><b id="k1">-</b></article>
+      <article class="kpi"><small>Soma dos trechos</small><b id="k2">-</b></article>
+      <article class="kpi"><small>Bacias nomeadas</small><b id="k3">-</b></article>
+      <article class="kpi"><small>Sistema</small><b style="font-size:20px">SIRGAS 2000<br>UTM 23S</b></article>
+    </div>
+    <div class="bc-grid">
+      <div class="bc-map" id="bc-wrap"><svg id="bc-svg" role="img" aria-label="Mapa da hidrografia de Niterói com as bacias nomeadas"></svg>
+        <div class="bc-read" id="bc-read">Passe o mouse ou toque no mapa para ver as coordenadas.</div></div>
+      <aside class="bc-side">
+        <label class="bc-lab" for="bc-q">Bacias do mapa</label>
+        <input id="bc-q" class="bc-q" type="search" placeholder="Buscar bacia (ex.: Icaraí)" autocomplete="off">
+        <ul id="bc-list" class="bc-list"></ul>
+      </aside>
+    </div>
+    <p class="note">Linhas azuis: cursos d'água como aparecem no mapa. Pontos verdes: posição do nome de cada bacia no mapa original. Coordenadas em metros (E, N). A soma dos trechos conta cada linha desenhada e pode incluir canais e valas; não é a extensão oficial dos rios.</p>
+  </section>
+  <section class="panel"><h2>Baixar as camadas</h2>
+    <p>Os mesmos dados do mapa acima, prontos para abrir no QGIS ou no ArcGIS, em SIRGAS 2000 / UTM 23S (EPSG:31983).</p>
+    <p><a class="btn btn-sm" href="geoprocessamento/dados/hidrografia_niteroi.gpkg" download>GeoPackage (.gpkg)</a> <a class="btn btn-sm btn-ghost" href="geoprocessamento/dados/hidrografia_niteroi_31983.geojson" download>GeoJSON</a> <a class="btn btn-sm btn-ghost" href="https://github.com/amandamarcelieng-lang/portfolio-geo/blob/main/geoprocessamento/hidrografia_niteroi.py">Código em Python</a></p>
+  </section>
+  <section class="panel"><h2>Etapas do método</h2><div class="doc">
+    <div><b>1. Ler o PDF vetorial</b><p>O mapa é vetorial: converto para SVG e separo as linhas azuis, que são a hidrografia, de todo o resto.</p></div>
+    <div><b>2. Georreferenciar</b><p>Os números da grade impressa (E 692000 a 708000, N 7456000 a 7471000) dão a escala e a posição. Com eles, cada ponto da página vira coordenada em metros.</p></div>
+    <div><b>3. Nomear as bacias</b><p>Leio os rótulos "Bacia do..." do mapa, com a posição de cada um, e deixo de fora as macrobacias que só aparecem na legenda.</p></div>
+    <div><b>4. Exportar</b><p>Gero GeoPackage e GeoJSON em EPSG:31983, com o comprimento de cada trecho em metros, e este mapa em SVG.</p></div>
+  </div></section>
+  <section class="panel"><h2>Limites</h2>
+    <p>É a rede desenhada num mapa de planejamento, não um levantamento. A posição vem da grade do próprio mapa e tem a precisão de uma figura de mapa, de dezenas de metros. Os limites das bacias não foram extraídos, só os nomes e a posição deles. Para trabalho técnico, usar a base oficial do SIGeo ou do órgão ambiental. <a href="https://www.sigeo.niteroi.rj.gov.br/">SIGeo Niterói</a></p>
+  </section>
+  <section class="panel"><h2>Fonte</h2>
+    <p>Prefeitura Municipal de Niterói, Revisão do Plano Diretor de Niterói, Mapa 6 - Bacias Hidrográficas, julho de 2019. O PDF original não é redistribuído aqui, só as camadas derivadas dele.</p>
+  </section>
+  <section class="panel"><h2>Ferramentas utilizadas</h2><div class="used"><span>Python</span><span>GeoPandas</span><span>Shapely</span><span>Poppler (pdftocairo)</span><span>GeoPackage</span><span>SVG, HTML e JavaScript</span><span>GitHub (código)</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na programação</span></div></section>
+</main>
+<footer><span>amanda.geo · Niterói, RJ</span><span>Projeto acadêmico, sem responsabilidade técnica</span></footer>
+<script src="bacias-data.js"></script>
+<script src="bacias.js"></script>
+</body>
+</html>
