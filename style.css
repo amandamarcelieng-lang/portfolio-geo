@@ -408,3 +408,11 @@ a:focus-visible,.btn:focus-visible{outline:2px solid #0a7cff}
 @media(prefers-reduced-motion:reduce){.rv-main{stroke-dashoffset:0}.rv-flow,.hs{opacity:1}.hs-dot{animation:none}}
 
 @media(max-width:1100px){.map-card.rvcard{height:470px}}
+
+/* sobre: mais compacto */
+.about{grid-template-columns:230px 1fr;gap:16px 24px;max-width:1040px;align-items:stretch}
+.about .mono{grid-column:1;grid-row:1/3;align-self:start;width:230px}
+.about p{grid-column:2;margin:0;padding:22px 26px;border-radius:26px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px -22px rgba(20,60,110,.35);font-size:17px;line-height:1.55;color:#33424f}
+.about .used{grid-column:1/-1;margin-top:6px!important}
+.about .facts{margin-top:0}
+@media(max-width:1100px){.about{grid-template-columns:1fr}.about .mono,.about p,.about .used{grid-column:1;grid-row:auto}.about .mono{width:150px;aspect-ratio:1}}
