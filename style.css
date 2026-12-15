@@ -554,28 +554,27 @@ details.more ul{background:var(--ios-row);border-radius:16px;padding:6px 16px;ma
 @media(max-width:1100px){.ab-me .mono.photo{width:180px;height:180px;aspect-ratio:auto}}
 
 /* ===== Visual: destaques em bento, faixa escura, detalhes ===== */
-.dark-band{margin:40px 16px;border-radius:44px;background:linear-gradient(160deg,#0b2236,#0f3a52 60%,#0b4a43);color:#eaf4f1;padding:80px;position:relative;overflow:hidden;--text:#eaf4f1;--muted:rgba(234,244,241,.75)}
-.dark-band h2{color:#fff}.dark-band h2 em{color:#7ff0bd}.dark-band .kicker{color:#7ff0bd}
+.soft-band{margin:40px 16px;border-radius:44px;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(225,240,255,.7) 55%,rgba(224,248,236,.7));border:1px solid rgba(255,255,255,.95);box-shadow:0 30px 60px -30px rgba(43,125,233,.3);padding:80px;position:relative;overflow:hidden;backdrop-filter:blur(14px)}
 .bento2{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
-.bt{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s;color:#fff}
-.bt:hover{transform:translateY(-4px);background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.3)}
+.bt{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.92);border:1px solid #fff;box-shadow:0 1px 2px rgba(20,40,60,.06),0 18px 36px -20px rgba(43,125,233,.35);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;color:#14202b}
+.bt:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(20,40,60,.06),0 26px 48px -18px rgba(43,125,233,.45)}
 .bt:active{transform:scale(.98)}
 .bt img{display:block;width:100%;height:250px;object-fit:cover;object-position:top}
 .b-a{grid-column:span 7}.b-b{grid-column:span 5}.b-c{grid-column:span 5}.b-d{grid-column:span 7}
 .b-c img{object-position:center 20%}.b-d img{object-position:center}
 .bt-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
-.bt-body small{color:#7ff0bd;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.bt-body h3{font-size:22px;letter-spacing:-.02em;color:#fff}
-.bt-body p{color:rgba(255,255,255,.78);font-size:14.5px}
+.bt-body small{color:#0b7a53;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.bt-body h3{font-size:22px;letter-spacing:-.02em;color:#14202b}
+.bt-body p{color:#3d4f5c;font-size:14.5px}
 .bt-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
-.bt-tags i{font-style:normal;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}
-@media(max-width:900px){.dark-band{padding:48px 20px;margin:24px 10px;border-radius:32px}.bento2{grid-template-columns:1fr}.b-a,.b-b,.b-c,.b-d{grid-column:auto}.bt img{height:200px}}
+.bt-tags i{font-style:normal;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(10,132,255,.12);color:#0060c7}
+@media(max-width:900px){.soft-band{padding:48px 20px;margin:24px 10px;border-radius:32px}.bento2{grid-template-columns:1fr}.b-a,.b-b,.b-c,.b-d{grid-column:auto}.bt img{height:200px}}
 
 /* kicker legível, textos com mais contraste */
 .kicker{color:#0b7a53;font-size:14px}
 .ab-card p,.ab-me li{color:#2a3a47}
 .lead{color:#3d4f5c}
-.dark-band .lead{color:rgba(255,255,255,.8)}
+
 
 /* faixa de ferramentas com bordas suaves */
 .tools{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -597,8 +596,8 @@ footer a{color:#0a84ff;font-weight:600}
 
 /* topo: hidrografia real de Niterói */
 .rvcard #contours{display:none}
-.rv path.rv-viz{fill:rgba(7,40,70,.28);fill-rule:evenodd;stroke:rgba(255,255,255,.25);stroke-width:.6}
-.rv path.rv-mar{fill:rgba(205,232,255,.30);fill-rule:evenodd;stroke:rgba(255,255,255,.55);stroke-width:.8}
+.rv path.rv-viz{fill:rgba(255,255,255,.14);fill-rule:evenodd;stroke:rgba(255,255,255,.25);stroke-width:.6}
+.rv path.rv-mar{fill:rgba(225,242,255,.36);fill-rule:evenodd;stroke:rgba(255,255,255,.55);stroke-width:.8}
 .rv path.rv-glow{stroke:#bff4ff;stroke-width:2.6;opacity:.55}
 .rv path.rv-net{stroke:#fff;stroke-width:.95;stroke-dasharray:100;stroke-dashoffset:100;animation:rvdraw 3.2s .2s ease forwards}
 .rv path.rv-viz,.rv path.rv-mar{stroke-linejoin:round}
@@ -624,3 +623,15 @@ footer a{color:#0a84ff;font-weight:600}
 .cr-m em{font-family:inherit}
 @media(max-width:720px){.menu a{padding:12px 4px;font-size:13px}}
 .cr-kpis small{line-height:1.3;display:block;margin-top:2px}
+
+.bt img{border-bottom:1px solid rgba(20,40,60,.06)}
+.sheet .sec td{background:#e3eefc;color:#14202b}
+/* topo mais claro, sem tons escuros */
+.map-card.rvcard{background:radial-gradient(120% 90% at 20% 0%,#7cc4ff 0%,#4a9dff 45%,#3cc9ae 100%)}
+.rv path.rv-viz{fill:rgba(255,255,255,.16)}
+.rv path.rv-mar{fill:rgba(255,255,255,.34)}
+.rv path.rv-net{stroke:#fff;stroke-width:1.05}
+.rv path.rv-glow{stroke:#2f7fe0;opacity:.35}
+.rvcard .chips span{background:rgba(255,255,255,.78);color:#14202b;border-color:rgba(255,255,255,.9)}
+.rvcard .coords{background:rgba(255,255,255,.7);color:#14202b;border-color:rgba(255,255,255,.9)}
+.rvcard .coords span{color:#3d4f5c}
