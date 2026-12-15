@@ -17,7 +17,8 @@
 <meta property="og:description" content="Portfólio de engenharia ambiental, saneamento e geoprocessamento em Niterói, RJ.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#06182a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234fe3a1'/%3E%3Cstop offset='1' stop-color='%233da5ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,7 +26,7 @@
 <header class="nav">
   <a class="logo" href="#topo"><span class="dot"></span>amanda.geo</a>
   <nav class="menu">
-    <a href="#destaque">Mapa</a><a href="#sobre">Sobre</a><a href="#trilhas">Projetos</a>
+    <a href="#destaque">Mapa</a><a href="#destaques">Destaques</a><a href="#sobre">Sobre</a><a href="#trilhas">Projetos</a>
   </nav>
   <a class="btn btn-sm" href="#contato">Contato</a>
 </header>
@@ -114,6 +115,17 @@
 </section>
 
 
+<section id="destaques" class="sec dark-band">
+  <p class="kicker">Em destaque</p>
+  <h2>Quatro projetos para <em>começar</em></h2>
+  <div class="bento2">
+    <a class="bt b-a" href="mapa-app.html"><img src="img/app.jpg" alt="Mapa da faixa de APP com edificações" loading="lazy"><div class="bt-body"><small>Geoprocessamento</small><h3>Ocupação da faixa de APP</h3><p>Faixa de proteção de 30 m e edificações dentro dela, calculadas em Python.</p><span class="bt-tags"><i>Python</i><i>GeoPandas</i><i>Shapely</i></span></div></a>
+    <a class="bt b-b" href="rede-agua.html"><img src="img/rede.jpg" alt="Prancha técnica da rede de distribuição de água" loading="lazy"><div class="bt-body"><small>Saneamento</small><h3>Rede de distribuição de água</h3><p>Simulação hidráulica em dois cenários, com exportação para CAD e SIG.</p><span class="bt-tags"><i>WNTR</i><i>EPANET</i><i>DXF</i></span></div></a>
+    <a class="bt b-c" href="dimensionador.html"><img src="img/dimensionador.jpg" alt="Dimensionador de água e esgoto" loading="lazy"><div class="bt-body"><small>Saneamento</small><h3>Dimensionador de água e esgoto</h3><p>Vazões e reservatório, com busca de população no IBGE.</p><span class="bt-tags"><i>JavaScript</i><i>API IBGE</i></span></div></a>
+    <a class="bt b-d" href="mtr-gerador.html"><img src="img/mtr.jpg" alt="Gerador de minutas de MTR" loading="lazy"><div class="bt-body"><small>Resíduos</small><h3>Do resíduo ao MTR</h3><p>Classificador até o código da Lista Brasileira, ticket de pesagem e minuta de MTR.</p><span class="bt-tags"><i>JavaScript</i><i>IN IBAMA 13/2012</i></span></div></a>
+  </div>
+</section>
+
 <section class="sec" id="trilhas">
   <p class="kicker">Mapa do portfólio</p>
   <h2>Projetos e <em>estudos</em></h2>
@@ -126,13 +138,13 @@
     <h2>Vamos <em>conversar</em>?</h2>
     <p>Estudante de Engenharia Ambiental e Sanitária, aberta a estágio, vagas de apoio técnico e parcerias em projetos. Também apoio em planilhas e painéis, sob combinado.</p>
     <div class="actions">
-      <a class="btn btn-glass" href="#">[SEU LINKEDIN]</a><a class="btn btn-glass" href="#">[SEU GITHUB]</a><a class="btn btn-white" href="#">[SEU E-MAIL]</a><a class="btn btn-glass" href="#">[CURRÍCULO PDF]</a>
+      <a class="btn btn-glass" href="#">[SEU LINKEDIN]</a><a class="btn btn-glass" href="https://github.com/amandamarcelieng-lang" target="_blank" rel="noopener">GitHub</a><a class="btn btn-white" href="#">[SEU E-MAIL]</a><a class="btn btn-glass" href="#">[CURRÍCULO PDF]</a>
     </div>
   </div>
 </section>
 </main>
 
-<footer><span>amanda.geo · Niterói, RJ</span><span>Design e site por Amanda · feitos no Figma e publicados no GitHub Pages, com apoio do Claude (IA)</span></footer>
+<footer><span>amanda.geo · Niterói, RJ · <a href="#contato">Contato</a> · <a href="https://github.com/amandamarcelieng-lang" target="_blank" rel="noopener">GitHub</a></span><span>Design e site por Amanda · feitos no Figma e publicados no GitHub Pages, com apoio do Claude (IA)</span></footer>
 <script src="site.js"></script>
 <script src="contours.js"></script><script src="rio.js"></script>
 <script>
