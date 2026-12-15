@@ -29,7 +29,8 @@
     </div>
     <div class="bc-grid">
       <div class="bc-map" id="bc-wrap"><svg id="bc-svg" role="img" aria-label="Mapa da hidrografia de Niterói com as bacias nomeadas"></svg>
-        <div class="bc-read" id="bc-read">Passe o mouse ou toque no mapa para ver as coordenadas.</div></div>
+        <div class="bc-zoom"><button type="button" id="bc-zin" aria-label="Aproximar">+</button><button type="button" id="bc-zout" aria-label="Afastar">−</button><button type="button" id="bc-zreset" aria-label="Voltar à vista inicial" title="Vista inicial">⤢</button><span id="bc-zr"></span></div>
+        <div class="bc-read" id="bc-read">Passe o mouse ou toque no mapa para ver as coordenadas. Role para aproximar e arraste para mover.</div></div>
       <aside class="bc-side">
         <label class="bc-lab" for="bc-q">Bacias do mapa</label>
         <input id="bc-q" class="bc-q" type="search" placeholder="Buscar bacia (ex.: Icaraí)" autocomplete="off">
@@ -42,7 +43,7 @@
       <span><svg width="30" height="12"><rect x="2" y="1" width="26" height="10" fill="#fff" stroke="#14202b"/></svg>Município de Niterói</span>
       <span><svg width="30" height="12"><rect x="2" y="1" width="26" height="10" fill="#cfe3fb" stroke="#9fc4ee"/></svg>Mar, baía e lagoas</span>
       <span><svg width="30" height="12"><rect x="2" y="1" width="26" height="10" fill="#e8ebef" stroke="#c5ccd4"/></svg>Municípios vizinhos</span>
-      <span><svg width="30" height="12"><line x1="1" y1="6" x2="29" y2="6" stroke="#9aa7b4" stroke-dasharray="2 4"/></svg>Grade de coordenadas, 2 km</span></div>
+      <span><svg width="30" height="12"><line x1="1" y1="6" x2="29" y2="6" stroke="#9aa7b4" stroke-dasharray="2 4"/></svg>Grade de coordenadas</span></div>
     <p class="note">Posição dos nomes das bacias como no mapa original. Coordenadas em metros (E, N). Mar e municípios vizinhos vêm do mesmo mapa. A soma dos trechos conta cada linha desenhada e pode incluir canais e valas; não é a extensão oficial dos rios.</p>
   </section>
   <section class="panel"><h2>Baixar as camadas</h2>
