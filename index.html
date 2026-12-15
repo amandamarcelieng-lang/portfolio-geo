@@ -36,8 +36,17 @@
   <div class="map-card">
     <svg id="contours" viewBox="0 0 560 540" preserveAspectRatio="none" aria-hidden="true"></svg>
     <img class="hero-map" src="geoprocessamento/mapa-hero.svg" alt="Mapa de uma análise de APP: curso de água, faixa de proteção de 30 metros em verde e edificações dentro da faixa em vermelho" width="1200" height="800">
-    <div class="chips"><span><i style="background:#fff"></i>Curso de água</span><span><i style="background:rgba(255,255,255,.35)"></i>Faixa de APP 30 m</span><span><i style="background:#ffd166"></i>Edificação na faixa</span></div>
-    <div class="coords"><b>Análise de APP em Python</b><span>13 de 46 edificações · área fictícia</span></div>
+    <div class="hm-top"><b>13 de 46</b><span>construções estão dentro da faixa protegida do rio</span></div>
+    <div class="hm-legend" aria-label="Legenda do mapa">
+      <p>Legenda</p>
+      <ul>
+        <li><svg width="30" height="12" aria-hidden="true"><line x1="1" y1="6" x2="29" y2="6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>Rio (curso de água)</li>
+        <li><svg width="30" height="12" aria-hidden="true"><rect x="1" y="1" width="28" height="10" rx="3" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-dasharray="4 3"/></svg>Faixa de APP, 30 m de cada lado</li>
+        <li><svg width="30" height="12" aria-hidden="true"><rect x="9" y="1" width="12" height="10" rx="2" fill="#ffd166" stroke="#fff"/></svg>Construção dentro da faixa</li>
+        <li><svg width="30" height="12" aria-hidden="true"><rect x="9" y="1" width="12" height="10" rx="2" fill="#fff" fill-opacity=".65"/></svg>Construção fora da faixa</li>
+      </ul>
+      <small>Área fictícia · análise feita em Python</small>
+    </div>
   </div>
 </section>
 
