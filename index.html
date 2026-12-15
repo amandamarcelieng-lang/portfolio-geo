@@ -25,7 +25,7 @@
 <header class="nav">
   <a class="logo" href="#topo"><span class="dot"></span>amanda.geo</a>
   <nav class="menu">
-    <a href="#sobre">Sobre</a><a href="#trilhas">Projetos</a>
+    <a href="#destaque">Mapa</a><a href="#sobre">Sobre</a><a href="#trilhas">Projetos</a>
   </nav>
   <a class="btn btn-sm" href="#contato">Contato</a>
 </header>
@@ -60,6 +60,32 @@
 
 <section class="tools" aria-label="Ferramentas"><div class="track"><span>AutoCAD</span><span>ArcGIS</span><span>Python</span><span>GeoPandas</span><span>Planilhas avançadas</span><span>Relatórios técnicos</span><span aria-hidden="true">AutoCAD</span><span aria-hidden="true">ArcGIS</span><span aria-hidden="true">QGIS</span><span aria-hidden="true">Python</span><span aria-hidden="true">GeoPandas</span><span aria-hidden="true">Planilhas avançadas</span><span aria-hidden="true">Relatórios técnicos</span></div></section>
 
+
+<section id="destaque" class="sec">
+  <p class="kicker">Projeto em destaque · dados reais</p>
+  <h2>Hidrografia e bacias de <em>Niterói</em></h2>
+  <p class="lead" style="margin-top:-16px">Extraí a rede de drenagem e os nomes das bacias do Mapa 6 do Plano Diretor (Prefeitura de Niterói, 2019), que é um PDF vetorial, e georreferenciei tudo em Python com a grade impressa no próprio mapa. Busque uma bacia ou aproxime o mapa.</p>
+  <div class="feat-map panel">
+    <div class="kpis k4 compact">
+      <article class="kpi"><small>Trechos de curso d'água</small><b id="k1">-</b></article>
+      <article class="kpi"><small>Soma dos trechos</small><b id="k2">-</b></article>
+      <article class="kpi"><small>Bacias nomeadas</small><b id="k3">-</b></article>
+      <article class="kpi"><small>Sistema</small><b style="font-size:20px">SIRGAS 2000<br>UTM 23S</b></article>
+    </div>
+    <div class="bc-grid">
+      <div class="bc-map" id="bc-wrap"><svg id="bc-svg" data-embed role="img" aria-label="Mapa da hidrografia de Niterói com as bacias nomeadas"></svg>
+        <div class="bc-zoom"><button type="button" id="bc-zin" aria-label="Aproximar">+</button><button type="button" id="bc-zout" aria-label="Afastar">−</button><button type="button" id="bc-zreset" aria-label="Voltar à vista inicial" title="Vista inicial">⤢</button><span id="bc-zr"></span></div>
+        <div class="bc-read" id="bc-read">Toque ou passe o mouse no mapa para ver as coordenadas. Use + e − (ou Ctrl + rolagem) para aproximar.</div></div>
+      <aside class="bc-side">
+        <label class="bc-lab" for="bc-q">Bacias do mapa</label>
+        <input id="bc-q" class="bc-q" type="search" placeholder="Buscar bacia (ex.: Icaraí)" autocomplete="off">
+        <ul id="bc-list" class="bc-list"></ul>
+      </aside>
+    </div>
+    <div class="actions" style="margin-top:18px"><a class="btn" href="bacias.html">Ver método e baixar as camadas →</a><a class="btn btn-ghost" href="geoprocessamento/dados/hidrografia_niteroi.gpkg" download>GeoPackage</a></div>
+    <p class="note" style="margin-top:14px">Precisão de figura de mapa. Projeto acadêmico, sem responsabilidade técnica.</p>
+  </div>
+</section>
 
 <section id="sobre" class="sec">
   <p class="kicker">Sobre</p>
@@ -109,5 +135,9 @@
 <footer><span>amanda.geo · Niterói, RJ</span><span>Design e site por Amanda · feitos no Figma e publicados no GitHub Pages, com apoio do Claude (IA)</span></footer>
 <script src="site.js"></script>
 <script src="contours.js"></script><script src="rio.js"></script>
+<script>
+(function(){var el=document.getElementById('destaque'),done=0;function load(){if(done)return;done=1;var a=document.createElement('script');a.src='bacias-data.js';a.onload=function(){var b=document.createElement('script');b.src='bacias.js';document.body.appendChild(b)};document.body.appendChild(a)}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){load();o.disconnect()}},{rootMargin:'600px'}).observe(el)}else load()})();
+</script>
 </body>
 </html>

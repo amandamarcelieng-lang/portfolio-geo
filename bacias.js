@@ -54,7 +54,7 @@
   var gtxt=el('text',{x:tx,y:sy+2,'text-anchor':'end','font-size':11,'font-weight':700,fill:'#14202b'},null,'');
   el('text',{x:tx,y:sy+18,'text-anchor':'end','font-size':11,fill:'#33424f'},null,'Fonte: Prefeitura de Niterói, Revisão do Plano Diretor, Mapa 6 (2019)');
   el('text',{x:tx,y:sy+34,'text-anchor':'end','font-size':11,fill:'#33424f'},null,'Elaboração: Amanda, 2026 · Python · precisão de figura de mapa');
-  svg.setAttribute('style','font-family:inherit;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none');
+  var EMB=svg.hasAttribute('data-embed');svg.setAttribute('style','font-family:inherit;touch-action:'+(EMB?'pan-y':'none')+';cursor:grab;user-select:none;-webkit-user-select:none');
   function pick(i){sel=i;render();[].forEach.call(document.querySelectorAll('#bc-list button'),function(bt){bt.classList.toggle('on',+bt.dataset.i===i)})}
   function drawTag(i){
     while(tag.firstChild)tag.removeChild(tag.firstChild);
@@ -95,7 +95,7 @@
   document.getElementById('bc-zin').addEventListener('click',function(){zoomAt(1.6,ML+IW/2,MT+IH/2)});
   document.getElementById('bc-zout').addEventListener('click',function(){zoomAt(1/1.6,ML+IW/2,MT+IH/2)});
   document.getElementById('bc-zreset').addEventListener('click',function(){kk=1;tx0=0;ty0=0;render()});
-  svg.addEventListener('wheel',function(ev){ev.preventDefault();var p=svgPt(ev);zoomAt(ev.deltaY<0?1.25:1/1.25,p[0],p[1])},{passive:false});
+  svg.addEventListener('wheel',function(ev){if(EMB&&!(ev.ctrlKey||ev.metaKey))return;ev.preventDefault();var p=svgPt(ev);zoomAt(ev.deltaY<0?1.25:1/1.25,p[0],p[1])},{passive:false});
   svg.addEventListener('dblclick',function(ev){var p=svgPt(ev);zoomAt(2,p[0],p[1])});
   var ptrs={},last=null,pd=0;
   svg.addEventListener('pointerdown',function(ev){ptrs[ev.pointerId]=svgPt(ev);last=null;var ks=Object.keys(ptrs);if(ks.length===2){pd=Math.hypot(ptrs[ks[0]][0]-ptrs[ks[1]][0],ptrs[ks[0]][1]-ptrs[ks[1]][1])}});

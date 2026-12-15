@@ -538,3 +538,11 @@ details.more ul{background:var(--ios-row);border-radius:16px;padding:6px 16px;ma
  .nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:22px;background:rgba(236,239,243,.78);border:1px solid rgba(255,255,255,.85);box-shadow:var(--shadow);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
 }
 @media(max-width:720px){.menu{width:auto;overflow:visible;order:0;justify-content:space-around}}
+
+/* mapa em destaque na home */
+#destaque{scroll-margin-top:110px}
+.feat-map .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.feat-map .kpi{padding:16px 18px}
+.feat-map .kpi b{font-size:22px}
+@media(max-width:820px){.feat-map .kpis{grid-template-columns:1fr 1fr}.feat-map .kpi b{font-size:18px}}
+@media(max-width:560px){.feat-map{padding:16px}.feat-map .kpi{padding:12px 14px;border-radius:18px}.feat-map .kpi small{font-size:11px}.feat-map .kpi b{font-size:16px}}
