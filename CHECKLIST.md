@@ -1,0 +1,78 @@
+# Meta do portfólio: Engenharia Ambiental e Sanitária + Técnico em Agrimensura
+
+Lista de tudo que seria forte no portfólio. Vamos marcando `[x]` conforme fizermos juntas.
+Base: anúncios de vaga atuais (QGIS + licenciamento + legislação são a dupla que mais se repete, seguida de AutoCAD, Excel/Power BI e experiência em consultoria), plano de carreira de agrimensura (georreferenciamento rural, CAR, SIGEF) e cursos gratuitos de órgãos públicos. Os pontos marcados com (?) precisam de confirmação de datas e certificado.
+
+## 1. Projetos visuais para destaque (o "uau" do portfólio)
+- [ ] Mapa de hidrografia e bacias de Niterói (já feito, está na branch `backup-site-completo`)
+- [ ] Estudo de temperatura da superfície, verão x inverno (já feito, está no backup)
+- [ ] Consulta de endereço: que rio passa perto (já feito, está no backup)
+- [ ] Uso e cobertura do solo de Niterói com MapBiomas, evolução 1985–hoje (mapa com controle de ano)
+- [ ] Faixa de APP sobre a hidrografia real, com edificações dentro da faixa
+- [ ] Bacias delimitadas a partir de modelo digital do terreno (script já existe: `atualizar_hidrografia.py`)
+- [ ] Mapa de áreas suscetíveis a inundação e deslizamento (declividade + hidrografia)
+- [ ] Mapa de cobertura de esgoto e abastecimento por bairro (dados SNIS/IBGE)
+- [ ] Balneabilidade das praias (dados do INEA) com mapa e semáforo
+- [ ] Estudo do potencial solar de telhados de Niterói (radiação, área e sombreamento)
+- [ ] Levantamento topográfico de um terreno real ou simulado: planta, perfil, curvas de nível e memorial descritivo
+- [ ] Georreferenciamento: planta e memorial seguindo a norma do INCRA, com tabela de vértices
+- [ ] Modelo 3D de relevo de Niterói (curvas de nível + hidrografia)
+- [ ] Linha do tempo de imagens de satélite (antes e depois) de uma área em Niterói
+- [ ] Painel (dashboard) de indicadores de saneamento de Niterói (SNIS)
+- [ ] Mapa-história (storytelling): "A água de Niterói do morro ao mar"
+
+## 2. Entregas técnicas que contratante gosta de ver
+- [ ] Um relatório ambiental simulado completo em PDF (diagnóstico, impactos, medidas, mapas)
+- [ ] Planilha de condicionantes de licença com alertas de prazo
+- [ ] Projeto simples de ETE de pequeno porte, com memória de cálculo
+- [ ] Dimensionamento de rede de esgoto/água com planilha aberta
+- [ ] Estudo de drenagem: vazão pelo método racional, com mapa da bacia
+- [ ] PGRS completo de uma obra, empresa ou condomínio (modelo)
+- [ ] Mapa temático impresso em A3 e pranchas padronizadas (carimbo, escala, norte, legenda)
+- [ ] Pasta de projetos no GitHub organizada, com README e dados
+- [ ] Um estudo de caso "antes e depois" explicando decisão técnica, não só o mapa
+
+## 3. Ferramentas a mostrar (nível de domínio visível)
+- [ ] QGIS (praticamente exigido nas vagas)
+- [ ] AutoCAD e Civil 3D (curvas, perfis, locação)
+- [ ] ArcGIS (ou ArcGIS Pro)
+- [ ] Python para geo (GeoPandas, rasterio) e Google Earth Engine
+- [ ] Excel avançado e Power BI
+- [ ] EPANET (redes de água) e SWMM (drenagem)
+- [ ] Topografia: estação total, GNSS/RTK, nível, e processamento (ex.: Topcon Tools, Leica, Metashape para drone)
+- [ ] Sistemas oficiais: SEI, SIGEF/INCRA, CAR/SICAR, MTR-RJ (INEA), SNIS
+- [ ] Drone: foto aérea, ortomosaico e modelo digital de terreno (ver exigência de habilitação)
+- [ ] Noções de BIM (opcional, diferencial)
+
+## 4. Cursos gratuitos para entrar na lista de certificados
+Confirmar datas, vagas e se o certificado é gratuito antes de se inscrever.
+- [ ] Série de 6 cursos "Saneamento Básico e Recursos Hídricos: Direitos e Responsabilidades" (ANA, na Escola Virtual.Gov, filtro "Água e Saneamento") (?)
+- [ ] Gerenciamento de recursos hídricos, 15 h (ANA + Enap) (?)
+- [ ] Catálogo EAD da ANA (outorga, comitês de bacia, cobrança, regulação): capacitacao.ana.gov.br (?)
+- [ ] Geoprocessamento com QGIS (extensão UNESPAR, até 60 h de certificado, online) (?)
+- [ ] Geoprocessamento com QGIS 3 (Laboratório de Geotecnologias, Mackenzie) (?)
+- [ ] Introdução ao Google Earth Engine (Imazon, ao vivo no Zoom) (?)
+- [ ] MapBiomas: cursos e oficinas de uso e cobertura do solo (?)
+- [ ] Sensoriamento remoto: materiais e cursos do INPE (?)
+- [ ] Escola Virtual.Gov: cursos de licitações, SEI, gestão de projetos e LGPD (?)
+- [ ] Microsoft Learn: Power BI e Excel, trilhas gratuitas (certificado de conclusão) (?)
+- [ ] Treinamentos da EPA para SWMM e EPANET (material aberto, em inglês) (?)
+- [ ] CREA-RJ e CONFEA: palestras e cursos gratuitos para estudantes (?)
+- [ ] Georreferenciamento de imóveis rurais e SIGEF: materiais e cursos do INCRA (?)
+
+## 5. Currículo e posicionamento
+- [ ] Contato real: LinkedIn, e-mail e currículo em PDF (botões já estão preparados e comentados)
+- [ ] Instituição e previsão de formatura na seção Sobre
+- [ ] Registro de estudante/técnica: CREA-RJ (estudante e técnico em agrimensura via CFT/CRT, confirmar o conselho correto para a Amanda)
+- [ ] Texto curto "o que posso fazer por você" (3 serviços claros)
+- [ ] Seção Experiência com resultados em números (contratos, manifestos, prazos cumpridos)
+- [ ] LinkedIn com as mesmas palavras-chave das vagas (QGIS, licenciamento, saneamento, geoprocessamento)
+- [ ] Cadastro em Lattes e em plataformas de vagas ambientais
+- [ ] Participar de um evento da área (ABES, AESabesp, congresso de geoprocessamento) e colocar no portfólio
+
+## 6. Site (visual)
+- [ ] Página inicial limpa (feito)
+- [ ] Uma página por projeto, com resultado primeiro e método depois
+- [ ] Seção "Projetos" com 4 a 6 destaques, não mais
+- [ ] Mapas e gráficos interativos em tons claros, estilo iPhone
+- [ ] Versão em inglês de um ou dois projetos (para vagas internacionais)
