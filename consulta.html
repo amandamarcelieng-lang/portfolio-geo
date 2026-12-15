@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Que rio passa perto do seu endereço? · Niterói · amanda.geo</title>
+<meta name="description" content="Digite um endereço ou toque no mapa de Niterói: veja a distância até o curso d'água mais próximo, se o ponto está na faixa de 30 m e a bacia. Dados reais do Plano Diretor.">
+<meta property="og:title" content="Que rio passa perto do seu endereço? · Niterói">
+<meta property="og:description" content="Consulta de ponto na hidrografia de Niterói: distância até o rio mais próximo, faixa de 30 m e bacia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amandamarcelieng-lang.github.io/portfolio-geo/consulta.html">
+<meta property="og:image" content="https://amandamarcelieng-lang.github.io/portfolio-geo/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://amandamarcelieng-lang.github.io/portfolio-geo/consulta.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css?v=f41b1d5">
+<link rel="stylesheet" href="consulta.css?v=4">
+</head>
+<body class="dash">
+<header class="nav">
+  <a class="logo" href="index.html"><span class="dot"></span>amanda.geo</a>
+  <a class="btn btn-sm btn-ghost" href="index.html#destaque">← Voltar</a>
+</header>
+<main class="cs-wrap">
+  <p class="kicker">Projeto · Geoprocessamento · dados reais de Niterói</p>
+  <h1 class="dh">Que rio passa perto do seu <em>endereço</em>?</h1>
+  <p class="lead">Digite um endereço ou toque no mapa. Em segundos você vê a distância até o curso d'água mais próximo, se o ponto cai na faixa de 30 m e a bacia da região. Uso a hidrografia real do Plano Diretor de Niterói, georreferenciada em Python.</p>
+
+  <section class="cs-grid">
+    <div class="cs-mapbox">
+      <button type="button" id="cs-pill" class="cs-pill" hidden></button>
+      <div id="cs-map" role="application" aria-label="Mapa de Niterói com a hidrografia. Toque para consultar um ponto."></div>
+      <div class="cs-leg"><span><i class="l1"></i>Curso d'água</span><span><i class="l2"></i>Faixa de 30 m</span><span><i class="l3"></i>Margem de 80 m</span></div>
+    </div>
+
+    <aside class="cs-panel">
+      <form id="cs-form" class="cs-search" autocomplete="off">
+        <span class="cs-ico" aria-hidden="true"></span>
+        <input id="cs-q" type="search" placeholder="Rua, bairro ou ponto (ex.: Rua Moreira César)" aria-label="Endereço">
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="cs-row2">
+        <button type="button" id="cs-gps" class="cs-gps"><span class="cs-ico2" aria-hidden="true"></span>Usar minha localização</button>
+      </div>
+      <p id="cs-msg" class="cs-msg" hidden></p>
+      <ul id="cs-list" class="cs-list"></ul>
+
+      <div id="cs-empty" class="cs-empty">
+        <b>Comece por aqui</b>
+        <p>Toque em qualquer ponto do mapa, busque um endereço ou veja um exemplo:</p>
+        <div class="cs-ex">
+          <button type="button" data-ex="-22.86250,-43.08798">Beira de um rio</button>
+          <button type="button" data-ex="-22.9018,-43.0375">Pendotiba</button>
+          <button type="button" data-ex="-22.9396,-43.0944">Piratininga</button>
+          <button type="button" data-ex="-22.9540,-43.0390">Itaipu</button>
+        </div>
+      </div>
+
+      <div id="cs-out" class="cs-out" hidden></div>
+    </aside>
+  </section>
+
+  <section class="panel cs-how">
+    <h2>Como funciona</h2>
+    <div class="doc">
+      <div><b>1. Ponto</b><p>O endereço é buscado no OpenStreetMap e vira latitude e longitude. Nada do que você digita fica guardado aqui.</p></div>
+      <div><b>2. Coordenadas</b><p>Converto o ponto para SIRGAS 2000 / UTM 23S, o mesmo sistema dos dados, direto no navegador.</p></div>
+      <div><b>3. Distância</b><p>Calculo a menor distância do ponto até cada trecho dos 632 cursos d'água do mapa (250 km no total).</p></div>
+      <div><b>4. Faixa de 30 m</b><p>O Código Florestal prevê 30 m de APP para rios com menos de 10 m de largura. Como o mapa não traz a largura, mostro 30 m como referência e 80 m como margem de erro.</p></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Limites, sem rodeio</h2>
+    <p>É a rede desenhada num mapa de planejamento (Plano Diretor, 2019), não um levantamento. A posição tem precisão de dezenas de metros; rios canalizados ou tamponados podem aparecer ou faltar; e a bacia mostrada é a do rótulo mais próximo, não o limite oficial. O resultado é indicativo e não substitui levantamento topográfico, laudo ambiental nem consulta formal à Prefeitura. Projeto acadêmico, sem responsabilidade técnica.</p>
+    <p class="note">Fonte: Prefeitura de Niterói, Revisão do Plano Diretor, Mapa 6 (2019). Mapa de fundo © colaboradores do OpenStreetMap. <a href="bacias.html">Ver como extraí os dados</a>.</p>
+  </section>
+</main>
+
+<section class="cs-ficha" aria-hidden="true"><h2>Ficha de consulta · Niterói</h2><p id="cs-ficha-titulo"></p></section>
+<footer><span>amanda.geo · Niterói, RJ</span><span>Projeto acadêmico, sem responsabilidade técnica</span></footer>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="bacias-data.js?v=f41b1d5"></script>
+<script src="consulta.js?v=3"></script>
+</body>
+</html>

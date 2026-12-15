@@ -40,6 +40,10 @@ Os limites da CONAMA 357, a faixa de APP (Código Florestal) e o conteúdo do PG
 
 Design e site feitos por mim, no Figma, com apoio do Claude (IA).
 
+## Consulta: que rio passa perto do seu endereço? (`consulta.html`)
+
+Ferramenta sobre a hidrografia real de Niterói. A pessoa busca um endereço (OpenStreetMap/Nominatim), toca no mapa ou usa a localização, e o navegador calcula, em SIRGAS 2000 / UTM 23S, a distância até o curso d'água mais próximo, se o ponto está a até 30 m (referência de APP para rios de até 10 m de largura, Código Florestal) ou na margem de erro de 80 m, os cursos num raio de 250 m e 500 m e os rótulos de bacia mais próximos. Gera resumo, link compartilhável (`#lat,lon`) e ficha para imprimir. Leaflet incluído em `vendor/leaflet/`. Resultado indicativo, com precisão de figura de mapa; não substitui levantamento nem consulta à Prefeitura.
+
 ## Hidrografia e bacias de Niterói (dados reais)
 
 `bacias.html` + `geoprocessamento/hidrografia_niteroi.py`: extrai a hidrografia e os nomes das bacias do Mapa 6 da Revisão do Plano Diretor de Niterói (Prefeitura de Niterói, 2019), georreferencia pela grade UTM impressa (SIRGAS 2000 / 23S, EPSG:31983) e gera GeoPackage e GeoJSON em `geoprocessamento/dados/`. Precisão de figura de mapa; o PDF original não é redistribuído.
