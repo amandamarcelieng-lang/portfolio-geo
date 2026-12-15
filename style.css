@@ -318,3 +318,6 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#eef2f
 .btn-ghost:hover{background:rgba(10,124,255,.2);box-shadow:none}
 .btn-glass,.btn-white{box-shadow:none}
 a:focus-visible,.btn:focus-visible{outline:2px solid #0a7cff}
+#lst td:first-child{white-space:nowrap;font-weight:700}
+#lst td:nth-child(2){min-width:190px;white-space:normal}
+#lst td:nth-child(3),#lst td:nth-child(4){white-space:nowrap}

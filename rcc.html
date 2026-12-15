@@ -33,26 +33,21 @@
   <div class="kpis compact two"><article class="kpi"><small>Peso líquido</small><b id="tn">7.400 kg</b></article><article class="kpi"><small>Em toneladas</small><b id="tl">7,40 t</b></article></div>
   <p id="tm" class="note"></p>
   <p><a class="btn btn-sm btn-ghost" href="mtr-gerador.html">Gerar minuta de MTR</a> <button class="btn btn-sm" id="tg" type="button">Copiar resumo do ticket</button> <span id="tc" class="note"></span></p></section>
-  <section class="panel"><h2>Códigos desta demonstração</h2><details class="more"><summary>Ver todos os códigos usados</summary><div class="tbl"><table class="sheet"><thead><tr><th>Código</th><th>Resíduo</th><th>Perigoso</th></tr></thead><tbody id="lst"></tbody></table></div></details>
-  <p class="note">Códigos conferidos na IN IBAMA 13/2012 (capítulos 15, 17 e 20). A lista completa tem muito mais códigos. Confira sempre o texto vigente.</p>
-  <p><a class="btn btn-sm btn-ghost" href="https://github.com/amandamarcelieng-lang/portfolio-geo/blob/main/rcc.html">Ver o código-fonte da página</a></p></section>
-  <section class="panel"><h2>Exemplo: classes de obra (CONAMA 307)</h2><p class="note" style="margin-top:0">Para resíduos de construção, a Resolução CONAMA 307 ainda define as classes A, B, C e D. O classificador mostra a classe junto do código.</p><div class="tbl"><table class="sheet"><thead><tr><th>Classe</th><th>O que é</th><th>Exemplos</th></tr></thead><tbody>
-  <tr><td>A</td><td>Reutilizável ou reciclável como agregado</td><td>Tijolos, blocos e telhas cerâmicas, argamassa, concreto, solo de terraplenagem</td></tr>
-  <tr><td>B</td><td>Reciclável para outras destinações</td><td>Plástico, papel, metal, vidro, madeira, gesso, embalagem vazia de tinta imobiliária</td></tr>
-  <tr><td>C</td><td>Sem tecnologia economicamente viável de reciclagem</td><td>Depende do caso e da região</td></tr>
-  <tr><td>D</td><td>Perigoso</td><td>Tintas, solventes, óleos, materiais com amianto, resíduos contaminados</td></tr></tbody></table></div>
-  <p class="note">Base: Resolução CONAMA 307/2002 e alterações (348/2004, 431/2011, 448/2012, 469/2015). Na demonstração, a classe só é mostrada onde a correspondência é direta.</p></section>
-  <section class="panel"><h2>Ferramentas utilizadas</h2><div class="used"><span>JavaScript (árvore de decisão e cálculo do ticket)</span><span>HTML e CSS</span><span>IN IBAMA 13/2012 (Lista Brasileira de Resíduos)</span><span>Resolução CONAMA 307/2002 e alterações</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na construção</span></div></section>
-  <section class="panel"><h2>Como funciona</h2><div class="doc"><div><b>Objetivo</b><p>Mostrar como a escolha do código do resíduo, que o MTR exige, pode virar uma sequência de decisões simples.</p></div><div><b>Limitações</b><p>Cobre só três capítulos da lista. Não substitui laudo nem o responsável técnico. As descrições foram resumidas dos textos da lista.</p></div></div></section>
-  <section class="panel"><h2>Ticket de pesagem para o MTR</h2>
-  <p class="note" style="margin-top:0">O peso líquido é o que vai no campo de quantidade do MTR. Exemplo com dados fictícios: troque pelos valores da balança.</p>
-  <div class="inputs" style="margin:12px 0"><label>Placa do veículo<br><input id="tp" value="ABC1D23" maxlength="8"></label><label>Peso bruto, caminhão carregado (kg)<br><input id="tb" type="number" value="14200" min="0"></label><label>Tara, caminhão vazio (kg)<br><input id="tt" type="number" value="6800" min="0"></label></div>
-  <div class="kpis compact two"><article class="kpi"><small>Peso líquido</small><b id="tn">7.400 kg</b></article><article class="kpi"><small>Em toneladas</small><b id="tl">7,40 t</b></article></div>
-  <p id="tm" class="note"></p>
-  <p><a class="btn btn-sm btn-ghost" href="mtr-gerador.html">Gerar minuta de MTR</a> <button class="btn btn-sm" id="tg" type="button">Copiar resumo do ticket</button> <span id="tc" class="note"></span></p></section>
-  <section class="panel"><h2>Códigos desta demonstração</h2><details class="more"><summary>Ver todos os códigos usados</summary><div class="tbl"><table class="sheet"><thead><tr><th>Código</th><th>Resíduo</th><th>Perigoso</th></tr></thead><tbody id="lst"></tbody></table></div></details>
-  <p class="note">Códigos conferidos na IN IBAMA 13/2012 (capítulos 15, 17 e 20). A lista completa tem muito mais códigos. Confira sempre o texto vigente.</p>
-  <p><a class="btn btn-sm btn-ghost" href="https://github.com/amandamarcelieng-lang/portfolio-geo/blob/main/rcc.html">Ver o código-fonte da página</a></p></section>
+  <section class="panel"><h2>Como descobrir o código</h2>
+  <div class="chklist">
+  <div class="chkrow"><span><b>1. Identifique a fonte geradora</b><br><small>De onde o resíduo vem: obra, indústria, serviço de saúde, limpeza urbana. Cada fonte tem seu capítulo na lista (de 01 a 12 e de 17 a 20).</small></span></div>
+  <div class="chkrow"><span><b>2. Entre no capítulo e ache o resíduo</b><br><small>O código tem seis dígitos: capítulo, subcapítulo e resíduo, como em 17 01 01. Escolha o que descreve melhor o material.</small></span></div>
+  <div class="chkrow"><span><b>3. Se não achar, olhe os capítulos 13, 14 e 15</b><br><small>Eles trazem óleos usados, solventes e embalagens, que atravessam várias fontes geradoras.</small></span></div>
+  <div class="chkrow"><span><b>4. Veja se tem asterisco (*)</b><br><small>O asterisco marca resíduo perigoso. Ele muda o transporte, o armazenamento e a destinação.</small></span></div>
+  <div class="chkrow"><span><b>5. Anote o código no MTR</b><br><small>O INEA pede a identificação do resíduo pela Lista Brasileira (NOP-INEA-35).</small></span></div></div></section>
+  <section class="panel"><h2>Consulta de códigos, em formato de planilha</h2>
+  <div class="inputs" style="margin-bottom:12px"><label>Buscar por palavra ou código<input id="bs" placeholder="Ex.: madeira, lâmpada, 17 01" autocomplete="off"></label>
+  <label>Capítulo<select id="fc"><option value="">Todos</option><option value="15">15 · Embalagens</option><option value="17">17 · Construção e demolição</option><option value="20">20 · Resíduos urbanos</option></select></label>
+  <label>Perigoso<select id="fh"><option value="">Todos</option><option value="s">Só perigosos (*)</option><option value="n">Só não perigosos</option></select></label></div>
+  <p class="note" id="cnt" style="margin:0 0 8px"></p>
+  <div class="tbl"><table class="sheet"><thead><tr><th>Código</th><th>Resíduo</th><th>Perigoso</th><th>Classe de obra</th></tr></thead><tbody id="lst"></tbody></table></div>
+  <p style="margin-top:12px"><button class="btn btn-sm btn-ghost" id="lcsv" type="button">Baixar a tabela em CSV</button> <a class="btn btn-sm btn-ghost" href="https://github.com/amandamarcelieng-lang/portfolio-geo/blob/main/rcc.html">Ver o código-fonte da página</a></p>
+  <p class="note">Os códigos vêm da IN IBAMA 13/2012 (capítulos 15, 17 e 20). A lista completa tem muito mais: <a href="https://api.ibama.gov.br/phocadownload/emissoeseresiduos/residuos/ibama-lista-brasileira-de-residuos-solidos.doc">texto do IBAMA</a>. As descrições aqui são resumos; confira o texto vigente.</p></section>
   <section class="panel"><h2>Exemplo: classes de obra (CONAMA 307)</h2><p class="note" style="margin-top:0">Para resíduos de construção, a Resolução CONAMA 307 ainda define as classes A, B, C e D. O classificador mostra a classe junto do código.</p><div class="tbl"><table class="sheet"><thead><tr><th>Classe</th><th>O que é</th><th>Exemplos</th></tr></thead><tbody>
   <tr><td>A</td><td>Reutilizável ou reciclável como agregado</td><td>Tijolos, blocos e telhas cerâmicas, argamassa, concreto, solo de terraplenagem</td></tr>
   <tr><td>B</td><td>Reciclável para outras destinações</td><td>Plástico, papel, metal, vidro, madeira, gesso, embalagem vazia de tinta imobiliária</td></tr>
@@ -126,7 +121,17 @@ $('back').onclick=function(){var h=hist.pop();cur=h[0];show()};
 $('rs').onclick=function(){cur='o';hist=[];$('act').style.display='flex';$('qk').style.display='';$('res').hidden=true;$('bk').hidden=false;show()};
 var rows=[],seen={};Object.keys(T).forEach(function(k){[T[k].y,T[k].n].forEach(function(t){if(leaf(t)&&t.c!=='—'&&!seen[t.c]){seen[t.c]=1;rows.push(t)}})});
 rows.sort(function(a,b){return a.c<b.c?-1:1});
-$('lst').innerHTML=rows.map(function(t){return'<tr><td>'+t.c+(t.h?' *':'')+'</td><td>'+t.d+'</td><td>'+(t.h?'Sim':'Não')+'</td></tr>'}).join('');
+function render(){var q=nz($('bs').value.trim()),c=$('fc').value,h=$('fh').value,out=rows.filter(function(t){
+ if(c&&t.c.slice(0,2)!==c)return false;if(h==='s'&&!t.h)return false;if(h==='n'&&t.h)return false;
+ return !q||nz(t.c+' '+t.d).indexOf(q)>-1});
+ $('lst').innerHTML=out.map(function(t){return'<tr><td>'+t.c+(t.h?' *':'')+'</td><td>'+t.d+'</td><td>'+(t.h?'Sim':'Não')+'</td><td>'+(t.k||'—')+'</td></tr>'}).join('')||'<tr><td colspan="4">Nada encontrado. Procure na lista completa do IBAMA.</td></tr>';
+ $('cnt').textContent=out.length+' de '+rows.length+' códigos';window._out=out}
+function nz(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+['bs','fc','fh'].forEach(function(i){$(i).addEventListener('input',render)});
+$('lcsv').onclick=function(){var r=[['codigo','residuo','perigoso','classe_obra_conama307']].concat(window._out.map(function(t){return[t.c,t.d,t.h?'sim':'nao',t.k||'']}));
+ var tx=r.map(function(a){return a.map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(';')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+tx],{type:'text/csv'}));a.download='codigos_residuos.csv';a.click()};
+render();
 show();})();</script>
 <script>(function(){var $=function(x){return document.getElementById(x)};
 function f(n,d){return n.toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
