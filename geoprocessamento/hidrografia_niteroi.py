@@ -41,6 +41,19 @@ def linhas(svg):
         if len(pts) > 1: out.append(pts)
     return out
 
+MAR = 'rgb(63.920593%, 79.998779%, 100%)'          # preenchimento do mar e da baia
+VIZINHOS = 'rgb(88.233948%, 88.233948%, 88.233948%)'  # municipios vizinhos (cinza)
+
+def poligonos(svg, cor):
+    """Subcaminhos fechados de preenchimento com a cor dada (sem transformacao: ja em pontos da pagina)."""
+    out = []
+    for m in re.finditer(r'<path[^>]*fill="%s"[^>]*>' % re.escape(cor), svg):
+        d = re.search(r' d="([^"]*)"', m.group(0)).group(1)
+        for parte in re.split(r'(?=M)', d):
+            nums = re.findall(r'(-?\d+\.?\d*) (-?\d+\.?\d*)', parte)
+            if len(nums) > 2: out.append([(float(x), float(y)) for x, y in nums])
+    return out
+
 def nomes_das_bacias(words):
     """Junta as palavras do rotulo 'Bacia ...' que estao na mesma linha do mapa."""
     ws = sorted(((float(a), float(b), float(c), float(d), s) for a, b, c, d, s in words), key=lambda r: (round(r[1] / 4), r[0]))
@@ -74,6 +87,9 @@ def main(pdf, saida):
         total += comp
         feats.append({'type': 'Feature', 'properties': {'comprimento_m': round(comp, 1)},
                       'geometry': {'type': 'LineString', 'coordinates': [[round(x, 1), round(y, 1)] for x, y in utm]}})
+    contexto = {tipo: [[ [round(v, 1) for v in proj(x, y)] for x, y in poly] for poly in poligonos(svg, cor)]
+                for tipo, cor in (('mar', MAR), ('vizinhos', VIZINHOS))}
+    (saida / 'contexto_mar_e_vizinhos.json').write_text(json.dumps(contexto), encoding='utf-8')
     bacias = [{'nome': b['nome'], 'e': round(proj(b['x'], b['y'])[0]), 'n': round(proj(b['x'], b['y'])[1])} for b in nomes_das_bacias(words)]
     fc = {'type': 'FeatureCollection', 'name': 'hidrografia_niteroi_utm23s',
           'crs': {'type': 'name', 'properties': {'name': 'urn:ogc:def:crs:EPSG::31983'}}, 'features': feats}
@@ -84,7 +100,12 @@ def main(pdf, saida):
         import geopandas as gpd
         gdf = gpd.read_file(saida / 'hidrografia_niteroi_31983.geojson').set_crs(31983, allow_override=True)
         gdf.to_file(saida / 'hidrografia_niteroi.gpkg', layer='hidrografia', driver='GPKG')
-        print('GeoPackage gerado (EPSG:31983)')
+        from shapely.geometry import Polygon
+        for tipo, polys in contexto.items():
+            geoms = [Polygon(p) for p in polys if len(p) > 3]
+            g = gpd.GeoDataFrame({'tipo': [tipo] * len(geoms)}, geometry=geoms, crs=31983)
+            g.to_file(saida / 'hidrografia_niteroi.gpkg', layer=tipo, driver='GPKG')
+        print('GeoPackage gerado (EPSG:31983): hidrografia, mar, vizinhos')
     except Exception as e:
         print('GeoPackage nao gerado:', e)
 

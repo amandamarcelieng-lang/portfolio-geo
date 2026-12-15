@@ -36,7 +36,14 @@
         <ul id="bc-list" class="bc-list"></ul>
       </aside>
     </div>
-    <p class="note">Linhas azuis: cursos d'água como aparecem no mapa. Pontos verdes: posição do nome de cada bacia no mapa original. Coordenadas em metros (E, N). A soma dos trechos conta cada linha desenhada e pode incluir canais e valas; não é a extensão oficial dos rios.</p>
+    <div class="bc-leg" aria-label="Legenda do mapa"><b>Legenda</b>
+      <span><svg width="30" height="12"><path d="M1 8 C8 2 14 12 29 4" fill="none" stroke="#1f6fe0" stroke-width="2"/></svg>Curso d'água (hidrografia)</span>
+      <span><svg width="30" height="12"><circle cx="15" cy="6" r="4.6" fill="#0f9a6b" stroke="#fff" stroke-width="1.8"/></svg>Nome de bacia (clique)</span>
+      <span><svg width="30" height="12"><rect x="2" y="1" width="26" height="10" fill="#fff" stroke="#14202b"/></svg>Município de Niterói</span>
+      <span><svg width="30" height="12"><rect x="2" y="1" width="26" height="10" fill="#cfe3fb" stroke="#9fc4ee"/></svg>Mar, baía e lagoas</span>
+      <span><svg width="30" height="12"><rect x="2" y="1" width="26" height="10" fill="#e8ebef" stroke="#c5ccd4"/></svg>Municípios vizinhos</span>
+      <span><svg width="30" height="12"><line x1="1" y1="6" x2="29" y2="6" stroke="#9aa7b4" stroke-dasharray="2 4"/></svg>Grade de coordenadas, 2 km</span></div>
+    <p class="note">Posição dos nomes das bacias como no mapa original. Coordenadas em metros (E, N). Mar e municípios vizinhos vêm do mesmo mapa. A soma dos trechos conta cada linha desenhada e pode incluir canais e valas; não é a extensão oficial dos rios.</p>
   </section>
   <section class="panel"><h2>Baixar as camadas</h2>
     <p>Os mesmos dados do mapa acima, prontos para abrir no QGIS ou no ArcGIS, em SIRGAS 2000 / UTM 23S (EPSG:31983).</p>
