@@ -19,8 +19,8 @@
 <main class="wrap">
   <p class="kicker">Projeto · Ferramenta de engenharia</p>
   <h1 class="dh">Dimensionador de <em>saneamento</em></h1>
-  <p class="lead">Pré-dimensionamento de água e esgoto a partir de dois censos: população de projeto, vazões e volume de reservatório. Funciona aqui na página e também como planilha em Excel para uso em equipe.</p>
-  <p style="margin-bottom:28px"><a class="btn" href="downloads/Dimensionador-de-saneamento.xlsx" download>Baixar a planilha (.xlsx)</a></p>
+  <p class="lead">Pré-dimensionamento de água e esgoto a partir de dois censos: população de projeto, vazões e volume de reservatório. Funciona aqui na página e em formato de planilha, com as fórmulas à mostra.</p>
+  
 
   <section class="panel">
     <h2>Calculadora</h2>
@@ -43,6 +43,12 @@
       <div class="outs" id="out"></div>
     </div>
     <p class="note" id="err"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Em formato de planilha</h2>
+    <p class="note" style="margin:-8px 0 16px">A mesma conta como ela ficaria no Excel: valores à esquerda, fórmulas à direita. Muda os dados acima e a planilha acompanha.</p>
+    <div class="tbl"><table class="sheet" id="sheet"></table></div>
   </section>
 
   <section class="panel read">
@@ -81,6 +87,21 @@ function calc(){
    card('Água · vazão média',f(Qm,2),'L/s')+card('Água · máxima diária',f(Qd,2),'L/s')+
    card('Água · máxima horária',f(Qh,2),'L/s')+card('Esgoto · vazão média',f(Qe,2),'L/s')+
    card('Esgoto · máxima',f(Qemax,2),'L/s')+card('Volume do dia de maior consumo',f(Vd,0),'m³')+'</div>';
+
+  var rows=[['sec','1. Projeção populacional'],
+   [5,'Ano do censo 1',t1,'ano',''],[6,'População no ano 1',f(p1,0),'hab',''],[7,'Ano do censo 2',t2,'ano',''],[8,'População no ano 2',f(p2,0),'hab',''],[9,'Ano final de projeto',tp,'ano',''],
+   [10,'Método (1 aritmético, 2 geométrico)',m,'',''],
+   [11,'Taxa aritmética Ka',f(Ka,2),'hab/ano','=(B8-B6)/(B7-B5)',1],[12,'Taxa geométrica Kg',Kg.toFixed(5).replace('.',','),'1/ano','=(LN(B8)-LN(B6))/(B7-B5)',1],
+   [13,'População de projeto',f(P,0),'hab','=SE(B10=1; B8+B11*(B9-B7); B8*EXP(B12*(B9-B7)))',1],
+   ['sec','2. Abastecimento de água'],
+   [24,'Vazão média',f(Qm,2),'L/s','=B13*B16/86400',1],[25,'Vazão máxima diária',f(Qd,2),'L/s','=B17*B24',1],[26,'Vazão máxima horária',f(Qh,2),'L/s','=B17*B18*B24',1],
+   [27,'Volume do dia de maior consumo',f(Vd,0),'m³','=B25*86400/1000',1],[28,'Reservatório (1/3)',f(R,0),'m³','=B27/3',1],
+   ['sec','3. Esgotamento sanitário'],
+   [31,'Vazão média de esgoto',f(Qe,2),'L/s','=B19*B13*B16/86400',1],[32,'Vazão de infiltração',f(Qi,2),'L/s','=B20*B21',1],[33,'Vazão máxima de esgoto',f(Qemax,2),'L/s','=B17*B18*B31+B32',1]];
+  var s='<thead><tr><th></th><th>A · Descrição</th><th>B · Valor</th><th>C · Unid.</th><th>D · Fórmula</th></tr></thead><tbody>';
+  rows.forEach(function(r){ if(r[0]==='sec'){s+='<tr class="sec"><td></td><td colspan="4">'+r[1]+'</td></tr>';return}
+    s+='<tr><td class="rn">'+r[0]+'</td><td>'+r[1]+'</td><td class="'+(r[5]?'calc':'inp')+'">'+r[2]+'</td><td>'+r[3]+'</td><td class="fx">'+r[4]+'</td></tr>'});
+  document.getElementById('sheet').innerHTML=s+'</tbody>';
   var proj=m==='1'?'P = P2 + Ka·(t − t2) = '+f(p2,0)+' + '+f(Ka,1)+' · '+(tp-t2)+' = '+f(P,0)+' hab':'P = P2·e^(Kg·(t − t2)) = '+f(p2,0)+' · e^('+Kg.toFixed(5)+' · '+(tp-t2)+') = '+f(P,0)+' hab';
   document.getElementById('mem').innerHTML=
    '<li><b>População de projeto.</b> '+proj+'</li>'+
