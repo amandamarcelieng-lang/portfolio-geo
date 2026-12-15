@@ -161,3 +161,18 @@ h1 em{background:linear-gradient(90deg,#4fe3a1,#3da5ff);-webkit-background-clip:
 .fart .big small{display:block;font-size:12px;letter-spacing:.04em;color:#d4eae4;text-transform:none;margin-top:8px;font-weight:600}
 @media(max-width:900px){.kpis{grid-template-columns:1fr}.doc{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr}.fart .big{font-size:44px}}
 @media(max-width:560px){.doc{grid-template-columns:1fr}.wrap{padding:24px 16px 40px}.panel{padding:20px}.feature .fbody{padding:24px}}
+
+/* dimensionador */
+.calc{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+.inputs{display:grid;gap:12px}
+.inputs h3,.outs h3{font-size:15px;color:var(--green);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.inputs label{display:grid;gap:5px;color:var(--muted);font-size:13px;font-weight:600}
+.inputs input,.inputs select{font:600 15px 'Plus Jakarta Sans',sans-serif;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.inputs input:focus,.inputs select:focus{outline:2px solid var(--green);outline-offset:1px}
+.inputs select option{color:#06182a}
+.k2{grid-template-columns:1fr 1fr;margin-top:12px;margin-bottom:0}
+.k2 .kpi{padding:18px}
+.k2 .kpi b{font-size:26px}
+.btn{display:inline-block}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+@media(max-width:480px){.k2{grid-template-columns:1fr}}
