@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amanda · Geoprocessamento, saneamento e meio ambiente</title>
+<meta name="description" content="Portfólio de geoprocessamento com foco em saneamento e meio ambiente em Niterói, RJ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#topo"><span class="dot"></span>amanda.geo</a>
+  <nav class="menu">
+    <a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#projetos">Projetos</a><a href="#metodo">Método</a>
+  </nav>
+  <a class="btn btn-sm" href="#contato">Contato</a>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow"><i></i>Engenharia ambiental · Saneamento · Dados</span>
+    <h1>Engenharia ambiental com <em>dados</em> e mapas</h1>
+    <p class="lead">Assistente técnica de engenharia em saneamento e estudante de Engenharia Ambiental e Sanitária. Uno a rotina técnica de contratos, resíduos e projetos com análise de dados e geoprocessamento.</p>
+    <div class="actions"><a class="btn" href="#projetos">Ver projetos →</a><a class="btn btn-ghost" href="#contato">Falar comigo</a></div>
+  </div>
+  <div class="map-card" aria-hidden="true">
+    <div class="chips"><span><i style="background:#3da5ff"></i>Hidrografia</span><span><i style="background:#4fe3a1"></i>Faixa de APP</span><span><i style="background:#f2c14e"></i>Pontos de praia</span></div>
+    <svg id="contours" viewBox="0 0 560 540" preserveAspectRatio="none"></svg>
+    <div class="coords"><b>22°53′ S · 43°07′ W — Niterói, RJ</b><span>SIRGAS 2000 / UTM 23S</span></div>
+  </div>
+</section>
+
+<section class="tools" aria-label="Ferramentas">
+  <span>AutoCAD</span><span>ArcGIS</span><span>QGIS</span><span>Python</span><span>GeoPandas</span><span>Planilhas avançadas</span><span>Relatórios técnicos</span>
+</section>
+
+
+<section id="sobre" class="sec">
+  <p class="kicker">Sobre</p>
+  <h2>Da obra ao <em>dado</em></h2>
+  <div class="about">
+    <p>Trabalho com saneamento em Niterói, no apoio técnico à engenharia: acompanho contratos e medições, controlo manifestos de resíduos e conduzo processos junto a órgãos públicos. Antes, atuei em prefeitura com contratação, análise de relatórios técnicos e planejamento.</p>
+    <p>Faço projetos em AutoCAD e ArcGIS e estou levando o geoprocessamento para o dia a dia, com Python e dados abertos, para transformar rotina técnica em análise clara e decisão mais rápida.</p>
+    <ul class="facts"><li>Niterói, RJ</li><li>Engenharia Ambiental e Sanitária (em curso)</li><li>Experiência em saneamento e setor público</li></ul>
+  </div>
+</section>
+
+<section id="atuacao" class="sec">
+  <p class="kicker">Atuação</p>
+  <h2>O que eu faço na <em>prática</em></h2>
+  <div class="grid3">
+    <article class="card"><b class="num" style="--c:#4fe3a1">01</b><h3>Contratos e medições</h3><p>Validação de medições de serviços e equipamentos, conferência de valores e controle de prazos.</p></article>
+    <article class="card"><b class="num" style="--c:#3da5ff">02</b><h3>Resíduos e MTR</h3><p>Emissão e controle de manifestos de transporte de resíduos no portal do INEA, por unidade e período.</p></article>
+    <article class="card"><b class="num" style="--c:#f2c14e">03</b><h3>Projetos e cartografia</h3><p>Desenhos em AutoCAD e mapas em ArcGIS para estudos e projetos de engenharia ambiental.</p></article>
+    <article class="card"><b class="num" style="--c:#7ff0bd">04</b><h3>Processos públicos</h3><p>Abertura e acompanhamento de processos em órgãos públicos, do protocolo à resposta.</p></article>
+    <article class="card"><b class="num" style="--c:#3da5ff">05</b><h3>Relatórios e planejamento</h3><p>Análise de relatórios técnicos, apoio a contratações e planejamento de atividades.</p></article>
+    <article class="card"><b class="num" style="--c:#4fe3a1">06</b><h3>Planilhas e automação</h3><p>Controles em planilha e scripts em Python que reduzem retrabalho e erros de digitação.</p></article>
+  </div>
+</section>
+
+<section id="metodo" class="sec">
+  <p class="kicker">Método</p>
+  <h2>Do dado bruto à <em>decisão</em></h2>
+  <div class="grid4">
+    <article class="card"><b class="num" style="--c:#3da5ff">01</b><h3>Coletar</h3><p>Dados abertos do SIGeo Niterói, IBGE, INEA e MapBiomas, com fonte e data registradas.</p></article>
+    <article class="card"><b class="num" style="--c:#4fe3a1">02</b><h3>Tratar</h3><p>Padronização de camadas, CRS único (SIRGAS 2000 / UTM 23S) e checagem de geometrias.</p></article>
+    <article class="card"><b class="num" style="--c:#f2c14e">03</b><h3>Analisar</h3><p>Buffer, sobreposição e estatísticas por bairro ou bacia com GeoPandas.</p></article>
+    <article class="card"><b class="num" style="--c:#7ff0bd">04</b><h3>Comunicar</h3><p>Mapas claros, tabelas e um relatório curto que qualquer pessoa consegue ler.</p></article>
+  </div>
+</section>
+
+<section id="projetos" class="sec">
+  <p class="kicker">Projetos</p>
+  <h2>Projetos e <em>estudos</em></h2>
+  <div class="grid3">
+    <article class="proj">
+      <div class="art a1"><i></i><i></i><i></i></div>
+      <div class="body"><small>Automação</small><h3>Padronizador de camadas</h3><p>Script em Python que lê shapefiles de origens diferentes, reprojeta, corrige geometrias e padroniza os atributos.</p><div class="tags"><span>Python</span><span>GeoPandas</span></div></div>
+    </article>
+    <article class="proj">
+      <div class="art a2"><svg viewBox="0 0 400 220" preserveAspectRatio="none"><path d="M-10 190 C80 140 120 210 200 150 S330 90 400 70" stroke="#4fe3a1" stroke-opacity=".2" stroke-width="34" fill="none"/><path d="M-10 190 C80 140 120 210 200 150 S330 90 400 70" stroke="#3da5ff" stroke-width="7" stroke-linecap="round" fill="none"/></svg></div>
+      <div class="body"><small>Análise espacial</small><h3>APPs e uso do solo em Niterói</h3><p>Buffer ao redor dos cursos d’água e cruzamento com uso do solo para medir ocupação de faixas de APP.</p><div class="tags"><span>Buffer</span><span>Overlay</span><span>MapBiomas</span></div></div>
+    </article>
+    <article class="proj">
+      <div class="art a3"><svg viewBox="0 0 400 220" preserveAspectRatio="none"><path d="M-10 80 C90 110 130 50 230 100 S360 140 410 110" stroke="#dff2ee" stroke-opacity=".6" stroke-width="3" fill="none"/><circle cx="80" cy="140" r="9" fill="#4fe3a1" stroke="#fff" stroke-width="2"/><circle cx="160" cy="130" r="9" fill="#4fe3a1" stroke="#fff" stroke-width="2"/><circle cx="240" cy="160" r="9" fill="#f2c14e" stroke="#fff" stroke-width="2"/><circle cx="320" cy="170" r="9" fill="#ff6b6b" stroke="#fff" stroke-width="2"/></svg></div>
+      <div class="body"><small>Mapa interativo</small><h3>Balneabilidade e saneamento</h3><p>Mapa web com os pontos de monitoramento das praias e a classificação mais recente do INEA.</p><div class="tags"><span>Folium</span><span>INEA</span><span>SIGeo</span></div></div>
+    </article>
+
+    <article class="proj">
+      <div class="art a4"><svg viewBox="0 0 400 220" preserveAspectRatio="none"><g fill="#fff" fill-opacity=".14"><rect x="40" y="40" width="320" height="26" rx="8"/><rect x="40" y="82" width="320" height="26" rx="8"/><rect x="40" y="124" width="320" height="26" rx="8"/><rect x="40" y="166" width="320" height="26" rx="8"/></g><g fill="#4fe3a1"><circle cx="62" cy="53" r="6"/><circle cx="62" cy="95" r="6"/><circle cx="62" cy="179" r="6"/></g><circle cx="62" cy="137" r="6" fill="#f2c14e"/></svg></div>
+      <div class="body"><small>Gestão e controle</small><h3>Controle de manifestos de resíduos (MTR)</h3><p>Planilha que consolida os manifestos emitidos no portal do INEA e acompanha pendências por unidade e período.</p><div class="tags"><span>Planilhas</span><span>INEA</span><span>Resíduos</span></div></div>
+    </article>
+    <article class="proj">
+      <div class="art a5"><svg viewBox="0 0 400 220" preserveAspectRatio="none"><g fill="#3da5ff" fill-opacity=".85"><rect x="50" y="120" width="42" height="70" rx="6"/><rect x="118" y="90" width="42" height="100" rx="6"/><rect x="186" y="60" width="42" height="130" rx="6"/></g><g fill="#4fe3a1"><rect x="254" y="100" width="42" height="90" rx="6"/><rect x="322" y="70" width="42" height="120" rx="6"/></g><path d="M40 190H370" stroke="#fff" stroke-opacity=".4" stroke-width="2"/></svg></div>
+      <div class="body"><small>Contratos</small><h3>Acompanhamento de medições</h3><p>Painel de controle que cruza medições, valores e prazos de contratos de serviços para apoiar a validação.</p><div class="tags"><span>Contratos</span><span>Planilhas</span><span>Gestão</span></div></div>
+    </article>
+    <article class="proj">
+      <div class="art a6"><svg viewBox="0 0 400 220" preserveAspectRatio="none"><g stroke="#fff" stroke-opacity=".18"><path d="M0 55H400M0 110H400M0 165H400M80 0V220M160 0V220M240 0V220M320 0V220"/></g><path d="M40 170 L120 80 L220 110 L350 40" stroke="#4fe3a1" stroke-width="4" fill="none" stroke-linejoin="round"/><g fill="#06182a" stroke="#fff" stroke-width="2"><rect x="32" y="162" width="16" height="16"/><rect x="112" y="72" width="16" height="16"/><rect x="212" y="102" width="16" height="16"/><rect x="342" y="32" width="16" height="16"/></g></svg></div>
+      <div class="body"><small>Cartografia</small><h3>Base para projetos de saneamento</h3><p>Integração de desenhos em AutoCAD com camadas do ArcGIS para projetos e estudos de engenharia ambiental.</p><div class="tags"><span>AutoCAD</span><span>ArcGIS</span><span>Projeto</span></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="documentacao" class="sec">
+  <p class="kicker">Documentação</p>
+  <h2>Cada projeto vira um <em>relatório</em> técnico</h2>
+  <div class="grid5">
+    <article class="card sm"><b class="g">01</b><h3>Objetivo</h3><p>A pergunta que o estudo responde.</p></article>
+    <article class="card sm"><b class="g">02</b><h3>Dados</h3><p>Fontes, datas e licenças.</p></article>
+    <article class="card sm"><b class="g">03</b><h3>Método</h3><p>Passo a passo reproduzível.</p></article>
+    <article class="card sm"><b class="g">04</b><h3>Resultados</h3><p>Mapas, tabelas e leitura.</p></article>
+    <article class="card sm"><b class="g">05</b><h3>Limitações</h3><p>O que o dado não mostra.</p></article>
+  </div>
+</section>
+
+<section id="contato" class="sec">
+  <div class="cta">
+    <h2>Vamos <em>mapear</em> algo juntos?</h2>
+    <p>Aberta a oportunidades e projetos freelance em geoprocessamento, saneamento e meio ambiente.</p>
+    <div class="actions">
+      <a class="btn btn-glass" href="#">[SEU LINKEDIN]</a><a class="btn btn-glass" href="#">[SEU GITHUB]</a><a class="btn btn-white" href="#">[SEU E-MAIL]</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>amanda.geo · Niterói, RJ</span><span>Exemplo visual · links e projetos são ilustrativos</span></footer>
+<script src="contours.js"></script>
+</body>
+</html>
