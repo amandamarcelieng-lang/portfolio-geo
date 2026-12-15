@@ -321,3 +321,5 @@ a:focus-visible,.btn:focus-visible{outline:2px solid #0a7cff}
 #lst td:first-child{white-space:nowrap;font-weight:700}
 #lst td:nth-child(2){min-width:190px;white-space:normal}
 #lst td:nth-child(3),#lst td:nth-child(4){white-space:nowrap}
+.cta .btn-glass{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.55);box-shadow:none}
+.cta .btn-white{background:#fff;color:#0a62d1;box-shadow:none}
