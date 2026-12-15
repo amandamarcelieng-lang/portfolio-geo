@@ -434,3 +434,20 @@ a:focus-visible,.btn:focus-visible{outline:2px solid #0a7cff}
 .ab-card .used{margin:auto 0 0;padding-top:6px}
 @media(max-width:1100px){.ab{grid-template-columns:1fr 1fr}.ab-me{grid-column:1/-1}.ab-me .mono{height:110px}}
 @media(max-width:720px){.ab{grid-template-columns:1fr}.ab-card{padding:20px}}
+/* Projetos: grade 2x2, imagem em cima, tudo do mesmo tamanho */
+#projetos{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+#projetos>:not(.feature){grid-column:1/-1}
+#projetos>.kicker{margin-bottom:-8px}
+#projetos .feature{display:flex;flex-direction:column;margin:0;min-height:0;padding:0;overflow:hidden;border-radius:30px}
+#projetos .feature .fart{order:-1;width:100%;height:240px;min-height:0;flex:none;border-radius:0;padding:0;overflow:hidden;background:#eef3f8}
+#projetos .feature .fart.img img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+#projetos .feature:nth-of-type(4) .fart.img img,#projetos .feature .fart.img img[src*="rede"]{object-fit:contain;background:#fff}
+#projetos .feature .fbody{flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 26px 26px}
+#projetos .feature .fbody h3{margin:0;font-size:24px}
+#projetos .feature .fbody p{margin:0;font-size:15.5px;line-height:1.5}
+#projetos .feature .fbody .btn{margin-top:auto}
+@media(max-width:900px){#projetos{grid-template-columns:1fr}#projetos .feature .fart{height:200px}}
+#projetos .feature .fart{height:280px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#eef4fb,#e3f1ee)}
+#projetos .feature .fart.img img{width:100%;height:100%;object-fit:contain;object-position:center;padding:14px;background:none;box-sizing:border-box;border-radius:0}
+#projetos .feature .fart.img img[src*="app"]{object-fit:cover;object-position:center;padding:0}
+@media(max-width:900px){#projetos .feature .fart{height:220px}}
