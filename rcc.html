@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Classificador de resíduos da construção (RCC) · amanda.geo</title>
-<meta name="description" content="Perguntas de sim ou não que classificam um resíduo de obra nas classes A, B, C ou D da Resolução CONAMA 307.">
+<title>Classificador de resíduos e código do MTR · amanda.geo</title>
+<meta name="description" content="Perguntas de sim ou não que levam ao código do resíduo (Lista Brasileira) e indicam se é perigoso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,51 +18,123 @@
 </header>
 <main class="wrap">
   <p class="kicker">Projeto · Resíduos sólidos</p>
-  <h1 class="dh">Classificador de resíduos <em>da construção</em></h1>
-  <p class="lead">Responda sim ou não e o sistema indica a classe do resíduo de obra (A, B, C ou D) pela Resolução CONAMA 307/2002 e suas alterações. É o primeiro passo antes de preencher o MTR.</p>
-  <section class="panel"><div class="kpis" style="grid-template-columns:1fr"><article class="kpi"><small id="qn">Pergunta 1</small><b id="q" style="font-size:1.15rem;line-height:1.35"></b></article></div>
+  <h1 class="dh">Classificador de resíduos e <em>código do MTR</em></h1>
+  <p class="lead">Responda sim ou não e o sistema chega ao código do resíduo na Lista Brasileira (IN IBAMA 13/2012) e diz se ele é perigoso. Esta demonstração cobre três origens: obras, embalagens e resíduos urbanos. A obra é só o exemplo; a lógica serve para qualquer capítulo da lista.</p>
+  <section class="panel"><div class="kpis" id="qk" style="grid-template-columns:1fr"><article class="kpi"><small id="qn">Pergunta 1</small><b id="q" style="font-size:1.15rem;line-height:1.35"></b></article></div>
+    <p class="note" id="trail" style="margin:10px 0 0"></p>
     <div id="act" style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="yes" type="button">Sim</button><button class="btn btn-ghost" id="no" type="button">Não</button></div>
-    <div id="res" hidden style="margin-top:14px"><div class="kpi"><small>Classe do resíduo</small><b id="rc"></b><p id="rd" style="margin:8px 0 0"></p></div><p style="margin-top:12px"><button class="btn btn-sm btn-ghost" id="rs" type="button">Classificar outro resíduo</button></p></div>
-    <p class="note">Ordem das perguntas: primeiro o que é perigoso (D), depois o que é reciclável como agregado (A), depois o reciclável para outras destinações (B). O que sobra é a classe C.</p></section>
+    <p id="bk" style="margin-top:10px"><button class="btn btn-sm btn-ghost" id="back" type="button" hidden>← Voltar uma pergunta</button></p>
+    <div id="res" hidden style="margin-top:14px"><div class="kpi"><small>Código do resíduo</small><b id="rcode" style="font-size:1.9rem"></b><p id="rd" style="margin:8px 0 0"></p><p id="rh" style="margin:8px 0 0;font-weight:700"></p><p id="rcl" style="margin:6px 0 0"></p></div>
+    <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-sm" id="rgo" href="mtr-gerador.html">Usar na minuta de MTR</a><button class="btn btn-sm btn-ghost" id="rs" type="button">Classificar outro resíduo</button></p></div>
+    <p class="note">Códigos de seis dígitos da Lista Brasileira de Resíduos Sólidos. O asterisco (*) na lista marca resíduo perigoso. A classificação final de um resíduo real depende da origem, de laudo quando for o caso e do responsável técnico.</p></section>
   <section class="panel"><h2>Ticket de pesagem para o MTR</h2>
   <p class="note" style="margin-top:0">O peso líquido é o que vai no campo de quantidade do MTR. Exemplo com dados fictícios: troque pelos valores da balança.</p>
   <div class="inputs" style="margin:12px 0"><label>Placa do veículo<br><input id="tp" value="ABC1D23" maxlength="8"></label><label>Peso bruto, caminhão carregado (kg)<br><input id="tb" type="number" value="14200" min="0"></label><label>Tara, caminhão vazio (kg)<br><input id="tt" type="number" value="6800" min="0"></label></div>
   <div class="kpis compact two"><article class="kpi"><small>Peso líquido</small><b id="tn">7.400 kg</b></article><article class="kpi"><small>Em toneladas</small><b id="tl">7,40 t</b></article></div>
   <p id="tm" class="note"></p>
   <p><a class="btn btn-sm btn-ghost" href="mtr-gerador.html">Gerar minuta de MTR</a> <button class="btn btn-sm" id="tg" type="button">Copiar resumo do ticket</button> <span id="tc" class="note"></span></p></section>
-  <section class="panel"><h2>As quatro classes</h2><div class="tbl"><table class="sheet"><thead><tr><th>Classe</th><th>O que é</th><th>Exemplos</th></tr></thead><tbody>
+  <section class="panel"><h2>Códigos desta demonstração</h2><details class="more"><summary>Ver todos os códigos usados</summary><div class="tbl"><table class="sheet"><thead><tr><th>Código</th><th>Resíduo</th><th>Perigoso</th></tr></thead><tbody id="lst"></tbody></table></div></details>
+  <p class="note">Códigos conferidos na IN IBAMA 13/2012 (capítulos 15, 17 e 20). A lista completa tem muito mais códigos. Confira sempre o texto vigente.</p>
+  <p><a class="btn btn-sm btn-ghost" href="https://github.com/amandamarcelieng-lang/portfolio-geo/blob/main/rcc.html">Ver o código-fonte da página</a></p></section>
+  <section class="panel"><h2>Exemplo: classes de obra (CONAMA 307)</h2><p class="note" style="margin-top:0">Para resíduos de construção, a Resolução CONAMA 307 ainda define as classes A, B, C e D. O classificador mostra a classe junto do código.</p><div class="tbl"><table class="sheet"><thead><tr><th>Classe</th><th>O que é</th><th>Exemplos</th></tr></thead><tbody>
   <tr><td>A</td><td>Reutilizável ou reciclável como agregado</td><td>Tijolos, blocos e telhas cerâmicas, argamassa, concreto, solo de terraplenagem</td></tr>
-  <tr><td>B</td><td>Reciclável para outras destinações</td><td>Plástico, papel, papelão, metal, vidro, madeira, gesso, embalagem vazia de tinta imobiliária</td></tr>
-  <tr><td>C</td><td>Sem tecnologia economicamente viável de reciclagem ou recuperação</td><td>Depende do caso e da região</td></tr>
+  <tr><td>B</td><td>Reciclável para outras destinações</td><td>Plástico, papel, metal, vidro, madeira, gesso, embalagem vazia de tinta imobiliária</td></tr>
+  <tr><td>C</td><td>Sem tecnologia economicamente viável de reciclagem</td><td>Depende do caso e da região</td></tr>
   <tr><td>D</td><td>Perigoso</td><td>Tintas, solventes, óleos, materiais com amianto, resíduos contaminados</td></tr></tbody></table></div>
-  <p class="note">Base: Resolução CONAMA 307/2002, com as alterações das resoluções 348/2004 (amianto na classe D), 431/2011 e 448/2012 (gesso) e 469/2015 (embalagens de tinta). Confira o texto vigente no órgão ambiental antes de usar.</p></section>
-  <section class="panel"><h2>Ferramentas utilizadas</h2><div class="used"><span>JavaScript (árvore de decisão e cálculo do ticket)</span><span>HTML e CSS</span><span>Resolução CONAMA 307/2002 e alterações</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na construção</span></div></section>
-  <section class="panel"><h2>Como funciona</h2><div class="doc"><div><b>Objetivo</b><p>Mostrar como a classificação de RCC vira uma sequência simples de decisões.</p></div><div><b>Limitações</b><p>Não substitui laudo nem a avaliação do responsável técnico. Para o MTR é preciso ainda o código da Lista Brasileira de Resíduos (IN IBAMA 13/2012), que este modelo não traz.</p></div></div></section>
+  <p class="note">Base: Resolução CONAMA 307/2002 e alterações (348/2004, 431/2011, 448/2012, 469/2015). Na demonstração, a classe só é mostrada onde a correspondência é direta.</p></section>
+  <section class="panel"><h2>Ferramentas utilizadas</h2><div class="used"><span>JavaScript (árvore de decisão e cálculo do ticket)</span><span>HTML e CSS</span><span>IN IBAMA 13/2012 (Lista Brasileira de Resíduos)</span><span>Resolução CONAMA 307/2002 e alterações</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na construção</span></div></section>
+  <section class="panel"><h2>Como funciona</h2><div class="doc"><div><b>Objetivo</b><p>Mostrar como a escolha do código do resíduo, que o MTR exige, pode virar uma sequência de decisões simples.</p></div><div><b>Limitações</b><p>Cobre só três capítulos da lista. Não substitui laudo nem o responsável técnico. As descrições foram resumidas dos textos da lista.</p></div></div></section>
+  <section class="panel"><h2>Ticket de pesagem para o MTR</h2>
+  <p class="note" style="margin-top:0">O peso líquido é o que vai no campo de quantidade do MTR. Exemplo com dados fictícios: troque pelos valores da balança.</p>
+  <div class="inputs" style="margin:12px 0"><label>Placa do veículo<br><input id="tp" value="ABC1D23" maxlength="8"></label><label>Peso bruto, caminhão carregado (kg)<br><input id="tb" type="number" value="14200" min="0"></label><label>Tara, caminhão vazio (kg)<br><input id="tt" type="number" value="6800" min="0"></label></div>
+  <div class="kpis compact two"><article class="kpi"><small>Peso líquido</small><b id="tn">7.400 kg</b></article><article class="kpi"><small>Em toneladas</small><b id="tl">7,40 t</b></article></div>
+  <p id="tm" class="note"></p>
+  <p><a class="btn btn-sm btn-ghost" href="mtr-gerador.html">Gerar minuta de MTR</a> <button class="btn btn-sm" id="tg" type="button">Copiar resumo do ticket</button> <span id="tc" class="note"></span></p></section>
+  <section class="panel"><h2>Códigos desta demonstração</h2><details class="more"><summary>Ver todos os códigos usados</summary><div class="tbl"><table class="sheet"><thead><tr><th>Código</th><th>Resíduo</th><th>Perigoso</th></tr></thead><tbody id="lst"></tbody></table></div></details>
+  <p class="note">Códigos conferidos na IN IBAMA 13/2012 (capítulos 15, 17 e 20). A lista completa tem muito mais códigos. Confira sempre o texto vigente.</p>
+  <p><a class="btn btn-sm btn-ghost" href="https://github.com/amandamarcelieng-lang/portfolio-geo/blob/main/rcc.html">Ver o código-fonte da página</a></p></section>
+  <section class="panel"><h2>Exemplo: classes de obra (CONAMA 307)</h2><p class="note" style="margin-top:0">Para resíduos de construção, a Resolução CONAMA 307 ainda define as classes A, B, C e D. O classificador mostra a classe junto do código.</p><div class="tbl"><table class="sheet"><thead><tr><th>Classe</th><th>O que é</th><th>Exemplos</th></tr></thead><tbody>
+  <tr><td>A</td><td>Reutilizável ou reciclável como agregado</td><td>Tijolos, blocos e telhas cerâmicas, argamassa, concreto, solo de terraplenagem</td></tr>
+  <tr><td>B</td><td>Reciclável para outras destinações</td><td>Plástico, papel, metal, vidro, madeira, gesso, embalagem vazia de tinta imobiliária</td></tr>
+  <tr><td>C</td><td>Sem tecnologia economicamente viável de reciclagem</td><td>Depende do caso e da região</td></tr>
+  <tr><td>D</td><td>Perigoso</td><td>Tintas, solventes, óleos, materiais com amianto, resíduos contaminados</td></tr></tbody></table></div>
+  <p class="note">Base: Resolução CONAMA 307/2002 e alterações (348/2004, 431/2011, 448/2012, 469/2015). Na demonstração, a classe só é mostrada onde a correspondência é direta.</p></section>
+  <section class="panel"><h2>Ferramentas utilizadas</h2><div class="used"><span>JavaScript (árvore de decisão e cálculo do ticket)</span><span>HTML e CSS</span><span>IN IBAMA 13/2012 (Lista Brasileira de Resíduos)</span><span>Resolução CONAMA 307/2002 e alterações</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na construção</span></div></section>
+  <section class="panel"><h2>Como funciona</h2><div class="doc"><div><b>Objetivo</b><p>Mostrar como a escolha do código do resíduo, que o MTR exige, pode virar uma sequência de decisões simples.</p></div><div><b>Limitações</b><p>Cobre só três capítulos da lista. Não substitui laudo nem o responsável técnico. As descrições foram resumidas dos textos da lista.</p></div></div></section>
 </main>
 <footer><span>amanda.geo · Niterói, RJ</span><span>Projeto acadêmico, sem responsabilidade técnica</span></footer>
 <script>(function(){
-var Q=[
-{t:"O resíduo contém amianto, tinta, solvente, óleo ou outro produto nocivo, ou vem de local contaminado (por exemplo, clínica radiológica ou instalação industrial)?",y:"D"},
-{t:"É material mineral de obra, como tijolo, bloco, telha cerâmica, argamassa, concreto, solo de terraplenagem ou peça pré-moldada de concreto?",y:"A"},
-{t:"É plástico, papel, papelão, metal, vidro, madeira, gesso ou embalagem vazia de tinta imobiliária?",y:"B"}];
-var D={A:["Classe A","Reutilizável ou reciclável como agregado. Segregue e destine a usina de reciclagem ou reutilização na própria obra."],
-B:["Classe B","Reciclável para outras destinações. Segregue por tipo de material e destine à reciclagem."],
-C:["Classe C","Nenhuma das opções anteriores. É a classe dos resíduos sem tecnologia economicamente viável de reciclagem ou recuperação. Confirme com o responsável técnico e o órgão ambiental."],
-D:["Classe D","Resíduo perigoso. Armazene separado e destine conforme as normas de resíduo perigoso, com transporte e destinação licenciados."]};
-var i=0,$=function(x){return document.getElementById(x)};
-function show(){$('qn').textContent='Pergunta '+(i+1)+' de '+Q.length;$('q').textContent=Q[i].t}
-function end(k){$('act').hidden=true;$('res').hidden=false;$('rc').textContent=D[k][0];$('rd').textContent=D[k][1];$('qn').textContent='Resultado';$('q').textContent=''}
-$('yes').onclick=function(){end(Q[i].y)};
-$('no').onclick=function(){i++;if(i>=Q.length)end('C');else show()};
-$('rs').onclick=function(){i=0;$('act').hidden=false;$('res').hidden=true;show()};
-show();})();
-(function(){var $=function(x){return document.getElementById(x)};
+var T={};var $=function(x){return document.getElementById(x)};
+function L(c,d,h,k){return{c:c,d:d,h:!!h,k:k||''}}
+function N(id,q,y,n){T[id]={q:q,y:y,n:n}}
+/* origem */
+N('o','O resíduo vem de obra, construção ou demolição?','c0','o2');
+N('o2','É uma embalagem (de papel, plástico, metal, vidro ou madeira)?','p0','o3');
+N('o3','É resíduo urbano ou similar (doméstico, de varrição, de limpeza pública)?','u0',L('—','Fora desta demonstração. Procure a fonte geradora nos capítulos 01 a 12 ou 17 a 20 da Lista Brasileira.',false));
+/* obra (cap. 17) */
+N('c0','Contém amianto (telhas, caixas d\'água, tubos ou isolamento)?',L('17 06 05','Materiais de construção contendo amianto',true,'D'),'c1');
+N('c1','É solo ou rocha?','c1a','c2');
+N('c1a','Está contaminado por substâncias perigosas?',L('17 05 03','Solos e rochas com outras substâncias perigosas',true,'D'),L('17 05 04','Solos e rochas sem substâncias perigosas',false,'A'));
+N('c2','É concreto, tijolo, telha ou cerâmica?','c2a','c3');
+N('c2a','Está contaminado por substâncias perigosas?',L('17 01 06','Concreto, tijolo, telha ou cerâmica com substâncias perigosas',true,'D'),'c2b');
+N('c2b','É só concreto?',L('17 01 01','Concreto',false,'A'),'c2c');
+N('c2c','É só tijolo?',L('17 01 02','Tijolo',false,'A'),'c2d');
+N('c2d','É só telha ou cerâmica?',L('17 01 03','Telhas e materiais cerâmicos',false,'A'),L('17 01 07','Mistura de concreto, tijolo, telha e cerâmica',false,'A'));
+N('c3','É gesso?','c3a','c4');
+N('c3a','Está contaminado por substâncias perigosas?',L('17 08 01','Material à base de gesso contaminado por substâncias perigosas',true,'D'),L('17 08 02','Material à base de gesso sem contaminação perigosa',false,'B'));
+N('c4','É madeira, vidro ou plástico?','c4a','c5');
+N('c4a','Está contaminado por substâncias perigosas?',L('17 02 04','Vidro, plástico e madeira com ou contaminados por substâncias perigosas',true,'D'),'c4b');
+N('c4b','É madeira?',L('17 02 01','Madeira',false,'B'),'c4c');
+N('c4c','É vidro?',L('17 02 02','Vidro',false,'B'),L('17 02 03','Plástico',false,'B'));
+N('c5','É metal?','c5a','c6');
+N('c5a','Está contaminado por substâncias perigosas?',L('17 04 09','Resíduos metálicos contaminados por substâncias perigosas',true,'D'),'c5b');
+N('c5b','É só ferro ou aço?',L('17 04 05','Ferro e aço',false,'B'),'c5c');
+N('c5c','É só alumínio?',L('17 04 02','Alumínio',false,'B'),L('17 04 07','Mistura de sucata metálica',false,'B'));
+N('c6','O entulho é uma mistura que contém substâncias perigosas?',L('17 09 03','Outros resíduos de construção e demolição, inclusive misturas, com substâncias perigosas',true,'D'),L('17 09 04','Mistura de resíduos de construção e demolição sem substâncias perigosas',false,''));
+/* embalagens (cap. 15) */
+N('p0','Está contaminada por substâncias perigosas (tinta, solvente, óleo, agrotóxico)?',L('15 01 10','Embalagens que contêm ou foram contaminadas por substâncias perigosas',true),'p1');
+N('p1','É de papel ou papelão?',L('15 01 01','Embalagens de papel e papelão'),'p2');
+N('p2','É de plástico?',L('15 01 02','Embalagens de plástico'),'p3');
+N('p3','É de metal?',L('15 01 04','Embalagens de metal'),'p4');
+N('p4','É de vidro?',L('15 01 07','Embalagens de vidro'),'p5');
+N('p5','É de madeira?',L('15 01 03','Embalagens de madeira'),L('15 01 06','Mistura de embalagens'));
+/* urbanos (cap. 20) */
+N('u0','É lâmpada fluorescente, de vapor de sódio ou de mercúrio?',L('20 01 21','Lâmpadas fluorescentes, de vapor de sódio e de mercúrio',true),'u1');
+N('u1','É pilha ou bateria?',L('20 01 33','Pilhas e baterias (as dos códigos 16 06 01 a 16 06 03, ou misturas que as contenham)',true),'u2');
+N('u2','É óleo ou gordura de cozinha?',L('20 01 25','Óleos e gorduras comestíveis'),'u3');
+N('u3','É papel ou papelão?',L('20 01 01','Papel e papelão'),'u4');
+N('u4','É vidro?',L('20 01 02','Vidro'),'u5');
+N('u5','É plástico?',L('20 01 39','Plásticos'),'u6');
+N('u6','É metal?',L('20 01 40','Metais'),'u7');
+N('u7','É resto de comida ou de cozinha?',L('20 01 08','Resíduos biodegradáveis de cozinha e cantina'),'u8');
+N('u8','É resíduo de poda ou de varrição, biodegradável?',L('20 02 01','Resíduos biodegradáveis de varrição e limpeza pública'),'u9');
+N('u9','É lodo de fossa séptica?',L('20 03 04','Lodo de fossa séptica'),L('20 03 01','Outros resíduos urbanos e equiparados, inclusive misturas'));
+var CL={A:'Classe A (reutilizável ou reciclável como agregado)',B:'Classe B (reciclável para outras destinações)',D:'Classe D (perigoso)'};
+var cur='o',hist=[];
+function leaf(x){return typeof x==='object'}
+function show(){var n=T[cur];$('qn').textContent='Pergunta '+(hist.length+1);$('q').textContent=n.q;$('back').hidden=!hist.length;
+ $('trail').textContent=hist.length?'Respostas até aqui: '+hist.map(function(h){return h[1]}).join(' · '):''}
+function end(l){$('act').style.display='none';$('bk').hidden=true;$('qk').style.display='none';$('res').hidden=false;$('qn').textContent='Resultado';$('q').textContent='';$('trail').textContent='';
+ $('rcode').textContent=l.c+(l.h?' *':'');$('rd').textContent=l.d;
+ $('rh').textContent=l.c==='—'?'':(l.h?'Perigoso (asterisco na lista): trate como Classe I da NBR 10004.':'Não perigoso na lista: Classe II da NBR 10004 (A ou B conforme ensaio).');
+ $('rcl').textContent=l.k?'Em obra, pela CONAMA 307: '+CL[l.k]+'.':'';
+ $('rgo').hidden=l.c==='—';$('rgo').href='mtr-gerador.html?cod='+encodeURIComponent(l.c)+'&r='+encodeURIComponent(l.d)+(l.k?'&c='+l.k:'')}
+function go(t,lbl){hist.push([cur,lbl]);if(leaf(t)){end(t)}else{cur=t;show()}}
+$('yes').onclick=function(){go(T[cur].y,'Sim')};
+$('no').onclick=function(){go(T[cur].n,'Não')};
+$('back').onclick=function(){var h=hist.pop();cur=h[0];show()};
+$('rs').onclick=function(){cur='o';hist=[];$('act').style.display='flex';$('qk').style.display='';$('res').hidden=true;$('bk').hidden=false;show()};
+var rows=[],seen={};Object.keys(T).forEach(function(k){[T[k].y,T[k].n].forEach(function(t){if(leaf(t)&&t.c!=='—'&&!seen[t.c]){seen[t.c]=1;rows.push(t)}})});
+rows.sort(function(a,b){return a.c<b.c?-1:1});
+$('lst').innerHTML=rows.map(function(t){return'<tr><td>'+t.c+(t.h?' *':'')+'</td><td>'+t.d+'</td><td>'+(t.h?'Sim':'Não')+'</td></tr>'}).join('');
+show();})();</script>
+<script>(function(){var $=function(x){return document.getElementById(x)};
 function f(n,d){return n.toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
 function calc(){var b=+$('tb').value||0,t=+$('tt').value||0,n=b-t;
 if(n<=0){$('tn').textContent='—';$('tl').textContent='—';$('tm').textContent='O peso bruto precisa ser maior que a tara.';return null}
 $('tn').textContent=f(n)+' kg';$('tl').textContent=f(n/1000,2)+' t';$('tm').textContent='Confira se a unidade pedida no MTR é tonelada ou quilo.';return n}
 ['tb','tt','tp'].forEach(function(i){$(i).addEventListener('input',calc)});
-$('tg').onclick=function(){var n=calc();if(n===null)return;var c=$('rc').textContent&&!$('res').hidden?$('rc').textContent:'(classifique o resíduo acima)';
+$('tg').onclick=function(){var n=calc();if(n===null)return;var c=!$('res').hidden?$('rcode').textContent+' - '+$('rd').textContent:'(classifique o resíduo acima)';
 var t='Ticket de pesagem (exemplo fictício)\nPlaca: '+$('tp').value.toUpperCase()+'\nBruto: '+f(+$('tb').value)+' kg\nTara: '+f(+$('tt').value)+' kg\nLíquido: '+f(n)+' kg ('+f(n/1000,2)+' t)\nResíduo: '+c;
 if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){$('tc').textContent='Copiado.'},function(){$('tc').textContent='Não foi possível copiar.'})}else{$('tc').textContent='Copie manualmente.'}};
 calc();})();</script>

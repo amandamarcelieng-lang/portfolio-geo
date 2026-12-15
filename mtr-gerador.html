@@ -26,21 +26,33 @@
   <label>Transportador<br><input id="t" value="Transportes Exemplo"></label>
   <label>Placa<br><input id="p" value="ABC1D23" maxlength="8"></label>
   <label>Destinador<br><input id="d" value="Usina de Reciclagem Exemplo"></label>
-  <label>Resíduo<br><input id="r" value="Entulho de concreto e argamassa"></label>
-  <label>Classe (CONAMA 307)<br><select id="c"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+  <label>Código do resíduo (Lista Brasileira)<br><input id="cd" value="17 01 07"></label>
+  <label>Resíduo<br><input id="r" value="Mistura de concreto, tijolo, telha e cerâmica"></label>
+  <label>Classe de obra (CONAMA 307, se for resíduo de obra)<br><select id="c"><option>Não se aplica</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
   <label>Estado físico<br><select id="e"><option>Sólido</option><option>Líquido</option><option>Pastoso</option></select></label>
+  <label>Data de geração do MTR<br><input id="dg" type="date"></label>
   <label>Quantidade líquida (kg), do ticket de pesagem<br><input id="q" type="number" value="7400" min="0"></label>
   </div>
-  <p style="margin-top:12px"><button class="btn" id="add" type="button">Gerar minuta e adicionar</button> <a class="btn btn-sm btn-ghost" href="rcc.html">Não sei a classe: classificar</a></p>
+  <p style="margin-top:12px"><button class="btn" id="add" type="button">Gerar minuta e adicionar</button> <a class="btn btn-sm btn-ghost" href="rcc.html">Não sei o código: classificar</a></p>
   <p id="err" class="note"></p></section>
   <section class="panel" id="prev" hidden><h2>2. Minuta gerada</h2><div class="doc" id="mn"></div><p><button class="btn btn-sm btn-ghost" id="pr" type="button">Imprimir ou salvar em PDF</button></p></section>
   <section class="panel"><h2>3. Organizador</h2>
   <div class="kpis compact"><article class="kpi"><small>Rascunhos</small><b id="k1">0</b></article><article class="kpi"><small>Emitidos</small><b id="k2">0</b></article><article class="kpi"><small>Recebidos</small><b id="k3">0</b></article></div>
-  <div class="tbl"><table class="sheet"><thead><tr><th>Minuta</th><th>Data</th><th>Resíduo</th><th>Classe</th><th>kg</th><th>Situação</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="tbl"><table class="sheet"><thead><tr><th>Minuta</th><th>Data</th><th>Código</th><th>Resíduo</th><th>Classe</th><th>kg</th><th>Situação</th></tr></thead><tbody id="tb"></tbody></table></div>
   <p style="margin-top:12px"><button class="btn btn-sm btn-ghost" id="csv" type="button">Baixar CSV</button> <button class="btn btn-sm btn-ghost" id="clr" type="button">Limpar lista</button></p>
-  <p class="note">A lista fica só neste navegador. Em outro aparelho ela começa vazia.</p></section>
-  <section class="panel"><h2>Ferramentas utilizadas</h2><div class="used"><span>JavaScript (formulário, lista e CSV)</span><span>HTML e CSS (impressão em PDF)</span><span>Resolução CONAMA 307/2002 (classes)</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na construção</span></div></section>
-  <section class="panel"><h2>Como funciona</h2><div class="doc"><div><b>Objetivo</b><p>Reunir os dados do transporte num só lugar e acompanhar cada manifesto até o recebimento.</p></div><div><b>Limitações</b><p>A minuta não tem valor de MTR. O código do resíduo (IN IBAMA 13/2012) e a emissão ficam no sistema oficial.</p></div></div></section>
+  <p class="note" id="vc" style="color:#c0392b;font-weight:600"></p><p class="note">A lista fica só neste navegador. Em outro aparelho ela começa vazia.</p></section>
+  <section class="panel"><h2>Regras do INEA que a página usa</h2><div class="tbl"><table class="sheet"><thead><tr><th>Regra</th><th>Item da NOP-INEA-35</th></tr></thead><tbody>
+  <tr><td>Cada remessa de resíduo precisa de um MTR no sistema, feito pelo gerador</td><td>5.2.1 e 6.1.3</td></tr>
+  <tr><td>Placa, motorista e data do transporte podem ser preenchidos à mão na saída do veículo</td><td>5.2.2</td></tr>
+  <tr><td>Vários resíduos podem ir no mesmo MTR se seguem no mesmo veículo para o mesmo destinador</td><td>5.2.4</td></tr>
+  <tr><td>O destinador dá baixa no MTR em até 7 dias após receber a carga</td><td>5.2.6 e 6.4.2</td></tr>
+  <tr><td>O MTR deve ser usado em até 90 dias após gerado, ou é excluído automaticamente</td><td>5.2.9</td></tr>
+  <tr><td>Com armazenamento temporário, é um MTR para cada classe e tipo de resíduo</td><td>5.3.1</td></tr>
+  <tr><td>O destinador emite o CDF em até 90 dias do recebimento. O MTR não substitui o CDF</td><td>5.4.2 e 5.4.3</td></tr>
+  <tr><td>A identificação do resíduo segue a Lista Brasileira (IN IBAMA 13/2012)</td><td>Definições</td></tr></tbody></table></div>
+  <p class="note">Fonte: Norma Operacional NOP-INEA-35, aprovada pela Resolução CONEMA 79/2018, revisão 0. Confira se há revisão mais nova no site do INEA.</p></section>
+  <section class="panel"><h2>Ferramentas utilizadas</h2><div class="used"><span>JavaScript (formulário, lista e CSV)</span><span>HTML e CSS (impressão em PDF)</span><span>NOP-INEA-35 (norma do MTR no RJ)</span><span>IN IBAMA 13/2012 (códigos)</span><span>Resolução CONAMA 307/2002 (classes de obra)</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na construção</span></div></section>
+  <section class="panel"><h2>Como funciona</h2><div class="doc"><div><b>Objetivo</b><p>Reunir os dados do transporte num só lugar e acompanhar cada manifesto até o recebimento.</p></div><div><b>Limitações</b><p>A minuta não tem valor de MTR. A emissão, a baixa e o CDF ficam no sistema oficial do INEA.</p></div></div></section>
 </main>
 <footer><span>amanda.geo · Niterói, RJ</span><span>Projeto acadêmico, sem responsabilidade técnica</span></footer>
 <script>(function(){
@@ -48,23 +60,26 @@ var $=function(x){return document.getElementById(x)},K='mtr-organizador',L=[],ST
 try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){L=[]}
 function save(){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dias(dt){var p=dt.split('/'),d=new Date(+p[2],+p[1]-1,+p[0]);return Math.floor((Date.now()-d.getTime())/864e5)}
 function num(n){return n.toLocaleString('pt-BR')}
-function draw(){var h='',c=[0,0,0];L.forEach(function(m,i){c[m.s]++;
-h+='<tr><td>'+esc(m.n)+'</td><td>'+esc(m.dt)+'</td><td>'+esc(m.r)+'</td><td>'+esc(m.c)+'</td><td>'+num(m.q)+'</td><td><select data-i="'+i+'">'+ST.map(function(x,j){return'<option value="'+j+'"'+(j==m.s?' selected':'')+'>'+x+'</option>'}).join('')+'</select></td></tr>'});
-$('tb').innerHTML=h||'<tr><td colspan="6">Nenhuma minuta ainda.</td></tr>';$('k1').textContent=c[0];$('k2').textContent=c[1];$('k3').textContent=c[2];
+function draw(){var h='',c=[0,0,0],v=0;L.forEach(function(m,i){c[m.s]++;if(m.s<2&&dias(m.dt)>90)v++;
+h+='<tr><td>'+esc(m.n)+'</td><td>'+esc(m.dt)+'<br><small>'+(m.s<2&&dias(m.dt)>90?'<b style="color:#c0392b">vencido, passou de 90 dias</b>':dias(m.dt)+' d')+'</small></td><td>'+esc(m.cd)+'</td><td>'+esc(m.r)+'</td><td>'+esc(m.c)+'</td><td>'+num(m.q)+'</td><td><select data-i="'+i+'">'+ST.map(function(x,j){return'<option value="'+j+'"'+(j==m.s?' selected':'')+'>'+x+'</option>'}).join('')+'</select></td></tr>'});
+$('tb').innerHTML=h||'<tr><td colspan="7">Nenhuma minuta ainda.</td></tr>';$('k1').textContent=c[0];$('k2').textContent=c[1];$('k3').textContent=c[2];$('vc').textContent=v?v+' minuta(s) passaram de 90 dias sem recebimento: pela norma, o MTR é excluído automaticamente do sistema.':'';
 document.querySelectorAll('#tb select').forEach(function(s){s.onchange=function(){L[+s.dataset.i].s=+s.value;save();draw()}})}
 function show(m){$('prev').hidden=false;
-$('mn').innerHTML='<div><b>Minuta '+esc(m.n)+'</b><p>Data: '+esc(m.dt)+' (exemplo fictício, sem valor de MTR)</p></div><div><b>Gerador</b><p>'+esc(m.g)+'</p></div><div><b>Transportador</b><p>'+esc(m.t)+' · placa '+esc(m.p)+'</p></div><div><b>Destinador</b><p>'+esc(m.d)+'</p></div><div><b>Resíduo</b><p>'+esc(m.r)+' · classe '+esc(m.c)+' · '+esc(m.e)+'</p></div><div><b>Quantidade</b><p>'+num(m.q)+' kg ('+(m.q/1000).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' t)</p></div>'}
+$('mn').innerHTML='<div><b>Minuta '+esc(m.n)+'</b><p>Data: '+esc(m.dt)+' (exemplo fictício, sem valor de MTR)</p></div><div><b>Gerador</b><p>'+esc(m.g)+'</p></div><div><b>Transportador</b><p>'+esc(m.t)+' · placa '+esc(m.p)+'</p></div><div><b>Destinador</b><p>'+esc(m.d)+'</p></div><div><b>Resíduo</b><p>'+esc(m.cd)+' · '+esc(m.r)+(m.c!=='Não se aplica'?' · classe '+esc(m.c):'')+' · '+esc(m.e)+'</p></div><div><b>Quantidade</b><p>'+num(m.q)+' kg ('+(m.q/1000).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' t)</p></div>'}
 $('add').onclick=function(){var q=+$('q').value;
 if(!$('g').value.trim()||!$('t').value.trim()||!$('d').value.trim()||!$('r').value.trim()||!(q>0)){$('err').textContent='Preencha todos os campos e use quantidade maior que zero.';return}
-$('err').textContent='';var m={n:'MIN-'+String(L.length+1).padStart(4,'0'),dt:new Date().toLocaleDateString('pt-BR'),g:$('g').value,t:$('t').value,p:$('p').value.toUpperCase(),d:$('d').value,r:$('r').value,c:$('c').value,e:$('e').value,q:q,s:0};
+$('err').textContent='';var m={n:'MIN-'+String(L.length+1).padStart(4,'0'),dt:$('dg').value?$('dg').value.split('-').reverse().join('/'):new Date().toLocaleDateString('pt-BR'),cd:$('cd').value,g:$('g').value,t:$('t').value,p:$('p').value.toUpperCase(),d:$('d').value,r:$('r').value,c:$('c').value,e:$('e').value,q:q,s:0};
 L.push(m);save();draw();show(m)};
 $('pr').onclick=function(){window.print()};
 $('clr').onclick=function(){L=[];save();draw();$('prev').hidden=true};
-$('csv').onclick=function(){var r=[['minuta','data','gerador','transportador','placa','destinador','residuo','classe','estado_fisico','kg','situacao']];
-L.forEach(function(m){r.push([m.n,m.dt,m.g,m.t,m.p,m.d,m.r,m.c,m.e,m.q,ST[m.s]])});
+$('csv').onclick=function(){var r=[['minuta','data','gerador','transportador','placa','destinador','codigo','residuo','classe','estado_fisico','kg','situacao']];
+L.forEach(function(m){r.push([m.n,m.dt,m.g,m.t,m.p,m.d,m.cd,m.r,m.c,m.e,m.q,ST[m.s]])});
 var t=r.map(function(a){return a.map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(';')}).join('\n');
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='minutas_mtr.csv';a.click()};
+try{var td=new Date();$('dg').value=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0')}catch(e){}
+try{var P=new URLSearchParams(location.search);if(P.get('cod'))$('cd').value=P.get('cod');if(P.get('r'))$('r').value=P.get('r');if(P.get('c'))$('c').value=P.get('c');else if(P.get('cod'))$('c').value='Não se aplica'}catch(e){}
 draw();})();</script>
 </body>
 </html>
