@@ -83,12 +83,12 @@
 (function(){
   var NS='http://www.w3.org/2000/svg';
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
-  function txt(p,x,y,s,o){o=o||{};var t=el('text',{x:x,y:y,fill:o.c||'#eaf4f1','font-size':o.s||14,'font-weight':o.w||600,'text-anchor':o.a||'start','font-family':'Plus Jakarta Sans,sans-serif'},p);t.textContent=s;return t}
+  function txt(p,x,y,s,o){o=o||{};var t=el('text',{x:x,y:y,fill:o.c||'#14202b','font-size':o.s||14,'font-weight':o.w||600,'text-anchor':o.a||'start','font-family':'Plus Jakarta Sans,sans-serif'},p);t.textContent=s;return t}
   // Gráfico 1
   var c1=document.getElementById('chart1'),W=820,H=230,s1=el('svg',{viewBox:'0 0 '+W+' '+H,width:'100%'},c1);
-  var rows=[['Niterói',24.76,'#4fe3a1'],['Meta (Portaria 490/2021)',25,'#f2c14e'],['Brasil',37.78,'#3da5ff']];
+  var rows=[['Niterói',24.76,'#17b58a'],['Meta (Portaria 490/2021)',25,'#d98e04'],['Brasil',37.78,'#2b7de9']];
   var x0=210,sc=(W-x0-70)/40;
-  [0,10,20,30,40].forEach(function(v){var x=x0+v*sc;el('line',{x1:x,x2:x,y1:14,y2:H-34,stroke:'#fff','stroke-opacity':.1},s1);txt(s1,x,H-12,v+'%',{c:'#9db4b8',s:12,a:'middle',w:500})});
+  [0,10,20,30,40].forEach(function(v){var x=x0+v*sc;el('line',{x1:x,x2:x,y1:14,y2:H-34,stroke:'#14202b','stroke-opacity':.12},s1);txt(s1,x,H-12,v+'%',{c:'#566574',s:12,a:'middle',w:500})});
   rows.forEach(function(r,i){var y=26+i*58;txt(s1,0,y+24,r[0],{s:14});
     var b=el('rect',{x:x0,y:y,height:36,rx:10,width:0,fill:r[2],'fill-opacity':r[0].indexOf('Meta')===0?.55:1},s1);
     b.style.transition='width 1s ease '+(i*.15)+'s';
@@ -99,12 +99,12 @@
   var L=70,R=40,T=20,B=44,pw=W-L-R,ph=H2-T-B,ymax=600;
   function X(y){return L+(y-2018)/(2022-2018)*pw}
   function Y(v){return T+ph-(v/ymax)*ph}
-  [0,200,400,600].forEach(function(v){el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#fff','stroke-opacity':.1},s2);txt(s2,L-10,Y(v)+4,v,{c:'#9db4b8',s:12,a:'end',w:500})});
-  [2018,2022].forEach(function(y){txt(s2,X(y),H2-14,y,{c:'#9db4b8',s:13,a:'middle',w:600})});
-  el('line',{x1:L,x2:W-R,y1:Y(216),y2:Y(216),stroke:'#f2c14e','stroke-width':2,'stroke-dasharray':'7 6'},s2);
-  txt(s2,W-R,Y(216)-8,'Meta: 216 L/lig./dia',{c:'#f2c14e',s:13,a:'end',w:700});
-  var ln=el('line',{x1:X(2018),y1:Y(530.05),x2:X(2022),y2:Y(357.61),stroke:'#4fe3a1','stroke-width':4,'stroke-linecap':'round'},s2);
-  [[2018,530.05],[2022,357.61]].forEach(function(p){el('circle',{cx:X(p[0]),cy:Y(p[1]),r:8,fill:'#06182a',stroke:'#4fe3a1','stroke-width':3},s2);
+  [0,200,400,600].forEach(function(v){el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#14202b','stroke-opacity':.12},s2);txt(s2,L-10,Y(v)+4,v,{c:'#566574',s:12,a:'end',w:500})});
+  [2018,2022].forEach(function(y){txt(s2,X(y),H2-14,y,{c:'#566574',s:13,a:'middle',w:600})});
+  el('line',{x1:L,x2:W-R,y1:Y(216),y2:Y(216),stroke:'#d98e04','stroke-width':2,'stroke-dasharray':'7 6'},s2);
+  txt(s2,W-R,Y(216)-8,'Meta: 216 L/lig./dia',{c:'#d98e04',s:13,a:'end',w:700});
+  var ln=el('line',{x1:X(2018),y1:Y(530.05),x2:X(2022),y2:Y(357.61),stroke:'#17b58a','stroke-width':4,'stroke-linecap':'round'},s2);
+  [[2018,530.05],[2022,357.61]].forEach(function(p){el('circle',{cx:X(p[0]),cy:Y(p[1]),r:8,fill:'#fff',stroke:'#17b58a','stroke-width':3},s2);
     txt(s2,X(p[0]),Y(p[1])-18,String(p[1]).replace('.',','),{s:15,w:700,a:p[0]===2018?'start':'end'})});
 })();
 </script>
