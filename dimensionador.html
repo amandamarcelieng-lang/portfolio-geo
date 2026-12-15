@@ -27,6 +27,12 @@
     <div class="calc">
       <form class="inputs" id="f" onsubmit="return false">
         <h3>Entradas</h3>
+        <div class="munic" style="grid-column:1/-1;display:grid;gap:8px;padding:12px;border-radius:14px;background:rgba(43,125,233,.08)">
+          <label>Município (digite e escolha)<input id="mun" list="munl" placeholder="Ex.: Niterói" autocomplete="off"></label>
+          <datalist id="munl"></datalist>
+          <button class="btn btn-sm" id="mbtn" type="button">Buscar população no IBGE</button>
+          <p class="note" id="mmsg" style="margin:0">Preenche os dois censos (2010 e 2022). Sem internet ou se o IBGE estiver fora do ar, use os valores de exemplo.</p>
+        </div>
         <label>Ano do censo 1<input id="t1" type="number" value="2010"></label>
         <label>População no ano 1 (hab)<input id="p1" type="number" value="12000"></label>
         <label>Ano do censo 2<input id="t2" type="number" value="2022"></label>
@@ -58,7 +64,7 @@
 
   <section class="panel">
     <h2>Ferramentas utilizadas</h2>
-    <div class="used"><span>JavaScript (cálculo na página)</span><span>HTML e CSS</span><span>Fórmulas de planilha (Excel)</span><span>Python (conferência dos resultados)</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na construção</span></div>
+    <div class="used"><span>JavaScript (cálculo na página)</span><span>API de dados do IBGE (população por município)</span><span>HTML e CSS</span><span>Fórmulas de planilha (Excel)</span><span>Python (conferência dos resultados)</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na construção</span></div>
   </section>
 
   <section class="panel">
@@ -116,6 +122,27 @@ function calc(){
    '<li><b>Esgoto.</b> Qesg,med = C·P·q/86.400 = '+f(Qe,2)+' L/s; infiltração = '+f(Qi,2)+' L/s; Qesg,max = K1·K2·Qesg,med + infiltração = '+f(Qemax,2)+' L/s</li>';
 }
 document.getElementById('f').addEventListener('input',calc);calc();
+})();
+
+(function(){var $=function(x){return document.getElementById(x)},B='https://servicodados.ibge.gov.br/api/',M={};
+function msg(t){$('mmsg').textContent=t}
+function nome(n){return n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+fetch(B+'v1/localidades/municipios?orderBy=nome').then(function(r){return r.json()}).then(function(l){
+ var h='';l.forEach(function(m){var uf=m.microrregiao.mesorregiao.UF.sigla,k=m.nome+' - '+uf;M[nome(k)]={id:m.id,k:k};h+='<option value="'+k+'">'});
+ $('munl').innerHTML=h}).catch(function(){msg('Lista de municípios indisponível agora. Use os valores de exemplo.')});
+function serie(j){return j[0].resultados[0].series[0].serie}
+$('mbtn').onclick=function(){var m=M[nome($('mun').value.trim())];
+ if(!m){msg('Escolha um município da lista (formato Nome - UF).');return}
+ msg('Buscando...');
+ Promise.all([fetch(B+'v3/agregados/4714/periodos/2010|2022/variaveis/93?localidades=N6['+m.id+']').then(function(r){return r.json()}),
+  fetch(B+'v3/agregados/6579/periodos/-1/variaveis/9324?localidades=N6['+m.id+']').then(function(r){return r.json()}).catch(function(){return null})])
+ .then(function(r){var c=serie(r[0]),p1=parseInt(c['2010']),p2=parseInt(c['2022']);
+  if(!(p1>0&&p2>0))throw 0;
+  $('t1').value=2010;$('p1').value=p1;$('t2').value=2022;$('p2').value=p2;
+  $('f').dispatchEvent(new Event('input',{bubbles:true}));
+  var e='';try{var s=serie(r[1]),a=Object.keys(s).pop();e=' Estimativa mais recente do IBGE ('+a+'): '+parseInt(s[a]).toLocaleString('pt-BR')+' hab, para comparar com a projeção.'}catch(x){}
+  msg(m.k+': censo 2010 = '+p1.toLocaleString('pt-BR')+' hab; censo 2022 = '+p2.toLocaleString('pt-BR')+' hab.'+e+' Fonte: IBGE, consultado agora.')})
+ .catch(function(){msg('Não consegui buscar os dados desse município agora. Tente de novo ou digite os valores.')})};
 })();
 </script>
 </body>
