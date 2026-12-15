@@ -1,0 +1,41 @@
+# Portfólio de engenharia ambiental e sanitária
+
+Site estático (HTML, CSS e JavaScript, sem etapa de build), publicado no GitHub Pages:
+https://amandamarcelieng-lang.github.io/portfolio-geo/
+
+Autora: Amanda, estudante de Engenharia Ambiental e Sanitária, assistente técnica de engenharia em saneamento (Niterói, RJ).
+
+> Todos os projetos são **acadêmicos, com dados fictícios ou públicos e sem responsabilidade técnica**.
+
+## Projetos
+
+| Projeto | O que mostra | Ferramentas |
+|---|---|---|
+| Do resíduo ao MTR (`rcc.html`, `mtr-gerador.html`, `residuos.html`) | Classificador em sim ou não até o código da Lista Brasileira de Resíduos, ticket de pesagem, minuta de MTR e controle de prazos | JavaScript, IN IBAMA 13/2012, NOP-INEA-35 |
+| Ocupação da faixa de APP (`mapa-app.html`) | Faixa de proteção de 30 m e edificações dentro dela | Python, GeoPandas, Shapely |
+| Dimensionador de saneamento (`dimensionador.html`) | Vazões de água e esgoto e reservatório, com busca de população no IBGE | JavaScript, API do IBGE |
+| Rede de distribuição de água (`rede-agua.html`) | Simulação hidráulica em dois cenários | Python, WNTR/EPANET |
+| Vazão de projeto (`drenagem.html`) | Método racional, Manning e simulação SWMM | Python, SWMM |
+| Painel de licenças (`licencas.html`) | Prazos de licenças e condicionantes | JavaScript |
+| Comparador CONAMA 357 (`qualidade-agua.html`) | Enquadramento de parâmetros por classe | JavaScript |
+
+Páginas em formato de modelo: inventário de GEE, PGRS, painel em Power BI e roteiro no QGIS.
+
+## Scripts em Python
+
+- `geoprocessamento/analise_app.py`: gera a faixa de APP e o mapa.
+- `geoprocessamento/padronizador_camadas.py`: padroniza nomes, geometria e sistema de coordenadas.
+- `rede-agua/simulacao_rede.py`: simulação com WNTR.
+- `rede-agua/exportar_cad_sig.py`: exporta a rede para DXF (AutoCAD) e GeoPackage (QGIS e ArcGIS).
+- `drenagem/simulacao_swmm.py`: simulação com PySWMM.
+
+```bash
+pip install geopandas shapely wntr pyswmm ezdxf
+python geoprocessamento/analise_app.py
+```
+
+## Fontes e limites
+
+Os limites da CONAMA 357, a faixa de APP (Código Florestal) e o conteúdo do PGRS (Lei 12.305/2010) devem ser conferidos no texto original antes de qualquer uso. Os códigos de resíduos vêm da IN IBAMA 13/2012 e os prazos do MTR, da NOP-INEA-35 (Resolução CONEMA 79/2018).
+
+Design e site feitos por mim, no Figma, com apoio do Claude (IA).
