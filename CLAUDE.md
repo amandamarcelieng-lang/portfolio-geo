@@ -6,3 +6,4 @@
 - Conferir sempre em tela de computador e de celular antes de publicar.
 - Não publicar CPF, códigos de registro nem dados pessoais dos certificados.
 - Contato (LinkedIn, e-mail, currículo) só entra no site quando ela passar o dado; os botões estão comentados em `index.html`.
+- Ícones: só de linha, em uma cor (azul iOS). Sem emojis coloridos.
