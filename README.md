@@ -43,3 +43,16 @@ Design e site feitos por mim, no Figma, com apoio do Claude (IA).
 ## Hidrografia e bacias de Niterói (dados reais)
 
 `bacias.html` + `geoprocessamento/hidrografia_niteroi.py`: extrai a hidrografia e os nomes das bacias do Mapa 6 da Revisão do Plano Diretor de Niterói (Prefeitura de Niterói, 2019), georreferencia pela grade UTM impressa (SIRGAS 2000 / 23S, EPSG:31983) e gera GeoPackage e GeoJSON em `geoprocessamento/dados/`. Precisão de figura de mapa; o PDF original não é redistribuído.
+
+## Estudo de atualização: hidrografia calculada do terreno
+
+`geoprocessamento/atualizar_hidrografia.py` calcula a rede de drenagem e as bacias a partir de um modelo digital de elevação (Copernicus GLO-30 ou TOPODATA) e compara com a hidrografia de 2019 do Mapa 6.
+
+```
+pip install pysheds rasterio geopandas shapely
+python geoprocessamento/atualizar_hidrografia.py MDE.tif --limiar 2000
+python geoprocessamento/atualizar_hidrografia.py --teste     # terreno sintético, só para testar o fluxo
+```
+
+Saídas em `geoprocessamento/dados/`: `hidrografia_calculada.gpkg` (cursos d'água, fozes, bacias) e `comparacao_2019.json` (km em comum, km só no oficial, km só no calculado).
+Limites: o MDE não enxerga canais nem rios tamponados; resolução de 30 m; o Copernicus inclui copas e prédios. Projeto acadêmico, sem responsabilidade técnica. Status: script testado com terreno sintético; falta rodar com o MDE real de Niterói.
