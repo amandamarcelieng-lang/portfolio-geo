@@ -270,3 +270,21 @@ body::after{background:#5aa9ff;opacity:.32}
 .used span{padding:9px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;box-shadow:0 1px 2px rgba(20,40,60,.05)}
 .used span:last-child{background:rgba(43,125,233,.08);border-color:rgba(43,125,233,.25);color:#1d5fc0}
 .tl{font-size:12.5px;color:var(--muted);font-weight:500}
+
+/* painel de licencas */
+.ctrl{display:flex;gap:24px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+.ctrl label{display:grid;gap:5px;color:var(--muted);font-size:13px;font-weight:600}
+.ctrl input[type=number]{font:600 15px 'Plus Jakarta Sans',sans-serif;background:#fff;border:1px solid rgba(20,40,60,.14);border-radius:12px;padding:10px 12px;width:200px;color:var(--text)}
+.ctrl .chk{display:flex;align-items:center;gap:10px;padding-bottom:10px}
+.ctrl .chk input{width:18px;height:18px;accent-color:#0f9a6b}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.good{background:rgba(15,154,107,.14);color:#0b7a53}.pill.warn{background:rgba(224,138,0,.16);color:#9a6400}
+.pill.bad{background:rgba(229,72,77,.14);color:#c0262b}.pill.neu{background:rgba(20,40,60,.07);color:var(--muted)}
+.sheet tr.docrow td{background:#f7f9fb;border-top:2px solid #e1e6ec}
+.sheet tr.cond td{font-size:13px;color:var(--muted)}
+
+/* demanda do mercado */
+.demand .card h3{font-size:19px}
+.demand .resp{font-weight:700;color:#0b7a53;font-size:13.5px;margin-top:12px}
+.demand .src{font-size:12.5px;margin-top:8px;color:var(--muted)}
+.demand .src a{text-decoration:underline;text-underline-offset:3px}
