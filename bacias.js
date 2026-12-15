@@ -20,11 +20,19 @@
   // grade de 2 km
   for(var e=Math.ceil(x0/2000)*2000;e<x1;e+=2000)el('line',{x1:X(e),y1:MT,x2:X(e),y2:MT+IH,stroke:'#9aa7b4','stroke-width':.6,'stroke-dasharray':'2 4',opacity:.8},g);
   for(var n=Math.ceil(y0/2000)*2000;n<y1;n+=2000)el('line',{x1:ML,y1:Y(n),x2:ML+IW,y2:Y(n),stroke:'#9aa7b4','stroke-width':.6,'stroke-dasharray':'2 4',opacity:.8},g);
-  // hidrografia: trechos longos um pouco mais grossos
-  var dl='',dc='';
-  D.lines.forEach(function(l){var len=0,i;for(i=2;i<l.length;i+=2)len+=Math.hypot(l[i]-l[i-2],l[i+1]-l[i-1]);var d='';for(i=0;i<l.length;i+=2)d+=(i?'L':'M')+X(l[i])+' '+Y(l[i+1]);if(len>900)dl+=d;else dc+=d});
-  var pc={fill:'none','stroke-linecap':'round','stroke-linejoin':'round',stroke:'#1f6fe0'};
-  el('path',Object.assign({d:dc,'stroke-width':1.1},pc),g);el('path',Object.assign({d:dl,'stroke-width':1.9},pc),g);
+  // hidrografia agrupada por rede conectada (extremos a menos de 12 m), uma cor por rede
+  var T=12,par=D.lines.map(function(_,i){return i}),cells={};
+  function fd(i){while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i}
+  D.lines.forEach(function(l,i){[[l[0],l[1]],[l[l.length-2],l[l.length-1]]].forEach(function(q){var k=Math.round(q[0]/T)+'_'+Math.round(q[1]/T);(cells[k]=cells[k]||[]).push([i,q])})});
+  Object.keys(cells).forEach(function(k){var a=k.split('_').map(Number);cells[k].forEach(function(u){for(var dx=-1;dx<=1;dx++)for(var dy=-1;dy<=1;dy++)(cells[(a[0]+dx)+'_'+(a[1]+dy)]||[]).forEach(function(v){if(Math.abs(u[1][0]-v[1][0])<=T&&Math.abs(u[1][1]-v[1][1])<=T)par[fd(u[0])]=fd(v[0])})})});
+  var cnt={};D.lines.forEach(function(_,i){var r=fd(i);cnt[r]=(cnt[r]||0)+1});
+  var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,8);
+  var PAL=['#1f6fe0','#0f9a6b','#e8590c','#8250df','#d6336c','#0c8599','#b08900','#c92a2a'],OTHER='#7b95b3';
+  var acc={};top.forEach(function(r,k){acc[r]=''});var rest='';
+  D.lines.forEach(function(l,i){var len=0,j;for(j=2;j<l.length;j+=2)len+=Math.hypot(l[j]-l[j-2],l[j+1]-l[j-1]);var d='';for(j=0;j<l.length;j+=2)d+=(j?'L':'M')+X(l[j])+' '+Y(l[j+1]);var r=String(fd(i));if(r in acc)acc[r]+=d;else rest+=d});
+  var pc={fill:'none','stroke-linecap':'round','stroke-linejoin':'round','stroke-width':1.4};
+  el('path',Object.assign({d:rest,stroke:OTHER},pc),g);
+  top.forEach(function(r,k){el('path',Object.assign({d:acc[r],stroke:PAL[k]},pc),g)});
   // toponimia
   function nome(e,n,t,cor,it,sz,ls){el('text',{x:X(e),y:Y(n),'text-anchor':'middle','font-size':sz,fill:cor,'font-style':it?'italic':'normal','letter-spacing':ls||0,'font-weight':it?500:700},g,t)}
   nome(693600,7467800,'Baía de','#5b86b8',1,15);nome(693600,7467300,'Guanabara','#5b86b8',1,15);
