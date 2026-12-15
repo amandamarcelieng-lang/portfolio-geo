@@ -395,3 +395,17 @@ a:focus-visible,.btn:focus-visible{outline:2px solid #0a7cff}
 @keyframes rvflow{to{stroke-dashoffset:-72}}
 @keyframes rvpulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(4.2)}}
 @media(prefers-reduced-motion:reduce){.rv-main,.rv-trib{stroke-dashoffset:0}.rv-flow,.rv-pin{opacity:1}.rv-pin circle.p1,.rv-pin circle.p2{display:none}}
+
+/* hero: mapa esquematico com legenda que bate com o desenho */
+.rvcard .chips,.rvcard .coords{display:flex}
+.rvcard .chips span,.rvcard .coords{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);color:#fff;backdrop-filter:blur(8px)}
+.rvcard .chips i{box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.rv-sea{fill:rgba(190,240,255,.28)}
+.rv-surf{stroke:rgba(255,255,255,.85);stroke-width:2.5;stroke-dasharray:3 9}
+.rv-app{stroke:#4fe3a1;stroke-width:44;opacity:.38;stroke-dasharray:1500;stroke-dashoffset:1500;animation:rvdraw 3.2s .2s ease forwards}
+.rv-app.t{stroke-width:30;stroke-dasharray:500;stroke-dashoffset:500;animation-delay:1.4s;animation-duration:2s}
+.rv-main{stroke-width:6}
+.rv-glow{display:none}
+.rv-beach circle{fill:#f2c14e;stroke:#fff;stroke-width:2;opacity:0;animation:rvfade .5s 3.4s forwards}
+.rv-tag{display:none}
+@media(prefers-reduced-motion:reduce){.rv-app,.rv-app.t{stroke-dashoffset:0}.rv-beach circle{opacity:1}}
