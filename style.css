@@ -594,3 +594,13 @@ footer a{color:#0a84ff;font-weight:600}
 .b-d img{height:auto;aspect-ratio:1073/288;object-fit:cover;background:#fff}
 .b-d .bt-body{justify-content:center}
 @media(max-width:900px){.b-d img{height:auto}}
+
+/* topo: hidrografia real de Niterói */
+.rvcard #contours{display:none}
+.rv path.rv-viz{fill:rgba(7,40,70,.28);fill-rule:evenodd;stroke:rgba(255,255,255,.25);stroke-width:.6}
+.rv path.rv-mar{fill:rgba(205,232,255,.30);fill-rule:evenodd;stroke:rgba(255,255,255,.55);stroke-width:.8}
+.rv path.rv-glow{stroke:#bff4ff;stroke-width:2.6;opacity:.55}
+.rv path.rv-net{stroke:#fff;stroke-width:.95;stroke-dasharray:100;stroke-dashoffset:100;animation:rvdraw 3.2s .2s ease forwards}
+.rv path.rv-viz,.rv path.rv-mar{stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.rv path.rv-net{stroke-dashoffset:0}}
+.rvcard .rv{-webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 52%,transparent 100%)}
