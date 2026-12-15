@@ -416,3 +416,5 @@ a:focus-visible,.btn:focus-visible{outline:2px solid #0a7cff}
 .about .used{grid-column:1/-1;margin-top:6px!important}
 .about .facts{margin-top:0}
 @media(max-width:1100px){.about{grid-template-columns:1fr}.about .mono,.about p,.about .used{grid-column:1;grid-row:auto}.about .mono{width:150px;aspect-ratio:1}}
+/* Sobre: preenche a largura em telas grandes */
+@media(min-width:1101px){.about{grid-template-columns:230px 1fr 1fr;max-width:1240px;align-items:stretch}.about .mono{grid-column:1;grid-row:1}.about p{grid-row:1}.about p:nth-of-type(1){grid-column:2}.about p:nth-of-type(2){grid-column:3}.about .used,.about .facts{grid-column:1/-1}}
