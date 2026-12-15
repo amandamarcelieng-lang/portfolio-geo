@@ -60,3 +60,7 @@ python geoprocessamento/atualizar_hidrografia.py --teste     # terreno sintétic
 
 Saídas em `geoprocessamento/dados/`: `hidrografia_calculada.gpkg` (cursos d'água, fozes, bacias) e `comparacao_2019.json` (km em comum, km só no oficial, km só no calculado).
 Limites: o MDE não enxerga canais nem rios tamponados; resolução de 30 m; o Copernicus inclui copas e prédios. Projeto acadêmico, sem responsabilidade técnica. Status: script testado com terreno sintético; falta rodar com o MDE real de Niterói.
+
+## Temperatura da superfície de Niterói (Landsat 8)
+
+`temperatura.html` mostra a temperatura da superfície (LST) no verão (24/02/2019) e no inverno (02/06/2020), calculada por `geoprocessamento/temperatura_superficie.py` com imagens Landsat 8 (USGS). Saídas em `temperatura/` (GeoTIFFs, PNGs e `resultados.json`). Sem correção atmosférica: serve para comparar, não para valores absolutos.
