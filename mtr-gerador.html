@@ -21,7 +21,7 @@
   <h1 class="dh">Gerador e organizador de <em>minutas de MTR</em></h1>
   <p class="lead">Preencha os dados do transporte, gere a minuta e acompanhe cada manifesto por situação. O MTR oficial é emitido no sistema do órgão ambiental. Esta página mostra a organização que vem antes e depois dele. Todos os dados são fictícios.</p>
   <section class="panel"><h2>1. Dados da minuta</h2>
-  <div class="ctrl" style="display:grid;gap:10px">
+  <div class="inputs">
   <label>Gerador<br><input id="g" value="Obra Exemplo Ltda."></label>
   <label>Transportador<br><input id="t" value="Transportes Exemplo"></label>
   <label>Placa<br><input id="p" value="ABC1D23" maxlength="8"></label>
@@ -35,7 +35,7 @@
   <p id="err" class="note"></p></section>
   <section class="panel" id="prev" hidden><h2>2. Minuta gerada</h2><div class="doc" id="mn"></div><p><button class="btn btn-sm btn-ghost" id="pr" type="button">Imprimir ou salvar em PDF</button></p></section>
   <section class="panel"><h2>3. Organizador</h2>
-  <div class="kpis"><article class="kpi"><small>Rascunhos</small><b id="k1">0</b></article><article class="kpi"><small>Emitidos</small><b id="k2">0</b></article><article class="kpi"><small>Recebidos</small><b id="k3">0</b></article></div>
+  <div class="kpis compact"><article class="kpi"><small>Rascunhos</small><b id="k1">0</b></article><article class="kpi"><small>Emitidos</small><b id="k2">0</b></article><article class="kpi"><small>Recebidos</small><b id="k3">0</b></article></div>
   <div class="tbl"><table class="sheet"><thead><tr><th>Minuta</th><th>Data</th><th>Resíduo</th><th>Classe</th><th>kg</th><th>Situação</th></tr></thead><tbody id="tb"></tbody></table></div>
   <p style="margin-top:12px"><button class="btn btn-sm btn-ghost" id="csv" type="button">Baixar CSV</button> <button class="btn btn-sm btn-ghost" id="clr" type="button">Limpar lista</button></p>
   <p class="note">A lista fica só neste navegador. Em outro aparelho ela começa vazia.</p></section>

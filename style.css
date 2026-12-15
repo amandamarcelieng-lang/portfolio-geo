@@ -304,3 +304,9 @@ details.more ul{margin-top:8px}
 .chkrow small{color:var(--muted)}
 code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#eef2f6;padding:2px 6px;border-radius:6px}
 .sheet input[type=number]{font:600 14px 'Plus Jakarta Sans',sans-serif;border:1px solid rgba(20,40,60,.14);border-radius:8px;padding:6px 8px;background:#fff}
+.sheet select{font:600 13px 'Plus Jakarta Sans',sans-serif;color:var(--text);background:#fff;border:1px solid rgba(20,40,60,.14);border-radius:10px;padding:6px 8px}
+#act .btn{flex:1;justify-content:center}
+.kpis.compact{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpis.compact.two{grid-template-columns:repeat(2,1fr)}
+.kpis.compact .kpi{padding:12px;min-height:0}
+.kpis.compact .kpi b{font-size:1.4rem}
