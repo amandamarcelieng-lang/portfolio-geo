@@ -33,17 +33,15 @@
     <p class="lead">Assistente técnica de engenharia em saneamento e estudante de Engenharia Ambiental e Sanitária. Uno a rotina técnica de contratos, resíduos e projetos com análise de dados e geoprocessamento.</p>
     <div class="actions"><a class="btn" href="#projetos">Ver projetos →</a><a class="btn btn-ghost" href="#contato">Falar comigo</a></div>
   </div>
-  <div class="map-card">
-    <svg id="contours" viewBox="0 0 560 540" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <img class="hero-map" src="geoprocessamento/mapa-hero.svg" alt="Mapa de uma análise de APP: curso de água, faixa de proteção de 30 metros em verde e edificações dentro da faixa em vermelho" width="1200" height="800">
+  <div class="map-card ios">
     <div class="hm-top"><b>13 de 46</b><span>construções estão dentro da faixa protegida do rio</span></div>
+    <div class="hm-map"><svg id="contours" viewBox="0 0 560 540" preserveAspectRatio="none" aria-hidden="true"></svg><img class="hero-map" src="geoprocessamento/mapa-hero.svg" alt="Mapa de uma análise de APP: rio, faixa de proteção de 30 metros e construções dentro e fora da faixa" width="1200" height="800"></div>
     <div class="hm-legend" aria-label="Legenda do mapa">
-      <p>Legenda</p>
       <ul>
-        <li><svg width="30" height="12" aria-hidden="true"><line x1="1" y1="6" x2="29" y2="6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>Rio (curso de água)</li>
-        <li><svg width="30" height="12" aria-hidden="true"><rect x="1" y="1" width="28" height="10" rx="3" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-dasharray="4 3"/></svg>Faixa de APP, 30 m de cada lado</li>
-        <li><svg width="30" height="12" aria-hidden="true"><rect x="9" y="1" width="12" height="10" rx="2" fill="#ffd166" stroke="#fff"/></svg>Construção dentro da faixa</li>
-        <li><svg width="30" height="12" aria-hidden="true"><rect x="9" y="1" width="12" height="10" rx="2" fill="#fff" fill-opacity=".65"/></svg>Construção fora da faixa</li>
+        <li><i class="lg line"></i>Rio (curso de água)</li>
+        <li><i class="lg band"></i>Faixa de APP, 30 m de cada lado</li>
+        <li><i class="lg in"></i>Construção dentro da faixa</li>
+        <li><i class="lg out"></i>Construção fora da faixa</li>
       </ul>
       <small>Área fictícia · análise feita em Python</small>
     </div>
