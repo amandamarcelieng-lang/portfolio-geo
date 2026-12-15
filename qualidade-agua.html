@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador com a CONAMA 357 · amanda.geo</title>
+<meta name="description" content="Demonstração: comparação de resultados de água doce com os limites das classes 1 a 3 da CONAMA 357. Dados fictícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%234fe3a1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dash">
+<header class="nav">
+  <a class="logo" href="index.html"><span class="dot"></span>amanda.geo</a>
+  <a class="btn btn-sm btn-ghost" href="index.html#projetos">← Voltar aos projetos</a>
+</header>
+<main class="wrap">
+  <p class="kicker">Projeto · Qualidade da água</p>
+  <h1 class="dh">Comparador com a <em>CONAMA 357</em></h1>
+  <p class="lead">Digite os resultados de uma amostra de água doce e veja em quais classes (1, 2 e 3) ela atende aos limites da Resolução CONAMA 357/2005. Os valores iniciais são fictícios.</p>
+  <section class="panel">
+    <div class="ctrl" id="inp"></div>
+    <div class="kpis k4" id="kp"></div>
+    <div class="tbl"><table class="sheet" id="tb"></table></div>
+    <p class="note">Compara só estes seis parâmetros, em água doce e ambiente lótico (rio). O enquadramento oficial de um corpo de água é definido pelo órgão ambiental, e esta ferramenta não o substitui. Os limites foram conferidos em tabela de artigo acadêmico que cita a resolução, e devem ser conferidos no texto original antes de qualquer uso técnico. Coliformes e demais parâmetros ficaram de fora.</p>
+  </section>
+  <section class="panel"><h2>Ferramentas utilizadas</h2>
+    <div class="used"><span>JavaScript (regras de comparação)</span><span>HTML e CSS</span><span>Resolução CONAMA 357/2005 (limites)</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na construção</span></div></section>
+  <section class="panel"><h2>Como funciona</h2>
+    <div class="doc">
+      <div><b>Problema</b><p>Conferir resultados de laudo contra os limites de cada classe leva tempo e dá margem a erro.</p></div>
+      <div><b>Método</b><p>Cada parâmetro é comparado ao limite da classe. A amostra entra na menor classe em que todos os parâmetros atendem.</p></div>
+      <div><b>Dados</b><p>Valores fictícios, editáveis. Nada aqui vem de um laudo real.</p></div>
+      <div><b>Limitações</b><p>Seis parâmetros, ambiente lótico, sem coliformes e sem classe 4. Não é enquadramento oficial.</p></div>
+    </div></section>
+</main>
+<footer><span>amanda.geo · Niterói, RJ</span><span>Projeto acadêmico, sem responsabilidade técnica</span></footer>
+<script>
+(function(){
+var P=[
+ {k:'ph',n:'pH',u:'',v:7.4,t:'range',lim:[[6,9],[6,9],[6,9]],step:.1},
+ {k:'od',n:'Oxigênio dissolvido',u:'mg/L O₂',v:5.6,t:'min',lim:[6,5,4],step:.1},
+ {k:'dbo',n:'DBO (5 dias, 20 °C)',u:'mg/L O₂',v:4.2,t:'max',lim:[3,5,10],step:.1},
+ {k:'tu',n:'Turbidez',u:'UNT',v:38,t:'max',lim:[40,100,100],step:1},
+ {k:'no3',n:'Nitrato',u:'mg/L N',v:2.1,t:'max',lim:[10,10,10],step:.1},
+ {k:'pt',n:'Fósforo total (lótico)',u:'mg/L P',v:.09,t:'max',lim:[.1,.1,.15],step:.01}];
+function ok(p,v,c){var l=p.lim[c];return p.t==='min'?v>=l:p.t==='max'?v<=l:(v>=l[0]&&v<=l[1])}
+function lt(p,c){var l=p.lim[c];return p.t==='min'?'≥ '+l:p.t==='max'?'≤ '+l:l[0]+' a '+l[1]}
+var box=document.getElementById('inp');
+P.forEach(function(p){var l=document.createElement('label');l.innerHTML=p.n+(p.u?' ('+p.u+')':'')+'<input type="number" step="'+p.step+'" id="i_'+p.k+'" value="'+p.v+'">';box.appendChild(l);l.querySelector('input').addEventListener('input',r)});
+function r(){
+  var vals=P.map(function(p){var x=parseFloat(document.getElementById('i_'+p.k).value);return isNaN(x)?null:x});
+  var cls=[0,1,2].map(function(c){return P.every(function(p,i){return vals[i]!==null&&ok(p,vals[i],c)})});
+  var fit=cls.indexOf(true), bad=0;
+  var h='<thead><tr><th>Parâmetro</th><th>Valor</th><th>Classe 1</th><th>Classe 2</th><th>Classe 3</th></tr></thead><tbody>';
+  P.forEach(function(p,i){h+='<tr><td><b>'+p.n+'</b></td><td>'+(vals[i]===null?'—':vals[i]+' '+p.u)+'</td>';
+    for(var c=0;c<3;c++){var o=vals[i]!==null&&ok(p,vals[i],c);h+='<td><span class="pill '+(o?'good':'bad')+'">'+(o?'Atende':'Não atende')+'</span><br><small style="color:#566574">'+lt(p,c)+'</small></td>'}
+    h+='</tr>'});
+  document.getElementById('tb').innerHTML=h+'</tbody>';
+  var n=P.filter(function(p,i){return vals[i]!==null&&!ok(p,vals[i],1)}).length;
+  document.getElementById('kp').innerHTML=
+   '<article class="kpi"><small>Menor classe em que atende</small><b style="color:'+(fit<0?'#d64545':'#0b7a53')+'">'+(fit<0?'Fora de 1 a 3':'Classe '+(fit+1))+'</b></article>'+
+   '<article class="kpi"><small>Atende à classe 1</small><b>'+(cls[0]?'Sim':'Não')+'</b></article>'+
+   '<article class="kpi"><small>Atende à classe 2</small><b>'+(cls[1]?'Sim':'Não')+'</b></article>'+
+   '<article class="kpi"><small>Fora da classe 2</small><b style="color:'+(n?'#d64545':'#0b7a53')+'">'+n+' parâm.</b></article>';
+}
+r();
+})();
+</script>
+</body>
+</html>
