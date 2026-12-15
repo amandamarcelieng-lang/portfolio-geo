@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faixa de APP no QGIS (modelo) · amanda.geo</title>
+<meta name="description" content="Modelo: roteiro e camadas para refazer no QGIS a análise de faixa de APP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%234fe3a1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dash">
+<header class="nav">
+  <a class="logo" href="index.html"><span class="dot"></span>amanda.geo</a>
+  <a class="btn btn-sm btn-ghost" href="index.html#projetos">← Voltar aos projetos</a>
+</header>
+<main class="wrap">
+  <p class="kicker">Projeto · Geoprocessamento · Modelo</p>
+  <h1 class="dh">Faixa de APP no <em>QGIS</em></h1>
+  <p class="lead">Esta página é um <b>modelo</b>: as camadas já estão prontas em um arquivo GeoPackage, e o mapa final em QGIS será publicado aqui quando for feito. O roteiro abaixo repete a análise em Python usando só o QGIS.</p>
+  <section class="panel"><h2>Roteiro no QGIS</h2><div class="chklist">
+    <div class="chkrow"><span><b>1. Abrir as camadas</b><br><small>Camada &gt; Adicionar camada &gt; Vetorial, escolhendo o arquivo app_modelo.gpkg (curso de água, faixa de APP e edificações).</small></span></div>
+    <div class="chkrow"><span><b>2. Gerar a faixa (buffer)</b><br><small>Vetor &gt; Geoprocessamento &gt; Buffer, a partir do curso de água, com distância de 30 metros.</small></span></div>
+    <div class="chkrow"><span><b>3. Selecionar as edificações na faixa</b><br><small>Vetor &gt; Pesquisa &gt; Selecionar por localização, edificações que intersectam o buffer.</small></span></div>
+    <div class="chkrow"><span><b>4. Medir</b><br><small>Calculadora de campo com $area, e Estatísticas básicas para somar a área ocupada.</small></span></div>
+    <div class="chkrow"><span><b>5. Layout de impressão</b><br><small>Projeto &gt; Novo layout de impressão, com mapa, legenda, escala e norte. Exportar em PDF.</small></span></div></div>
+    <p class="note">Os nomes dos menus podem variar um pouco conforme a versão do QGIS. O resultado esperado é o mesmo da análise em Python: 13 edificações na faixa e 2,8% de ocupação.</p></section>
+  <section class="panel"><h2>Camadas</h2><p>As três camadas estão em um arquivo GeoPackage gerado pelo mesmo script do projeto de APP. <a href="https://github.com/amandamarcelieng-lang/portfolio-geo/blob/main/geoprocessamento/app_modelo.gpkg" style="text-decoration:underline">Ver o arquivo no GitHub</a>.</p></section>
+  <section class="panel"><h2>Ferramentas utilizadas</h2><div class="used"><span>QGIS (a aprender)</span><span>GeoPackage (camadas prontas)</span><span>Python, GeoPandas e Shapely (geração das camadas)</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na construção</span></div></section>
+  <section class="panel"><h2>Como funciona</h2><div class="doc"><div><b>Objetivo</b><p>Repetir no QGIS a análise de faixa de APP feita em Python e gerar um mapa para impressão.</p></div><div><b>Dados</b><p>Camadas fictícias, em coordenadas locais, sem CRS.</p></div><div><b>Próximo passo</b><p>Fazer o passo a passo no QGIS e publicar aqui o mapa final.</p></div></div></section>
+</main>
+<footer><span>amanda.geo · Niterói, RJ</span><span>Projeto acadêmico, sem responsabilidade técnica</span></footer>
+
+</body>
+</html>

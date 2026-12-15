@@ -62,3 +62,8 @@ for _, r in ed.iterrows():
 svg.append("</svg>")
 open("geoprocessamento/mapa.svg", "w", encoding="utf-8").write("\n".join(svg))
 json.dump(res, open("geoprocessamento/resultado.json", "w"), indent=1)
+
+# Exporta as camadas em GeoPackage para abrir no QGIS (coordenadas locais, sem CRS)
+gpd.GeoDataFrame({"nome": ["rio"]}, geometry=[rio]).to_file("geoprocessamento/app_modelo.gpkg", layer="curso_de_agua", driver="GPKG")
+gpd.GeoDataFrame({"largura_m": [LARGURA_APP]}, geometry=[app]).to_file("geoprocessamento/app_modelo.gpkg", layer="faixa_app", driver="GPKG")
+ed.to_file("geoprocessamento/app_modelo.gpkg", layer="edificacoes", driver="GPKG")
