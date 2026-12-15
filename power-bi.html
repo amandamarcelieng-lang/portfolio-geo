@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de saneamento em Power BI (modelo) · amanda.geo</title>
+<meta name="description" content="Modelo: base fictícia, medidas DAX e esboço de painel de saneamento em Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%234fe3a1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dash">
+<header class="nav">
+  <a class="logo" href="index.html"><span class="dot"></span>amanda.geo</a>
+  <a class="btn btn-sm btn-ghost" href="index.html#projetos">← Voltar aos projetos</a>
+</header>
+<main class="wrap">
+  <p class="kicker">Projeto · Dados e painéis · Modelo</p>
+  <h1 class="dh">Painel de saneamento em <em>Power BI</em></h1>
+  <p class="lead">Esta página é um <b>modelo</b>: o painel ainda será montado no Power BI. Já estão prontos a base de dados fictícia, as medidas em DAX e o esboço do layout. Quando o painel ficar pronto, o print dele entra no lugar do esboço.</p>
+  <section class="panel"><h2>Esboço do painel</h2><div class="sheetwrap" style="padding:0;overflow:hidden"><svg viewBox="0 0 900 380" role="img" aria-label="Esboço do painel"><rect width="900" height="380" rx="16" fill="#f4f7fa" stroke="#d9e0e8"/>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="13" fill="#566574">
+<rect x="24" y="24" width="200" height="80" rx="12" fill="#fff" stroke="#e1e6ec"/><text x="40" y="52">Perdas na distribuição</text><text x="40" y="86" font-size="26" font-weight="800" fill="#14202b">00,0%</text>
+<rect x="238" y="24" width="200" height="80" rx="12" fill="#fff" stroke="#e1e6ec"/><text x="254" y="52">Volume produzido</text><text x="254" y="86" font-size="26" font-weight="800" fill="#14202b">0 m³</text>
+<rect x="452" y="24" width="200" height="80" rx="12" fill="#fff" stroke="#e1e6ec"/><text x="468" y="52">Volume consumido</text><text x="468" y="86" font-size="26" font-weight="800" fill="#14202b">0 m³</text>
+<rect x="666" y="24" width="210" height="80" rx="12" fill="#fff" stroke="#e1e6ec"/><text x="682" y="52">Filtro: município / ano</text><rect x="682" y="64" width="170" height="24" rx="8" fill="#eef2f6"/>
+<rect x="24" y="120" width="420" height="236" rx="12" fill="#fff" stroke="#e1e6ec"/><text x="40" y="146">Perdas por ano (linha)</text><polyline points="50,320 150,290 250,300 350,260 420,250" fill="none" stroke="#2b7de9" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="458" y="120" width="418" height="236" rx="12" fill="#fff" stroke="#e1e6ec"/><text x="474" y="146">Perdas por município (barras)</text><rect x="480" y="168" width="260" height="22" rx="6" fill="#cfe9df"/><rect x="480" y="204" width="200" height="22" rx="6" fill="#cfe9df"/><rect x="480" y="240" width="300" height="22" rx="6" fill="#cfe9df"/><rect x="480" y="276" width="150" height="22" rx="6" fill="#cfe9df"/>
+<text x="880" y="374" text-anchor="end" font-size="11">Esboço do layout: o print do painel real entra no lugar deste desenho</text></g></svg></div></section>
+  <section class="panel"><h2>Base de dados fictícia</h2>
+    <p>5 municípios fictícios, 2020 a 2024: população, ligações de água, volume produzido e volume consumido. Os números não correspondem a nenhum município real. <a href="https://github.com/amandamarcelieng-lang/portfolio-geo/blob/main/power-bi/saneamento_ficticio.csv" style="text-decoration:underline">Ver o arquivo CSV no GitHub</a>.</p></section>
+  <section class="panel"><h2>Medidas em DAX (rascunho)</h2>
+    <div class="tbl"><table class="sheet"><thead><tr><th>Medida</th><th>Fórmula</th></tr></thead><tbody>
+    <tr><td><b>Volume produzido</b></td><td><code>SUM(base[volume_produzido_m3])</code></td></tr>
+    <tr><td><b>Volume consumido</b></td><td><code>SUM(base[volume_consumido_m3])</code></td></tr>
+    <tr><td><b>Perdas %</b></td><td><code>DIVIDE([Volume produzido] - [Volume consumido], [Volume produzido])</code></td></tr>
+    <tr><td><b>Perdas por ligação</b></td><td><code>DIVIDE([Volume produzido] - [Volume consumido], SUM(base[ligacoes_agua]))</code></td></tr></tbody></table></div>
+    <p class="note">As fórmulas ainda não foram testadas no Power BI Desktop. Entram como rascunho até o painel ser montado.</p></section>
+  <section class="panel"><h2>Ferramentas utilizadas</h2><div class="used"><span>Power BI (a montar)</span><span>Power Query (a montar)</span><span>DAX</span><span>CSV (base fictícia)</span><span>GitHub Pages (publicação)</span><span>Claude (IA), apoio na construção</span></div></section>
+  <section class="panel"><h2>Como funciona</h2><div class="doc"><div><b>Objetivo</b><p>Acompanhar perdas por município e por ano, no mesmo formato dos indicadores de saneamento.</p></div><div><b>Dados</b><p>Fictícios, gerados em Python com valores aleatórios.</p></div><div><b>Próximo passo</b><p>Montar no Power BI Desktop, tirar o print e publicar aqui.</p></div></div></section>
+</main>
+<footer><span>amanda.geo · Niterói, RJ</span><span>Projeto acadêmico, sem responsabilidade técnica</span></footer>
+
+</body>
+</html>
