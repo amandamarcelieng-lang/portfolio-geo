@@ -310,3 +310,11 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#eef2f
 .kpis.compact.two{grid-template-columns:repeat(2,1fr)}
 .kpis.compact .kpi{padding:12px;min-height:0}
 .kpis.compact .kpi b{font-size:1.4rem}
+/* botões no estilo iOS: azul sólido e variante suave */
+.btn{background:#0a7cff;color:#fff;border:0;font-weight:600;box-shadow:0 1px 2px rgba(10,60,140,.25),0 6px 14px -8px rgba(10,124,255,.55);cursor:pointer;text-align:center;font-family:inherit}
+.btn:hover{transform:none;background:#006fe6;box-shadow:0 1px 2px rgba(10,60,140,.25),0 8px 18px -8px rgba(10,124,255,.6)}
+.btn:active{transform:scale(.97);background:#005fcc}
+.btn-ghost{background:rgba(10,124,255,.12);color:#0a62d1;border:0;box-shadow:none}
+.btn-ghost:hover{background:rgba(10,124,255,.2);box-shadow:none}
+.btn-glass,.btn-white{box-shadow:none}
+a:focus-visible,.btn:focus-visible{outline:2px solid #0a7cff}
