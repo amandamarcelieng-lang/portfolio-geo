@@ -32,4 +32,11 @@ show(n-1);
 [].forEach.call(document.querySelectorAll('.rd [data-p]'),function(a){a.hidden=a.getAttribute('data-p')!==t});
 if(t==='3d'&&!carregou){carregou=true;var sl=document.getElementById('rd3d-ex'),rot=sl.parentNode.querySelector('b');sl.addEventListener('input',function(){rot.textContent=sl.value.replace('.',',')+'×'});
 document.getElementById('rd3d-reset').addEventListener('click',function(){rot.textContent='2×'});
-import('./rede-3d.js?v=4').then(function(m){return m.iniciar3D(document.getElementById('rd3d-view'),sl,document.getElementById('rd3d-reset'))}).catch(function(){document.getElementById('rd3d-view').innerHTML='<p class="rd3d-off">Não foi possível carregar a vista 3D.</p>'})}})})})();
+import('./rede-3d.js?v=8').then(function(m){return m.iniciar3D(document.getElementById('rd3d-view'),sl,document.getElementById('rd3d-reset'))}).catch(function(){document.getElementById('rd3d-view').innerHTML='<p class="rd3d-off">Não foi possível carregar a vista 3D.</p>'})}})})})();
+
+/* vista 3D da rota inteira do coletor: abre sob demanda */
+(function(){var bt=document.getElementById('c3d-abrir');if(!bt)return;
+bt.addEventListener('click',function(){bt.hidden=true;var box=document.getElementById('c3d-box');box.hidden=false;
+var sl=document.getElementById('c3d-ex'),rot=sl.parentNode.querySelector('b');sl.addEventListener('input',function(){rot.textContent=sl.value.replace('.',',')+'×'});
+document.getElementById('c3d-reset').addEventListener('click',function(){rot.textContent='2×'});
+import('./rede-3d.js?v=8').then(function(m){return m.iniciar3D(document.getElementById('c3d-view'),sl,document.getElementById('c3d-reset'),'estudos/coletor-itaipu/coletor-3d.json')}).catch(function(){document.getElementById('c3d-view').innerHTML='<p class="rd3d-off">Não foi possível carregar a vista 3D.</p>'})})})();

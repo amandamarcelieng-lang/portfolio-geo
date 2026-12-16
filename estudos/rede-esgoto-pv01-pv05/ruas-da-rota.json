@@ -2,139 +2,191 @@
  "A": [
   {
    "rua": "Rua Scylla Souza Ribeiro",
+   "fonte": "mapa",
    "m": 645,
-   "fonte": "mapa"
+   "x": 701900.9,
+   "y": 7459758.2
   },
   {
    "rua": "Estrada Francisco da Cruz Nunes",
+   "fonte": "mapa",
    "m": 1095,
-   "fonte": "mapa"
+   "x": 702155.2,
+   "y": 7460400.2
   },
   {
    "rua": "Rua Professora Romanda Gonçalves",
+   "fonte": "mapa",
    "m": 15,
-   "fonte": "mapa"
+   "x": 701917.9,
+   "y": 7460891.6
   },
   {
    "rua": "Estrada Francisco da Cruz Nunes",
+   "fonte": "mapa",
    "m": 175,
-   "fonte": "mapa"
+   "x": 701868.3,
+   "y": 7460965.2
   },
   {
    "rua": "Praça Monsenhor José Maria Escrivá",
+   "fonte": "mapa",
    "m": 65,
-   "fonte": "mapa"
+   "x": 701806.0,
+   "y": 7461062.4
   },
   {
    "rua": "Estrada Francisco da Cruz Nunes",
+   "fonte": "mapa",
    "m": 2721,
-   "fonte": "mapa"
+   "x": 700624.8,
+   "y": 7461712.4
   }
  ],
  "B": [
   {
    "rua": "Rua do Academico",
+   "fonte": "mapa",
    "m": 25,
-   "fonte": "mapa"
+   "x": 699327.4,
+   "y": 7461605.5
   },
   {
    "rua": "Estrada Francisco da Cruz Nunes",
+   "fonte": "mapa",
    "m": 2022,
-   "fonte": "mapa"
+   "x": 700309.6,
+   "y": 7461777.8
   },
   {
    "rua": "Avenida Doutor José Geraldo Bezerra de Menezes",
+   "fonte": "mapa",
    "m": 75,
-   "fonte": "mapa"
+   "x": 701193.6,
+   "y": 7461388.3
   },
   {
    "rua": "Rua Professora Alice Picanço",
+   "fonte": "mapa",
    "m": 681,
-   "fonte": "mapa"
+   "x": 701446.0,
+   "y": 7461192.4
   },
   {
    "rua": "Avenida Central Ewerton Xavier",
+   "fonte": "mapa",
    "m": 75,
-   "fonte": "mapa"
+   "x": 701718.0,
+   "y": 7460984.7
   },
   {
    "rua": "Praça Monsenhor José Maria Escrivá",
+   "fonte": "mapa",
    "m": 40,
-   "fonte": "mapa"
+   "x": 701770.4,
+   "y": 7460990.0
   },
   {
    "rua": "Estrada Francisco da Cruz Nunes",
+   "fonte": "mapa",
    "m": 606,
-   "fonte": "mapa"
+   "x": 701982.8,
+   "y": 7460781.6
   },
   {
    "rua": "Rua Maria D'Ajuda Medeiros",
+   "fonte": "mapa",
    "m": 285,
-   "fonte": "mapa"
+   "x": 701978.7,
+   "y": 7460446.1
   },
   {
    "rua": "Rua Nathan Lopes de Souza",
+   "fonte": "mapa",
    "m": 25,
-   "fonte": "mapa"
+   "x": 701890.0,
+   "y": 7460336.4
   },
   {
    "rua": "Rua Maria D'Ajuda Medeiros",
+   "fonte": "mapa",
    "m": 145,
-   "fonte": "mapa"
+   "x": 701852.0,
+   "y": 7460274.4
   },
   {
    "rua": "Rua Cinco",
+   "fonte": "mapa",
    "m": 35,
-   "fonte": "mapa"
+   "x": 701789.2,
+   "y": 7460234.4
   },
   {
    "rua": "Rua Maria D'Ajuda Medeiros",
+   "fonte": "mapa",
    "m": 215,
-   "fonte": "mapa"
+   "x": 701702.4,
+   "y": 7460164.9
   },
   {
    "rua": "Rua Roberto Paragó",
+   "fonte": "mapa",
    "m": 180,
-   "fonte": "mapa"
+   "x": 701695.3,
+   "y": 7460023.3
   },
   {
    "rua": "Alameda A",
+   "fonte": "mapa",
    "m": 80,
-   "fonte": "mapa"
+   "x": 701727.2,
+   "y": 7459941.4
   },
   {
    "rua": "Rua O",
+   "fonte": "mapa",
    "m": 305,
-   "fonte": "mapa"
+   "x": 701762.5,
+   "y": 7459786.8
   },
   {
    "rua": "Rua Scylla Souza Ribeiro",
+   "fonte": "mapa",
    "m": 185,
-   "fonte": "mapa"
+   "x": 701808.0,
+   "y": 7459556.7
   }
  ],
  "rede": [
   {
    "rua": "Rua do Academico",
+   "fonte": "mapa",
    "m": 25,
-   "fonte": "mapa"
+   "x": 699327.6,
+   "y": 7461605.4
   },
   {
    "rua": "Estrada Francisco da Cruz Nunes",
+   "fonte": "mapa",
    "m": 295,
-   "fonte": "mapa"
+   "x": 699479.0,
+   "y": 7461640.8
   }
  ],
  "B_primeiros_320m": [
   {
    "rua": "Rua do Academico",
+   "fonte": "mapa",
    "m": 25,
-   "fonte": "mapa"
+   "x": 699327.6,
+   "y": 7461605.4
   },
   {
    "rua": "Estrada Francisco da Cruz Nunes",
+   "fonte": "mapa",
    "m": 295,
-   "fonte": "mapa"
+   "x": 699479.0,
+   "y": 7461640.8
   }
  ]
 }

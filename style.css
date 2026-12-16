@@ -719,3 +719,4 @@ footer a{color:#0a84ff;font-weight:600}
 .rd3d-ctl label{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}.rd3d-ctl input{accent-color:#0a84ff}.rd3d-ctl b{color:var(--text);min-width:2.2em}
 .rd3d-ctl .btn{padding:8px 16px;font-size:14px}.rd3d[hidden]{display:none}
 .rd-ruas{margin:14px 0 0;font-size:14px;color:var(--text)}.rd-ruas b{color:#0a84ff}
+.rd3d-big{height:clamp(340px,60vw,560px)}.rd-full{margin-top:18px}.rd-full>.btn{margin:6px 0 4px}
