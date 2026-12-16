@@ -21,6 +21,24 @@ Base: anúncios de vaga atuais (QGIS + licenciamento + legislação são a dupla
 - [ ] Painel (dashboard) de indicadores de saneamento de Niterói (SNIS)
 - [ ] Mapa-história (storytelling): "A água de Niterói do morro ao mar"
 
+## 1b. Mapas que o mercado pede, para fazer no ArcGIS
+Prioridade: começar por 1, 2, 7 e 10. Os itens (A) dependem do ArcGIS Pro; os (O) rodam também no ArcGIS Online.
+- [ ] 1. Diagnóstico de área para licenciamento: localização, uso do solo, APP, unidades de conservação, hidrografia (A)
+- [ ] 2. Faixa de APP e áreas restritas num terreno ou obra linear (A)
+- [x] 3. Alternativa locacional de traçado (coletor Itaipu feito em Python; falta refazer no ArcGIS) (A)
+- [ ] 4. Cadastro de rede de saneamento com atributos e mapa de carência de cobertura (A, O)
+- [ ] 5. Cobertura de esgoto e abastecimento por bairro, com setores censitários do IBGE (A, O)
+- [ ] 6. Suscetibilidade a inundação e deslizamento: declividade, hidrografia, uso do solo, mapeamentos do SGB (A)
+- [ ] 7. Bacias hidrográficas delimitadas pelo relevo, com o Spatial Analyst (A)
+- [ ] 8. Ilhas de calor: cruzar a temperatura da superfície (Landsat) com vegetação e bairros (A, O)
+- [ ] 9. Áreas verdes e cobertura vegetal por habitante, com ranking de bairros (A, O)
+- [ ] 10. Planta de georreferenciamento de imóvel: planta, memorial e tabela de vértices no padrão INCRA/SIGEF (A)
+- [ ] 11. Levantamento topográfico: TIN, curvas de nível e perfil (A)
+- [ ] 12. Ortomosaico e modelo de terreno de drone (A)
+- [ ] 13. Painel (Dashboard) de indicadores de saneamento, incorporado no site (O)
+- [ ] 14. Story Map: "A água de Niterói, do morro ao mar" (O)
+- [ ] 15. Mapa de resíduos e MTR: geração, coleta e destinação (A, O)
+
 ## 2. Entregas técnicas que contratante gosta de ver
 - [ ] Um relatório ambiental simulado completo em PDF (diagnóstico, impactos, medidas, mapas)
 - [ ] Planilha de condicionantes de licença com alertas de prazo
