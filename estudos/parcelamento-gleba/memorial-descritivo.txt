@@ -1,0 +1,17 @@
+MEMORIAL DESCRITIVO (MINUTA) - GLEBA HIPOTÉTICA
+Pré-dimensionamento de parcelamento, nível de triagem. Gleba hipotética em Niterói/RJ, sem correspondência com imóvel real. Sem responsabilidade técnica.
+
+Área: 70.610,00 m² (7,0610 ha). Perímetro: 1.023,78 m. Sistema: SIRGAS 2000 / UTM 23S (EPSG:31983). Azimutes contados do norte da quadrícula, no sentido horário.
+
+Descrição do perímetro:
+
+Partindo do vértice V1 (E 699.870,00 m; N 7.460.640,00 m),
+segue com azimute 78°02'36" e distância de 173,77 m até o vértice V2 (E 700.040,00 m; N 7.460.676,00 m);
+segue com azimute 77°41'31" e distância de 112,59 m até o vértice V3 (E 700.150,00 m; N 7.460.700,00 m);
+segue com azimute 12°20'21" e distância de 163,78 m até o vértice V4 (E 700.185,00 m; N 7.460.860,00 m);
+segue com azimute 306°23'04" e distância de 118,00 m até o vértice V5 (E 700.090,00 m; N 7.460.930,00 m);
+segue com azimute 264°38'39" e distância de 160,70 m até o vértice V6 (E 699.930,00 m; N 7.460.915,00 m);
+segue com azimute 211°19'43" e distância de 134,63 m até o vértice V7 (E 699.860,00 m; N 7.460.800,00 m);
+segue com azimute 176°25'25" e distância de 160,31 m até o vértice V1 (E 699.870,00 m; N 7.460.640,00 m), fechando o perímetro.
+
+Observação: minuta de exercício. Um memorial real exige levantamento de campo, confrontantes, matrícula e assinatura de profissional habilitado.
