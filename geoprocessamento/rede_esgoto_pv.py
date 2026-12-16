@@ -61,8 +61,36 @@ q = []
 for j, L in enumerate(Ltr):
     hm = (H[j] + H[j + 1]) / 2; esc = L * LARG * (hm + LASTRO); las = L * LARG * LASTRO; tubo = L * math.pi * (DN / 2) ** 2
     q.append(dict(de=f"PV-0{j+1}", ate=f"PV-0{j+2}", L=round(L, 2), i=round(idec[j], 4), esc=round(esc, 2), las=round(las, 2), rea=round(esc - las - tubo, 2)))
+
+# ---- verificação hidráulica demonstrativa (Manning, tubo circular parcialmente cheio) ----
+N_MAN = 0.013; POP = 2500; QPC = 150; COEF_R = 0.8; K1, K2 = 1.2, 1.5; INF = 0.1; QMIN = 1.5   # hab, L/hab.dia, -, -, L/s.km, L/s
+Q_FIM = POP * QPC * COEF_R * K1 * K2 / 86400 + INF * sum(Ltr) / 1000     # L/s (vazão máxima de fim de plano, adotada em todos os trechos: conservador)
+def _geo(th, D=DN):  # th = ângulo central (rad)
+    A = D * D / 8 * (th - math.sin(th)); P = D * th / 2; return A, A / P
+def _Q(yD, i, D=DN):
+    th = 2 * math.acos(1 - 2 * yD); A, R = _geo(th, D); return 1000 * A * R ** (2 / 3) * math.sqrt(i) / N_MAN, A, R
+def _yD(Q, i):
+    lo_, hi_ = 1e-4, 1.0
+    for _ in range(80):
+        m = (lo_ + hi_) / 2
+        if _Q(m, i)[0] < Q: lo_ = m
+        else: hi_ = m
+    return (lo_ + hi_) / 2
+hid = []
+for j, t in enumerate(q):
+    i = idec[j]; yD = _yD(Q_FIM, i); _, A, R = _Q(yD, i); v = Q_FIM / 1000 / A
+    yD0 = _yD(QMIN, i); _, A0, R0 = _Q(yD0, i); tau = 10000 * R0 * i   # tensão trativa com a vazão inicial mínima (N/m² = Pa)
+    ok = yD <= 0.75 and tau >= 1.0 and v <= 5.0
+    hid.append(dict(trecho=f"{t['de']} → {t['ate']}", yD=round(yD, 3), v=round(v, 2), tau=round(tau, 2), ok=bool(ok)))
+    t.update(yD=round(yD, 3), v=round(v, 2), tau=round(tau, 2), ok=bool(ok))
+# ---- conferência independente dos volumes (integração a cada 1 m) ----
+_esc = 0.0
+for j, L in enumerate(Ltr):
+    for k in range(int(round(L))):
+        h = H[j] + (H[j + 1] - H[j]) * (k + .5) / L; _esc += 1.0 * (L / round(L)) * LARG * (h + LASTRO)
+CONF = dict(esc_integrada=round(_esc, 2), dif_pct=round(100 * abs(_esc - sum(x["esc"] for x in q)) / _esc, 3))
 tot = dict(L=round(sum(Ltr), 2), esc=round(sum(x["esc"] for x in q), 2), las=round(sum(x["las"] for x in q), 2), rea=round(sum(x["rea"] for x in q), 2))
-res = dict(est=[round(e, 2) for e in est], pv=[(round(p.x, 2), round(p.y, 2)) for p in pvs], ct=[round(c, 2) for c in ct], cf=[round(c, 2) for c in cf], H=[round(h, 2) for h in H], trechos=q, total=tot,
+res = dict(est=[round(e, 2) for e in est], pv=[(round(p.x, 2), round(p.y, 2)) for p in pvs], ct=[round(c, 2) for c in ct], cf=[round(c, 2) for c in cf], H=[round(h, 2) for h in H], trechos=q, total=tot, hidraulica=dict(vazao_fim_plano_Ls=round(Q_FIM, 2), vazao_inicial_Ls=QMIN, n_manning=N_MAN, populacao_fictícia=POP, per_capita=QPC, coef_retorno=COEF_R, k1=K1, k2=K2, infiltracao_Ls_km=INF, criterios="lâmina ≤ 75% · tensão trativa ≥ 1 Pa · velocidade ≤ 5 m/s", trechos=hid), conferencia=CONF,
            premissas=dict(DN=DN, largura_vala=LARG, lastro=LASTRO, prof_min=PROF_MIN, H0=H0, i_min=I_MIN, fonte_relevo="AWS Terrain Tiles / SRTM 30 m, média móvel de 60 m"))
 json.dump(res, open(SAI / "rede-esgoto-pv01-pv05.json", "w"), ensure_ascii=False, indent=1)
 pickle.dump(dict(B=B, trechos=trechos, pvs=pvs, est=est, ct=ct, cf=cf, H=H, S=S, zs=zs, zb=zb, q=q, tot=tot, idec=idec, G=G), open(SAI / "_rede.pkl", "wb"))

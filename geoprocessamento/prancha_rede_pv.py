@@ -88,11 +88,13 @@ ap.set_xlim(-8, est[-1] + 8); ap.set_ylim(min(cf) - 1, max(ct) + 1.2); ap.grid(c
 ap.set_ylabel("Cota (m)", fontsize=8); ap.tick_params(labelsize=7.5); ap.set_xticks(est); ap.set_xticklabels([estaca(s) for s in est]); ap.set_title("escala vertical exagerada · cotas do SRTM de 30 m", fontsize=7.5, color=INK, loc="right")
 fig.text(0.02, 0.455, "2. PERFIL LONGITUDINAL · DN 200 mm PVC", fontsize=9, weight="bold", color=AZ)
 # tabela do perfil
-at = fig.add_axes([0.02, 0.045, 0.63, 0.15]); at.axis("off")
+at = fig.add_axes([0.02, 0.012, 0.63, 0.165]); at.axis("off")
 head = ["", *[f"PV-0{j+1}" for j in range(5)]]
 rows = [["Estaca", *[estaca(s) for s in est]], ["Cota do terreno (m)", *[f"{c:.2f}" for c in ct]], ["Cota de fundo (m)", *[f"{c:.2f}" for c in cf]], ["Profundidade (m)", *[f"{h:.2f}" for h in H]],
-        ["Trecho (extensão · i)", "", *[f"{t['L']:.2f} m · {t['i']*100:.2f}%" for t in q]]]
-tb = at.table(cellText=rows, colLabels=head, loc="center", cellLoc="center", colWidths=[.2] + [.16] * 5); tb.auto_set_font_size(False); tb.set_fontsize(8.2); tb.scale(1, 1.55)
+        ["Trecho (extensão · i)", "", *[f"{t['L']:.2f} m · {t['i']*100:.2f}%" for t in q]],
+        ["Lâmina y/D · v (m/s)", "", *[f"{t['yD']*100:.0f}% · {t['v']:.2f}" for t in q]],
+        ["Tensão trativa (Pa)", "", *[f"{t['tau']:.2f}  {'OK' if t['ok'] else 'NÃO'}" for t in q]]]
+tb = at.table(cellText=rows, colLabels=head, loc="center", cellLoc="center", colWidths=[.2] + [.16] * 5); tb.auto_set_font_size(False); tb.set_fontsize(8.2); tb.scale(1, 1.3)
 for (r_, c_), cell in tb.get_celld().items():
     cell.set_edgecolor("#dfe5ec")
     if r_ == 0: cell.set_facecolor("#eef4ff"); cell.set_text_props(weight="bold")
@@ -118,7 +120,7 @@ notas = ["Projeto demonstrativo, sem responsabilidade técnica. Não serve para 
          "PV-01 e a rota vêm do estudo de alternativa locacional (Alt. B). Os PVs foram espaçados em 80 m.",
          "Cotas do terreno do SRTM de 30 m (erro de alguns metros, incluindo casas e árvores). Em projeto real, usar levantamento topográfico.",
          f"Declividade: a do terreno, limitada entre 0,5% e 5%, com cobertura mínima de 1,20 m. Entre PV-04 e PV-05 o terreno sobe, então a rede segue com 0,5% e a profundidade chega a {H[-1]:.2f} m.",
-         "Dimensionamento hidráulico (vazão, lâmina, tensão trativa) e verificação com a NBR 9649 não foram feitos.",
+         "Verificação hidráulica demonstrativa (Manning, n = 0,013): população fictícia de 2.500 hab, 150 L/hab·dia, C = 0,8, k1 = 1,2, k2 = 1,5, infiltração 0,1 L/s·km, vazão de fim de plano 6,3 L/s em todos os trechos e vazão inicial de 1,5 L/s para a tensão trativa. Critérios: lâmina ≤ 75%, tensão ≥ 1 Pa, v ≤ 5 m/s. O trecho PV-04 → PV-05 passa com folga mínima. Não substitui o dimensionamento da bacia real nem a conferência da NBR 9649 vigente.",
          "Coordenadas em SIRGAS 2000 / UTM 23S (EPSG:31983). Desenho editável: rede-esgoto-pv01-pv05.dxf."]
 y = .515
 for n in notas:

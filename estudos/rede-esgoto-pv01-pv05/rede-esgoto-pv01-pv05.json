@@ -57,7 +57,11 @@
    "i": 0.0148,
    "esc": 105.6,
    "las": 9.6,
-   "rea": 93.49
+   "rea": 93.49,
+   "yD": 0.268,
+   "v": 0.93,
+   "tau": 2.45,
+   "ok": true
   },
   {
    "de": "PV-02",
@@ -66,7 +70,11 @@
    "i": 0.0064,
    "esc": 105.6,
    "las": 9.6,
-   "rea": 93.49
+   "rea": 93.49,
+   "yD": 0.333,
+   "v": 0.69,
+   "tau": 1.28,
+   "ok": true
   },
   {
    "de": "PV-03",
@@ -75,7 +83,11 @@
    "i": 0.022,
    "esc": 105.6,
    "las": 9.6,
-   "rea": 93.49
+   "rea": 93.49,
+   "yD": 0.243,
+   "v": 1.07,
+   "tau": 3.33,
+   "ok": true
   },
   {
    "de": "PV-04",
@@ -84,7 +96,11 @@
    "i": 0.005,
    "esc": 150.35,
    "las": 9.6,
-   "rea": 138.24
+   "rea": 138.24,
+   "yD": 0.356,
+   "v": 0.63,
+   "tau": 1.05,
+   "ok": true
   }
  ],
  "total": {
@@ -92,6 +108,52 @@
   "esc": 467.15,
   "las": 38.4,
   "rea": 418.71
+ },
+ "hidraulica": {
+  "vazao_fim_plano_Ls": 6.28,
+  "vazao_inicial_Ls": 1.5,
+  "n_manning": 0.013,
+  "populacao_fictícia": 2500,
+  "per_capita": 150,
+  "coef_retorno": 0.8,
+  "k1": 1.2,
+  "k2": 1.5,
+  "infiltracao_Ls_km": 0.1,
+  "criterios": "lâmina ≤ 75% · tensão trativa ≥ 1 Pa · velocidade ≤ 5 m/s",
+  "trechos": [
+   {
+    "trecho": "PV-01 → PV-02",
+    "yD": 0.268,
+    "v": 0.93,
+    "tau": 2.45,
+    "ok": true
+   },
+   {
+    "trecho": "PV-02 → PV-03",
+    "yD": 0.333,
+    "v": 0.69,
+    "tau": 1.28,
+    "ok": true
+   },
+   {
+    "trecho": "PV-03 → PV-04",
+    "yD": 0.243,
+    "v": 1.07,
+    "tau": 3.33,
+    "ok": true
+   },
+   {
+    "trecho": "PV-04 → PV-05",
+    "yD": 0.356,
+    "v": 0.63,
+    "tau": 1.05,
+    "ok": true
+   }
+  ]
+ },
+ "conferencia": {
+  "esc_integrada": 467.15,
+  "dif_pct": 0.0
  },
  "premissas": {
   "DN": 0.2,
