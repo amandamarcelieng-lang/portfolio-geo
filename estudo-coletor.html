@@ -17,8 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css?v=lp22">
-<link rel="stylesheet" href="estudo.css?v=5">
+<link rel="stylesheet" href="style.css?v=lp23">
+<link rel="stylesheet" href="estudo.css?v=7">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body class="dash">
@@ -30,8 +30,13 @@
 <main class="es-wrap es-wide">
   <p class="kicker">Estudo de caso · Saneamento · Geoprocessamento</p>
   <h1 class="dh">Alternativa locacional de um <em>coletor-tronco</em></h1>
-  <p class="lead">Comparei duas rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói. O estudo tem três partes: a comparação das rotas, o detalhamento dos primeiros 320 m da rota escolhida e a bacia que drena para a lagoa.</p><div class="actions es-top"><a class="btn" href="estudos/relatorio-tecnico-coletor-itaipu.pdf" target="_blank" rel="noopener">Baixar o relatório técnico (PDF)</a><a class="btn btn-ghost" href="#rede">Ver o projeto da rede</a></div><nav class="es-idx" aria-label="Neste estudo"><a href="#rotas">1 · As rotas</a><a href="#coletor3d">2 · Vista 3D</a><a href="#rede">3 · Rede PV-01 a PV-05</a><a href="#bacias">4 · Bacia</a><a href="#arquivos">Arquivos</a></nav>
+  <p class="lead">Comparei rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói. O estudo tem três partes: a comparação das rotas (primeiro por distância e faixa de proteção, depois com uma análise multicritério), um pré-dimensionamento dos primeiros 320 m e o contexto da bacia que drena para a lagoa.</p><div class="actions es-top"><a class="btn" href="estudos/relatorio-tecnico-coletor-itaipu.pdf" target="_blank" rel="noopener">Baixar o relatório técnico (PDF)</a><a class="btn btn-ghost" href="#rede">Ver o pré-dimensionamento da rede</a></div><nav class="es-idx" aria-label="Neste estudo"><a href="#rotas">1 · As rotas</a><a href="#multicriterio">Multicritério</a><a href="#coletor3d">2 · Vista 3D</a><a href="#rede">3 · Rede PV-01 a PV-05</a><a href="#bacias">4 · Bacia (contexto)</a><a href="#arquivos">Arquivos</a></nav>
   <p class="es-flag">Exercício de portfólio: demanda fictícia, dados reais. Sem responsabilidade técnica.</p>
+  <section class="es-sec es-nivel" id="nivel"><h2>Nível deste estudo</h2>
+    <p><b>É um estudo preliminar, de triagem.</b> Serve para comparar caminhos e mostrar o método, não para projetar nem licenciar.</p>
+    <div class="es-two"><article class="es-alt b"><span>O que ele mostra</span><p>Que o traçado mais curto não é o melhor quando se contam APP, travessias, subida, zona baixa e edificações; que a escolha depende dos pesos e que dá para testar isso; e um pré-dimensionamento coerente dos primeiros 320 m.</p></article>
+    <article class="es-alt a"><span>O que ele não mostra</span><p>Cota de fundo e diâmetros do trecho inteiro, custo, desapropriação, cadastro de redes, solo e lençol freático, nem a lei municipal de faixas de proteção. O relevo de 30 m erra mais que as declividades do local.</p></article></div>
+  </section>
 
   <a class="es-fig" href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener" aria-label="Abrir a prancha em PDF">
     <img src="img/prancha-coletor-hd.jpg" width="3200" height="2264" alt="Prancha A4: mapa com as alternativas A e B do coletor-tronco, faixas de APP, quadro comparativo e carimbo">
@@ -46,7 +51,7 @@
   </section>
 
   <section class="es-sec">
-    <h2>As duas alternativas</h2>
+    <h2>As duas alternativas de partida</h2>
     <div class="es-two">
       <article class="es-alt a"><span>Alternativa A</span><h3>Menor caminho</h3><p>O trajeto mais curto pelas ruas. É a referência: o que seria feito se só a distância contasse.</p></article>
       <article class="es-alt b"><span>Alternativa B</span><h3>Evita a APP</h3><p>O caminho que mais evita a faixa de proteção dos rios e da lagoa, mesmo que fique um pouco mais longo.</p></article>
@@ -85,6 +90,29 @@
     </ul>
   </section>
 
+  <section class="es-sec" id="multicriterio">
+    <h2>Análise multicritério: a escolha resiste?</h2>
+    <p>A comparação A × B usa um critério só (a faixa de proteção). Para ir além, avaliei cada trecho de rua em <b>7 critérios</b> e deixei o algoritmo procurar o melhor caminho para cada combinação de pesos. A rota que atravessa a lagoa é uma <b>restrição</b> (proibida), não um critério com peso.</p>
+    <a class="es-fig" href="estudos/coletor-itaipu/prancha-multicriterio.pdf" target="_blank" rel="noopener" aria-label="Abrir a prancha 03 em PDF"><img src="img/prancha-multicriterio-hd.jpg" width="3308" height="2338" alt="Prancha A3 da análise multicritério: mapa de robustez das rotas A, B e C, critérios por trecho, tabela, pesos AHP e teste de sensibilidade" loading="lazy" decoding="async"><span>Abrir a prancha 03/03 em PDF (A3)</span></a>
+    <div class="es-tab" role="table" aria-label="Comparação multicritério">
+      <div class="es-r c4 es-h" role="row"><span role="columnheader">Critério (peso AHP)</span><span role="columnheader">A · menor</span><span role="columnheader">B · evita APP</span><span role="columnheader">C · multicritério</span></div>
+      <div class="es-r c4" role="row"><span>Extensão (16%)</span><span>4.716 m</span><span>4.980 m</span><span>4.837 m</span></div>
+      <div class="es-r c4" role="row"><span>Em APP de 30 m (29%)</span><span>1.967 m</span><span>1.188 m</span><span>1.300 m</span></div>
+      <div class="es-r c4" role="row"><span>Travessias de curso d'água (16%)</span><span>11</span><span>5</span><span>6</span></div>
+      <div class="es-r c4" role="row"><span>Subida contra o fluxo (16%)</span><span>16,6 m</span><span>13,0 m</span><span>11,7 m</span></div>
+      <div class="es-r c4" role="row"><span>Em cota ≤ 5 m, zona baixa (9%)</span><span>832 m</span><span>1.749 m</span><span>1.331 m</span></div>
+      <div class="es-r c4" role="row"><span>Edificações a ≤ 12 m do eixo (9%)</span><span>106</span><span>224</span><span>175</span></div>
+      <div class="es-r c4" role="row"><span>Impacto no tráfego (5%)</span><span>12.846</span><span>10.566</span><span>11.087</span></div>
+      <div class="es-r c4" role="row"><span><b>Índice composto</b> (0 ideal, 1 pior)</span><span>0,356</span><span>0,179</span><span class="ok">0,165</span></div>
+    </div>
+    <ul class="es-read">
+      <li><b>A rota B tem custos escondidos.</b> Ela evita a APP, mas corre 1.749 m em cota baixa (perto da lagoa, onde o lençol é raso e a obra é mais difícil) e junto a 224 edificações. A rota C troca um pouco de APP (1.300 m contra 1.188 m) por menos disso.</li>
+      <li><b>Pesos por AHP</b> (comparação par a par, escala de Saaty), com razão de consistência de 0,003 (o limite é 0,10). <b>Os julgamentos são meus</b>, sem especialista: valem como método e precisam ser validados por um projetista ou pelo órgão ambiental.</li>
+      <li><b>Teste de sensibilidade.</b> Variando cada peso em ±20% (14 testes) a rota C não muda. Em 1.000 sorteios de pesos (Monte Carlo) ela é a escolhida em 77,4% das vezes e a B em 11,3%.</li>
+      <li><b>Conclusão honesta.</b> A rota C é a mais equilibrada nos critérios que medi, mas a diferença para a B é pequena e depende de critérios aproximados (relevo de 30 m, edificações como proxy de desapropriação). É uma hipótese para checar em campo, não uma decisão.</li>
+    </ul>
+  </section>
+
   <section class="es-sec">
     <h2>Relevo ao longo das rotas</h2>
     <p>Medi a cota do terreno a cada 20 m das duas rotas, do PV-01 até a ETE, com um modelo digital do terreno de 30 m.</p>
@@ -117,7 +145,7 @@
 
 
 <div class="rd rd-pg" id="rede">
-<div class="rd-head"><p class="kicker">Do traçado ao projeto</p><h3>Rede coletora <em>PV-01 a PV-05</em></h3><p>Os primeiros 320 m da Alternativa B do estudo do coletor-tronco viraram planta, perfil e quantitativos (prancha 02/02 da série), com desenho editável em CAD. Toque em um poço de visita para ver as cotas.</p></div>
+<div class="rd-head"><p class="kicker">Pré-dimensionamento (nível de triagem)</p><h3>Rede inicial <em>PV-01 a PV-05</em></h3><p>Os primeiros 320 m, trecho comum às rotas B e C, viraram planta, perfil e quantitativos (prancha 02/03 da série), com desenho editável em CAD. Toque em um poço de visita para ver as cotas.</p></div>
 <div class="rd-body">
 <div class="rd-chart"><div id="rd-perfil"></div><p id="rd-info" class="rd-info" aria-live="polite"></p><p class="rd-leg"><i class="l-t"></i>terreno (SRTM 30 m) <i class="l-f"></i>fundo do tubo DN 200</p></div>
 <div class="rd-side"><ul class="pj-kpis"><li><b>320 m</b><small>de rede em 4 trechos de 80 m</small></li><li><b>467 m³</b><small>de escavação, mais 38 m³ de lastro</small></li><li><b>2,90 m</b><small>de profundidade máxima, no PV-05</small></li></ul>
@@ -130,12 +158,12 @@
 <p class="rd-cap">Arraste para girar e use a pinça ou a rolagem para aproximar. O terreno é translúcido para mostrar a rede por baixo. O tubo e os poços estão engrossados para dar para ver; as cotas são as da prancha.</p></div></div>
 <div class="actions"><a class="btn" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.pdf" target="_blank" rel="noopener">Prancha A3 (PDF)</a><a class="btn btn-ghost" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dxf">Desenho CAD (DXF)</a></div>
 <p class="rd-ruas"><b>Por onde passa:</b> Rua do Acadêmico (25 m) e Estrada Francisco da Cruz Nunes (295 m), as mesmas ruas dos primeiros 320 m da Alternativa B do estudo.</p>
-<p class="rd-note">Projeto demonstrativo: a vazão vem de uma população fictícia e o relevo é do SRTM, com erro de alguns metros. A verificação hidráulica (lâmina, velocidade e tensão trativa) passa nos 4 trechos.</p>
+<p class="rd-note">Pré-dimensionamento demonstrativo (não é projeto executivo): a vazão vem de uma população fictícia e o relevo é do SRTM, com erro de alguns metros. A verificação hidráulica (lâmina, velocidade e tensão trativa) passa nos 4 trechos.</p>
 </div>
 
-<section class="es-sec"><h2>O que foi feito</h2><ul class="es-read"><li><b>Traçado.</b> Cinco poços de visita a cada 80 m sobre a Alternativa B do estudo, conferidos a menos de 1 cm do eixo.</li><li><b>Perfil.</b> Cota do terreno pelo relevo de 30 m, declividade limitada entre 0,5% e 5% e cobertura mínima de 1,20 m.</li><li><b>Quantitativos.</b> 467 m³ de escavação, 38 m³ de lastro e 419 m³ de reaterro, conferidos por integração independente (diferença de 0,0%).</li><li><b>Verificação hidráulica.</b> Manning com vazão de fim de plano de 6,28 L/s: lâmina, velocidade e tensão trativa passam nos 4 trechos, o último por pouco. Critérios de memória, a conferir na norma vigente.</li><li><b>Desenho.</b> DXF com camadas separadas, norte, escala gráfica e grade de cotas, mais prancha A3 padronizada (02/02 da série).</li></ul></section>
-  <section class="es-sec es-part"><p class="kicker">Parte 3 · De onde vem a água</p></section>
-<div class="bc" id="bacias"><p class="bc-tx">Delimitei a bacia a partir do relevo (Copernicus GLO-30, 30 m), com as lagoas e o mar como saídas da água, e comparei com o limite oficial do Mapa 6 do Plano Diretor de Niterói. O modelo deu <b>23,7 km²</b> (com a lagoa), contra cerca de <b>25,2 km²</b> do mapa oficial: <b>5,7% a menos</b>. As duas alternativas do coletor cruzam as sub-bacias 1 e 2. O PV-01 fica fora da bacia, do lado da divisória com Piratininga.</p>
+<section class="es-sec"><h2>O que foi feito</h2><ul class="es-read"><li><b>Traçado.</b> Cinco poços de visita a cada 80 m sobre o trecho inicial das rotas B e C, conferidos a menos de 1 cm do eixo.</li><li><b>Perfil.</b> Cota do terreno pelo relevo de 30 m, declividade limitada entre 0,5% e 5% e cobertura mínima de 1,20 m.</li><li><b>Quantitativos.</b> 467 m³ de escavação, 38 m³ de lastro e 419 m³ de reaterro, conferidos por integração independente (diferença de 0,0%).</li><li><b>Verificação hidráulica.</b> Manning com vazão de fim de plano de 6,28 L/s: lâmina, velocidade e tensão trativa passam nos 4 trechos, o último por pouco. Critérios de memória, a conferir na norma vigente.</li><li><b>Desenho.</b> DXF com camadas separadas, norte, escala gráfica e grade de cotas, mais prancha A3 padronizada (02/03 da série).</li></ul></section>
+  <section class="es-sec es-part"><p class="kicker">Parte 3 · Contexto: a bacia da lagoa (não entra no dimensionamento)</p></section>
+<div class="bc" id="bacias"><p class="bc-tx">Delimitei a bacia a partir do relevo (Copernicus GLO-30, 30 m), com as lagoas e o mar como saídas da água, e comparei com o limite oficial do Mapa 6 do Plano Diretor de Niterói. O modelo deu <b>23,7 km²</b> (com a lagoa), contra cerca de <b>25,2 km²</b> do mapa oficial: <b>5,7% a menos</b>. As duas alternativas do coletor cruzam as sub-bacias 1 e 2. O PV-01 fica fora da bacia, do lado da divisória com Piratininga. Bacia hidrográfica não é bacia de esgotamento: este mapa dá o contexto da drenagem e não define a vazão da rede.</p>
 <figure class="bc-fig"><a href="img/mapa-bacias-itaipu-hd.jpg" target="_blank" rel="noopener"><img src="img/mapa-bacias-itaipu-hd.jpg" alt="Mapa da bacia da Lagoa de Itaipu: limite modelado, limite oficial do Mapa 6, rios modelados e as duas rotas do coletor" width="3000" height="2520" loading="lazy" decoding="async"></a></figure>
 <ul class="bc-kpi"><li><b>86%</b><span>de sobreposição com o limite oficial</span></li><li><b>95%</b><span>da bacia modelada está dentro da oficial</span></li><li><b>64% / 65%</b><span>rios modelados x hidrografia do Mapa 6 (90 m)</span></li></ul>
 <p class="rd-note">Limites: o relevo é um modelo de superfície (DSM) de 30 m, sem o efeito de ruas e galerias. O limite oficial foi tirado por cor do PDF do Mapa 6 e georreferenciado pela grade, então tem margem de poucas dezenas de metros, e a área oficial (25,2 km²) é uma estimativa minha, não um dado publicado. Simulação demonstrativa.</p></div>
@@ -159,7 +187,7 @@
       <li><b>O relevo é aproximado.</b> O modelo de 30 m pode errar alguns metros, e casas e árvores entram na medida. Serve para ver a tendência, não para definir cota de fundo. Um projeto real precisa de levantamento topográfico.</li>
       <li><b>PV-01 e ETE são pontos assumidos.</b> Não são coordenadas de projeto.</li>
       <li><b>A APP é uma triagem conservadora.</b> O mapa de hidrografia tem trechos canalizados e talvegues sem água permanente, que inflam a faixa. Os valores servem para comparar A e B, não para licenciar. O teste de sensibilidade acima mostra que a conclusão se mantém com faixas de 15 m e 1,5 m.</li>
-      <li><b>Não analisa custo, desapropriação, tráfego nem outras interferências</b> (rede de gás, drenagem, árvores).</li>
+      <li><b>Custo, desapropriação e interferências são só aproximados.</b> A análise multicritério usa edificações próximas ao eixo, zona baixa e classe da via como proxies. Não há orçamento, cadastro de redes (gás, drenagem), solo, lençol freático nem consulta à lei municipal.</li><li><b>Dimensiona só 320 m.</b> O trecho todo (cerca de 4,8 km) pediria vazões, diâmetros, perfil de fundo e verificação de elevatória.</li>
     </ul>
   </section>
 
@@ -172,13 +200,16 @@
     <h2>Arquivos</h2>
     <div class="es-dl">
       <a href="estudos/relatorio-tecnico-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Relatório técnico</b><span>PDF, estudo completo</span></a>
-      <a href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.pdf" target="_blank" rel="noopener"><b>Prancha 02/02 em PDF</b><span>rede PV-01 a PV-05, A3</span></a>
+      <a href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.pdf" target="_blank" rel="noopener"><b>Prancha 02/03 em PDF</b><span>rede PV-01 a PV-05, A3</span></a>
       <a href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dxf" download><b>Desenho CAD (DXF)</b><span>abre no AutoCAD</span></a>
       <a href="estudos/bacias-itaipu/bacias-itaipu.json" download><b>Resultados da bacia</b><span>áreas e conferência</span></a>
       <a href="geoprocessamento/rede_esgoto_pv.py"><b>Script da rede</b><span>Python</span></a>
       <a href="geoprocessamento/bacias_itaipu.py"><b>Script da bacia</b><span>Python</span></a>
-      <a href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Prancha 01/02 em PDF</b><span>rotas, A4 paisagem</span></a>
+      <a href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Prancha 01/03 em PDF</b><span>rotas, A4 paisagem</span></a>
       <a href="estudos/coletor-itaipu/arcgis/coletor_itaipu.gpkg" download><b>Camadas em GeoPackage</b><span>para ArcGIS Pro e QGIS</span></a>
+      <a href="estudos/coletor-itaipu/prancha-multicriterio.pdf" target="_blank" rel="noopener"><b>Prancha 03/03 em PDF</b><span>multicritério, A3</span></a>
+      <a href="estudos/coletor-itaipu/multicriterio.json" download><b>Resultados multicritério</b><span>pesos, AHP, sensibilidade</span></a>
+      <a href="geoprocessamento/multicriterio_coletor.py"><b>Script multicritério</b><span>Python</span></a>
       <a href="estudos/coletor-itaipu/resultados.json" download><b>Resultados</b><span>números das duas rotas</span></a>
       <a href="estudos/coletor-itaipu/sensibilidade-app.json" download><b>Sensibilidade da APP</b><span>30 m, 15 m e 1,5 m</span></a>
       <a href="estudos/coletor-itaipu/relevo.json" download><b>Perfil do terreno</b><span>cota a cada 20 m</span></a>
