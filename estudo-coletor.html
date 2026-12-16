@@ -17,25 +17,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css?v=lp6">
+<link rel="stylesheet" href="style.css?v=lp19">
 <link rel="stylesheet" href="estudo.css?v=5">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body class="dash">
 <header class="nav">
   <a class="logo" href="index.html"><span class="dot"></span>amanda.geo</a>
-  <a class="btn btn-sm btn-ghost" href="index.html#estudo">← Voltar</a>
+  <nav class="menu"><a href="#rotas">Rotas</a><a href="#rede">Rede</a><a href="#bacias">Bacia</a><a href="#arquivos">Arquivos</a></nav>
+  <a class="btn btn-sm btn-ghost" href="index.html#destaques">← Início</a>
 </header>
-<main class="es-wrap">
+<main class="es-wrap es-wide">
   <p class="kicker">Estudo de caso · Saneamento · Geoprocessamento</p>
-  <h1 class="dh">Qual caminho o <em>coletor-tronco</em> deve seguir?</h1>
-  <p class="lead">Comparei duas rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói.</p>
+  <h1 class="dh">Alternativa locacional de um <em>coletor-tronco</em></h1>
+  <p class="lead">Comparei duas rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói. O estudo tem três partes: a comparação das rotas, o detalhamento dos primeiros 320 m da rota escolhida e a bacia que drena para a lagoa.</p><div class="actions es-top"><a class="btn" href="estudos/relatorio-tecnico-coletor-itaipu.pdf" target="_blank" rel="noopener">Baixar o relatório técnico (PDF)</a><a class="btn btn-ghost" href="#rede">Ver o projeto da rede</a></div><nav class="es-idx" aria-label="Neste estudo"><a href="#rotas">1 · As rotas</a><a href="#coletor3d">2 · Vista 3D</a><a href="#rede">3 · Rede PV-01 a PV-05</a><a href="#bacias">4 · Bacia</a><a href="#arquivos">Arquivos</a></nav>
   <p class="es-flag">Exercício de portfólio: demanda fictícia, dados reais. Sem responsabilidade técnica.</p>
 
   <a class="es-fig" href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener" aria-label="Abrir a prancha em PDF">
-    <img src="img/prancha-coletor.jpg" width="1600" height="1131" alt="Prancha A4: mapa com as alternativas A e B do coletor-tronco, faixas de APP, quadro comparativo e carimbo">
+    <img src="img/prancha-coletor-hd.jpg" width="3200" height="2264" alt="Prancha A4: mapa com as alternativas A e B do coletor-tronco, faixas de APP, quadro comparativo e carimbo">
     <span>Abrir a prancha em PDF (A4)</span>
   </a>
 
+  <span id="rotas"></span>
   <section class="es-sec">
     <h2>O problema</h2>
     <p>Um coletor-tronco recolhe o esgoto de vários bairros e leva até a estação de tratamento. Quase sempre ele corre sob uma rua, e em Niterói as ruas cruzam e acompanham rios e canais. Onde a obra encosta num curso d'água, entra a <b>APP</b> (Área de Preservação Permanente), a faixa protegida pelo Código Florestal.</p>
@@ -89,8 +92,42 @@
     </ul>
   </section>
 
+<div class="rd rd-full" id="coletor3d">
+<div class="rd-head"><p class="kicker">Vista 3D</p><h3>As duas rotas no <em>relevo</em></h3><p>A rota inteira do coletor, do PV-01 até a ETE Itaipu, sobre o relevo e com os nomes das ruas. A rosa tracejada é a Alternativa A e a verde, a B.</p></div>
+<button type="button" class="btn" id="c3d-abrir">Abrir a vista 3D</button>
+<div class="rd3d" id="c3d-box" hidden><div class="rd3d-view rd3d-big" id="c3d-view" role="img" aria-label="Vista 3D do relevo com as Alternativas A e B do coletor-tronco"></div>
+<div class="rd3d-ctl"><label>Exagero vertical <input type="range" id="c3d-ex" min="1" max="5" step=".5" value="2"><b>2×</b></label><button type="button" class="btn btn-ghost" id="c3d-reset">Reiniciar</button></div>
+<p class="rd-cap">Arraste para girar e use a pinça ou a rolagem para aproximar. Relevo do SRTM (30 m), com erro de alguns metros e sem prédios. A lagoa e o mar aparecem em azul. A rota B segue a Estrada Francisco da Cruz Nunes por cerca de 2,6 km e a A, por cerca de 4 km.</p></div>
+</div>
+
+
+<div class="rd rd-pg" id="rede">
+<div class="rd-head"><p class="kicker">Do traçado ao projeto</p><h3>Rede coletora <em>PV-01 a PV-05</em></h3><p>Os primeiros 320 m da Alternativa B do estudo do coletor-tronco viraram planta, perfil e quantitativos (prancha 02/02 da série), com desenho editável em CAD. Toque em um poço de visita para ver as cotas.</p></div>
+<div class="rd-body">
+<div class="rd-chart"><div id="rd-perfil"></div><p id="rd-info" class="rd-info" aria-live="polite"></p><p class="rd-leg"><i class="l-t"></i>terreno (SRTM 30 m) <i class="l-f"></i>fundo do tubo DN 200</p></div>
+<div class="rd-side"><ul class="pj-kpis"><li><b>320 m</b><small>de rede em 4 trechos de 80 m</small></li><li><b>467 m³</b><small>de escavação, mais 38 m³ de lastro</small></li><li><b>2,90 m</b><small>de profundidade máxima, no PV-05</small></li></ul>
+</div>
+</div>
+<div class="rd-media"><div class="rd-tabs" role="tablist" aria-label="Escolher imagem"><button type="button" role="tab" aria-selected="true" data-t="a3">Prancha A3</button><button type="button" role="tab" aria-selected="false" data-t="cad">Desenho CAD</button><button type="button" role="tab" aria-selected="false" data-t="3d">Vista 3D</button></div>
+<a class="pj-img rd-img" data-p="a3" href="img/prancha-rede-pv-hd.jpg" target="_blank" rel="noopener"><img src="img/prancha-rede-pv-hd.jpg" alt="Prancha A3 com planta, perfil longitudinal e quantitativos da rede coletora entre PV-01 e PV-05" width="3200" height="2262" loading="lazy" decoding="async"></a>
+<a class="pj-img rd-img" data-p="cad" href="img/desenho-cad-rede-hd.jpg" target="_blank" rel="noopener" hidden><img src="img/desenho-cad-rede-hd.jpg" alt="Desenho CAD em fundo branco: planta com nomes das ruas e perfil longitudinal da rede" width="3200" height="3092" loading="lazy" decoding="async"><small class="rd-cap">Como o DXF abre no CAD, com camadas separadas para ruas, hidrografia, rede, poços, perfil e cotas.</small></a><div class="rd3d" data-p="3d" hidden><div class="rd3d-view" id="rd3d-view" role="img" aria-label="Vista 3D do relevo com a rede enterrada e os poços de visita"></div>
+<div class="rd3d-ctl"><label>Exagero vertical <input type="range" id="rd3d-ex" min="1" max="5" step=".5" value="2"><b>2×</b></label><button type="button" class="btn btn-ghost" id="rd3d-reset">Reiniciar</button></div>
+<p class="rd-cap">Arraste para girar e use a pinça ou a rolagem para aproximar. O terreno é translúcido para mostrar a rede por baixo. O tubo e os poços estão engrossados para dar para ver; as cotas são as da prancha.</p></div></div>
+<div class="actions"><a class="btn" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.pdf" target="_blank" rel="noopener">Prancha A3 (PDF)</a><a class="btn btn-ghost" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dxf">Desenho CAD (DXF)</a></div>
+<p class="rd-ruas"><b>Por onde passa:</b> Rua do Acadêmico (25 m) e Estrada Francisco da Cruz Nunes (295 m), as mesmas ruas dos primeiros 320 m da Alternativa B do estudo.</p>
+<p class="rd-note">Projeto demonstrativo: a vazão vem de uma população fictícia e o relevo é do SRTM, com erro de alguns metros. A verificação hidráulica (lâmina, velocidade e tensão trativa) passa nos 4 trechos.</p>
+</div>
+
+<section class="es-sec"><h2>O que foi feito</h2><ul class="es-read"><li><b>Traçado.</b> Cinco poços de visita a cada 80 m sobre a Alternativa B do estudo, conferidos a menos de 1 cm do eixo.</li><li><b>Perfil.</b> Cota do terreno pelo relevo de 30 m, declividade limitada entre 0,5% e 5% e cobertura mínima de 1,20 m.</li><li><b>Quantitativos.</b> 467 m³ de escavação, 38 m³ de lastro e 419 m³ de reaterro, conferidos por integração independente (diferença de 0,0%).</li><li><b>Verificação hidráulica.</b> Manning com vazão de fim de plano de 6,28 L/s: lâmina, velocidade e tensão trativa passam nos 4 trechos, o último por pouco. Critérios de memória, a conferir na norma vigente.</li><li><b>Desenho.</b> DXF com camadas separadas, norte, escala gráfica e grade de cotas, mais prancha A3 padronizada (02/02 da série).</li></ul></section>
+  <section class="es-sec es-part"><p class="kicker">Parte 3 · De onde vem a água</p></section>
+<div class="bc" id="bacias"><p class="bc-tx">Delimitei a bacia a partir do relevo (Copernicus GLO-30, 30 m), com as lagoas e o mar como saídas da água, e comparei com o limite oficial do Mapa 6 do Plano Diretor de Niterói. O modelo deu <b>23,7 km²</b> (com a lagoa), contra cerca de <b>25,2 km²</b> do mapa oficial: <b>5,7% a menos</b>. As duas alternativas do coletor cruzam as sub-bacias 1 e 2. O PV-01 fica fora da bacia, do lado da divisória com Piratininga.</p>
+<figure class="bc-fig"><a href="img/mapa-bacias-itaipu-hd.jpg" target="_blank" rel="noopener"><img src="img/mapa-bacias-itaipu-hd.jpg" alt="Mapa da bacia da Lagoa de Itaipu: limite modelado, limite oficial do Mapa 6, rios modelados e as duas rotas do coletor" width="3000" height="2520" loading="lazy" decoding="async"></a></figure>
+<ul class="bc-kpi"><li><b>86%</b><span>de sobreposição com o limite oficial</span></li><li><b>95%</b><span>da bacia modelada está dentro da oficial</span></li><li><b>64% / 65%</b><span>rios modelados x hidrografia do Mapa 6 (90 m)</span></li></ul>
+<p class="rd-note">Limites: o relevo é um modelo de superfície (DSM) de 30 m, sem o efeito de ruas e galerias. O limite oficial foi tirado por cor do PDF do Mapa 6 e georreferenciado pela grade, então tem margem de poucas dezenas de metros, e a área oficial (25,2 km²) é uma estimativa minha, não um dado publicado. Simulação demonstrativa.</p></div>
+
+<section class="es-sec"><h2>Como foi feito</h2><ul class="es-read"><li><b>Relevo.</b> Copernicus GLO-30 (modelo de superfície, 30 m), dois blocos, reprojetado para SIRGAS 2000 / UTM 23S para que as unidades horizontais e verticais sejam metros.</li><li><b>Água como saída.</b> A Lagoa de Itaipu, o mar e os demais corpos d'água (Overture Maps) recebem a água; o resto é terra.</li><li><b>Condicionamento.</b> Priority-Flood com epsilon, que preenche depressões só até o transbordo (máximo de 7 m, mas só em 0,14% das células da bacia). O ideal seria "breaching", que não estava disponível aqui.</li><li><b>Fluxo.</b> D8, com acumulação por ordem de inundação.</li><li><b>Rios.</b> Limiar de 130 células (0,12 km²), escolhido para igualar a extensão da hidrografia do Mapa 6 dentro da bacia. Outros limiares estão no arquivo de resultados.</li><li><b>Conferência.</b> Limite oficial extraído por cor do PDF do Mapa 6 (Plano Diretor, 2017) e georreferenciado pela grade: sobreposição de 86%, área 5,7% menor.</li></ul></section>
   <section class="es-sec">
-    <h2>Como foi feito</h2>
+    <h2>Como foi feito (as rotas)</h2>
     <ol class="es-steps">
       <li><b>Dados.</b> Ruas do Overture Maps (2.630 trechos de via), cursos d'água do Mapa 6 do Plano Diretor de Niterói (2019), mais a Lagoa de Itaipu e o Canal do Camboatá do Overture.</li>
       <li><b>Faixa de APP.</b> Área de 30 m de cada lado dos cursos d'água e ao redor da lagoa, só em terra. Tudo em SIRGAS 2000 / UTM 23S.</li>
@@ -113,20 +150,29 @@
 
   <section class="es-sec">
     <h2>Próximos passos</h2>
-    <p>Refazer as medições no ArcGIS Pro e comparar com estes números. O que falta para um estudo real está na lista acima.</p>
+    <p>Refazer as medições no ArcGIS Pro e comparar com estes números; dimensionar a rede com a vazão da bacia real (NBR 9649). O que falta para um estudo real está na lista acima.</p>
   </section>
 
-  <section class="es-sec">
+  <section class="es-sec" id="arquivos">
     <h2>Arquivos</h2>
     <div class="es-dl">
-      <a href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Prancha em PDF</b><span>A4 paisagem</span></a>
+      <a href="estudos/relatorio-tecnico-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Relatório técnico</b><span>PDF, estudo completo</span></a>
+      <a href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.pdf" target="_blank" rel="noopener"><b>Prancha 02/02 em PDF</b><span>rede PV-01 a PV-05, A3</span></a>
+      <a href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dxf" download><b>Desenho CAD (DXF)</b><span>abre no AutoCAD</span></a>
+      <a href="estudos/bacias-itaipu/bacias-itaipu.json" download><b>Resultados da bacia</b><span>áreas e conferência</span></a>
+      <a href="geoprocessamento/rede_esgoto_pv.py"><b>Script da rede</b><span>Python</span></a>
+      <a href="geoprocessamento/bacias_itaipu.py"><b>Script da bacia</b><span>Python</span></a>
+      <a href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Prancha 01/02 em PDF</b><span>rotas, A4 paisagem</span></a>
       <a href="estudos/coletor-itaipu/arcgis/coletor_itaipu.gpkg" download><b>Camadas em GeoPackage</b><span>para ArcGIS Pro e QGIS</span></a>
       <a href="estudos/coletor-itaipu/resultados.json" download><b>Resultados</b><span>números das duas rotas</span></a>
       <a href="estudos/coletor-itaipu/relevo.json" download><b>Perfil do terreno</b><span>cota a cada 20 m</span></a>
       <a href="geoprocessamento/coletor_itaipu.py"><b>Script em Python</b><span>reproduz o cálculo</span></a>
     </div>
-    <p class="es-src">Fontes: Prefeitura de Niterói, Mapa 6 do Plano Diretor (2019); Overture Maps Foundation (ruas e água, licença ODbL); AWS Terrain Tiles / SRTM (relevo).</p>
+    <p class="es-src">Fontes: Prefeitura de Niterói, Mapa 6 do Plano Diretor (2017/2019); Overture Maps Foundation (ruas, água e endereços, ODbL); AWS Terrain Tiles / SRTM e Copernicus GLO-30 (relevo).</p>
   </section>
+
 </main>
+<script src="site.js?v=lp6"></script>
+<script src="rede.js?v=6"></script>
 </body>
 </html>

@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#06182a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css?v=lp18">
+<link rel="stylesheet" href="style.css?v=lp20">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -69,10 +69,10 @@
 <p class="kicker">Projetos em destaque</p>
 <h2>O que eu já <em>fiz com dados</em></h2>
 <div class="dz">
-<a class="dz-card" href="#estudo"><span class="dz-img"><img src="img/prancha-coletor.jpg" alt="Prancha do estudo do coletor-tronco" width="1600" height="1131" loading="lazy" decoding="async"></span><span class="dz-tx"><small>Estudo de caso · Python</small><b>Alternativa locacional de um coletor-tronco</b><span>Duas rotas comparadas com dados reais: a rota B evita a APP e tem 40% menos trecho dentro dela.</span></span></a>
-<a class="dz-card" href="#rede"><span class="dz-img"><img src="img/desenho-cad-rede.jpg" alt="Desenho CAD com planta e perfil da rede coletora entre PV-01 e PV-05" width="1718" height="1661" loading="lazy" decoding="async"></span><span class="dz-tx"><small>Projeto · desenho CAD</small><b>Rede coletora PV-01 a PV-05</b><span>Planta, perfil, quantitativos e verificação hidráulica, com desenho editável em DXF.</span></span></a>
+<a class="dz-card dz-main" href="estudo-coletor.html"><span class="dz-img"><img src="img/prancha-coletor.jpg" alt="Prancha do estudo de alternativa locacional do coletor-tronco" width="1400" height="990" loading="lazy" decoding="async"></span><span class="dz-tx"><small>Estudo técnico · Python · CAD</small><b>Alternativa locacional de um coletor-tronco</b><span>Duas rotas comparadas com dados reais, a rede inicial em planta e perfil e a bacia que drena para a lagoa. A rota B tem 40% menos trecho em APP.</span></span></a>
 <a class="dz-card" href="mapa-esgoto.html"><span class="dz-img dz-kpi"><b>92,9%</b><small>dos domicílios de Niterói ligados à rede</small></span><span class="dz-tx"><small>Mapa interativo · ArcGIS JS</small><b>Onde falta rede de esgoto</b><span>52 bairros coloridos pela cobertura de esgoto, com dados do Censo 2022.</span></span></a>
 </div>
+<p class="dz-dl"><a class="btn" href="estudos/relatorio-tecnico-coletor-itaipu.pdf" target="_blank" rel="noopener">Baixar o relatório técnico (PDF, 10 páginas)</a></p>
 </section>
 
 <section id="sobre" class="sec">
@@ -104,50 +104,12 @@
 
 
 <section id="estudo" class="sec">
-<p class="kicker">Estudo de caso</p>
-<h2>Alternativa locacional de um <em>coletor-tronco</em></h2>
-<div class="pj">
-<a class="pj-img" href="estudos/coletor-itaipu/prancha-coletor-itaipu.png" target="_blank" rel="noopener"><img src="img/prancha-coletor.jpg" alt="Prancha do estudo de alternativa locacional do coletor-tronco de esgoto, do PV-01 na Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói" width="1600" height="1131" loading="lazy" decoding="async"></a>
-<div class="pj-txt">
-<p>Exercício acadêmico com demanda fictícia e dados reais: duas rotas para levar o esgoto do PV-01, na Estrada Francisco da Cruz Nunes, até a ETE Itaipu. O trecho inicial da rota B foi detalhado em planta e perfil na prancha 02/02, a rede PV-01 a PV-05, mais abaixo.</p>
-<ul class="pj-kpis"><li><b>24%</b><small>da Alt. B em APP, contra 42% da Alt. A</small></li><li><b>5</b><small>travessias de curso d'água na Alt. B, contra 9</small></li><li><b>+6%</b><small>de extensão na Alt. B</small></li></ul>
-<div class="used"><span>Python</span><span>APP e hidrografia</span><span>Prancha A4</span></div>
-<div class="actions"><a class="btn" href="estudo-coletor.html">Ler o estudo completo →</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/prancha-coletor-itaipu.png" target="_blank" rel="noopener">Ver prancha em tela cheia</a></div>
+<p class="kicker">Em cada projeto</p>
+<h2>O que eu <em>fiz</em> e com o que</h2>
+<div class="fz-grid">
+<article class="fz fz-main"><div class="fz-h"><p class="kicker">Estudo técnico</p><h3>Alternativa locacional de um coletor-tronco</h3></div><div class="fz-parts"><div><b>1 · Comparação das rotas</b><ul><li>Duas rotas de 4,7 km e 5,0 km entre o PV-01 e a ETE Itaipu.</li><li>Medi a parte de cada rota em APP (24% contra 42%), as travessias de rio (5 contra 9) e as interferências.</li><li>Prancha A4 e vista 3D das rotas no relevo.</li></ul></div><div><b>2 · Rede inicial PV-01 a PV-05</b><ul><li>320 m de rede em 4 trechos, com planta, perfil e quantitativos (467 m³ de escavação).</li><li>Verificação hidráulica por Manning.</li><li>Desenho CAD (DXF) em camadas e prancha A3.</li></ul></div><div><b>3 · Bacia da Lagoa de Itaipu</b><ul><li>Bacia delimitada pelo relevo (23,7 km²) e rios modelados.</li><li>Comparada com o limite oficial do Plano Diretor: 86% de sobreposição.</li><li>Mostra por quais bacias passam as duas rotas.</li></ul></div></div><div class="used"><span>Python</span><span>APP e hidrografia</span><span>DXF (CAD)</span><span>Prancha A4 e A3</span><span>Manning</span><span>Copernicus GLO-30</span></div><div class="actions"><a class="btn" href="estudo-coletor.html">Ver o estudo →</a><a class="btn btn-ghost" href="estudos/relatorio-tecnico-coletor-itaipu.pdf" target="_blank" rel="noopener">Baixar o relatório (PDF)</a></div></article>
+<article class="fz"><div class="fz-h"><p class="kicker">Mapa interativo</p><h3>Onde falta rede de esgoto</h3></div><ul><li>Cruzei o Censo 2022 do IBGE com os limites dos 52 bairros de Niterói.</li><li>Publiquei um mapa interativo, em que o clique mostra os números do bairro.</li></ul><div class="used"><span>ArcGIS JS</span><span>Censo 2022</span></div><a class="btn btn-ghost btn-sm" href="mapa-esgoto.html">Ver o mapa →</a></article>
 </div>
-</div>
-<div class="rd rd-full" id="coletor3d">
-<div class="rd-head"><p class="kicker">Vista 3D</p><h3>As duas rotas no <em>relevo</em></h3><p>A rota inteira do coletor, do PV-01 até a ETE Itaipu, sobre o relevo e com os nomes das ruas. A rosa tracejada é a Alternativa A e a verde, a B.</p></div>
-<button type="button" class="btn" id="c3d-abrir">Abrir a vista 3D</button>
-<div class="rd3d" id="c3d-box" hidden><div class="rd3d-view rd3d-big" id="c3d-view" role="img" aria-label="Vista 3D do relevo com as Alternativas A e B do coletor-tronco"></div>
-<div class="rd3d-ctl"><label>Exagero vertical <input type="range" id="c3d-ex" min="1" max="5" step=".5" value="2"><b>2×</b></label><button type="button" class="btn btn-ghost" id="c3d-reset">Reiniciar</button></div>
-<p class="rd-cap">Arraste para girar e use a pinça ou a rolagem para aproximar. Relevo do SRTM (30 m), com erro de alguns metros e sem prédios. A lagoa e o mar aparecem em azul. A rota B segue a Estrada Francisco da Cruz Nunes por cerca de 2,6 km e a A, por cerca de 4 km.</p></div>
-</div>
-<div class="rd" id="rede">
-<div class="rd-head"><p class="kicker">Do traçado ao projeto</p><h3>Rede coletora <em>PV-01 a PV-05</em></h3><p>Os primeiros 320 m da Alternativa B do estudo acima viraram planta, perfil e quantitativos (prancha 02/02 da série), com desenho editável em CAD. Toque em um poço de visita para ver as cotas.</p></div>
-<div class="rd-body">
-<div class="rd-chart"><div id="rd-perfil"></div><p id="rd-info" class="rd-info" aria-live="polite"></p><p class="rd-leg"><i class="l-t"></i>terreno (SRTM 30 m) <i class="l-f"></i>fundo do tubo DN 200</p></div>
-<div class="rd-side"><ul class="pj-kpis"><li><b>320 m</b><small>de rede em 4 trechos de 80 m</small></li><li><b>467 m³</b><small>de escavação, mais 38 m³ de lastro</small></li><li><b>2,90 m</b><small>de profundidade máxima, no PV-05</small></li></ul>
-</div>
-</div>
-<div class="rd-media"><div class="rd-tabs" role="tablist" aria-label="Escolher imagem"><button type="button" role="tab" aria-selected="true" data-t="a3">Prancha A3</button><button type="button" role="tab" aria-selected="false" data-t="cad">Desenho CAD</button><button type="button" role="tab" aria-selected="false" data-t="3d">Vista 3D</button></div>
-<a class="pj-img rd-img" data-p="a3" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.png" target="_blank" rel="noopener"><img src="img/prancha-rede-pv.jpg" alt="Prancha A3 com planta, perfil longitudinal e quantitativos da rede coletora entre PV-01 e PV-05" width="1600" height="1131" loading="lazy" decoding="async"></a>
-<a class="pj-img rd-img" data-p="cad" href="img/desenho-cad-rede.jpg" target="_blank" rel="noopener" hidden><img src="img/desenho-cad-rede.jpg" alt="Desenho CAD em fundo branco: planta com nomes das ruas e perfil longitudinal da rede" width="1718" height="1661" loading="lazy" decoding="async"><small class="rd-cap">Como o DXF abre no CAD, com camadas separadas para ruas, hidrografia, rede, poços, perfil e cotas.</small></a><div class="rd3d" data-p="3d" hidden><div class="rd3d-view" id="rd3d-view" role="img" aria-label="Vista 3D do relevo com a rede enterrada e os poços de visita"></div>
-<div class="rd3d-ctl"><label>Exagero vertical <input type="range" id="rd3d-ex" min="1" max="5" step=".5" value="2"><b>2×</b></label><button type="button" class="btn btn-ghost" id="rd3d-reset">Reiniciar</button></div>
-<p class="rd-cap">Arraste para girar e use a pinça ou a rolagem para aproximar. O terreno é translúcido para mostrar a rede por baixo. O tubo e os poços estão engrossados para dar para ver; as cotas são as da prancha.</p></div></div>
-<div class="actions"><a class="btn" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.pdf" target="_blank" rel="noopener">Prancha A3 (PDF)</a><a class="btn btn-ghost" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dxf">Desenho CAD (DXF)</a></div>
-<p class="rd-ruas"><b>Por onde passa:</b> Rua do Acadêmico (25 m) e Estrada Francisco da Cruz Nunes (295 m), as mesmas ruas dos primeiros 320 m da Alternativa B do estudo.</p>
-<p class="rd-note">Projeto demonstrativo: a vazão vem de uma população fictícia e o relevo é do SRTM, com erro de alguns metros. A verificação hidráulica (lâmina, velocidade e tensão trativa) passa nos 4 trechos.</p>
-</div>
-<div class="ex-grid">
-<article class="ex-card"><h3>O problema</h3><p>O coletor-tronco leva o esgoto de vários bairros até a ETE, quase sempre sob uma rua. Em Niterói as ruas cruzam e acompanham rios, e onde a obra encosta num curso d'água entra a <b>APP</b>, a faixa protegida pelo Código Florestal. Por isso o licenciamento pede o <b>estudo de alternativa locacional</b>: comparar caminhos e justificar a escolha.</p></article>
-<article class="ex-card"><h3>As duas alternativas</h3><p><b class="ex-a">A</b> é o menor caminho pelas ruas, a referência. <b class="ex-b">B</b> é o menor caminho depois de penalizar cada metro dentro da faixa de 30 m dos rios e da lagoa, aceitando ser um pouco mais longa para interferir menos. Nenhuma das duas rotas toca a Lagoa de Itaipu nem o Canal do Camboatá.</p></article>
-<article class="ex-card ex-lim"><h3>O que o estudo ainda não faz</h3><ul><li>O relevo é aproximado (modelo de 30 m) e não define a cota de fundo.</li><li>PV-01 e ETE são pontos assumidos.</li><li>A APP é uma triagem conservadora (hidrografia de planejamento).</li><li>Não analisa custo, desapropriação nem outras interferências.</li></ul></article>
-</div>
-<div class="bc" id="bacias"><p class="kicker">Hidrologia · Python</p><h3>De onde vem a água: a <em>bacia da Lagoa de Itaipu</em></h3>
-<p class="bc-tx">Delimitei a bacia a partir do relevo (Copernicus GLO-30, 30 m), com as lagoas e o mar como saídas da água, e comparei com o limite oficial do Mapa 6 do Plano Diretor de Niterói. O modelo deu <b>23,7 km²</b> (com a lagoa), contra cerca de <b>25,2 km²</b> do mapa oficial: <b>5,7% a menos</b>. As duas alternativas do coletor cruzam as sub-bacias 1 e 2. O PV-01 fica fora da bacia, do lado da divisória com Piratininga.</p>
-<figure class="bc-fig"><img src="img/mapa-bacias-itaipu.jpg?v=2" alt="Mapa da bacia da Lagoa de Itaipu: limite modelado, limite oficial do Mapa 6, rios modelados e as duas rotas do coletor" width="1500" height="1260" loading="lazy" decoding="async"></figure>
-<ul class="bc-kpi"><li><b>86%</b><span>de sobreposição com o limite oficial</span></li><li><b>95%</b><span>da bacia modelada está dentro da oficial</span></li><li><b>64% / 65%</b><span>rios modelados x hidrografia do Mapa 6 (90 m)</span></li></ul>
-<p class="rd-note">Limites: o relevo é um modelo de superfície (DSM) de 30 m, sem o efeito de ruas e galerias. O limite oficial foi tirado por cor do PDF do Mapa 6 e georreferenciado pela grade, então tem margem de poucas dezenas de metros, e a área oficial (25,2 km²) é uma estimativa minha, não um dado publicado. Simulação demonstrativa.</p></div>
 <div class="tl"><p class="kicker">Ferramentas</p><h3>O que eu <em>sei fazer</em> com elas</h3>
 <ul class="cr-list"><li><span class="cr-ic" style="--g:var(--gi-chart)"></span><div class="cr-t"><b>Python e análise espacial</b><small>Automatizo cálculos e mapas que seriam feitos à mão: rotas, faixa de APP, interferências, quantitativos e bacias a partir do relevo.</small></div><div class="cr-m"><span>Nos projetos</span></div></li><li><span class="cr-ic" style="--g:var(--gi-ruler)"></span><div class="cr-t"><b>Desenho CAD (DXF)</b><small>Entrego planta e perfil em arquivo editável, com camadas organizadas, que abre no AutoCAD.</small></div><div class="cr-m"><span>Projeto</span></div></li><li><span class="cr-ic" style="--g:var(--gi-globe)"></span><div class="cr-t"><b>Dados abertos e públicos</b><small>Trabalho com hidrografia da Prefeitura, relevo SRTM e Copernicus, e ruas do Overture Maps, sempre citando a fonte.</small></div><div class="cr-m"><span>Fontes</span></div></li><li><span class="cr-ic" style="--g:var(--gi-clip)"></span><div class="cr-t"><b>Pranchas e relatórios técnicos</b><small>Pranchas A4 e A3 padronizadas, com legenda, escala, carimbo e limitações explicadas.</small></div><div class="cr-m"><span>Entrega</span></div></li><li><span class="cr-ic" style="--g:var(--gi-map)"></span><div class="cr-t"><b>ArcGIS</b><small>Mapa interativo publicado com ArcGIS JS. A prancha do coletor será refeita no ArcGIS Pro.</small></div><div class="cr-m"><span>Em andamento</span></div></li></ul>
 </div>
@@ -188,6 +150,5 @@
 <footer><span>amanda.geo · Niterói, RJ · <a href="#contato">Contato</a> · <a href="https://github.com/amandamarcelieng-lang" target="_blank" rel="noopener">GitHub</a></span><span>Design e site por Amanda · feitos no Figma e publicados no GitHub Pages, com apoio do Claude (IA)</span></footer>
 <script src="site.js?v=lp6"></script>
 <script src="rio.js?v=lp5"></script>
-<script src="rede.js?v=5"></script>
 </body>
 </html>

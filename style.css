@@ -730,3 +730,19 @@ footer a{color:#0a84ff;font-weight:600}
 .bc-kpi{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .bc-kpi li{background:#fff;border-radius:16px;padding:12px 14px;border:1px solid #dbe9fb}.bc-kpi b{display:block;font-size:18px;color:#0a84ff}.bc-kpi span{font-size:13px;color:#5b6b7f}
 @media(max-width:700px){.bc{padding:16px}.bc-kpi{grid-template-columns:1fr}}
+
+/* o que fiz em cada projeto */
+.fz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 28px}
+.fz{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:26px;background:var(--glass);border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow)}
+.fz h3{margin:2px 0 0;font-size:20px;line-height:1.25}
+.fz ul{margin:0;padding-left:18px;color:#33424f;font-size:15px;line-height:1.55}.fz li{margin:0 0 6px}
+.fz .btn{align-self:flex-start;margin-top:auto}
+.es-wide{max-width:1180px}.es-wide .rd{margin:20px 0}
+@media(max-width:800px){.fz-grid{grid-template-columns:minmax(0,1fr)}}
+.dz{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.dz{grid-template-columns:minmax(0,1fr)}}
+
+.fz-main{grid-column:1/-1}.fz-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.fz-parts b{display:block;margin-bottom:6px;color:#0a4f99;font-size:15px}.fz-parts ul{padding-left:18px}
+.fz .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.dz-main{grid-row:auto}.dz-dl{margin:16px 0 0}
+@media(max-width:800px){.fz-parts{grid-template-columns:minmax(0,1fr)}}

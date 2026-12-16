@@ -190,5 +190,5 @@ fig.add_artist(Rectangle((0.68, 0.03), 0.30, 0.125, fill=False, ec=INK, lw=.9, t
 fig.text(0.688, 0.135, "amanda.geo", fontsize=11, weight="bold", color="#14202b")
 for i, (a, b) in enumerate([("Projeto", "Rede coletora de esgoto · PV-01 a PV-05 (detalhe do coletor-tronco)"), ("Elaboração", "Amanda · estudante de Eng. Ambiental e Sanitária"), ("Local", "Niterói / RJ"), ("Revisão", "R01 · Dez/2026 · prancha 02/02 · demanda fictícia de portfólio"), ("Fontes", "Overture Maps (ruas); Prefeitura de Niterói (hidrografia); SRTM (relevo)")]):
     fig.text(0.688, 0.115 - i * .0185, f"{a}: ", fontsize=7.4, weight="bold", color=INK); fig.text(0.735, 0.115 - i * .0185, b, fontsize=7.4, color=INK)
-fig.savefig(OUT + ".pdf"); fig.savefig(OUT + ".png", dpi=110)
+fig.savefig(OUT + ".pdf"); fig.savefig(OUT + ".png", dpi=300)
 print("ok")

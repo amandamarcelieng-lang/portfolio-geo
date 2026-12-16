@@ -43,4 +43,4 @@ ax.legend(handles=[Patch(fc=c,label=f"Sub-bacia {i+1}") for i,c in enumerate(cor
 fig.text(.01,.01,"SIRGAS 2000 / UTM 23S · Priority-Flood + D8 · simulação demonstrativa, não substitui estudo oficial",fontsize=7.5,color="#5b6b7f")
 cmp=json.load(open(B/"_cmp.json")); res["comparacao_mapa6"]=dict(area_modelada_com_lagoa_km2=round(cmp["mod"],2),area_oficial_digitalizada_km2=round(cmp["of"],2),diferenca_pct=round(100*(cmp["mod"]/cmp["of"]-1),1),iou=round(cmp["iou"],2),modelada_dentro_do_oficial_pct=round(100*cmp["dentro"]),oficial_coberto_pct=round(100*cmp["coberto"]),nota="limite oficial extraído por cor do PDF do Mapa 6 (Plano Diretor, 2017), georreferenciado pela grade; precisão de poucas dezenas de metros")
 json.dump(res,open(B/"bacias-itaipu.json","w"),ensure_ascii=False,indent=1)
-plt.tight_layout(); plt.savefig(OUT,facecolor="white")
+plt.tight_layout(); plt.savefig(OUT,facecolor="white",dpi=300)
