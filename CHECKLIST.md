@@ -45,7 +45,7 @@ Prioridade: começar por 1, 2, 7 e 10. Os itens (A) dependem do ArcGIS Pro; os (
 - [ ] Projeto simples de ETE de pequeno porte, com memória de cálculo
 - [ ] Dimensionamento de rede de esgoto/água com planilha aberta
 - [x] Estudo de alternativa locacional do coletor Piratininga/Cruz Nunes → ETE Itaipu, com ruas reais e interferência em APP medida (premissas e limites na prancha)
-- [ ] Estudo de drenagem: vazão pelo método racional, com mapa da bacia
+- [ ] Estudo de drenagem: vazão pelo método racional (o mapa da bacia de Itaipu já existe: `estudos/bacias-itaipu/`)
 - [ ] PGRS completo de uma obra, empresa ou condomínio (modelo)
 - [x] Prancha padronizada (carimbo, escala, norte, legenda): estudo do coletor-tronco, em `estudos/coletor-itaipu/`
 - [ ] Refazer a prancha do coletor no ArcGIS Pro/Online (dados e passo a passo em `estudos/coletor-itaipu/`)
