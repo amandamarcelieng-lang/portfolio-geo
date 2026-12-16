@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css?v=lp19">
+<link rel="stylesheet" href="style.css?v=lp22">
 <link rel="stylesheet" href="estudo.css?v=5">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
@@ -67,6 +67,21 @@
     <ul class="es-read">
       <li><b>O desvio custa pouco.</b> São 264 m a mais, e o ganho em APP e travessias aparece na tabela.</li>
       <li><b>A lagoa e o canal ficam de fora.</b> Nenhuma das duas rotas toca a Lagoa de Itaipu nem o Canal do Camboatá. A interferência vem dos rios menores do bairro.</li>
+    </ul>
+  </section>
+
+  <section class="es-sec">
+    <h2>E se a faixa de proteção for menor?</h2>
+    <p>Em área urbana consolidada a legislação permite faixas menores que os 30 m do Código Florestal. No estado do Rio de Janeiro, o Decreto Estadual 42.356/2010 fixa o mínimo de <b>15 m</b> para cursos de médio porte e só uma <b>faixa non aedificandi</b> de 1,5 m a 10 m para cursos de pequeno porte ou canalizados; a Lei Federal 14.285/2021 deixou os municípios definirem suas próprias faixas. Refiz a medição das duas rotas com essas larguras para ver se a escolha da B depende dos 30 m.</p>
+    <div class="es-tab" role="table" aria-label="Sensibilidade à largura da faixa">
+      <div class="es-r es-h" role="row"><span role="columnheader">Largura da faixa</span><span role="columnheader">Alt. A (em APP · interferências)</span><span role="columnheader">Alt. B</span></div>
+      <div class="es-r" role="row"><span>30 m (Código Florestal)</span><span>42% · 28 int.</span><span class="ok">24% · 19 int.</span></div><div class="es-r" role="row"><span>15 m (mínimo em área urbana consolidada)</span><span>28% · 21 int.</span><span class="ok">4% · 10 int.</span></div><div class="es-r" role="row"><span>1,5 m (faixa non aedificandi)</span><span>8% · 15 int.</span><span class="ok">0% · 6 int.</span></div>
+    </div>
+    <ul class="es-read">
+      <li><b>A rota B continua melhor em todos os cenários.</b> Com 15 m, só 4% dela fica na faixa, contra 28% da A.</li>
+      <li><b>Com 1,5 m o algoritmo acharia uma B mais curta</b> (4.745 m), porque evitar a faixa deixa de custar tanto desvio. Mesmo assim a B tem menos interferências que a A, mas a diferença em metros dentro da faixa é pequena, porque com 1,5 m quase nada fica dentro dela.</li>
+      <li><b>As travessias de curso d'água não mudam com a faixa</b> (5 na B e 9 na A).</li>
+      <li>Os 15 m e os 1,5 m só valem se a área for reconhecida como urbana consolidada, com os critérios do decreto e a vistoria do órgão ambiental. Não conferi a lei municipal de Niterói.</li>
     </ul>
   </section>
 
@@ -143,7 +158,7 @@
     <ul>
       <li><b>O relevo é aproximado.</b> O modelo de 30 m pode errar alguns metros, e casas e árvores entram na medida. Serve para ver a tendência, não para definir cota de fundo. Um projeto real precisa de levantamento topográfico.</li>
       <li><b>PV-01 e ETE são pontos assumidos.</b> Não são coordenadas de projeto.</li>
-      <li><b>A APP é uma triagem conservadora.</b> O mapa de hidrografia tem trechos canalizados e talvegues sem água permanente, que inflam a faixa. Os valores servem para comparar A e B, não para licenciar.</li>
+      <li><b>A APP é uma triagem conservadora.</b> O mapa de hidrografia tem trechos canalizados e talvegues sem água permanente, que inflam a faixa. Os valores servem para comparar A e B, não para licenciar. O teste de sensibilidade acima mostra que a conclusão se mantém com faixas de 15 m e 1,5 m.</li>
       <li><b>Não analisa custo, desapropriação, tráfego nem outras interferências</b> (rede de gás, drenagem, árvores).</li>
     </ul>
   </section>
@@ -165,6 +180,7 @@
       <a href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Prancha 01/02 em PDF</b><span>rotas, A4 paisagem</span></a>
       <a href="estudos/coletor-itaipu/arcgis/coletor_itaipu.gpkg" download><b>Camadas em GeoPackage</b><span>para ArcGIS Pro e QGIS</span></a>
       <a href="estudos/coletor-itaipu/resultados.json" download><b>Resultados</b><span>números das duas rotas</span></a>
+      <a href="estudos/coletor-itaipu/sensibilidade-app.json" download><b>Sensibilidade da APP</b><span>30 m, 15 m e 1,5 m</span></a>
       <a href="estudos/coletor-itaipu/relevo.json" download><b>Perfil do terreno</b><span>cota a cada 20 m</span></a>
       <a href="geoprocessamento/coletor_itaipu.py"><b>Script em Python</b><span>reproduz o cálculo</span></a>
     </div>

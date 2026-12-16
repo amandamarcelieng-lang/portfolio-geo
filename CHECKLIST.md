@@ -8,7 +8,7 @@ Base: anúncios de vaga atuais (QGIS + licenciamento + legislação são a dupla
 - [ ] Estudo de temperatura da superfície, verão x inverno (já feito, está no backup)
 - [ ] Consulta de endereço: que rio passa perto (já feito, está no backup)
 - [ ] Uso e cobertura do solo de Niterói com MapBiomas, evolução 1985–hoje (mapa com controle de ano)
-- [ ] Faixa de APP sobre a hidrografia real, com edificações dentro da faixa
+- [ ] Faixa de APP sobre a hidrografia real, com edificações dentro da faixa  (teste de sensibilidade 30 m, 15 m e 1,5 m feito; falta a hidrografia e a FMP oficiais do SIGeo)
 - [x] Bacias delimitadas a partir de modelo digital do terreno (script já existe: `atualizar_hidrografia.py`)
 - [ ] Mapa de áreas suscetíveis a inundação e deslizamento (declividade + hidrografia)
 - [ ] Mapa de cobertura de esgoto e abastecimento por bairro (dados SNIS/IBGE)

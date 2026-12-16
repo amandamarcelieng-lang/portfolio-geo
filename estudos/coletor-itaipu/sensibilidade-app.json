@@ -1,0 +1,80 @@
+{
+ "cenarios": [
+  {
+   "faixa_m": 30.0,
+   "A": {
+    "L": 4716,
+    "Lapp": 1967,
+    "pct_app": 42,
+    "n_int": 28,
+    "area_ha": 1.18
+   },
+   "B_original": {
+    "L": 4980,
+    "Lapp": 1188,
+    "pct_app": 24,
+    "n_int": 19,
+    "area_ha": 0.71
+   },
+   "B_reotimizada": {
+    "L": 4980,
+    "Lapp": 1188,
+    "pct_app": 24,
+    "n_int": 19,
+    "area_ha": 0.71
+   },
+   "B_muda": false
+  },
+  {
+   "faixa_m": 15.0,
+   "A": {
+    "L": 4716,
+    "Lapp": 1337,
+    "pct_app": 28,
+    "n_int": 21,
+    "area_ha": 0.8
+   },
+   "B_original": {
+    "L": 4980,
+    "Lapp": 185,
+    "pct_app": 4,
+    "n_int": 10,
+    "area_ha": 0.11
+   },
+   "B_reotimizada": {
+    "L": 4980,
+    "Lapp": 185,
+    "pct_app": 4,
+    "n_int": 10,
+    "area_ha": 0.11
+   },
+   "B_muda": false
+  },
+  {
+   "faixa_m": 1.5,
+   "A": {
+    "L": 4716,
+    "Lapp": 369,
+    "pct_app": 8,
+    "n_int": 15,
+    "area_ha": 0.22
+   },
+   "B_original": {
+    "L": 4980,
+    "Lapp": 16,
+    "pct_app": 0,
+    "n_int": 6,
+    "area_ha": 0.01
+   },
+   "B_reotimizada": {
+    "L": 4745,
+    "Lapp": 22,
+    "pct_app": 0,
+    "n_int": 9,
+    "area_ha": 0.01
+   },
+   "B_muda": true
+  }
+ ],
+ "nota": "A lagoa mantém 30 m. Cruzamentos de curso d'água independem da largura (5 na B e 9 na A, ver resultados.json)."
+}
