@@ -12,7 +12,7 @@ M = pickle.load(open(sys.argv[1], "rb")); B = pickle.load(open(sys.argv[2], "rb"
 AZ, TEAL, ROSA, AMBAR, CINZA, INK = "#0a84ff", "#0f9a6b", "#e0245e", "#ff9f0a", "#c9d1da", "#33424f"
 # ---------- 1. poligonal (coordenadas UTM 23S, SIRGAS 2000, arredondadas ao centímetro) ----------
 _V0 = [(699870.00, 7460640.00), (700040.00, 7460676.00), (700150.00, 7460700.00), (700185.00, 7460860.00), (700090.00, 7460930.00), (699930.00, 7460915.00), (699860.00, 7460800.00)]
-_c0 = Polygon(_V0).centroid; CENTRO = (700890.0, 7460480.0)   # várzea plana a leste da Estrada de Itaipu; declividade média de 0,9% no modelo de 30 m
+_c0 = Polygon(_V0).centroid; CENTRO = (701880.0, 7458130.0)   # terreno livre mais alto (cota média ~12,8 m, declividade ~3,5 %, via a ~26 m e rio a ~26 m no modelo de 30 m); a antiga várzea (cota 0,5-3 m) foi descartada: galerias abaixo do nível do mar
 V = [(round(CENTRO[0] + 0.8 * (x - _c0.x), 2), round(CENTRO[1] + 0.8 * (y - _c0.y), 2)) for x, y in _V0]
 G = Polygon(V)
 rios = M["rios"]; vias = [v[2] if isinstance(v, tuple) else v for v in M["vias"]]; lag = unary_union(M["lagoas"])

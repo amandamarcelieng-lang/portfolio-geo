@@ -78,7 +78,7 @@ for i in range(5): ax.add_patch(Rectangle((sx + i * 20, sy), 20, 5, fc=("#14202b
 ax.text(sx, sy + 9, "0", fontsize=8, zorder=11); ax.text(sx + 100, sy + 9, "100 m", fontsize=8, ha="center", zorder=11)
 nx, ny = bx1 - 30, by1 - 60; ax.annotate("", (nx, ny + 28), (nx, ny - 5), arrowprops=dict(arrowstyle="-|>", color="#14202b", lw=1.5), zorder=12); ax.text(nx, ny + 36, "N", ha="center", fontsize=11, weight="bold", zorder=12)
 h = [Line2D([0], [0], color=ROSA, lw=2.4), Rectangle((0, 0), 1, 1, fc="white", ec="#9aa7b4"), Rectangle((0, 0), 1, 1, fc="#e3e9ef"), Rectangle((0, 0), 1, 1, fc="#c8ead9", ec=TEAL), Rectangle((0, 0), 1, 1, fc=AMBAR, alpha=.45), Line2D([0], [0], color=AZ, lw=1.6)]
-fig.legend(h, ["Limite da gleba (poligonal)", f"Lotes ({res['lotes']['n']})", "Ruas de 12 m", "Área verde e de lazer", "Faixa de 30 m do curso d'água (APP, triagem)", "Curso d'água"], loc="lower left", bbox_to_anchor=(tx - 0.005, 0.15), ncol=2, fontsize=8, framealpha=.95, edgecolor=CINZA)
+fig.legend(h, ["Limite da gleba (poligonal)", f"Lotes ({res['lotes']['n']})", "Ruas de 12 m", "Área verde e de lazer", "Faixa de 30 m do curso d'água (APP, triagem)", "Curso d'água"], loc="lower left", bbox_to_anchor=(tx - 0.005, 0.105), ncol=2, fontsize=8, framealpha=.95, edgecolor=CINZA)
 fig.text(tx, 0.915, "1 · Poligonal (coordenadas dos vértices)", fontsize=11, weight="bold", color="#14202b")
 t1 = fig.add_axes([tx, 0.655, 0.34, 0.25]); t1.axis("off"); t1.set_xlim(0, 1); t1.set_ylim(0, 1)
 cx_ = [.01, .22, .47, .72, .99]
@@ -99,8 +99,8 @@ for k, (nm, a, pc) in enumerate(rows):
     t2.text(.01, yy, nm, fontsize=8.8, va="center", weight="bold" if last else "normal"); t2.text(.80, yy, fmt(a) + " m²", fontsize=8.8, va="center", ha="right", weight="bold" if last else "normal"); t2.text(.98, yy, fmt(pc, 1) + "%", fontsize=8.8, va="center", ha="right")
 fig.text(tx, 0.395, "3 · Notas e limites", fontsize=11, weight="bold", color="#14202b")
 import textwrap
-notas = ["Gleba hipotética em várzea plana: o limite é ilustrativo e não corresponde a um imóvel real. Não verifiquei zoneamento, unidade de conservação, risco de inundação nem propriedade.",
-         f"Terreno plano pelo modelo de 30 m (declividade média de {fmt(res['topografia_triagem']['declividade_media_pct'],1)}%, cotas de {fmt(res['topografia_triagem']['cota_min_m'],1)} a {fmt(res['topografia_triagem']['cota_max_m'],1)} m). Sem levantamento topográfico não há curvas de nível nem greide das ruas; a cota baixa sugere risco de alagamento.",
+notas = ["Gleba hipotética em área livre de encosta suave: o limite é ilustrativo e não corresponde a um imóvel real. Não verifiquei zoneamento, unidade de conservação, risco de inundação nem propriedade.",
+         f"Relevo pelo modelo de 30 m (declividade média de {fmt(res['topografia_triagem']['declividade_media_pct'],1)}%, cotas de {fmt(res['topografia_triagem']['cota_min_m'],1)} a {fmt(res['topografia_triagem']['cota_max_m'],1)} m). Sem levantamento não há curvas de nível nem greide; o rio fica a cerca de {fmt(res['distancia_rio_m'],0)} m, e a faixa de 30 m pega só uma ponta.",
          "Parâmetros adotados: lote de 10 × 25 m, ruas de 12 m, quadras de até 100 m. Conferir a lei de parcelamento municipal (lote mínimo, % de áreas públicas, largura de vias).",
          f"A faixa de 30 m do curso d'água é triagem (Código Florestal). Com 15 m ela cairia de {fmt(qa['app_m2'])} m² para {fmt(res['app']['faixa15_area_m2'])} m²; a definição vale só com a regra do município e do INEA.",
          "Os %d lotes e as áreas vêm do cálculo automático: servem como estudo de viabilidade, não como projeto aprovável." % res["lotes"]["n"]]

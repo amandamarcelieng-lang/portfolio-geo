@@ -3,38 +3,38 @@
   "vertices": [
    {
     "id": "V1",
-    "E": 700774.58,
-    "N": 7460359.91
+    "E": 701764.58,
+    "N": 7458009.91
    },
    {
     "id": "V2",
-    "E": 700910.58,
-    "N": 7460388.71
+    "E": 701900.58,
+    "N": 7458038.71
    },
    {
     "id": "V3",
-    "E": 700998.58,
-    "N": 7460407.91
+    "E": 701988.58,
+    "N": 7458057.91
    },
    {
     "id": "V4",
-    "E": 701026.58,
-    "N": 7460535.91
+    "E": 702016.58,
+    "N": 7458185.91
    },
    {
     "id": "V5",
-    "E": 700950.58,
-    "N": 7460591.91
+    "E": 701940.58,
+    "N": 7458241.91
    },
    {
     "id": "V6",
-    "E": 700822.58,
-    "N": 7460579.91
+    "E": 701812.58,
+    "N": 7458229.91
    },
    {
     "id": "V7",
-    "E": 700766.58,
-    "N": 7460487.91
+    "E": 701756.58,
+    "N": 7458137.91
    }
   ],
   "lados": [
@@ -94,44 +94,44 @@
  },
  "app": {
   "faixa_m": 30,
-  "area_m2": 338.0,
-  "pct": 0.7,
+  "area_m2": 66.9,
+  "pct": 0.1,
   "faixa15_area_m2": 0.0,
   "faixa15_pct": 0.0
  },
  "arruamento": {
   "largura_via_m": 12.0,
-  "extensao_eixo_m": 1107
+  "extensao_eixo_m": 1104
  },
  "lotes": {
   "n": 105,
-  "area_media_m2": 244.8,
-  "area_min_m2": 132.4,
+  "area_media_m2": 243.7,
+  "area_min_m2": 171.7,
   "area_max_m2": 250.0,
   "testada_m": 10.0,
   "profundidade_m": 25.0
  },
  "quadro_areas": {
-  "verde_m2": 4172.7,
-  "verde_pct": 9.2,
-  "vias_m2": 13281.4,
-  "lotes_m2": 25699.9,
-  "app_m2": 338.0,
-  "remanescente_m2": 1698.5,
-  "vias_pct": 29.4,
-  "lotes_pct": 56.9,
-  "app_pct": 0.7,
-  "remanescente_pct": 3.8,
-  "publicas_pct": 42.4
+  "verde_m2": 4491.7,
+  "verde_pct": 9.9,
+  "vias_m2": 13248.8,
+  "lotes_m2": 25586.9,
+  "app_m2": 66.9,
+  "remanescente_m2": 1796.2,
+  "vias_pct": 29.3,
+  "lotes_pct": 56.6,
+  "app_pct": 0.1,
+  "remanescente_pct": 4.0,
+  "publicas_pct": 43.2
  },
  "topografia_triagem": {
   "fonte": "Copernicus GLO-30 (modelo de superfície, 30 m)",
-  "declividade_media_pct": 1.2,
-  "cota_min_m": 0.5,
-  "cota_max_m": 3.0,
+  "declividade_media_pct": 3.5,
+  "cota_min_m": 10.3,
+  "cota_max_m": 16.2,
   "celulas": 90
  },
  "angulo_grade_deg": 5.4,
- "distancia_via_existente_m": 301.3,
- "distancia_rio_m": 17.9
+ "distancia_via_existente_m": 26.5,
+ "distancia_rio_m": 26.3
 }

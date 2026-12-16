@@ -72,25 +72,27 @@ for i, t in enumerate(T):
     vals = [t["id"], fmt(t["L"], 1), fmt(t["A_ha"], 2), fmt(t["C"], 2), fmt(t["Q_Ls"]), str(t["DN_mm"]), fmt(t["v_ms"], 2), fmt(t["yD"], 2), "atende" if t["ok"] else "NÃO"]
     for (nm, x, ha), v in zip(cols, vals): t1.text(x, y, v, fontsize=8, ha=ha, va="center", color="#14202b")
 q = O["quantitativos"]
-fig.text(tx, 0.560, "2 · Quantitativos e verificação", fontsize=11, weight="bold", color="#14202b")
+fig.text(tx, 0.615, "2 · Quantitativos e verificação", fontsize=11, weight="bold", color="#14202b")
 dn = " · ".join(f"DN {d}: {fmt(m)} m" for d, m in sorted(q["por_DN_m"].items(), key=lambda kv: int(kv[0])))
-fig.text(tx, 0.543, "\n".join(textwrap.wrap(f"Extensão de galerias: {fmt(q['extensao_total_m'])} m ({dn}). Poços de visita: cerca de {q['pv_aprox']}. Bocas de lobo (1 a cada 50 m, dos dois lados): cerca de {q['bocas_de_lobo_aprox']}. Vazão máxima: {fmt(O['verificacao']['vazao_maxima_Ls'])} L/s. Os {O['verificacao']['n_trechos']} trechos atendem a velocidade entre 0,75 e 5 m/s e lâmina até 85% do diâmetro.", 92)), fontsize=8.2, va="top", color="#14202b", linespacing=1.5)
-fig.text(tx, 0.455, "3 · Premissas adotadas", fontsize=11, weight="bold", color="#14202b")
+fig.text(tx, 0.598, "\n".join(textwrap.wrap(f"Extensão de galerias: {fmt(q['extensao_total_m'])} m ({dn}). Poços de visita: cerca de {q['pv_aprox']}. Bocas de lobo (1 a cada 50 m, dos dois lados): cerca de {q['bocas_de_lobo_aprox']}. Vazão máxima: {fmt(O['verificacao']['vazao_maxima_Ls'])} L/s. Os {O['verificacao']['n_trechos']} trechos atendem a velocidade entre 0,75 e 5 m/s e lâmina até 85% do diâmetro.", 92)), fontsize=8.2, va="top", color="#14202b", linespacing=1.5)
+fig.text(tx, 0.525, "3 · Premissas adotadas", fontsize=11, weight="bold", color="#14202b")
 pr = O["premissas"]
 txt = [f"Chuva: equação IDF oficial de Niterói (SGB/CPRM, 2013, estação Horto Florestal, válida de 5 min a 1 h e TR até 100 anos): com TR de 10 anos e 10 min dá {fmt(pr['i_10min_mmh'])} mm/h.",
        "Coeficiente de escoamento: lotes 0,60 · ruas 0,90 · área verde 0,20 · faixa de proteção 0,15 · sobras 0,30. Tempo de entrada de 10 min mais o tempo de percurso na galeria.",
-       "Manning com n = 0,013 (concreto), declividade mínima de 0,5% adotada (sem greide de projeto), diâmetros comerciais de 400 a 600 mm."]
-fig.text(tx, 0.442, "\n".join("\n".join(textwrap.wrap("• " + n_, 105, subsequent_indent="   ")) for n_ in txt), fontsize=7.8, va="top", color="#14202b", linespacing=1.4)
-fig.text(tx, 0.338, "4 · O que este resultado sinaliza (e não resolve)", fontsize=11, weight="bold", color=ROSA)
+       "Manning com n = 0,013 (concreto), declividade de cada galeria igual à do terreno no modelo de 30 m (mínima 0,5%, máxima 4%; sem greide de projeto), diâmetros comerciais de 400 a 600 mm."]
+fig.text(tx, 0.512, "\n".join("\n".join(textwrap.wrap("• " + n_, 105, subsequent_indent="   ")) for n_ in txt), fontsize=7.8, va="top", color="#14202b", linespacing=1.4)
+fig.text(tx, 0.395, "4 · O que este resultado sinaliza (e não resolve)", fontsize=11, weight="bold", color=ROSA)
 tp = O["terreno"]
-alertas = [f"O terreno é praticamente plano: o modelo de 30 m dá cotas de {fmt(tp['cota_min_m'],1)} a {fmt(tp['cota_max_m'],1)} m e declividade média de {fmt(tp['declividade_media_pct'],1)}%. Com 0,5% de declividade, o fundo das galerias chega a cerca de {fmt(O['profundidade_exutorio_m'],1)} m de profundidade no exutório.",
-           "Isso é da ordem de todo o relevo da área. Sem a cota do nível d'água do curso d'água, não dá para dizer se o lançamento funciona por gravidade; pode exigir aterro da gleba, soleira elevada ou bombeamento.",
-           "A área é baixa e próxima à lagoa e a curso d'água: o risco de alagamento e o nível do lençol freático precisam de estudo próprio."]
-fig.text(tx, 0.325, "\n".join("\n".join(textwrap.wrap("• " + n_, 105, subsequent_indent="   ")) for n_ in alertas), fontsize=7.8, va="top", color="#14202b", linespacing=1.4)
-fig.text(tx, 0.195, "5 · Limites", fontsize=11, weight="bold", color="#14202b")
+import json as _j, pathlib as _p
+EX = _j.load(open(_p.Path(__file__).resolve().parent.parent / "estudos/parcelamento-gleba/exutorio-inundacao.json"))
+alertas = [f"O terreno cai para o curso d'água: o modelo de 30 m dá cotas de {fmt(tp['cota_min_m'],1)} a {fmt(tp['cota_max_m'],1)} m e declividade média de {fmt(tp['declividade_media_pct'],1)}%. Cada galeria segue a declividade do terreno entre seus extremos, e o fundo no exutório fica a cerca de {fmt(O['profundidade_exutorio_m'],1)} m de profundidade.",
+           EX["leitura"],
+           "Faltam levantamento de campo, greide das ruas, verificação de sarjetas e bocas de lobo, nível de cheia do rio e estudo de inundação."]
+fig.text(tx, 0.382, "\n".join("\n".join(textwrap.wrap("• " + n_, 105, subsequent_indent="   ")) for n_ in alertas), fontsize=7.8, va="top", color="#14202b", linespacing=1.4)
+fig.text(tx, 0.215, "5 · Limites", fontsize=11, weight="bold", color="#14202b")
 lim = ["Sem curvas de nível, greide das ruas, cadastro de redes, microdrenagem das sarjetas nem verificação de remanso.",
        "A área contribuinte vem das faixas de 62 m ao redor de cada galeria; as bordas da gleba ficam parcialmente fora (cerca de 9%).",
        "Estudo de viabilidade para portfólio, não projeto: TR, coeficientes e tempo de entrada devem seguir o manual de drenagem do município."]
-fig.text(tx, 0.182, "\n".join("\n".join(textwrap.wrap("• " + n_, 105, subsequent_indent="   ")) for n_ in lim), fontsize=7.8, va="top", color="#14202b", linespacing=1.4)
-fig.text(tx, 0.045, "Fontes: Overture Maps · Prefeitura de Niterói, Mapa 6 (2019) · Copernicus GLO-30 · SGB/CPRM, Equações IDF de Niterói (2013).\nCálculo: Python (shapely, ezdxf). Autora: Amanda Marcelie\nEstudante de Eng. Ambiental e Sanitária e de Agrimensura · exercício de portfólio.", fontsize=7.2, color=INK, linespacing=1.4)
+fig.text(tx, 0.202, "\n".join("\n".join(textwrap.wrap("• " + n_, 105, subsequent_indent="   ")) for n_ in lim), fontsize=7.8, va="top", color="#14202b", linespacing=1.4)
+fig.text(tx, 0.045, "Fontes: Overture Maps · Prefeitura de Niterói, Mapa 6 (2019) · Copernicus GLO-30 ·\nSGB/CPRM, Equações IDF de Niterói (2013).\nCálculo: Python (shapely, ezdxf). Autora: Amanda Marcelie\nEstudante de Eng. Ambiental e Sanitária e de Agrimensura · exercício de portfólio.", fontsize=7.2, color=INK, linespacing=1.4)
 fig.savefig(OUT + ".pdf"); fig.savefig(OUT + ".png", dpi=200); print("ok")

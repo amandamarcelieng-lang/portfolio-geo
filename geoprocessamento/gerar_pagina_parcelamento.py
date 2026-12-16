@@ -2,6 +2,7 @@
 import json, re, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 r = json.load(open(R / "estudos/parcelamento-gleba/parcelamento-gleba.json")); d = json.load(open(R / "estudos/parcelamento-gleba/drenagem-gleba.json"))
+EX = json.load(open(R / "estudos/parcelamento-gleba/exutorio-inundacao.json"))
 g, q, l, tp = r["gleba"], r["quadro_areas"], r["lotes"], r["topografia_triagem"]; dq, dv, pr, dt = d["quantitativos"], d["verificacao"], d["premissas"], d["terreno"]
 f = lambda v, n=0: f"{v:,.{n}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 src = open(R / "estudo-coletor.html").read()
@@ -28,7 +29,7 @@ main = f'''<main class="es-wrap es-wide">
   <span id="planta"></span>
   <a class="es-fig" href="estudos/parcelamento-gleba/parcelamento-gleba.pdf" target="_blank" rel="noopener" aria-label="Abrir a prancha em PDF"><img src="img/parcelamento-prancha-hd.jpg" width="3308" height="2338" alt="Prancha A3: planta do parcelamento com poligonal, lotes, ruas, área verde e faixa de proteção do curso d'água, tabela da poligonal e quadro de áreas"><span>Abrir a prancha 01/02 em PDF (A3)</span></a>
   <section class="es-sec"><h2>O que foi feito no parcelamento</h2><ul class="es-read">
-    <li><b>Escolha do terreno.</b> Procurei uma área sem edificações nem ruas, perto de um curso d'água e com declividade baixa no modelo de 30 m. Uma primeira tentativa caiu numa encosta íngreme e foi descartada antes de continuar.</li>
+    <li><b>Escolha do terreno.</b> Procurei uma área sem edificações nem ruas, perto de um curso d'água e com declividade baixa no modelo de 30 m. Duas tentativas foram descartadas: a primeira caiu numa encosta de cerca de 40% e a segunda numa várzea de cota 0,5 a 3 m, onde o fundo das galerias ficava abaixo do nível do mar e a drenagem por gravidade não fechava. A gleba atual está em terreno de cota 10 a 16 m.</li>
     <li><b>Poligonal.</b> 7 vértices em coordenadas UTM (SIRGAS 2000), com azimute e distância de cada lado. A área de {f(g["area_m2"], 2)} m² ({f(g["area_ha"], 4)} ha) foi conferida por duas fórmulas (Gauss e geometria), com diferença menor que 1 cm².</li>
     <li><b>Faixa do curso d'água.</b> Faixa de 30 m do eixo (Código Florestal), em triagem: ocupa só {f(q["app_m2"])} m² ({f(q["app_pct"], 1)}%) e fica sem lotes. A definição vale pela regra do município e do INEA.</li>
     <li><b>Arruamento e lotes.</b> Ruas de 12 m e quadras de até 100 m, sobre uma grade girada para acompanhar a gleba. {l["n"]} lotes de {f(l["area_min_m2"])} a {f(l["area_max_m2"])} m² (média de {f(l["area_media_m2"])} m²) e uma quadra de área verde. Os parâmetros precisam ser conferidos na lei de parcelamento do município.</li></ul></section>
@@ -42,9 +43,9 @@ main = f'''<main class="es-wrap es-wide">
     <ul class="es-read">
     <li><b>Método.</b> Racional: Q = C · i · A / 360, com chuva de 10 anos e tempo de entrada de 10 min ({f(pr["i_10min_mmh"])} mm/h pela equação IDF oficial de Niterói, SGB/CPRM, 2013, estação Horto Florestal). O coeficiente de escoamento médio sai da mistura de lotes (0,60), ruas (0,90) e áreas verdes (0,20).</li>
     <li><b>Rede.</b> {len(d["galerias"])} galerias nas ruas longitudinais, correndo para o curso d'água, com {f(dq["extensao_total_m"])} m ({dnl}), cerca de {dq["pv_aprox"]} poços de visita e {dq["bocas_de_lobo_aprox"]} bocas de lobo. Vazão máxima de {f(dv["vazao_maxima_Ls"])} L/s.</li>
-    <li><b>Verificação.</b> Manning (n = 0,013), com declividade mínima de 0,5%. Os {dv["n_trechos"]} trechos atendem a velocidade entre 0,75 e 5 m/s e lâmina de até 85% do diâmetro.</li></ul>
-    <div class="es-two"><article class="es-alt a"><span>O que este resultado sinaliza</span><p>O terreno é plano: relevo de {f(dt["relevo_m"], 1)} m na gleba toda. Com 0,5% de declividade, o fundo das galerias chega a cerca de {f(d["profundidade_exutorio_m"], 1)} m no exutório, da ordem de todo o relevo. Sem a cota do nível d'água do curso d'água não dá para dizer se o lançamento funciona por gravidade; pode exigir aterro, soleira elevada ou bombeamento.</p></article>
-    <article class="es-alt b"><span>O que falta</span><p>Topografia de campo, greide das ruas, sarjetas e bocas de lobo dimensionadas, verificação de remanso e estudo de inundação. As áreas contribuintes cobrem cerca de 91% da gleba (o resto fica nas bordas).</p></article></div></section>
+    <li><b>Verificação.</b> Manning (n = 0,013), com a declividade de cada galeria igual à do terreno no modelo de 30 m (entre 0,5% e 4%). Os {dv["n_trechos"]} trechos atendem a velocidade entre 0,75 e 5 m/s e lâmina de até 85% do diâmetro.</li></ul>
+    <div class="es-two"><article class="es-alt a"><span>O que este resultado sinaliza</span><p>O terreno cai para o curso d'água, com relevo de {f(dt["relevo_m"], 1)} m na gleba. {EX["leitura"]}</p></p></article>
+    <article class="es-alt b"><span>O que falta</span><p>Levantamento topográfico de campo, greide das ruas, sarjetas e bocas de lobo dimensionadas, verificação de remanso e estudo de inundação. As áreas contribuintes cobrem cerca de 91% da gleba (o resto fica nas bordas).</p></article></div></section>
   <section class="es-sec"><h2>Desenho em CAD</h2><p>O DXF reúne parcelamento e drenagem em 19 camadas (limite, vértices, azimutes e distâncias, faixa de proteção, hidrografia, ruas, lotes numerados, área verde, galerias por diâmetro, poços de visita, exutórios e carimbo) e foi verificado sem erros. Abre no AutoCAD.</p>
   <a class="pj-img rd-img" href="img/drenagem-cad-hd.jpg" target="_blank" rel="noopener"><img src="img/drenagem-cad-hd.jpg" width="3200" height="3100" alt="Desenho CAD do parcelamento com as galerias de drenagem, poços de visita e exutórios" loading="lazy" decoding="async"></a></section>
   <section class="es-sec es-lim"><h2>O que este estudo ainda não faz</h2><ul>
