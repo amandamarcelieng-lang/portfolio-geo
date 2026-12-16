@@ -1,0 +1,113 @@
+{
+ "fonte_dem": "Copernicus GLO-30 (DSM, 30 m, EGM2008), recorte reprojetado para SIRGAS 2000 / UTM 23S (EPSG:31983), células de 30 m",
+ "metodo": "Priority-Flood com epsilon (Barnes et al., 2014): depressões preenchidas só até o transbordo; lagoa de Itaipu, mar e demais corpos d'água como saídas; fluxo D8",
+ "bacia_lagoa_km2": 12.95,
+ "limiar_rios_celulas": 130,
+ "limiar_rios_km2": 0.117,
+ "varredura_limiar": [
+  {
+   "celulas": 10,
+   "rios_km": 90.8
+  },
+  {
+   "celulas": 20,
+   "rios_km": 62.2
+  },
+  {
+   "celulas": 30,
+   "rios_km": 53.5
+  },
+  {
+   "celulas": 45,
+   "rios_km": 45.9
+  },
+  {
+   "celulas": 60,
+   "rios_km": 41.1
+  },
+  {
+   "celulas": 90,
+   "rios_km": 35.3
+  },
+  {
+   "celulas": 130,
+   "rios_km": 30.1
+  },
+  {
+   "celulas": 200,
+   "rios_km": 24.5
+  },
+  {
+   "celulas": 300,
+   "rios_km": 18.7
+  },
+  {
+   "celulas": 500,
+   "rios_km": 15.2
+  },
+  {
+   "celulas": 800,
+   "rios_km": 9.4
+  }
+ ],
+ "mapa6_dentro_da_bacia_km": 27.5,
+ "rios_modelados_km": 30.1,
+ "concordancia_90m": {
+  "modelado_sobre_mapa6_pct": 57,
+  "mapa6_sobre_modelado_pct": 62
+ },
+ "subbacias": [
+  {
+   "id": 1,
+   "area_km2": 7.28,
+   "foz_lonlat": [
+    -43.04051,
+    -22.95524
+   ],
+   "cota_min_m": 0.0,
+   "cota_max_m": 234.0
+  },
+  {
+   "id": 2,
+   "area_km2": 1.55,
+   "foz_lonlat": [
+    -43.03545,
+    -22.96114
+   ],
+   "cota_min_m": 1.0,
+   "cota_max_m": 365.0
+  },
+  {
+   "id": 3,
+   "area_km2": 1.54,
+   "foz_lonlat": [
+    -43.03492,
+    -22.95788
+   ],
+   "cota_min_m": 1.0,
+   "cota_max_m": 301.0
+  }
+ ],
+ "rotas_pct": {
+  "A": {
+   "fora da bacia da lagoa": 32.5,
+   "sub-bacia 1": 44.0,
+   "sub-bacia 3": 17.8,
+   "entorno imediato da lagoa": 5.8
+  },
+  "B": {
+   "fora da bacia da lagoa": 31.2,
+   "sub-bacia 1": 52.2,
+   "sub-bacia 3": 10.8,
+   "entorno imediato da lagoa": 5.8
+  }
+ },
+ "pv01_subbacia": -1,
+ "ete_subbacia": 0,
+ "qualidade": {
+  "preenchimento_max_m": 3.1,
+  "preenchimento_p99_m": 0.95,
+  "decl_media_graus": 9.3,
+  "decl_p99_graus": 40.6
+ }
+}

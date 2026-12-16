@@ -9,7 +9,7 @@ Base: anúncios de vaga atuais (QGIS + licenciamento + legislação são a dupla
 - [ ] Consulta de endereço: que rio passa perto (já feito, está no backup)
 - [ ] Uso e cobertura do solo de Niterói com MapBiomas, evolução 1985–hoje (mapa com controle de ano)
 - [ ] Faixa de APP sobre a hidrografia real, com edificações dentro da faixa
-- [ ] Bacias delimitadas a partir de modelo digital do terreno (script já existe: `atualizar_hidrografia.py`)
+- [x] Bacias delimitadas a partir de modelo digital do terreno (script já existe: `atualizar_hidrografia.py`)
 - [ ] Mapa de áreas suscetíveis a inundação e deslizamento (declividade + hidrografia)
 - [ ] Mapa de cobertura de esgoto e abastecimento por bairro (dados SNIS/IBGE)
 - [ ] Balneabilidade das praias (dados do INEA) com mapa e semáforo
@@ -29,7 +29,7 @@ Prioridade: começar por 1, 2, 7 e 10. Os itens (A) dependem do ArcGIS Pro; os (
 - [ ] 4. Cadastro de rede de saneamento com atributos e mapa de carência de cobertura (A, O)
 - [ ] 5. Cobertura de esgoto e abastecimento por bairro, com setores censitários do IBGE (A, O)
 - [ ] 6. Suscetibilidade a inundação e deslizamento: declividade, hidrografia, uso do solo, mapeamentos do SGB (A)
-- [ ] 7. Bacias hidrográficas delimitadas pelo relevo, com o Spatial Analyst (A)
+- [x] 7. Bacias hidrográficas delimitadas pelo relevo, com o Spatial Analyst (A) — feito em Python (Priority-Flood + D8, Copernicus GLO-30); refazer no ArcGIS Spatial Analyst continua pendente
 - [ ] 8. Ilhas de calor: cruzar a temperatura da superfície (Landsat) com vegetação e bairros (A, O)
 - [ ] 9. Áreas verdes e cobertura vegetal por habitante, com ranking de bairros (A, O)
 - [ ] 10. Planta de georreferenciamento de imóvel: planta, memorial e tabela de vértices no padrão INCRA/SIGEF (A)

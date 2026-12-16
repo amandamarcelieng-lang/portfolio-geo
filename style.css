@@ -721,3 +721,12 @@ footer a{color:#0a84ff;font-weight:600}
 .rd-ruas{margin:14px 0 0;font-size:14px;color:var(--text)}.rd-ruas b{color:#0a84ff}
 .rd3d-big{height:clamp(340px,60vw,560px)}.rd-full{margin-top:18px}.rd-full>.btn{margin:6px 0 4px}
 #estudo .tl h3{font-size:clamp(24px,3.2vw,32px);line-height:1.15;color:#14202b;margin:4px 0 16px}#estudo .tl h3 em{font-family:inherit}
+
+/* bacias */
+.bc{margin:28px 0;padding:22px;border-radius:24px;background:#f2f8ff;border:1px solid #dbe9fb}
+.bc h3{margin:4px 0 10px;font-size:clamp(20px,3vw,26px)}.bc h3 em{font-style:normal;color:#0a84ff}
+.bc-tx{max-width:70ch;color:#33465c;line-height:1.55}
+.bc-fig{margin:14px 0}.bc-fig img{width:100%;height:auto;border-radius:18px;border:1px solid #dbe9fb;background:#fff;display:block}
+.bc-kpi{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bc-kpi li{background:#fff;border-radius:16px;padding:12px 14px;border:1px solid #dbe9fb}.bc-kpi b{display:block;font-size:18px;color:#0a84ff}.bc-kpi span{font-size:13px;color:#5b6b7f}
+@media(max-width:700px){.bc{padding:16px}.bc-kpi{grid-template-columns:1fr}}
