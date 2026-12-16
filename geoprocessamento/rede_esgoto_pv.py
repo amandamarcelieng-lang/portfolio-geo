@@ -90,35 +90,60 @@ for j, L in enumerate(Ltr):
         h = H[j] + (H[j + 1] - H[j]) * (k + .5) / L; _esc += 1.0 * (L / round(L)) * LARG * (h + LASTRO)
 CONF = dict(esc_integrada=round(_esc, 2), dif_pct=round(100 * abs(_esc - sum(x["esc"] for x in q)) / _esc, 3))
 
-# ---- nomes das ruas do entorno (Overture, campo names.primary): um rótulo por rua, ao longo do trecho mais longo dentro da janela ----
+# ---- nomes das ruas do entorno ----
+# 1) names.primary dos segmentos (Overture); 2) segmento sem nome recebe o nome mais frequente entre os pontos de endereço
+#    colados nele (Overture addresses, campo street), exigindo >= 2 endereços e >= 60% de maioria. Um rótulo por rua.
+import unicodedata as _ud, collections as _co
+import pyarrow.dataset as _ds, pyarrow.fs as _fs, pyarrow.compute as _pc
 from shapely import wkb as _wkb
 from shapely.ops import linemerge, transform as _tr
-from shapely.geometry import LineString as _LS, MultiLineString as _MLS
+from shapely.strtree import STRtree as _ST
+from shapely.geometry import LineString as _LS, Point
 from pyproj import Transformer as _T
 _pj = _T.from_crs(4326, 31983, always_xy=True).transform
 _win = _LS([(p.x, p.y) for p in pvs]).buffer(130)
-_por = {}
+def _chave(t): return "".join(c for c in _ud.normalize("NFD", t.lower()) if _ud.category(c) != "Mn")
+def _bonito(t):
+    p = {"da", "de", "do", "das", "dos", "e"}; return " ".join(w.lower() if i and w.lower() in p else w.capitalize() for i, w in enumerate(t.split()))
+_seg = []   # (linha em UTM, nome ou None)
 for _id, _nome, _cl, _st, _g in pickle.load(open(ENT / "vias_overture.pkl", "rb")):
-    if not _nome: continue
     _l = _tr(_pj, _wkb.loads(bytes(_g)))
-    if _l.intersects(_win): _por.setdefault(_nome, []).append(_l.intersection(_win))
+    if _l.intersects(_win.buffer(60)): _seg.append((_l, _nome))
+_bx = _win.buffer(60).bounds; _x0, _y0 = _T.from_crs(31983, 4326, always_xy=True).transform(_bx[0], _bx[1]); _x1, _y1 = _T.from_crs(31983, 4326, always_xy=True).transform(_bx[2], _bx[3])
+_vz = _fs.S3FileSystem(anonymous=True, region="us-west-2")
+_ad = _ds.dataset(_vz_path := "overturemaps-us-west-2/release/2026-11-18.0/theme=addresses/type=address/", filesystem=_vz, format="parquet")
+_t = _ad.to_table(columns=["street", "geometry"], filter=(_pc.field("bbox", "xmin") > _x0) & (_pc.field("bbox", "xmax") < _x1) & (_pc.field("bbox", "ymin") > _y0) & (_pc.field("bbox", "ymax") < _y1))
+_tree = _ST([g for g, _ in _seg]); _votos = _co.defaultdict(_co.Counter)
+for _st_, _gw in zip(_t.column("street").to_pylist(), _t.column("geometry").to_pylist()):
+    if not _st_: continue
+    _pt = _tr(_pj, _wkb.loads(bytes(_gw))); _k = int(_tree.nearest(_pt))
+    if _seg[_k][0].distance(_pt) <= 30: _votos[_k][_st_.strip()] += 1
+_por = {}; _inferidos = 0
+for _k, (_l, _nome) in enumerate(_seg):
+    _inf = False
+    if not _nome and _votos[_k]:
+        _top, _n = _votos[_k].most_common(1)[0]
+        if _n >= 2 and _n / sum(_votos[_k].values()) >= 0.6: _nome = _bonito(_top); _inf = True; _inferidos += 1
+    if _nome and _l.intersects(_win): _por.setdefault(_chave(_nome), (_nome, []))[1].append(_l.intersection(_win))
 nomes = []
-for _nome, _ls in _por.items():
+for _c, (_nome, _ls) in _por.items():
     _m = linemerge([g for x in _ls for g in (x.geoms if hasattr(x, "geoms") else [x]) if g.geom_type == "LineString"])
     for _p in (_m.geoms if hasattr(_m, "geoms") else [_m]):
-        if _p.length < 35: continue
-        a, b = _p.interpolate(_p.length / 2 - 8), _p.interpolate(_p.length / 2 + 8)
+        if _p.length < 30: continue
+        fr = 0.4 if _p.distance(B) < 10 else 0.5   # na rua da rede o rótulo sai do meio, para não cair em cima de um PV
+        a, b = _p.interpolate(max(0, _p.length * fr - 8)), _p.interpolate(min(_p.length, _p.length * fr + 8))
         ang = math.degrees(math.atan2(b.y - a.y, b.x - a.x))
         if ang > 90: ang -= 180
         if ang < -90: ang += 180
-        c = _p.interpolate(_p.length / 2)
+        c = _p.interpolate(_p.length * fr)
         if c.distance(B) < 10:   # rua por onde passa a rede: rótulo ao lado do traçado, não por cima
             c = Point(c.x - 6 * math.sin(math.radians(ang)), c.y + 6 * math.cos(math.radians(ang)))
         nomes.append(dict(nome=_nome, x=c.x, y=c.y, ang=ang, L=_p.length))
 _vis = {}
 for n in nomes:
-    if n["nome"] not in _vis or n["L"] > _vis[n["nome"]]["L"]: _vis[n["nome"]] = n
+    if _chave(n["nome"]) not in _vis or n["L"] > _vis[_chave(n["nome"])]["L"]: _vis[_chave(n["nome"])] = n
 nomes = list(_vis.values())   # um rótulo por rua (o trecho mais longo)
+print("trechos nomeados por endereço:", _inferidos)
 print("ruas nomeadas no entorno:", sorted({n["nome"] for n in nomes}))
 tot = dict(L=round(sum(Ltr), 2), esc=round(sum(x["esc"] for x in q), 2), las=round(sum(x["las"] for x in q), 2), rea=round(sum(x["rea"] for x in q), 2))
 res = dict(est=[round(e, 2) for e in est], pv=[(round(p.x, 2), round(p.y, 2)) for p in pvs], ct=[round(c, 2) for c in ct], cf=[round(c, 2) for c in cf], H=[round(h, 2) for h in H], trechos=q, total=tot, hidraulica=dict(vazao_fim_plano_Ls=round(Q_FIM, 2), vazao_inicial_Ls=QMIN, n_manning=N_MAN, populacao_fictícia=POP, per_capita=QPC, coef_retorno=COEF_R, k1=K1, k2=K2, infiltracao_Ls_km=INF, criterios="lâmina ≤ 75% · tensão trativa ≥ 1 Pa · velocidade ≤ 5 m/s", trechos=hid), conferencia=CONF,

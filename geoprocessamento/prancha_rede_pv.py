@@ -136,7 +136,7 @@ for (r_, c_), cell in tq.get_celld().items():
 fig.text(0.68, 0.725, f"Vala: largura {0.80:.2f} m · lastro de brita {0.15:.2f} m · profundidade de escavação = profundidade\nda geratriz inferior + lastro. Reaterro compactado: {tot['rea']:.2f} m³ (escavação − lastro − tubo).", fontsize=7.8, color=INK, va="top")
 fig.text(0.68, 0.655, "LEGENDA", fontsize=9, weight="bold", color=AZ)
 al = fig.add_axes([0.68, 0.545, 0.30, 0.10]); al.axis("off"); al.set_xlim(0, 1); al.set_ylim(0, 1)
-for i, (c, ls, lw, t) in enumerate([(TEAL, "-", 3, "Rede coletora DN 200 (eixo da rua)"), (ROSA, "-", 2.2, "Poço de visita e profundidade no perfil"), (AMB, "--", 1.8, "Terreno (SRTM suavizado)"), (AZ, "-", 1, "Curso d'água (Mapa 6, Plano Diretor 2019)"), (CINZA, "-", 1.2, "Sistema viário e nomes das ruas (Overture Maps)")]):
+for i, (c, ls, lw, t) in enumerate([(TEAL, "-", 3, "Rede coletora DN 200 (eixo da rua)"), (ROSA, "-", 2.2, "Poço de visita e profundidade no perfil"), (AMB, "--", 1.8, "Terreno (SRTM suavizado)"), (AZ, "-", 1, "Curso d'água (Mapa 6, Plano Diretor 2019)"), (CINZA, "-", 1.2, "Sistema viário e nomes das ruas (Overture Maps, endereços)")]):
     y = .9 - i * .2; al.plot([0, .08], [y, y], color=c, lw=lw, ls=ls); al.text(.11, y, t, va="center", fontsize=7.8)
 fig.text(0.68, 0.525, "NOTAS", fontsize=9, weight="bold", color=AZ)
 notas = ["Projeto demonstrativo, sem responsabilidade técnica. Não serve para execução.",
