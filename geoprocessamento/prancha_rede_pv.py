@@ -15,16 +15,17 @@ def estaca(s): return f"{int(s // 20)}+{s % 20:05.2f}".replace(".", ",")
 
 # ---------------- DXF (coordenadas reais, metros) ----------------
 doc = ezdxf.new("R2000"); doc.units = 6; msp = doc.modelspace()
-for nome, cor in (("VIAS", 8), ("HIDROGRAFIA", 5), ("ESG-REDE", 4), ("ESG-PV", 1), ("ESG-PERFIL-TERRENO", 32), ("ESG-PERFIL-REDE", 4), ("ESG-COTA", 7), ("ESG-TEXTO", 7), ("PRANCHA-CARIMBO", 7)):
+for nome, cor in (("VIAS", 8), ("HIDROGRAFIA", 5), ("ESG-REDE", 4), ("ESG-PV", 1), ("ESG-PERFIL-TERRENO", 32), ("ESG-PERFIL-REDE", 4), ("ESG-COTA", 7), ("ESG-GRADE", 253), ("ESG-TEXTO", 7), ("PRANCHA-CARIMBO", 7)):
     doc.layers.add(nome, color=cor)
 def lin(g, layer):
     for p in (g.geoms if hasattr(g, "geoms") else [g]):
         if p.geom_type == "LineString": msp.add_lwpolyline(list(p.coords), dxfattribs={"layer": layer})
-box = pvs[0].buffer(600).union(pvs[-1].buffer(600)).envelope
+from shapely.geometry import LineString as _LS
+win = _LS([(p.x, p.y) for p in pvs]).buffer(130)   # só o entorno da rede: o desenho abre enquadrado no zoom extents
 for v in G["vias"]:
-    if v.intersects(box): lin(v, "VIAS")
+    if v.intersects(win): lin(v.intersection(win), "VIAS")
 for r in G["rios"]:
-    if r.intersects(box): lin(r, "HIDROGRAFIA")
+    if r.intersects(win): lin(r.intersection(win), "HIDROGRAFIA")
 for t in R["trechos"] if "trechos" in R else []: pass
 import pickle as _p
 for t in _p.load(open(D / "_rede.pkl", "rb"))["trechos"]: lin(t, "ESG-REDE")
@@ -34,8 +35,21 @@ for j, p in enumerate(pvs):
 # perfil abaixo da planta: x = E do início + estaca, y = base + cota*10 (exagero vertical 10x)
 x0 = pvs[0].x; ymin = min(p.y for p in pvs) - 300; zb = math.floor(min(cf) - 1)
 Y = lambda z: ymin + (z - zb) * 10
+# planta: título, norte e escala gráfica de 100 m
+_xa = min(p.x for p in pvs); _ya = max(p.y for p in pvs) + 60
+msp.add_text("PLANTA - SIRGAS 2000 / UTM 23S (EPSG:31983)", height=5, dxfattribs={"layer": "ESG-TEXTO", "insert": (_xa, _ya)})
+_nx, _ny = max(p.x for p in pvs) + 25, max(p.y for p in pvs) + 15
+msp.add_line((_nx, _ny), (_nx, _ny + 30), dxfattribs={"layer": "ESG-TEXTO"}); msp.add_lwpolyline([(_nx - 5, _ny + 20), (_nx, _ny + 30), (_nx + 5, _ny + 20)], dxfattribs={"layer": "ESG-TEXTO"}); msp.add_text("N", height=5, dxfattribs={"layer": "ESG-TEXTO", "insert": (_nx - 2, _ny + 33)})
+_sx, _sy = _xa, min(p.y for p in pvs) - 90
+for k in range(4): msp.add_lwpolyline([(_sx + k * 25, _sy), (_sx + k * 25 + 25, _sy), (_sx + k * 25 + 25, _sy + 4), (_sx + k * 25, _sy + 4)], close=True, dxfattribs={"layer": "ESG-TEXTO"})
+msp.add_text("0", height=3, dxfattribs={"layer": "ESG-TEXTO", "insert": (_sx - 1, _sy + 7)}); msp.add_text("100 m", height=3, dxfattribs={"layer": "ESG-TEXTO", "insert": (_sx + 92, _sy + 7)})
 msp.add_text("PERFIL LONGITUDINAL - REDE DN 200 PVC (H 1:1, V 1:10 em metros)", height=5, dxfattribs={"layer": "ESG-TEXTO", "insert": (x0, Y(max(ct) + 3))})
-for s, z in zip(R["S"], R["zs"]): pass
+# eixo de cotas: linha de referência e grade a cada 1 m
+msp.add_line((x0 - 12, Y(zb)), (x0 + est[-1] + 12, Y(zb)), dxfattribs={"layer": "ESG-GRADE"})
+msp.add_text(f"Plano de referência: {zb:.0f},00 m", height=3, dxfattribs={"layer": "ESG-GRADE", "insert": (x0 - 12, Y(zb) + 2)})
+for z in range(int(zb) + 1, int(math.ceil(max(ct))) + 1):
+    msp.add_line((x0 - 12, Y(z)), (x0 + est[-1] + 12, Y(z)), dxfattribs={"layer": "ESG-GRADE", "linetype": "CONTINUOUS", "color": 253})
+    msp.add_text(f"{z:.0f},00", height=2.5, dxfattribs={"layer": "ESG-GRADE", "insert": (x0 - 24, Y(z) - 1)})
 msp.add_lwpolyline([(x0 + s, Y(z)) for s, z in zip(R["S"], R["zs"])], dxfattribs={"layer": "ESG-PERFIL-TERRENO"})
 msp.add_lwpolyline([(x0 + s, Y(z)) for s, z in zip(est, cf)], dxfattribs={"layer": "ESG-PERFIL-REDE"})
 for j, s in enumerate(est):
