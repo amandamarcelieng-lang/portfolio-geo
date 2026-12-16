@@ -89,9 +89,40 @@ for j, L in enumerate(Ltr):
     for k in range(int(round(L))):
         h = H[j] + (H[j + 1] - H[j]) * (k + .5) / L; _esc += 1.0 * (L / round(L)) * LARG * (h + LASTRO)
 CONF = dict(esc_integrada=round(_esc, 2), dif_pct=round(100 * abs(_esc - sum(x["esc"] for x in q)) / _esc, 3))
+
+# ---- nomes das ruas do entorno (Overture, campo names.primary): um rótulo por rua, ao longo do trecho mais longo dentro da janela ----
+from shapely import wkb as _wkb
+from shapely.ops import linemerge, transform as _tr
+from shapely.geometry import LineString as _LS, MultiLineString as _MLS
+from pyproj import Transformer as _T
+_pj = _T.from_crs(4326, 31983, always_xy=True).transform
+_win = _LS([(p.x, p.y) for p in pvs]).buffer(130)
+_por = {}
+for _id, _nome, _cl, _st, _g in pickle.load(open(ENT / "vias_overture.pkl", "rb")):
+    if not _nome: continue
+    _l = _tr(_pj, _wkb.loads(bytes(_g)))
+    if _l.intersects(_win): _por.setdefault(_nome, []).append(_l.intersection(_win))
+nomes = []
+for _nome, _ls in _por.items():
+    _m = linemerge([g for x in _ls for g in (x.geoms if hasattr(x, "geoms") else [x]) if g.geom_type == "LineString"])
+    for _p in (_m.geoms if hasattr(_m, "geoms") else [_m]):
+        if _p.length < 35: continue
+        a, b = _p.interpolate(_p.length / 2 - 8), _p.interpolate(_p.length / 2 + 8)
+        ang = math.degrees(math.atan2(b.y - a.y, b.x - a.x))
+        if ang > 90: ang -= 180
+        if ang < -90: ang += 180
+        c = _p.interpolate(_p.length / 2)
+        if c.distance(B) < 10:   # rua por onde passa a rede: rótulo ao lado do traçado, não por cima
+            c = Point(c.x - 6 * math.sin(math.radians(ang)), c.y + 6 * math.cos(math.radians(ang)))
+        nomes.append(dict(nome=_nome, x=c.x, y=c.y, ang=ang, L=_p.length))
+_vis = {}
+for n in nomes:
+    if n["nome"] not in _vis or n["L"] > _vis[n["nome"]]["L"]: _vis[n["nome"]] = n
+nomes = list(_vis.values())   # um rótulo por rua (o trecho mais longo)
+print("ruas nomeadas no entorno:", sorted({n["nome"] for n in nomes}))
 tot = dict(L=round(sum(Ltr), 2), esc=round(sum(x["esc"] for x in q), 2), las=round(sum(x["las"] for x in q), 2), rea=round(sum(x["rea"] for x in q), 2))
 res = dict(est=[round(e, 2) for e in est], pv=[(round(p.x, 2), round(p.y, 2)) for p in pvs], ct=[round(c, 2) for c in ct], cf=[round(c, 2) for c in cf], H=[round(h, 2) for h in H], trechos=q, total=tot, hidraulica=dict(vazao_fim_plano_Ls=round(Q_FIM, 2), vazao_inicial_Ls=QMIN, n_manning=N_MAN, populacao_fictícia=POP, per_capita=QPC, coef_retorno=COEF_R, k1=K1, k2=K2, infiltracao_Ls_km=INF, criterios="lâmina ≤ 75% · tensão trativa ≥ 1 Pa · velocidade ≤ 5 m/s", trechos=hid), conferencia=CONF,
            premissas=dict(DN=DN, largura_vala=LARG, lastro=LASTRO, prof_min=PROF_MIN, H0=H0, i_min=I_MIN, fonte_relevo="AWS Terrain Tiles / SRTM 30 m, média móvel de 60 m"))
 json.dump(res, open(SAI / "rede-esgoto-pv01-pv05.json", "w"), ensure_ascii=False, indent=1)
-pickle.dump(dict(B=B, trechos=trechos, pvs=pvs, est=est, ct=ct, cf=cf, H=H, S=S, zs=zs, zb=zb, q=q, tot=tot, idec=idec, G=G), open(SAI / "_rede.pkl", "wb"))
+pickle.dump(dict(B=B, trechos=trechos, pvs=pvs, est=est, ct=ct, cf=cf, H=H, S=S, zs=zs, zb=zb, nomes=nomes, q=q, tot=tot, idec=idec, G=G), open(SAI / "_rede.pkl", "wb"))
 print(json.dumps(dict(est=res["est"], ct=res["ct"], cf=res["cf"], H=res["H"], i=[x["i"] for x in q], total=tot), ensure_ascii=False))

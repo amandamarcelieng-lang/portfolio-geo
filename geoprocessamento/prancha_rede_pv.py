@@ -15,7 +15,7 @@ def estaca(s): return f"{int(s // 20)}+{s % 20:05.2f}".replace(".", ",")
 
 # ---------------- DXF (coordenadas reais, metros) ----------------
 doc = ezdxf.new("R2000"); doc.units = 6; msp = doc.modelspace()
-for nome, cor in (("VIAS", 8), ("HIDROGRAFIA", 5), ("ESG-REDE", 4), ("ESG-PV", 1), ("ESG-PERFIL-TERRENO", 32), ("ESG-PERFIL-REDE", 4), ("ESG-COTA", 7), ("ESG-GRADE", 253), ("ESG-TEXTO", 7), ("PRANCHA-CARIMBO", 7)):
+for nome, cor in (("VIAS", 8), ("VIAS-NOMES", 9), ("HIDROGRAFIA", 5), ("ESG-REDE", 4), ("ESG-PV", 1), ("ESG-PERFIL-TERRENO", 32), ("ESG-PERFIL-REDE", 4), ("ESG-COTA", 7), ("ESG-GRADE", 253), ("ESG-TEXTO", 7), ("PRANCHA-CARIMBO", 7)):
     doc.layers.add(nome, color=cor)
 def lin(g, layer):
     for p in (g.geoms if hasattr(g, "geoms") else [g]):
@@ -35,6 +35,9 @@ for j, p in enumerate(pvs):
 # perfil abaixo da planta: x = E do início + estaca, y = base + cota*10 (exagero vertical 10x)
 x0 = pvs[0].x; ymin = min(p.y for p in pvs) - 300; zb = math.floor(min(cf) - 1)
 Y = lambda z: ymin + (z - zb) * 10
+from ezdxf.enums import TextEntityAlignment as _TA
+for n in R["nomes"]:
+    t = msp.add_text(n["nome"].upper(), height=3.2, rotation=n["ang"], dxfattribs={"layer": "VIAS-NOMES"}); t.set_placement((n["x"], n["y"]), align=_TA.MIDDLE_CENTER)
 # planta: título, norte e escala gráfica de 100 m
 _xa = min(p.x for p in pvs); _ya = max(p.y for p in pvs) + 60
 msp.add_text("PLANTA - SIRGAS 2000 / UTM 23S (EPSG:31983)", height=5, dxfattribs={"layer": "ESG-TEXTO", "insert": (_xa, _ya)})
@@ -76,6 +79,12 @@ for v in G["vias"]: ax.plot(*v.xy, color=CINZA, lw=.7, zorder=2)
 for r_ in G["rios"]: ax.plot(*r_.xy, color=AZ, lw=1.0, zorder=3)
 for t in _p.load(open(D / "_rede.pkl", "rb"))["trechos"]:
     ax.plot(*t.xy, color=TEAL, lw=3, zorder=5)
+xl, xr = ax.get_xlim(); yb, yt = ax.get_ylim()
+for n in R["nomes"]:
+    hl = 1.1 * len(n["nome"]); dx = hl * abs(math.cos(math.radians(n["ang"]))); dy = hl * abs(math.sin(math.radians(n["ang"])))
+    if xl + dx + 6 < n["x"] < xr - dx - 6 and yb + dy + 6 < n["y"] < yt - dy - 6:
+        ax.text(n["x"], n["y"], n["nome"], rotation=n["ang"], rotation_mode="anchor", ha="center", va="center", fontsize=6.6, style="italic", color="#3b4a5a", zorder=4,
+                bbox=dict(boxstyle="round,pad=.12", fc="#f4f7fa", ec="none", alpha=.85))
 for j, p in enumerate(pvs):
     ax.add_patch(Circle((p.x, p.y), 3.2, fc="white", ec=ROSA, lw=2, zorder=6))
     up = (j % 2 == 0)
@@ -127,7 +136,7 @@ for (r_, c_), cell in tq.get_celld().items():
 fig.text(0.68, 0.725, f"Vala: largura {0.80:.2f} m · lastro de brita {0.15:.2f} m · profundidade de escavação = profundidade\nda geratriz inferior + lastro. Reaterro compactado: {tot['rea']:.2f} m³ (escavação − lastro − tubo).", fontsize=7.8, color=INK, va="top")
 fig.text(0.68, 0.655, "LEGENDA", fontsize=9, weight="bold", color=AZ)
 al = fig.add_axes([0.68, 0.545, 0.30, 0.10]); al.axis("off"); al.set_xlim(0, 1); al.set_ylim(0, 1)
-for i, (c, ls, lw, t) in enumerate([(TEAL, "-", 3, "Rede coletora DN 200 (eixo da rua)"), (ROSA, "-", 2.2, "Poço de visita e profundidade no perfil"), (AMB, "--", 1.8, "Terreno (SRTM suavizado)"), (AZ, "-", 1, "Curso d'água (Mapa 6, Plano Diretor 2019)"), (CINZA, "-", 1.2, "Sistema viário (Overture Maps)")]):
+for i, (c, ls, lw, t) in enumerate([(TEAL, "-", 3, "Rede coletora DN 200 (eixo da rua)"), (ROSA, "-", 2.2, "Poço de visita e profundidade no perfil"), (AMB, "--", 1.8, "Terreno (SRTM suavizado)"), (AZ, "-", 1, "Curso d'água (Mapa 6, Plano Diretor 2019)"), (CINZA, "-", 1.2, "Sistema viário e nomes das ruas (Overture Maps)")]):
     y = .9 - i * .2; al.plot([0, .08], [y, y], color=c, lw=lw, ls=ls); al.text(.11, y, t, va="center", fontsize=7.8)
 fig.text(0.68, 0.525, "NOTAS", fontsize=9, weight="bold", color=AZ)
 notas = ["Projeto demonstrativo, sem responsabilidade técnica. Não serve para execução.",
