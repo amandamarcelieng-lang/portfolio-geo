@@ -19,7 +19,8 @@
 <meta name="theme-color" content="#06182a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css?v=lp8">
+<link rel="stylesheet" href="style.css?v=lp10">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#sobre">Ir para o conteúdo</a>
@@ -119,11 +120,14 @@
 <div class="rd-body">
 <div class="rd-chart"><div id="rd-perfil"></div><p id="rd-info" class="rd-info" aria-live="polite"></p><p class="rd-leg"><i class="l-t"></i>terreno (SRTM 30 m) <i class="l-f"></i>fundo do tubo DN 200</p></div>
 <div class="rd-side"><ul class="pj-kpis"><li><b>320 m</b><small>de rede em 4 trechos de 80 m</small></li><li><b>467 m³</b><small>de escavação, mais 38 m³ de lastro</small></li><li><b>2,90 m</b><small>de profundidade máxima, no PV-05</small></li></ul>
-<div class="rd-tabs" role="tablist" aria-label="Escolher imagem"><button type="button" role="tab" aria-selected="true" data-t="a3">Prancha A3</button><button type="button" role="tab" aria-selected="false" data-t="cad">Desenho CAD</button></div>
+<div class="rd-tabs" role="tablist" aria-label="Escolher imagem"><button type="button" role="tab" aria-selected="true" data-t="a3">Prancha A3</button><button type="button" role="tab" aria-selected="false" data-t="cad">Desenho CAD</button><button type="button" role="tab" aria-selected="false" data-t="3d">Vista 3D</button></div>
 <a class="pj-img rd-img" data-p="a3" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.png" target="_blank" rel="noopener"><img src="img/prancha-rede-pv.jpg" alt="Prancha A3 com planta, perfil longitudinal e quantitativos da rede coletora entre PV-01 e PV-05" width="1600" height="1131" loading="lazy" decoding="async"></a>
-<a class="pj-img rd-img" data-p="cad" href="img/desenho-cad-rede.jpg" target="_blank" rel="noopener" hidden><img src="img/desenho-cad-rede.jpg" alt="Desenho CAD em fundo branco: planta com nomes das ruas e perfil longitudinal da rede" width="1718" height="1661" loading="lazy" decoding="async"><small class="rd-cap">Como o DXF abre no CAD, com camadas separadas para ruas, hidrografia, rede, poços, perfil e cotas.</small></a></div>
+<a class="pj-img rd-img" data-p="cad" href="img/desenho-cad-rede.jpg" target="_blank" rel="noopener" hidden><img src="img/desenho-cad-rede.jpg" alt="Desenho CAD em fundo branco: planta com nomes das ruas e perfil longitudinal da rede" width="1718" height="1661" loading="lazy" decoding="async"><small class="rd-cap">Como o DXF abre no CAD, com camadas separadas para ruas, hidrografia, rede, poços, perfil e cotas.</small></a><div class="rd3d" data-p="3d" hidden><div class="rd3d-view" id="rd3d-view" role="img" aria-label="Vista 3D do relevo com a rede enterrada e os poços de visita"></div>
+<div class="rd3d-ctl"><label>Exagero vertical <input type="range" id="rd3d-ex" min="1" max="5" step=".5" value="2"><b>2×</b></label><button type="button" class="btn btn-ghost" id="rd3d-reset">Reiniciar</button></div>
+<p class="rd-cap">Arraste para girar e use a pinça ou a rolagem para aproximar. O terreno é translúcido para mostrar a rede por baixo. O tubo e os poços estão engrossados para dar para ver; as cotas são as da prancha.</p></div></div>
 </div>
 <div class="actions"><a class="btn" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.pdf" target="_blank" rel="noopener">Prancha A3 (PDF)</a><a class="btn btn-ghost" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dxf">Desenho CAD (DXF)</a></div>
+<p class="rd-ruas"><b>Por onde passa:</b> Rua do Acadêmico (25 m) e Estrada Francisco da Cruz Nunes (295 m), as mesmas ruas dos primeiros 320 m da Alternativa B do estudo.</p>
 <p class="rd-note">Projeto demonstrativo: a vazão vem de uma população fictícia e o relevo é do SRTM, com erro de alguns metros. A verificação hidráulica (lâmina, velocidade e tensão trativa) passa nos 4 trechos.</p>
 </div>
 <div class="ex-grid">
@@ -168,6 +172,6 @@
 <footer><span>amanda.geo · Niterói, RJ · <a href="#contato">Contato</a> · <a href="https://github.com/amandamarcelieng-lang" target="_blank" rel="noopener">GitHub</a></span><span>Design e site por Amanda · feitos no Figma e publicados no GitHub Pages, com apoio do Claude (IA)</span></footer>
 <script src="site.js?v=lp6"></script>
 <script src="rio.js?v=lp5"></script>
-<script src="rede.js?v=2"></script>
+<script src="rede.js?v=4"></script>
 </body>
 </html>

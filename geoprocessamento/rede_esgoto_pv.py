@@ -151,3 +151,29 @@ res = dict(est=[round(e, 2) for e in est], pv=[(round(p.x, 2), round(p.y, 2)) fo
 json.dump(res, open(SAI / "rede-esgoto-pv01-pv05.json", "w"), ensure_ascii=False, indent=1)
 pickle.dump(dict(B=B, trechos=trechos, pvs=pvs, est=est, ct=ct, cf=cf, H=H, S=S, zs=zs, zb=zb, nomes=nomes, q=q, tot=tot, idec=idec, G=G), open(SAI / "_rede.pkl", "wb"))
 print(json.dumps(dict(est=res["est"], ct=res["ct"], cf=res["cf"], H=res["H"], i=[x["i"] for x in q], total=tot), ensure_ascii=False))
+
+# ---- dados para a vista 3D da página (relevo SRTM, ruas, hidrografia, tubo e PVs), coordenadas relativas ao canto SW ----
+from shapely.geometry import box as _box
+_xs = [p.x for p in pvs]; _ys = [p.y for p in pvs]; _M = 110; _STEP = 8.0
+_ox, _oy = min(_xs) - _M, min(_ys) - _M; _nx = int((max(_xs) + _M - _ox) / _STEP) + 1; _ny = int((max(_ys) + _M - _oy) / _STEP) + 1
+_grade = [[round(float(cota(_ox + i * _STEP, _oy + j * _STEP)), 2) for i in range(_nx)] for j in range(_ny)]
+_jan = _box(_ox, _oy, _ox + (_nx - 1) * _STEP, _oy + (_ny - 1) * _STEP)
+def _drape(g, passo=8.0):
+    out = []
+    for p in (g.geoms if hasattr(g, "geoms") else [g]):
+        if p.geom_type != "LineString" or p.length < 6: continue
+        n = max(2, int(p.length / passo) + 1)
+        out.append([[round(c.x - _ox, 1), round(c.y - _oy, 1), round(float(cota(c.x, c.y)), 2)] for c in (p.interpolate(k * p.length / (n - 1)) for k in range(n))])
+    return out
+_vias = [l for v in G["vias"] if v.intersects(_jan) for l in _drape(v.intersection(_jan))]
+_rios = [l for r in G["rios"] if r.intersects(_jan) for l in _drape(r.intersection(_jan))]
+_tr_all = linemerge([t for t in trechos]) if len(trechos) > 1 else trechos[0]
+_rede3d = []
+for _s in sorted(set([float(x) for x in np.arange(0, est[-1] + 0.1, 8.0)] + [float(e) for e in est])):
+    _c = _tr_all.interpolate(_s); _zf = float(np.interp(_s, est, cf)); _zt = float(np.interp(_s, est, ct))
+    _rede3d.append([round(_c.x - _ox, 1), round(_c.y - _oy, 1), round(_zt, 2), round(_zf, 2)])
+_nm3 = [[n["nome"], round(n["x"] - _ox, 1), round(n["y"] - _oy, 1), round(float(cota(n["x"], n["y"])), 2)] for n in nomes if 0 < n["x"] - _ox < (_nx - 1) * _STEP and 0 < n["y"] - _oy < (_ny - 1) * _STEP]
+_d3 = dict(nomes=_nm3, nx=_nx, ny=_ny, passo=_STEP, origem=[round(_ox, 1), round(_oy, 1)], z=_grade, vias=_vias, rios=_rios, rede=_rede3d,
+           pvs=[[round(p.x - _ox, 1), round(p.y - _oy, 1), round(ct[j], 2), round(cf[j], 2)] for j, p in enumerate(pvs)], fonte="relevo SRTM 30 m (AWS Terrain Tiles), ruas Overture Maps, hidrografia Prefeitura de Niterói (Mapa 6)")
+json.dump(_d3, open(SAI / "rede-3d.json", "w"), separators=(",", ":"))
+print("3D:", _nx, "x", _ny, "| vias", len(_vias), "| rios", len(_rios), "| zmin/zmax", min(map(min, _grade)), max(map(max, _grade)))

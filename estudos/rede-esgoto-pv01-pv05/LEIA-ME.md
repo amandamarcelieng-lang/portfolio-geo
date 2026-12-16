@@ -5,6 +5,12 @@ Primeiros 320 m da Alternativa B do estudo do coletor-tronco (Estrada Francisco 
 Arquivos: `rede-esgoto-pv01-pv05.dxf` (editável, SIRGAS 2000 / UTM 23S), `.pdf` e `.png` (prancha A3), `.json` (planilha de cálculo).
 Scripts: `geoprocessamento/rede_esgoto_pv.py` e `geoprocessamento/prancha_rede_pv.py`.
 
+## Ruas
+A rede passa pela Rua do Acadêmico (25 m) e pela Estrada Francisco da Cruz Nunes (295 m), as mesmas ruas dos primeiros 320 m da Alternativa B (conferido por `geoprocessamento/ruas_da_rota.py`; resultado completo em `ruas-da-rota.json`). A Alternativa B segue a Estrada por cerca de 2,6 km e depois entra por ruas menores até a ETE; a A usa a Estrada por cerca de 4 km.
+
+## Vista 3D
+`rede-3d.json` traz o relevo (grade de 8 m), as ruas, o tubo e os poços usados na aba "Vista 3D" da home (three.js, em `vendor/`).
+
 ## Método
 - PVs a cada 80 m sobre o eixo da rua (rota da Alt. B), a partir do PV-01.
 - Ruas: nomes do Overture Maps. Os trechos sem nome no mapa receberam o nome mais frequente entre os pontos de endereço colados neles (mínimo de 2 endereços e 60% de maioria). Ruas sem endereços ficam sem rótulo.

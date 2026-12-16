@@ -25,8 +25,11 @@ show(n-1);
 }).catch(function(){box.parentNode.style.display='none'});
 })();
 
-/* abas: prancha A3 / desenho CAD */
-(function(){var tabs=document.querySelectorAll('.rd-tabs button');if(!tabs.length)return;
+/* abas: prancha A3 / desenho CAD / vista 3D (a 3D só carrega quando a aba é aberta) */
+(function(){var tabs=document.querySelectorAll('.rd-tabs button');if(!tabs.length)return;var carregou=false;
 [].forEach.call(tabs,function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');
 [].forEach.call(tabs,function(x){x.setAttribute('aria-selected',String(x===b))});
-[].forEach.call(document.querySelectorAll('.rd-img'),function(a){a.hidden=a.getAttribute('data-p')!==t})})})})();
+[].forEach.call(document.querySelectorAll('.rd [data-p]'),function(a){a.hidden=a.getAttribute('data-p')!==t});
+if(t==='3d'&&!carregou){carregou=true;var sl=document.getElementById('rd3d-ex'),rot=sl.parentNode.querySelector('b');sl.addEventListener('input',function(){rot.textContent=sl.value.replace('.',',')+'×'});
+document.getElementById('rd3d-reset').addEventListener('click',function(){rot.textContent='2×'});
+import('./rede-3d.js?v=4').then(function(m){return m.iniciar3D(document.getElementById('rd3d-view'),sl,document.getElementById('rd3d-reset'))}).catch(function(){document.getElementById('rd3d-view').innerHTML='<p class="rd3d-off">Não foi possível carregar a vista 3D.</p>'})}})})})();

@@ -1,0 +1,140 @@
+{
+ "A": [
+  {
+   "rua": "Rua Scylla Souza Ribeiro",
+   "m": 645,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Estrada Francisco da Cruz Nunes",
+   "m": 1095,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Rua Professora Romanda Gonçalves",
+   "m": 15,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Estrada Francisco da Cruz Nunes",
+   "m": 175,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Praça Monsenhor José Maria Escrivá",
+   "m": 65,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Estrada Francisco da Cruz Nunes",
+   "m": 2721,
+   "fonte": "mapa"
+  }
+ ],
+ "B": [
+  {
+   "rua": "Rua do Academico",
+   "m": 25,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Estrada Francisco da Cruz Nunes",
+   "m": 2022,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Avenida Doutor José Geraldo Bezerra de Menezes",
+   "m": 75,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Rua Professora Alice Picanço",
+   "m": 681,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Avenida Central Ewerton Xavier",
+   "m": 75,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Praça Monsenhor José Maria Escrivá",
+   "m": 40,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Estrada Francisco da Cruz Nunes",
+   "m": 606,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Rua Maria D'Ajuda Medeiros",
+   "m": 285,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Rua Nathan Lopes de Souza",
+   "m": 25,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Rua Maria D'Ajuda Medeiros",
+   "m": 145,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Rua Cinco",
+   "m": 35,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Rua Maria D'Ajuda Medeiros",
+   "m": 215,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Rua Roberto Paragó",
+   "m": 180,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Alameda A",
+   "m": 80,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Rua O",
+   "m": 305,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Rua Scylla Souza Ribeiro",
+   "m": 185,
+   "fonte": "mapa"
+  }
+ ],
+ "rede": [
+  {
+   "rua": "Rua do Academico",
+   "m": 25,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Estrada Francisco da Cruz Nunes",
+   "m": 295,
+   "fonte": "mapa"
+  }
+ ],
+ "B_primeiros_320m": [
+  {
+   "rua": "Rua do Academico",
+   "m": 25,
+   "fonte": "mapa"
+  },
+  {
+   "rua": "Estrada Francisco da Cruz Nunes",
+   "m": 295,
+   "fonte": "mapa"
+  }
+ ]
+}
