@@ -140,7 +140,7 @@
 <ul class="bc-kpi"><li><b>86%</b><span>de sobreposição com o limite oficial</span></li><li><b>95%</b><span>da bacia modelada está dentro da oficial</span></li><li><b>64% / 65%</b><span>rios modelados x hidrografia do Mapa 6 (90 m)</span></li></ul>
 <p class="rd-note">Limites: o relevo é um modelo de superfície (DSM) de 30 m, sem o efeito de ruas e galerias. O limite oficial foi tirado por cor do PDF do Mapa 6 e georreferenciado pela grade, então tem margem de poucas dezenas de metros, e a área oficial (25,2 km²) é uma estimativa minha, não um dado publicado. Simulação demonstrativa.</p></div>
 
-<section class="es-sec"><h2>Como foi feito</h2><ul class="es-read"><li><b>Relevo.</b> Copernicus GLO-30 (modelo de superfície, 30 m), dois blocos, reprojetado para SIRGAS 2000 / UTM 23S para que as unidades horizontais e verticais sejam metros.</li><li><b>Água como saída.</b> A Lagoa de Itaipu, o mar e os demais corpos d'água (Overture Maps) recebem a água; o resto é terra.</li><li><b>Condicionamento.</b> Priority-Flood com epsilon, que preenche depressões só até o transbordo (máximo de 7 m, mas só em 0,14% das células da bacia). O ideal seria "breaching", que não estava disponível aqui.</li><li><b>Fluxo.</b> D8, com acumulação por ordem de inundação.</li><li><b>Rios.</b> Limiar de 130 células (0,12 km²), escolhido para igualar a extensão da hidrografia do Mapa 6 dentro da bacia. Outros limiares estão no arquivo de resultados.</li><li><b>Conferência.</b> Limite oficial extraído por cor do PDF do Mapa 6 (Plano Diretor, 2017) e georreferenciado pela grade: sobreposição de 86%, área 5,7% menor.</li></ul></section>
+<section class="es-sec"><h2>Como foi feito</h2><ul class="es-read"><li><b>Relevo.</b> Copernicus GLO-30 (modelo de superfície, 30 m), dois blocos, reprojetado para SIRGAS 2000 / UTM 23S para que as unidades horizontais e verticais sejam metros.</li><li><b>Água como saída.</b> A Lagoa de Itaipu, o mar e os demais corpos d'água (Overture Maps) recebem a água; o resto é terra.</li><li><b>Condicionamento.</b> Priority-Flood com epsilon, que preenche depressões só até o transbordo (máximo de 7 m; só 0,14% das células da bacia subiram mais de 2 m). O ideal seria "breaching", que não estava disponível aqui.</li><li><b>Fluxo.</b> D8, com acumulação por ordem de inundação.</li><li><b>Rios.</b> Limiar de 130 células (0,12 km²), escolhido para igualar a extensão da hidrografia do Mapa 6 dentro da bacia. Outros limiares estão no arquivo de resultados.</li><li><b>Conferência.</b> Limite oficial extraído por cor do PDF do Mapa 6 (Plano Diretor, 2017) e georreferenciado pela grade: sobreposição de 86%, área 5,7% menor.</li></ul></section>
   <section class="es-sec">
     <h2>Como foi feito (as rotas)</h2>
     <ol class="es-steps">
@@ -184,7 +184,7 @@
       <a href="estudos/coletor-itaipu/relevo.json" download><b>Perfil do terreno</b><span>cota a cada 20 m</span></a>
       <a href="geoprocessamento/coletor_itaipu.py"><b>Script em Python</b><span>reproduz o cálculo</span></a>
     </div>
-    <p class="es-src">Fontes: Prefeitura de Niterói, Mapa 6 do Plano Diretor (2017/2019); Overture Maps Foundation (ruas, água e endereços, ODbL); AWS Terrain Tiles / SRTM e Copernicus GLO-30 (relevo).</p>
+    <p class="es-src">Fontes: Prefeitura de Niterói, Mapa 6 do Plano Diretor (hidrografia, 2019; limite das bacias, 2017); Overture Maps Foundation (ruas, água e endereços, ODbL); AWS Terrain Tiles / SRTM e Copernicus GLO-30 (relevo).</p>
   </section>
 
 </main>
