@@ -12,10 +12,14 @@ R = lambda g: affinity.rotate(g, -theta, origin=c0); Ri = lambda g: affinity.rot
 rio = P["rio"]
 # ---- parâmetros adotados (a substituir pelos oficiais) ----
 TR = 10; TC0 = 10.0                                    # anos; minutos de entrada
-K, A_, B_, C_ = 1239.0, 0.15, 20.0, 0.74               # IDF adotada (referência do Rio de Janeiro, de memória): i = K·TR^a / (t+b)^c
+# IDF oficial de Niterói (SGB/CPRM, 2013, estação Horto Florestal 02243236, válida para TR até 100 anos; 5 min a 1 h):
+# i = {[(a·ln T + b)·ln(t + δ/60)] + c·ln T + d} / t   com i em mm/h, T em anos e t em horas
+IDF = dict(a=6.5985, b=10.0027, c=14.5338, d=22.0042, delta=7)
 CF = dict(lote=0.60, rua=0.90, verde=0.20, app=0.15, resto=0.30); N = 0.013; S_MIN = 0.005; COB_MIN = 1.00
 DN_COM = [0.4, 0.5, 0.6, 0.8, 1.0, 1.2, 1.5]
-idf = lambda t: K * TR ** A_ / (t + B_) ** C_
+def idf(t_min):
+    t = t_min / 60.0; T = math.log(TR)
+    return (((IDF['a'] * T + IDF['b']) * math.log(t + IDF['delta'] / 60.0)) + IDF['c'] * T + IDF['d']) / t
 Gr = R(G); ux0, vy0, ux1, vy1 = Gr.bounds
 # sentido do escoamento: para o lado do curso d'água (em coordenadas da grade)
 rp = R(rio).centroid if not rio.is_empty else Point((ux0 + ux1) / 2, vy0)
@@ -76,7 +80,7 @@ for t in trechos: dn_len[t["DN_mm"]] = round(dn_len.get(t["DN_mm"], 0) + t["L"],
 topo = res["topografia_triagem"]
 exu = [g["exutorio"] for g in galerias]
 out = dict(
-    premissas=dict(TR_anos=TR, tc_entrada_min=TC0, idf=f"i = {K:.0f}·TR^{A_} / (t + {B_:.0f})^{C_}  [mm/h, t em min]  (adotada de memória: substituir pela equação oficial)", i_10min_mmh=round(idf(10), 1), coef_escoamento=CF, manning_n=N, declividade_minima_pct=S_MIN * 100, cobertura_minima_m=COB_MIN, sentido=("+u (para o curso d'água)" if sentido > 0 else "-u (para o curso d'água)")),
+    premissas=dict(TR_anos=TR, tc_entrada_min=TC0, idf="i = {[(6,5985·ln T + 10,0027)·ln(t + 7/60)] + 14,5338·ln T + 22,0042} / t  [mm/h; T em anos; t em horas; 5 min a 1 h]", idf_fonte="SGB/CPRM, Equações Intensidade-Duração-Frequência, Niterói/RJ, estação Horto Florestal (02243236), 2013", i_10min_mmh=round(idf(10), 1), coef_escoamento=CF, manning_n=N, declividade_minima_pct=S_MIN * 100, cobertura_minima_m=COB_MIN, sentido=("+u (para o curso d'água)" if sentido > 0 else "-u (para o curso d'água)")),
     galerias=[{k: v for k, v in g.items() if k != "exutorio"} | dict(exutorio_xy=[round(g["exutorio"][0], 2), round(g["exutorio"][1], 2)]) for g in galerias],
     trechos=trechos, quantitativos=dict(extensao_total_m=round(sum(g["L"] for g in galerias), 1), por_DN_m=dn_len, pv_aprox=len(trechos) + len(galerias), bocas_de_lobo_aprox=n_bl),
     verificacao=dict(todos_atendem=all(t["ok"] for t in trechos), n_trechos=len(trechos), reprovados=[t["id"] for t in trechos if not t["ok"]], vazao_maxima_Ls=max(t["Q_Ls"] for t in trechos)),

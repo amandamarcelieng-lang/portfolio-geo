@@ -34,7 +34,7 @@ doc.saveas(OUT + ".dxf")
 fig = plt.figure(figsize=(16.54, 11.69), facecolor="white")
 fig.add_artist(Rectangle((0.008, 0.01), 0.984, 0.98, fill=False, ec=INK, lw=1.3, transform=fig.transFigure))
 fig.text(0.02, 0.962, "PRÉ-DIMENSIONAMENTO DA DRENAGEM PLUVIAL · GLEBA HIPOTÉTICA EM NITERÓI", fontsize=16, weight="bold", color="#14202b")
-fig.text(0.02, 0.937, "Método racional (TR = 10 anos), galerias nas ruas longitudinais, Manning · nível de triagem, sem topografia de campo, sem responsabilidade técnica", fontsize=10.5, color=INK)
+fig.text(0.02, 0.937, "Método racional (TR = 10 anos, IDF oficial), galerias nas ruas longitudinais, Manning · nível de triagem, sem topografia de campo, sem responsabilidade técnica", fontsize=10.5, color=INK)
 fig.text(0.98, 0.962, "SIRGAS 2000 / UTM 23S (EPSG:31983)", fontsize=9.5, ha="right", color=INK); fig.text(0.98, 0.939, "Prancha 02/02 · A3 paisagem", fontsize=9.5, ha="right", color=INK)
 tx = 0.645
 ax = fig.add_axes([0.02, 0.06, 0.60, 0.86]); ax.set_aspect("equal"); ax.set_facecolor("#f4f7fa")
@@ -77,7 +77,7 @@ dn = " · ".join(f"DN {d}: {fmt(m)} m" for d, m in sorted(q["por_DN_m"].items(),
 fig.text(tx, 0.543, "\n".join(textwrap.wrap(f"Extensão de galerias: {fmt(q['extensao_total_m'])} m ({dn}). Poços de visita: cerca de {q['pv_aprox']}. Bocas de lobo (1 a cada 50 m, dos dois lados): cerca de {q['bocas_de_lobo_aprox']}. Vazão máxima: {fmt(O['verificacao']['vazao_maxima_Ls'])} L/s. Os {O['verificacao']['n_trechos']} trechos atendem a velocidade entre 0,75 e 5 m/s e lâmina até 85% do diâmetro.", 92)), fontsize=8.2, va="top", color="#14202b", linespacing=1.5)
 fig.text(tx, 0.455, "3 · Premissas adotadas", fontsize=11, weight="bold", color="#14202b")
 pr = O["premissas"]
-txt = [f"Chuva: IDF adotada de memória, referência do Rio de Janeiro ({pr['idf'].split('  [')[0]}); com TR de 10 anos e 10 min dá {fmt(pr['i_10min_mmh'])} mm/h. Substituir pela equação oficial.",
+txt = [f"Chuva: equação IDF oficial de Niterói (SGB/CPRM, 2013, estação Horto Florestal, válida de 5 min a 1 h e TR até 100 anos): com TR de 10 anos e 10 min dá {fmt(pr['i_10min_mmh'])} mm/h.",
        "Coeficiente de escoamento: lotes 0,60 · ruas 0,90 · área verde 0,20 · faixa de proteção 0,15 · sobras 0,30. Tempo de entrada de 10 min mais o tempo de percurso na galeria.",
        "Manning com n = 0,013 (concreto), declividade mínima de 0,5% adotada (sem greide de projeto), diâmetros comerciais de 400 a 600 mm."]
 fig.text(tx, 0.442, "\n".join("\n".join(textwrap.wrap("• " + n_, 105, subsequent_indent="   ")) for n_ in txt), fontsize=7.8, va="top", color="#14202b", linespacing=1.4)
@@ -90,7 +90,7 @@ fig.text(tx, 0.325, "\n".join("\n".join(textwrap.wrap("• " + n_, 105, subseque
 fig.text(tx, 0.195, "5 · Limites", fontsize=11, weight="bold", color="#14202b")
 lim = ["Sem curvas de nível, greide das ruas, cadastro de redes, microdrenagem das sarjetas nem verificação de remanso.",
        "A área contribuinte vem das faixas de 62 m ao redor de cada galeria; as bordas da gleba ficam parcialmente fora (cerca de 9%).",
-       "Estudo de viabilidade para portfólio, não projeto: parâmetros devem seguir o manual de drenagem do município."]
+       "Estudo de viabilidade para portfólio, não projeto: TR, coeficientes e tempo de entrada devem seguir o manual de drenagem do município."]
 fig.text(tx, 0.182, "\n".join("\n".join(textwrap.wrap("• " + n_, 105, subsequent_indent="   ")) for n_ in lim), fontsize=7.8, va="top", color="#14202b", linespacing=1.4)
-fig.text(tx, 0.045, "Fontes: Overture Maps · Prefeitura de Niterói, Mapa 6 (hidrografia, 2019) · Copernicus GLO-30 (relevo).\nCálculo: Python (shapely, ezdxf). Autora: Amanda Marcelie\nEstudante de Eng. Ambiental e Sanitária e de Agrimensura · exercício de portfólio.", fontsize=7.2, color=INK, linespacing=1.4)
+fig.text(tx, 0.045, "Fontes: Overture Maps · Prefeitura de Niterói, Mapa 6 (2019) · Copernicus GLO-30 · SGB/CPRM, Equações IDF de Niterói (2013).\nCálculo: Python (shapely, ezdxf). Autora: Amanda Marcelie\nEstudante de Eng. Ambiental e Sanitária e de Agrimensura · exercício de portfólio.", fontsize=7.2, color=INK, linespacing=1.4)
 fig.savefig(OUT + ".pdf"); fig.savefig(OUT + ".png", dpi=200); print("ok")
