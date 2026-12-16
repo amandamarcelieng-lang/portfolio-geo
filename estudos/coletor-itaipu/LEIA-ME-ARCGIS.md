@@ -29,4 +29,4 @@ O que o Python calculou serve de **gabarito**. Se o ArcGIS der números parecido
 ## Premissas e limites (iguais aos da prancha)
 - PV-01 e ETE Itaipu são pontos assumidos.
 - APP de 30 m como triagem. A hidrografia do Mapa 6 inclui trechos canalizados e talvegues sem água permanente.
-- Sem relevo e sem declividade. Em estudo real, a cota de fundo manda.
+- Relevo aproximado (SRTM 30 m, perfil em `relevo.json`): terreno quase plano, ~12 m de desnível em 5 km. Cota de fundo exige topografia de campo.
