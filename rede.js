@@ -24,3 +24,9 @@ out.innerHTML='<b>PV-0'+(i+1)+'</b> · estaca '+Math.floor(d.est[i]/20)+'+'+(d.e
 show(n-1);
 }).catch(function(){box.parentNode.style.display='none'});
 })();
+
+/* abas: prancha A3 / desenho CAD */
+(function(){var tabs=document.querySelectorAll('.rd-tabs button');if(!tabs.length)return;
+[].forEach.call(tabs,function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');
+[].forEach.call(tabs,function(x){x.setAttribute('aria-selected',String(x===b))});
+[].forEach.call(document.querySelectorAll('.rd-img'),function(a){a.hidden=a.getAttribute('data-p')!==t})})})})();

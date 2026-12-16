@@ -19,14 +19,14 @@
 <meta name="theme-color" content="#06182a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css?v=lp7">
+<link rel="stylesheet" href="style.css?v=lp8">
 </head>
 <body>
 <a class="skip" href="#sobre">Ir para o conteúdo</a>
 <header class="nav">
   <a class="logo" href="#topo"><span class="dot"></span>amanda.geo</a>
   <nav class="menu">
-    <a href="#sobre">Sobre</a><a href="#estudo">Estudo</a><a href="#mapa">Mapa</a><a href="#cursos">Cursos</a><a href="#contato">Contato</a>
+    <a href="#destaques">Projetos</a><a href="#sobre">Sobre</a><a href="#mapa">Mapa</a><a href="#cursos">Cursos</a><a href="#contato">Contato</a>
   </nav>
   <a class="btn btn-sm" href="#contato">Contato</a>
 </header>
@@ -37,7 +37,7 @@
     <span class="eyebrow"><i></i>Engenharia ambiental · Saneamento · Dados</span>
     <h1>Engenharia ambiental com <em>dados</em> e mapas</h1>
     <p class="lead">Assistente técnica de engenharia em saneamento e estudante de Engenharia Ambiental e Sanitária. Uno a rotina técnica de contratos, resíduos e projetos com análise de dados e geoprocessamento.</p>
-    <div class="actions"><a class="btn" href="#sobre">Conhecer a Amanda →</a><a class="btn btn-ghost" href="#contato">Falar comigo</a></div>
+    <div class="actions"><a class="btn" href="#destaques">Ver projetos →</a><a class="btn btn-ghost" href="#contato">Falar comigo</a></div>
   </div>
   <div class="map-card rvcard">
     <div class="chips"><span><i style="background:#0a84ff"></i>Hidrografia</span><span><i style="background:#9fd0ff"></i>Mar e baía</span><span><i style="background:#4fe3a1"></i>Bacias nomeadas</span></div>
@@ -63,6 +63,16 @@
 <section class="tools" aria-label="Ferramentas"><div class="track"><span>AutoCAD</span><span>ArcGIS</span><span>QGIS</span><span>Python</span><span>GeoPandas</span><span>Planilhas avançadas</span><span>Relatórios técnicos</span><span aria-hidden="true">AutoCAD</span><span aria-hidden="true">ArcGIS</span><span aria-hidden="true">QGIS</span><span aria-hidden="true">Python</span><span aria-hidden="true">GeoPandas</span><span aria-hidden="true">Planilhas avançadas</span><span aria-hidden="true">Relatórios técnicos</span></div></section>
 
 
+
+<section id="destaques" class="sec dz-sec">
+<p class="kicker">Projetos em destaque</p>
+<h2>O que eu já <em>fiz com dados</em></h2>
+<div class="dz">
+<a class="dz-card" href="#estudo"><span class="dz-img"><img src="img/prancha-coletor.jpg" alt="Prancha do estudo do coletor-tronco" width="1600" height="1131" loading="lazy" decoding="async"></span><span class="dz-tx"><small>Estudo de caso · Python</small><b>Alternativa locacional de um coletor-tronco</b><span>Duas rotas comparadas com dados reais: a rota B evita a APP e tem 40% menos trecho dentro dela.</span></span></a>
+<a class="dz-card" href="#rede"><span class="dz-img"><img src="img/desenho-cad-rede.jpg" alt="Desenho CAD com planta e perfil da rede coletora entre PV-01 e PV-05" width="1718" height="1661" loading="lazy" decoding="async"></span><span class="dz-tx"><small>Projeto · desenho CAD</small><b>Rede coletora PV-01 a PV-05</b><span>Planta, perfil, quantitativos e verificação hidráulica, com desenho editável em DXF.</span></span></a>
+<a class="dz-card" href="mapa-esgoto.html"><span class="dz-img dz-kpi"><b>92,9%</b><small>dos domicílios de Niterói ligados à rede</small></span><span class="dz-tx"><small>Mapa interativo · ArcGIS JS</small><b>Onde falta rede de esgoto</b><span>52 bairros coloridos pela cobertura de esgoto, com dados do Censo 2022.</span></span></a>
+</div>
+</section>
 
 <section id="sobre" class="sec">
   <p class="kicker">Sobre</p>
@@ -104,12 +114,14 @@
 <div class="actions"><a class="btn" href="estudo-coletor.html">Ler o estudo completo →</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/prancha-coletor-itaipu.png" target="_blank" rel="noopener">Ver prancha em tela cheia</a></div>
 </div>
 </div>
-<div class="rd">
+<div class="rd" id="rede">
 <div class="rd-head"><p class="kicker">Do traçado ao projeto</p><h3>Rede coletora <em>PV-01 a PV-05</em></h3><p>Os primeiros 320 m da Alternativa B viraram planta, perfil e quantitativos, com desenho editável em CAD. Toque em um poço de visita para ver as cotas.</p></div>
 <div class="rd-body">
 <div class="rd-chart"><div id="rd-perfil"></div><p id="rd-info" class="rd-info" aria-live="polite"></p><p class="rd-leg"><i class="l-t"></i>terreno (SRTM 30 m) <i class="l-f"></i>fundo do tubo DN 200</p></div>
 <div class="rd-side"><ul class="pj-kpis"><li><b>320 m</b><small>de rede em 4 trechos de 80 m</small></li><li><b>467 m³</b><small>de escavação, mais 38 m³ de lastro</small></li><li><b>2,90 m</b><small>de profundidade máxima, no PV-05</small></li></ul>
-<a class="pj-img rd-img" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.png" target="_blank" rel="noopener"><img src="img/prancha-rede-pv.jpg" alt="Prancha A3 com planta, perfil longitudinal e quantitativos da rede coletora entre PV-01 e PV-05" width="1600" height="1131" loading="lazy" decoding="async"></a></div>
+<div class="rd-tabs" role="tablist" aria-label="Escolher imagem"><button type="button" role="tab" aria-selected="true" data-t="a3">Prancha A3</button><button type="button" role="tab" aria-selected="false" data-t="cad">Desenho CAD</button></div>
+<a class="pj-img rd-img" data-p="a3" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.png" target="_blank" rel="noopener"><img src="img/prancha-rede-pv.jpg" alt="Prancha A3 com planta, perfil longitudinal e quantitativos da rede coletora entre PV-01 e PV-05" width="1600" height="1131" loading="lazy" decoding="async"></a>
+<a class="pj-img rd-img" data-p="cad" href="img/desenho-cad-rede.jpg" target="_blank" rel="noopener" hidden><img src="img/desenho-cad-rede.jpg" alt="Desenho CAD em fundo branco: planta com nomes das ruas e perfil longitudinal da rede" width="1718" height="1661" loading="lazy" decoding="async"><small class="rd-cap">Como o DXF abre no CAD, com camadas separadas para ruas, hidrografia, rede, poços, perfil e cotas.</small></a></div>
 </div>
 <div class="actions"><a class="btn" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.pdf" target="_blank" rel="noopener">Prancha A3 (PDF)</a><a class="btn btn-ghost" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dxf">Desenho CAD (DXF)</a></div>
 <p class="rd-note">Projeto demonstrativo: a vazão vem de uma população fictícia e o relevo é do SRTM, com erro de alguns metros. A verificação hidráulica (lâmina, velocidade e tensão trativa) passa nos 4 trechos.</p>
@@ -156,6 +168,6 @@
 <footer><span>amanda.geo · Niterói, RJ · <a href="#contato">Contato</a> · <a href="https://github.com/amandamarcelieng-lang" target="_blank" rel="noopener">GitHub</a></span><span>Design e site por Amanda · feitos no Figma e publicados no GitHub Pages, com apoio do Claude (IA)</span></footer>
 <script src="site.js?v=lp6"></script>
 <script src="rio.js?v=lp5"></script>
-<script src="rede.js?v=1"></script>
+<script src="rede.js?v=2"></script>
 </body>
 </html>
