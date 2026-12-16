@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternativa locacional de um coletor-tronco de esgoto · amanda.geo</title>
+<meta name="description" content="Estudo de caso em Niterói: duas rotas para um coletor-tronco de esgoto, comparadas por extensão, interferência em APP e travessias de cursos d'água, com ruas e hidrografia reais.">
+<meta property="og:title" content="Alternativa locacional de um coletor-tronco de esgoto">
+<meta property="og:description" content="Duas rotas, uma comparação com números e uma prancha A4. Exercício de portfólio com dados reais de Niterói.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-coletor.html">
+<meta property="og:image" content="https://amandamarcelieng-lang.github.io/portfolio-geo/img/prancha-coletor.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-coletor.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="style.css?v=lp3">
+<link rel="stylesheet" href="estudo.css?v=2">
+</head>
+<body class="dash">
+<header class="nav">
+  <a class="logo" href="index.html"><span class="dot"></span>amanda.geo</a>
+  <a class="btn btn-sm btn-ghost" href="index.html#estudo">← Voltar</a>
+</header>
+<main class="es-wrap">
+  <p class="kicker">Estudo de caso · Saneamento · Geoprocessamento</p>
+  <h1 class="dh">Qual caminho o <em>coletor-tronco</em> deve seguir?</h1>
+  <p class="lead">Comparei duas rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói. Uma é o caminho mais curto. A outra foge das faixas de proteção dos rios. Mostro aqui o raciocínio, os números e o que o estudo ainda não responde.</p>
+  <p class="es-flag">Exercício de portfólio: demanda fictícia, dados reais. Sem responsabilidade técnica.</p>
+
+  <a class="es-fig" href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener" aria-label="Abrir a prancha em PDF">
+    <img src="img/prancha-coletor.jpg" width="1600" height="1131" alt="Prancha A4: mapa com as alternativas A e B do coletor-tronco, faixas de APP, quadro comparativo e carimbo">
+    <span>Abrir a prancha em PDF (A4)</span>
+  </a>
+
+  <section class="es-sec">
+    <h2>O problema</h2>
+    <p>Um coletor-tronco recolhe o esgoto de vários bairros e leva até a estação de tratamento. Quase sempre ele corre sob uma rua, e em Niterói as ruas cruzam e acompanham rios e canais. Onde a obra encosta num curso d'água, entra a <b>APP</b> (Área de Preservação Permanente), a faixa protegida pelo Código Florestal.</p>
+    <p>Obra de saneamento pode intervir em APP, mas isso exige autorização e a demonstração de que não havia alternativa melhor. Por isso o licenciamento pede o <b>estudo de alternativa locacional</b>: comparar caminhos possíveis e justificar a escolha. Confira a norma vigente antes de usar em caso real (Código Florestal, Lei 12.651/2012, e as resoluções do CONAMA sobre intervenção em APP e sobre estudos de impacto).</p>
+  </section>
+
+  <section class="es-sec">
+    <h2>As duas alternativas</h2>
+    <div class="es-two">
+      <article class="es-alt a"><span>Alternativa A</span><h3>Menor caminho</h3><p>O trajeto mais curto pelas ruas, sem se preocupar com rios. É a referência: o que seria feito se só a distância contasse.</p></article>
+      <article class="es-alt b"><span>Alternativa B</span><h3>Evita a APP</h3><p>O menor caminho depois de penalizar cada metro dentro da faixa de 30 m dos cursos d'água e da lagoa. Aceita ser mais longo para interferir menos.</p></article>
+    </div>
+  </section>
+
+  <section class="es-sec">
+    <h2>Resultado</h2>
+    <div class="es-tab" role="table" aria-label="Comparação entre as alternativas">
+      <div class="es-r es-h" role="row"><span role="columnheader">Critério</span><span role="columnheader">Alt. A</span><span role="columnheader">Alt. B</span></div>
+      <div class="es-r" role="row"><span>Extensão</span><span>4.716 m</span><span class="ok">4.980 m</span></div>
+      <div class="es-r" role="row"><span>Trecho dentro de APP</span><span>1.967 m</span><span class="ok">1.188 m</span></div>
+      <div class="es-r" role="row"><span>Parte da rota em APP</span><span>42%</span><span class="ok">24%</span></div>
+      <div class="es-r" role="row"><span>Interferências em APP</span><span>28</span><span class="ok">19</span></div>
+      <div class="es-r" role="row"><span>Travessias de curso d'água</span><span>9</span><span class="ok">5</span></div>
+      <div class="es-r" role="row"><span>Área em APP (faixa de obra de 6 m)</span><span>1,18 ha</span><span class="ok">0,71 ha</span></div>
+    </div>
+    <ul class="es-read">
+      <li><b>O custo de desviar é pequeno.</b> A rota B é 6% mais longa (264 m a mais).</li>
+      <li><b>O ganho ambiental é grande.</b> Ela reduz em 40% o trecho em APP e quase corta pela metade as travessias de rio.</li>
+      <li><b>A lagoa e o canal ficam de fora.</b> Nenhuma das duas rotas toca a Lagoa de Itaipu nem o Canal do Camboatá. A interferência vem dos rios menores do bairro.</li>
+    </ul>
+  </section>
+
+  <section class="es-sec">
+    <h2>Como foi feito</h2>
+    <ol class="es-steps">
+      <li><b>Dados.</b> Ruas do Overture Maps (2.630 trechos de via), cursos d'água do Mapa 6 do Plano Diretor de Niterói (2019), mais a Lagoa de Itaipu e o Canal do Camboatá do Overture.</li>
+      <li><b>Faixa de APP.</b> Área de 30 m de cada lado dos cursos d'água e ao redor da lagoa, só em terra. Tudo em SIRGAS 2000 / UTM 23S.</li>
+      <li><b>Rede viária.</b> Transformei as ruas em um grafo: cada cruzamento é um ponto, cada trecho de rua é uma ligação com seu comprimento.</li>
+      <li><b>Rotas.</b> A alternativa A é o caminho de menor comprimento. Na B, cada metro dentro da APP custa 13 vezes mais, então o algoritmo só entra na faixa quando não há saída melhor.</li>
+      <li><b>Medições.</b> Somei o trecho de rota dentro da APP, contei os pontos de contato e as travessias de cada curso d'água.</li>
+      <li><b>Prancha.</b> A4 paisagem, com mapa, localização, legenda, quadro-resumo e carimbo.</li>
+    </ol>
+  </section>
+
+  <section class="es-sec es-lim">
+    <h2>O que este estudo ainda não faz</h2>
+    <ul>
+      <li><b>Não considera o relevo.</b> Coletor por gravidade depende da declividade e da cota de fundo. É o ponto mais importante a incluir num estudo real.</li>
+      <li><b>PV-01 e ETE são pontos assumidos.</b> Não são coordenadas de projeto.</li>
+      <li><b>A APP é uma triagem conservadora.</b> O mapa de hidrografia tem trechos canalizados e talvegues sem água permanente, que inflam a faixa. Os valores servem para comparar A e B, não para licenciar.</li>
+      <li><b>Não analisa custo, desapropriação, tráfego nem outras interferências</b> (rede de gás, drenagem, árvores).</li>
+    </ul>
+  </section>
+
+  <section class="es-sec">
+    <h2>Próximos passos</h2>
+    <ul class="es-next">
+      <li>Refazer as medições no ArcGIS Pro e comparar com estes números.</li>
+      <li>Incluir declividade, a partir de um modelo digital do terreno.</li>
+      <li>Trocar os pontos assumidos por coordenadas reais, se houver demanda de um caso concreto.</li>
+    </ul>
+  </section>
+
+  <section class="es-sec">
+    <h2>Arquivos</h2>
+    <div class="es-dl">
+      <a href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Prancha em PDF</b><span>A4 paisagem</span></a>
+      <a href="estudos/coletor-itaipu/arcgis/coletor_itaipu.gpkg" download><b>Camadas em GeoPackage</b><span>para ArcGIS Pro e QGIS</span></a>
+      <a href="estudos/coletor-itaipu/resultados.json" download><b>Resultados</b><span>números das duas rotas</span></a>
+      <a href="geoprocessamento/coletor_itaipu.py"><b>Script em Python</b><span>reproduz o cálculo</span></a>
+    </div>
+    <p class="es-src">Fontes: Prefeitura de Niterói, Mapa 6 do Plano Diretor (2019); Overture Maps Foundation (ruas e água, licença ODbL).</p>
+  </section>
+</main>
+</body>
+</html>
