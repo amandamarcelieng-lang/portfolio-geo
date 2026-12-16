@@ -30,6 +30,7 @@ Base: anúncios de vaga atuais (QGIS + licenciamento + legislação são a dupla
 - [ ] Estudo de drenagem: vazão pelo método racional, com mapa da bacia
 - [ ] PGRS completo de uma obra, empresa ou condomínio (modelo)
 - [x] Prancha padronizada (carimbo, escala, norte, legenda): estudo do coletor-tronco, em `estudos/coletor-itaipu/`
+- [ ] Refazer a prancha do coletor no ArcGIS Pro/Online (dados e passo a passo em `estudos/coletor-itaipu/`)
 - [ ] Mais pranchas no mesmo padrão (A3, outros temas)
 - [ ] Pasta de projetos no GitHub organizada, com README e dados
 - [ ] Um estudo de caso "antes e depois" explicando decisão técnica, não só o mapa
