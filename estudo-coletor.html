@@ -17,8 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css?v=lp3">
-<link rel="stylesheet" href="estudo.css?v=2">
+<link rel="stylesheet" href="style.css?v=lp5">
+<link rel="stylesheet" href="estudo.css?v=3">
 </head>
 <body class="dash">
 <header class="nav">
@@ -28,7 +28,7 @@
 <main class="es-wrap">
   <p class="kicker">Estudo de caso · Saneamento · Geoprocessamento</p>
   <h1 class="dh">Qual caminho o <em>coletor-tronco</em> deve seguir?</h1>
-  <p class="lead">Comparei duas rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói. Uma é o caminho mais curto. A outra foge das faixas de proteção dos rios. Mostro aqui o raciocínio, os números e o que o estudo ainda não responde.</p>
+  <p class="lead">Comparei duas rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói.</p>
   <p class="es-flag">Exercício de portfólio: demanda fictícia, dados reais. Sem responsabilidade técnica.</p>
 
   <a class="es-fig" href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener" aria-label="Abrir a prancha em PDF">
@@ -45,8 +45,8 @@
   <section class="es-sec">
     <h2>As duas alternativas</h2>
     <div class="es-two">
-      <article class="es-alt a"><span>Alternativa A</span><h3>Menor caminho</h3><p>O trajeto mais curto pelas ruas, sem se preocupar com rios. É a referência: o que seria feito se só a distância contasse.</p></article>
-      <article class="es-alt b"><span>Alternativa B</span><h3>Evita a APP</h3><p>O menor caminho depois de penalizar cada metro dentro da faixa de 30 m dos cursos d'água e da lagoa. Aceita ser mais longo para interferir menos.</p></article>
+      <article class="es-alt a"><span>Alternativa A</span><h3>Menor caminho</h3><p>O trajeto mais curto pelas ruas. É a referência: o que seria feito se só a distância contasse.</p></article>
+      <article class="es-alt b"><span>Alternativa B</span><h3>Evita a APP</h3><p>O caminho que mais evita a faixa de proteção dos rios e da lagoa, mesmo que fique um pouco mais longo.</p></article>
     </div>
   </section>
 
@@ -62,8 +62,7 @@
       <div class="es-r" role="row"><span>Área em APP (faixa de obra de 6 m)</span><span>1,18 ha</span><span class="ok">0,71 ha</span></div>
     </div>
     <ul class="es-read">
-      <li><b>O custo de desviar é pequeno.</b> A rota B é 6% mais longa (264 m a mais).</li>
-      <li><b>O ganho ambiental é grande.</b> Ela reduz em 40% o trecho em APP e quase corta pela metade as travessias de rio.</li>
+      <li><b>O desvio custa pouco.</b> São 264 m a mais, e o ganho em APP e travessias aparece na tabela.</li>
       <li><b>A lagoa e o canal ficam de fora.</b> Nenhuma das duas rotas toca a Lagoa de Itaipu nem o Canal do Camboatá. A interferência vem dos rios menores do bairro.</li>
     </ul>
   </section>
@@ -76,7 +75,6 @@
       <li><b>Rede viária.</b> Transformei as ruas em um grafo: cada cruzamento é um ponto, cada trecho de rua é uma ligação com seu comprimento.</li>
       <li><b>Rotas.</b> A alternativa A é o caminho de menor comprimento. Na B, cada metro dentro da APP custa 13 vezes mais, então o algoritmo só entra na faixa quando não há saída melhor.</li>
       <li><b>Medições.</b> Somei o trecho de rota dentro da APP, contei os pontos de contato e as travessias de cada curso d'água.</li>
-      <li><b>Prancha.</b> A4 paisagem, com mapa, localização, legenda, quadro-resumo e carimbo.</li>
     </ol>
   </section>
 
@@ -92,11 +90,7 @@
 
   <section class="es-sec">
     <h2>Próximos passos</h2>
-    <ul class="es-next">
-      <li>Refazer as medições no ArcGIS Pro e comparar com estes números.</li>
-      <li>Incluir declividade, a partir de um modelo digital do terreno.</li>
-      <li>Trocar os pontos assumidos por coordenadas reais, se houver demanda de um caso concreto.</li>
-    </ul>
+    <p>Refazer as medições no ArcGIS Pro e comparar com estes números. O que falta para um estudo real está na lista acima.</p>
   </section>
 
   <section class="es-sec">
