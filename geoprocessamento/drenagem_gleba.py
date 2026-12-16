@@ -1,0 +1,88 @@
+"""Pré-dimensionamento da drenagem pluvial da gleba (nível de triagem): método racional, galerias em ruas longitudinais, Manning.
+Uso: python drenagem_gleba.py _parc.pkl _mc.pkl SAIDA_SEM_EXTENSAO"""
+import sys, json, pickle, math, pathlib
+import numpy as np
+from shapely.geometry import box, LineString, Point
+from shapely.ops import unary_union
+from shapely import affinity
+P = pickle.load(open(sys.argv[1], "rb")); M = pickle.load(open(sys.argv[2], "rb")); OUT = sys.argv[3]
+G, APP, ruas, lotes, verde, sobras, res = (P[k] for k in ("G", "APP", "ruas", "lotes", "verde", "sobras", "res"))
+theta, c0, eixo_u, eixo_v, passo_u, passo_v, LV = (P[k] for k in ("theta", "c0", "eixo_u", "eixo_v", "passo_u", "passo_v", "LV"))
+R = lambda g: affinity.rotate(g, -theta, origin=c0); Ri = lambda g: affinity.rotate(g, theta, origin=c0)
+rio = P["rio"]
+# ---- parâmetros adotados (a substituir pelos oficiais) ----
+TR = 10; TC0 = 10.0                                    # anos; minutos de entrada
+K, A_, B_, C_ = 1239.0, 0.15, 20.0, 0.74               # IDF adotada (referência do Rio de Janeiro, de memória): i = K·TR^a / (t+b)^c
+CF = dict(lote=0.60, rua=0.90, verde=0.20, app=0.15, resto=0.30); N = 0.013; S_MIN = 0.005; COB_MIN = 1.00
+DN_COM = [0.4, 0.5, 0.6, 0.8, 1.0, 1.2, 1.5]
+idf = lambda t: K * TR ** A_ / (t + B_) ** C_
+Gr = R(G); ux0, vy0, ux1, vy1 = Gr.bounds
+# sentido do escoamento: para o lado do curso d'água (em coordenadas da grade)
+rp = R(rio).centroid if not rio.is_empty else Point((ux0 + ux1) / 2, vy0)
+sentido = 1 if rp.x > Gr.centroid.x else -1
+layers = [(unary_union(lotes), "lote"), (ruas, "rua"), (verde, "verde"), (APP, "app"), (unary_union(sobras) if sobras else Point(0, 0).buffer(0), "resto")]
+layers = [(R(g), k) for g, k in layers if not g.is_empty]
+def area_C(poly):
+    A = 0; AC = 0
+    for g, k in layers:
+        a = g.intersection(poly).area; A += a; AC += a * CF[k]
+    return A, (AC / A if A > 0 else 0)
+def manning_full(D, s): return (1 / N) * (math.pi * D ** 2 / 4) * (D / 4) ** (2 / 3) * math.sqrt(s)
+def y_sobre_D(Q, D, s):
+    lo, hi = 0.01, 1.0
+    for _ in range(60):
+        y = (lo + hi) / 2; th = 2 * math.acos(1 - 2 * y); A = D ** 2 / 8 * (th - math.sin(th)); Rh = D / 4 * (1 - math.sin(th) / th)
+        q = (1 / N) * A * Rh ** (2 / 3) * math.sqrt(s)
+        lo, hi = (y, hi) if q < Q else (lo, y)
+    th = 2 * math.acos(1 - 2 * y); A = D ** 2 / 8 * (th - math.sin(th)); return y, Q / A
+galerias = []; trechos = []
+for gi, v0 in enumerate(eixo_v):
+    faixa = box(ux0 - 20, v0 - passo_v / 2, ux1 + 20, v0 + passo_v / 2).intersection(Gr)
+    if faixa.is_empty: continue
+    eixo = LineString([(ux0 - 20, v0), (ux1 + 20, v0)]).intersection(Gr.buffer(0))
+    if eixo.is_empty or eixo.length < 40: continue
+    segs = [eixo] if eixo.geom_type == "LineString" else list(eixo.geoms)
+    eixo = max(segs, key=lambda g: g.length)
+    ua, ub = sorted([eixo.coords[0][0], eixo.coords[-1][0]])
+    nos = [ua] + [u for u in sorted(eixo_u) if ua + 15 < u < ub - 15] + [ub]                   # PVs nas esquinas
+    if sentido < 0: nos = nos[::-1]                                                                  # montante → jusante
+    tt = TC0; acc_t = 0.0; trs = []
+    for k in range(len(nos) - 1):
+        uA, uB = nos[k], nos[k + 1]; L = abs(uB - uA)
+        # área contribuinte acumulada: tudo a montante da seção de jusante, dentro da faixa da galeria
+        lim = (min(nos) - 5, uB) if sentido > 0 else (uB, max(nos) + 5)
+        mont = faixa.intersection(box(lim[0] - 30, v0 - passo_v, lim[1] + (0 if sentido > 0 else 30), v0 + passo_v))
+        if sentido > 0: mont = faixa.intersection(box(ux0 - 30, v0 - passo_v, uB, v0 + passo_v))
+        else: mont = faixa.intersection(box(uB, v0 - passo_v, ux1 + 30, v0 + passo_v))
+        A, Cc = area_C(mont); tc = TC0 + acc_t; i = idf(tc); Q = Cc * i * (A / 1e4) / 360.0
+        s = S_MIN
+        D = next((d for d in DN_COM if manning_full(d, s) >= Q), None)
+        if D is None: D = DN_COM[-1]
+        yD, v = y_sobre_D(Q, D, s)
+        vfull = manning_full(D, s) / (math.pi * D ** 2 / 4)
+        trs.append(dict(galeria=gi + 1, id=f"G{gi+1}-T{k+1}", L=round(L, 1), A_ha=round(A / 1e4, 3), C=round(Cc, 2), tc_min=round(tc, 1), i_mmh=round(i, 1), Q_Ls=round(Q * 1000, 1), s_pct=s * 100, DN_mm=int(D * 1000), yD=round(yD, 2), v_ms=round(v, 2), vfull_ms=round(vfull, 2),
+                        ok=bool(0.75 <= v <= 5.0 and yD <= 0.85), a=(uA, v0), b=(uB, v0)))
+        acc_t += L / max(vfull, 0.75) / 60
+    n_ = len(trs); desnivel = sum(t["L"] * t["s_pct"] / 100 for t in trs)
+    galerias.append(dict(id=f"G{gi+1}", L=round(sum(t["L"] for t in trs), 1), n_trechos=n_, desnivel_m=round(desnivel, 2), DN_max_mm=max(t["DN_mm"] for t in trs), exutorio=Ri(Point(nos[-1], v0)).coords[0]))
+    trechos += trs
+def to_xy(p): g = Ri(Point(*p)); return (round(g.x, 2), round(g.y, 2))
+for t in trechos: t["a_xy"] = to_xy(t.pop("a")); t["b_xy"] = to_xy(t.pop("b"))
+# bocas de lobo: uma a cada 50 m, nos dois lados, ao longo das ruas longitudinais e transversais (estimativa)
+ext_ruas = sum(g["L"] for g in galerias) + len(eixo_u) * (vy1 - vy0) * 0.9
+n_bl = int(math.ceil(ext_ruas / 50) * 2)
+dn_len = {}
+for t in trechos: dn_len[t["DN_mm"]] = round(dn_len.get(t["DN_mm"], 0) + t["L"], 1)
+topo = res["topografia_triagem"]
+exu = [g["exutorio"] for g in galerias]
+out = dict(
+    premissas=dict(TR_anos=TR, tc_entrada_min=TC0, idf=f"i = {K:.0f}·TR^{A_} / (t + {B_:.0f})^{C_}  [mm/h, t em min]  (adotada de memória: substituir pela equação oficial)", i_10min_mmh=round(idf(10), 1), coef_escoamento=CF, manning_n=N, declividade_minima_pct=S_MIN * 100, cobertura_minima_m=COB_MIN, sentido=("+u (para o curso d'água)" if sentido > 0 else "-u (para o curso d'água)")),
+    galerias=[{k: v for k, v in g.items() if k != "exutorio"} | dict(exutorio_xy=[round(g["exutorio"][0], 2), round(g["exutorio"][1], 2)]) for g in galerias],
+    trechos=trechos, quantitativos=dict(extensao_total_m=round(sum(g["L"] for g in galerias), 1), por_DN_m=dn_len, pv_aprox=len(trechos) + len(galerias), bocas_de_lobo_aprox=n_bl),
+    verificacao=dict(todos_atendem=all(t["ok"] for t in trechos), n_trechos=len(trechos), reprovados=[t["id"] for t in trechos if not t["ok"]], vazao_maxima_Ls=max(t["Q_Ls"] for t in trechos)),
+    terreno=dict(topo, relevo_m=round(topo["cota_max_m"] - topo["cota_min_m"], 1)),
+    profundidade_exutorio_m=round(max(g["desnivel_m"] for g in galerias) + COB_MIN + max(g["DN_max_mm"] for g in galerias) / 1000, 2))
+json.dump(out, open(OUT + ".json", "w"), ensure_ascii=False, indent=1)
+print(json.dumps({k: out[k] for k in ("quantitativos", "verificacao", "terreno", "profundidade_exutorio_m")}, ensure_ascii=False))
+print([ (t["id"], t["L"], t["A_ha"], t["Q_Ls"], t["DN_mm"], t["v_ms"], t["yD"], t["ok"]) for t in trechos][:14])
+pickle.dump(dict(galerias=galerias, trechos=trechos, out=out), open(OUT + "_dren.pkl", "wb"))

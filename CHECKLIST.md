@@ -44,7 +44,7 @@ Prioridade: começar por 1, 2, 7 e 10. Os itens (A) dependem do ArcGIS Pro; os (
 - [ ] Planilha de condicionantes de licença com alertas de prazo
 - [ ] Projeto simples de ETE de pequeno porte, com memória de cálculo
 - [ ] Dimensionamento de rede de esgoto/água com planilha aberta
-- [x] Pré-projeto de parcelamento de uma gleba hipotética em CAD (poligonal, APP 30 m, 182 lotes, DXF com 13 camadas, prancha A3); falta base topográfica real para greide e drenagem (`estudos/parcelamento-gleba/`)
+- [x] Pré-projeto de parcelamento e drenagem pluvial de uma gleba hipotética em CAD (poligonal, 105 lotes, galerias pelo método racional, DXF, pranchas A3); falta topografia de campo, chuva oficial e cota do exutório (`estudos/parcelamento-gleba/`)
 - [x] Análise multicritério das rotas (7 critérios, AHP com CR 0,003, sensibilidade ±20% e Monte Carlo; prancha 03/03). Pesos são julgamentos meus: falta validar com especialista e dados reais de interferências/custo
 - [x] Estudo de alternativa locacional do coletor Piratininga/Cruz Nunes → ETE Itaipu, com ruas reais e interferência em APP medida (premissas e limites na prancha)
 - [ ] Estudo de drenagem: vazão pelo método racional (o mapa da bacia de Itaipu já existe: `estudos/bacias-itaipu/`)

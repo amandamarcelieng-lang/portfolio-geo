@@ -54,7 +54,7 @@ fig = plt.figure(figsize=(16.54, 11.69), facecolor="white")
 fig.add_artist(Rectangle((0.008, 0.01), 0.984, 0.98, fill=False, ec=INK, lw=1.3, transform=fig.transFigure))
 fig.text(0.02, 0.962, "PRÉ-DIMENSIONAMENTO DE PARCELAMENTO · GLEBA HIPOTÉTICA EM NITERÓI", fontsize=16, weight="bold", color="#14202b")
 fig.text(0.02, 0.937, "Poligonal, faixa de proteção do curso d'água, arruamento e lotes · nível de triagem, localização ilustrativa, sem responsabilidade técnica", fontsize=10.5, color=INK)
-fig.text(0.98, 0.962, "SIRGAS 2000 / UTM 23S (EPSG:31983)", fontsize=9.5, ha="right", color=INK); fig.text(0.98, 0.939, "Prancha 01/01 · A3 paisagem", fontsize=9.5, ha="right", color=INK)
+fig.text(0.98, 0.962, "SIRGAS 2000 / UTM 23S (EPSG:31983)", fontsize=9.5, ha="right", color=INK); fig.text(0.98, 0.939, "Prancha 01/02 · A3 paisagem", fontsize=9.5, ha="right", color=INK)
 tx = 0.645
 ax = fig.add_axes([0.02, 0.06, 0.60, 0.86]); ax.set_aspect("equal"); ax.set_facecolor("#f4f7fa")
 bx0, by0, bx1, by1 = G.buffer(55).bounds; ax.set_xlim(bx0, bx1); ax.set_ylim(by0, by1); ax.set_xticks([]); ax.set_yticks([])
@@ -99,11 +99,11 @@ for k, (nm, a, pc) in enumerate(rows):
     t2.text(.01, yy, nm, fontsize=8.8, va="center", weight="bold" if last else "normal"); t2.text(.80, yy, fmt(a) + " m²", fontsize=8.8, va="center", ha="right", weight="bold" if last else "normal"); t2.text(.98, yy, fmt(pc, 1) + "%", fontsize=8.8, va="center", ha="right")
 fig.text(tx, 0.395, "3 · Notas e limites", fontsize=11, weight="bold", color="#14202b")
 import textwrap
-notas = ["Gleba hipotética: o limite é ilustrativo e não corresponde a um imóvel real. Não verifiquei zoneamento, unidade de conservação nem propriedade.",
-         "A planta usa só dados planimétricos (ruas, hidrografia, edificações). Sem levantamento topográfico não há curvas de nível, greide das ruas nem declividade dos lotes.",
+notas = ["Gleba hipotética em várzea plana: o limite é ilustrativo e não corresponde a um imóvel real. Não verifiquei zoneamento, unidade de conservação, risco de inundação nem propriedade.",
+         f"Terreno plano pelo modelo de 30 m (declividade média de {fmt(res['topografia_triagem']['declividade_media_pct'],1)}%, cotas de {fmt(res['topografia_triagem']['cota_min_m'],1)} a {fmt(res['topografia_triagem']['cota_max_m'],1)} m). Sem levantamento topográfico não há curvas de nível nem greide das ruas; a cota baixa sugere risco de alagamento.",
          "Parâmetros adotados: lote de 10 × 25 m, ruas de 12 m, quadras de até 100 m. Conferir a lei de parcelamento municipal (lote mínimo, % de áreas públicas, largura de vias).",
          f"A faixa de 30 m do curso d'água é triagem (Código Florestal). Com 15 m ela cairia de {fmt(qa['app_m2'])} m² para {fmt(res['app']['faixa15_area_m2'])} m²; a definição vale só com a regra do município e do INEA.",
-         "Os 182 lotes e as áreas vêm do cálculo automático: servem como estudo de viabilidade, não como projeto aprovável."]
+         "Os %d lotes e as áreas vêm do cálculo automático: servem como estudo de viabilidade, não como projeto aprovável." % res["lotes"]["n"]]
 fig.text(tx, 0.382, "\n".join("\n".join(textwrap.wrap("• " + n_, 100, subsequent_indent="   ")) for n_ in notas), fontsize=7.8, va="top", color="#14202b", linespacing=1.4)
 fig.text(tx, 0.055, f"Fontes: Overture Maps (vias e edificações, rel. 2026-11-18) · Prefeitura de Niterói, Mapa 6 (hidrografia, 2019).\nCálculo: Python (shapely, ezdxf). Autora: Amanda Marcelie\nEstudante de Eng. Ambiental e Sanitária e de Agrimensura · exercício de portfólio.", fontsize=7.2, color=INK, linespacing=1.4)
 fig.savefig(OUT + ".pdf"); fig.savefig(OUT + ".png", dpi=200); print("ok")

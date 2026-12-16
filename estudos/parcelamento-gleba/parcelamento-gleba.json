@@ -3,128 +3,135 @@
   "vertices": [
    {
     "id": "V1",
-    "E": 699870.0,
-    "N": 7460640.0
+    "E": 700774.58,
+    "N": 7460359.91
    },
    {
     "id": "V2",
-    "E": 700040.0,
-    "N": 7460676.0
+    "E": 700910.58,
+    "N": 7460388.71
    },
    {
     "id": "V3",
-    "E": 700150.0,
-    "N": 7460700.0
+    "E": 700998.58,
+    "N": 7460407.91
    },
    {
     "id": "V4",
-    "E": 700185.0,
-    "N": 7460860.0
+    "E": 701026.58,
+    "N": 7460535.91
    },
    {
     "id": "V5",
-    "E": 700090.0,
-    "N": 7460930.0
+    "E": 700950.58,
+    "N": 7460591.91
    },
    {
     "id": "V6",
-    "E": 699930.0,
-    "N": 7460915.0
+    "E": 700822.58,
+    "N": 7460579.91
    },
    {
     "id": "V7",
-    "E": 699860.0,
-    "N": 7460800.0
+    "E": 700766.58,
+    "N": 7460487.91
    }
   ],
   "lados": [
    {
     "de": "V1",
     "ate": "V2",
-    "az": 78.04341575685088,
+    "az": 78.04341575692597,
     "az_dms": "78°02'36\"",
-    "L": 173.77
+    "L": 139.02
    },
    {
     "de": "V2",
     "ate": "V3",
-    "az": 77.69198418257209,
+    "az": 77.69198418245631,
     "az_dms": "77°41'31\"",
-    "L": 112.59
+    "L": 90.07
    },
    {
     "de": "V3",
     "ate": "V4",
     "az": 12.339087278326195,
     "az_dms": "12°20'21\"",
-    "L": 163.78
+    "L": 131.03
    },
    {
     "de": "V4",
     "ate": "V5",
     "az": 306.3843518158359,
     "az_dms": "306°23'04\"",
-    "L": 118.0
+    "L": 94.4
    },
    {
     "de": "V5",
     "ate": "V6",
     "az": 264.6441749571448,
     "az_dms": "264°38'39\"",
-    "L": 160.7
+    "L": 128.56
    },
    {
     "de": "V6",
     "ate": "V7",
     "az": 211.32869286780416,
     "az_dms": "211°19'43\"",
-    "L": 134.63
+    "L": 107.7
    },
    {
     "de": "V7",
     "ate": "V1",
     "az": 176.42366562500266,
     "az_dms": "176°25'25\"",
-    "L": 160.31
+    "L": 128.25
    }
   ],
-  "area_m2": 70610.0,
-  "area_ha": 7.061,
-  "perimetro_m": 1023.78
+  "area_m2": 45190.4,
+  "area_ha": 4.519,
+  "perimetro_m": 819.03
  },
  "app": {
   "faixa_m": 30,
-  "area_m2": 4119.4,
-  "pct": 5.8,
-  "faixa15_area_m2": 502.0,
-  "faixa15_pct": 0.7
+  "area_m2": 338.0,
+  "pct": 0.7,
+  "faixa15_area_m2": 0.0,
+  "faixa15_pct": 0.0
  },
  "arruamento": {
   "largura_via_m": 12.0,
-  "extensao_eixo_m": 1590
+  "extensao_eixo_m": 1107
  },
  "lotes": {
-  "n": 182,
-  "area_media_m2": 240.9,
-  "area_min_m2": 134.2,
-  "area_max_m2": 325.9,
+  "n": 105,
+  "area_media_m2": 244.8,
+  "area_min_m2": 132.4,
+  "area_max_m2": 250.0,
   "testada_m": 10.0,
   "profundidade_m": 25.0
  },
  "quadro_areas": {
-  "verde_m2": 2587.0,
-  "verde_pct": 3.7,
-  "vias_m2": 19076.3,
-  "lotes_m2": 43847.9,
-  "app_m2": 4119.4,
-  "remanescente_m2": 979.3,
-  "vias_pct": 27.0,
-  "lotes_pct": 62.1,
-  "app_pct": 5.8,
-  "remanescente_pct": 1.4,
-  "publicas_pct": 32.1
+  "verde_m2": 4172.7,
+  "verde_pct": 9.2,
+  "vias_m2": 13281.4,
+  "lotes_m2": 25699.9,
+  "app_m2": 338.0,
+  "remanescente_m2": 1698.5,
+  "vias_pct": 29.4,
+  "lotes_pct": 56.9,
+  "app_pct": 0.7,
+  "remanescente_pct": 3.8,
+  "publicas_pct": 42.4
+ },
+ "topografia_triagem": {
+  "fonte": "Copernicus GLO-30 (modelo de superfície, 30 m)",
+  "declividade_media_pct": 1.2,
+  "cota_min_m": 0.5,
+  "cota_max_m": 3.0,
+  "celulas": 90
  },
  "angulo_grade_deg": 5.4,
- "distancia_via_existente_m": 60.5,
- "distancia_rio_m": 5.0
+ "distancia_via_existente_m": 301.3,
+ "distancia_rio_m": 17.9
 }

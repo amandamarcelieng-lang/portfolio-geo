@@ -1,5 +1,5 @@
 """Pré-projeto de parcelamento de uma gleba hipotética (nível de triagem): poligonal, memorial, APP, arruamento, lotes, quadro de áreas, DXF e prancha A3.
-Uso: python parcelamento_gleba.py MC.pkl EDIFICACOES.pkl PASTA_SAIDA   (MC.pkl: saída de multicriterio_coletor.py; usa rios, vias, lagoas)"""
+Uso: python parcelamento_gleba.py MC.pkl EDIFICACOES.pkl PASTA_SAIDA _land.npy _grade.json   (MC.pkl: saída de multicriterio_coletor.py; usa rios, vias, lagoas)"""
 import sys, json, pickle, math, pathlib
 import numpy as np, matplotlib
 matplotlib.use("Agg")
@@ -11,7 +11,9 @@ from shapely import affinity, wkb
 M = pickle.load(open(sys.argv[1], "rb")); B = pickle.load(open(sys.argv[2], "rb")); OUT = pathlib.Path(sys.argv[3]); OUT.mkdir(parents=True, exist_ok=True)
 AZ, TEAL, ROSA, AMBAR, CINZA, INK = "#0a84ff", "#0f9a6b", "#e0245e", "#ff9f0a", "#c9d1da", "#33424f"
 # ---------- 1. poligonal (coordenadas UTM 23S, SIRGAS 2000, arredondadas ao centímetro) ----------
-V = [(699870.00, 7460640.00), (700040.00, 7460676.00), (700150.00, 7460700.00), (700185.00, 7460860.00), (700090.00, 7460930.00), (699930.00, 7460915.00), (699860.00, 7460800.00)]
+_V0 = [(699870.00, 7460640.00), (700040.00, 7460676.00), (700150.00, 7460700.00), (700185.00, 7460860.00), (700090.00, 7460930.00), (699930.00, 7460915.00), (699860.00, 7460800.00)]
+_c0 = Polygon(_V0).centroid; CENTRO = (700890.0, 7460480.0)   # várzea plana a leste da Estrada de Itaipu; declividade média de 0,9% no modelo de 30 m
+V = [(round(CENTRO[0] + 0.8 * (x - _c0.x), 2), round(CENTRO[1] + 0.8 * (y - _c0.y), 2)) for x, y in _V0]
 G = Polygon(V)
 rios = M["rios"]; vias = [v[2] if isinstance(v, tuple) else v for v in M["vias"]]; lag = unary_union(M["lagoas"])
 edif = [wkb.loads(t[1]) for t in B]
@@ -30,6 +32,13 @@ for i in range(len(V)):
 shoelace = abs(sum(V[i][0] * V[(i + 1) % len(V)][1] - V[(i + 1) % len(V)][0] * V[i][1] for i in range(len(V)))) / 2
 assert abs(shoelace - G.area) < 0.01
 perim = sum(l["L"] for l in lados)
+import json as _j
+_A = np.load(sys.argv[4]); _g = _j.load(open(sys.argv[5])); _ox, _oy, _px = _g["origem"][0], _g["origem"][1], _g["px"]
+_gy, _gx = np.gradient(_A, _px); _sl = np.hypot(_gx, _gy) * 100
+_c0_, _c1_ = int((G.bounds[0] - _ox) / _px), int((G.bounds[2] - _ox) / _px) + 1; _r0_, _r1_ = int((_oy - G.bounds[3]) / _px), int((_oy - G.bounds[1]) / _px) + 1
+_z = _A[_r0_:_r1_, _c0_:_c1_]; _s = _sl[_r0_:_r1_, _c0_:_c1_]
+TOPO = dict(fonte="Copernicus GLO-30 (modelo de superfície, 30 m)", declividade_media_pct=round(float(np.nanmean(_s)), 1), cota_min_m=round(float(np.nanmin(_z)), 1), cota_max_m=round(float(np.nanmax(_z)), 1), celulas=int(_z.size))
+assert TOPO["declividade_media_pct"] < 8, "gleba em encosta"
 # ---------- 2. APP (triagem: 30 m do eixo dos cursos d'água) e restrições ----------
 rio = unary_union([r for r in rios if r.distance(G) < 200])
 def app_scn(w): return G.intersection(rio.buffer(w))
@@ -46,13 +55,13 @@ Ri = lambda g: affinity.rotate(g, theta, origin=c0)          # de volta
 Gr = R(G); ux0, vy0, ux1, vy1 = Gr.bounds
 LV, PROF, FRENTE, QLEN = 12.0, 25.0, 10.0, 100.0           # largura da via, profundidade do lote, testada, comprimento da quadra
 passo_v = 2 * PROF + LV; passo_u = QLEN + LV
-vias_r = []
+vias_r = []; eixo_v = []; eixo_u = []
 v = vy0 + 12
 while v < vy1:                                               # ruas longitudinais
-    vias_r.append(box(ux0 - 5, v - LV / 2, ux1 + 5, v + LV / 2)); v += passo_v
+    vias_r.append(box(ux0 - 5, v - LV / 2, ux1 + 5, v + LV / 2)); eixo_v.append(v); v += passo_v
 u = ux0 + 18
 while u < ux1:                                               # ruas transversais
-    vias_r.append(box(u - LV / 2, vy0 - 5, u + LV / 2, vy1 + 5)); u += passo_u
+    vias_r.append(box(u - LV / 2, vy0 - 5, u + LV / 2, vy1 + 5)); eixo_u.append(u); u += passo_u
 ruas = Ri(unary_union(vias_r)).intersection(G).difference(APP)
 ruas = unary_union([g for g in (ruas.geoms if hasattr(ruas, "geoms") else [ruas]) if g.geom_type == "Polygon" and g.area > 150])
 quad = util.difference(ruas)
@@ -104,7 +113,7 @@ res = dict(
     lotes=dict(n=len(lotes), area_media_m2=round(float(np.mean(areas_lotes)), 1), area_min_m2=round(min(areas_lotes), 1), area_max_m2=round(max(areas_lotes), 1), testada_m=FRENTE, profundidade_m=PROF),
     quadro_areas=dict(verde_m2=round(a_verde, 1), verde_pct=round(100 * a_verde / a_gleba, 1), vias_m2=round(a_vias, 1), lotes_m2=round(a_lotes, 1), app_m2=round(a_app, 1), remanescente_m2=round(a_rest, 1),
                       vias_pct=round(100 * a_vias / a_gleba, 1), lotes_pct=round(100 * a_lotes / a_gleba, 1), app_pct=round(100 * a_app / a_gleba, 1), remanescente_pct=round(100 * a_rest / a_gleba, 1), publicas_pct=round(100 * pub / a_gleba, 1)),
-    angulo_grade_deg=round(theta, 1), distancia_via_existente_m=round(min(v.distance(G) for v in vias), 1), distancia_rio_m=round(rio.distance(G), 1))
+    topografia_triagem=TOPO, angulo_grade_deg=round(theta, 1), distancia_via_existente_m=round(min(v.distance(G) for v in vias), 1), distancia_rio_m=round(rio.distance(G), 1))
 json.dump(res, open(OUT / "parcelamento-gleba.json", "w"), ensure_ascii=False, indent=1)
 print(json.dumps({k: res[k] for k in ("app", "lotes", "quadro_areas", "arruamento")}, ensure_ascii=False))
-pickle.dump(dict(verde=verde, G=G, APP=APP, APP15=APP15, ruas=ruas, lotes=lotes, sobras=sobras, V=V, lados=lados, rio=rio, res=res), open(OUT / "_parc.pkl", "wb"))
+pickle.dump(dict(theta=theta, c0=c0, eixo_u=eixo_u, eixo_v=eixo_v, passo_u=passo_u, passo_v=passo_v, LV=LV, verde=verde, G=G, APP=APP, APP15=APP15, ruas=ruas, lotes=lotes, sobras=sobras, V=V, lados=lados, rio=rio, res=res), open(OUT / "_parc.pkl", "wb"))

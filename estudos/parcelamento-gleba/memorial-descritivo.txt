@@ -1,17 +1,17 @@
 MEMORIAL DESCRITIVO (MINUTA) - GLEBA HIPOTÉTICA
 Pré-dimensionamento de parcelamento, nível de triagem. Gleba hipotética em Niterói/RJ, sem correspondência com imóvel real. Sem responsabilidade técnica.
 
-Área: 70.610,00 m² (7,0610 ha). Perímetro: 1.023,78 m. Sistema: SIRGAS 2000 / UTM 23S (EPSG:31983). Azimutes contados do norte da quadrícula, no sentido horário.
+Área: 45.190,40 m² (4,5190 ha). Perímetro: 819,03 m. Sistema: SIRGAS 2000 / UTM 23S (EPSG:31983). Azimutes contados do norte da quadrícula, no sentido horário.
 
 Descrição do perímetro:
 
-Partindo do vértice V1 (E 699.870,00 m; N 7.460.640,00 m),
-segue com azimute 78°02'36" e distância de 173,77 m até o vértice V2 (E 700.040,00 m; N 7.460.676,00 m);
-segue com azimute 77°41'31" e distância de 112,59 m até o vértice V3 (E 700.150,00 m; N 7.460.700,00 m);
-segue com azimute 12°20'21" e distância de 163,78 m até o vértice V4 (E 700.185,00 m; N 7.460.860,00 m);
-segue com azimute 306°23'04" e distância de 118,00 m até o vértice V5 (E 700.090,00 m; N 7.460.930,00 m);
-segue com azimute 264°38'39" e distância de 160,70 m até o vértice V6 (E 699.930,00 m; N 7.460.915,00 m);
-segue com azimute 211°19'43" e distância de 134,63 m até o vértice V7 (E 699.860,00 m; N 7.460.800,00 m);
-segue com azimute 176°25'25" e distância de 160,31 m até o vértice V1 (E 699.870,00 m; N 7.460.640,00 m), fechando o perímetro.
+Partindo do vértice V1 (E 700.774,58 m; N 7.460.359,91 m),
+segue com azimute 78°02'36" e distância de 139,02 m até o vértice V2 (E 700.910,58 m; N 7.460.388,71 m);
+segue com azimute 77°41'31" e distância de 90,07 m até o vértice V3 (E 700.998,58 m; N 7.460.407,91 m);
+segue com azimute 12°20'21" e distância de 131,03 m até o vértice V4 (E 701.026,58 m; N 7.460.535,91 m);
+segue com azimute 306°23'04" e distância de 94,40 m até o vértice V5 (E 700.950,58 m; N 7.460.591,91 m);
+segue com azimute 264°38'39" e distância de 128,56 m até o vértice V6 (E 700.822,58 m; N 7.460.579,91 m);
+segue com azimute 211°19'43" e distância de 107,70 m até o vértice V7 (E 700.766,58 m; N 7.460.487,91 m);
+segue com azimute 176°25'25" e distância de 128,25 m até o vértice V1 (E 700.774,58 m; N 7.460.359,91 m), fechando o perímetro.
 
 Observação: minuta de exercício. Um memorial real exige levantamento de campo, confrontantes, matrícula e assinatura de profissional habilitado.
