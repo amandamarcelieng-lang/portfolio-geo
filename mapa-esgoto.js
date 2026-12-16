@@ -27,5 +27,7 @@ function(Map,MapView,FeatureLayer,TileLayer,Basemap){
     constraints:{minZoom:10,snapToZoom:false},popup:{dockEnabled:false,collapseEnabled:false},
     navigation:{mouseWheelZoomEnabled:false}});
   view.ui.move("zoom","top-right");
+  function fim(){var e=document.getElementById("carregando");if(e)e.remove();}
+  view.whenLayerView(layer).then(fim,fim);
   layer.when(function(){layer.queryExtent().then(function(r){view.goTo(r.extent.expand(1.05),{animate:false});});});
 });
