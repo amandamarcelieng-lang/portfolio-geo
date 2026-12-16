@@ -10,12 +10,18 @@ from rasterio.transform import from_origin
 from rasterio import features
 from shapely.geometry import shape, mapping, LineString
 from shapely.ops import unary_union, linemerge
-DEM, ENT, SAI = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3]); SAI.mkdir(parents=True, exist_ok=True)
+DEM, ENT, SAI = pathlib.Path(sys.argv[1].split(',')[0]), pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3]); SAI.mkdir(parents=True, exist_ok=True)
 RAIZ = pathlib.Path(__file__).resolve().parent
 G = pickle.load(open(ENT / "geom.pkl", "rb")); hid = json.load(open(RAIZ / "dados/hidrografia_niteroi_31983.geojson"))
-PX = 30.0; X0, X1, Y0, Y1 = 693000, 703500, 7457000, 7466500
+PX = 30.0; X0, X1, Y0, Y1 = 693000, 709000, 7457000, 7466500
 # 1) recorte e reprojeção: o DEM vem em graus (EPSG:4326), as derivadas precisam de metros
 nx, ny = int((X1 - X0) / PX), int((Y1 - Y0) / PX); tr = from_origin(X0, Y1, PX, PX)
+_ts = [rasterio.open(t) for t in sys.argv[1].split(",")]
+if len(_ts) > 1:
+    from rasterio.merge import merge as _merge
+    _m, _t = _merge(_ts); _p = _ts[0].profile; _p.update(height=_m.shape[1], width=_m.shape[2], transform=_t, driver="GTiff", tiled=False, compress=None)
+    with rasterio.open(SAI / "_dem_mosaico.tif", "w", **_p) as _o: _o.write(_m)
+    DEM = SAI / "_dem_mosaico.tif"
 src = rasterio.open(DEM); dem = np.full((ny, nx), np.nan, dtype="float32")
 reproject(rasterio.band(src, 1), dem, dst_transform=tr, dst_crs="EPSG:31983", resampling=Resampling.bilinear, dst_nodata=np.nan)
 print("DEM", dem.shape, "min/max", np.nanmin(dem), np.nanmax(dem), "nodata", int(np.isnan(dem).sum()))
