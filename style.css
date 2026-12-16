@@ -44,7 +44,7 @@ h1 em{font-size:1.15em;letter-spacing:-.01em}
 .sec{padding:80px}
 .kicker{color:var(--green);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
 h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-bottom:40px}
-h2 em{font-size:1.15em}
+h2 em{font-size:1.15em;background:linear-gradient(90deg,#0a84ff,#12b886);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-right:.08em}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
@@ -105,7 +105,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--green);outline-offset
 @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
 
 /* up no layout */
-h1 em{background:linear-gradient(90deg,#4fe3a1,#3da5ff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
+h1 em{background:linear-gradient(90deg,#0a84ff,#12b886);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-right:.08em}
 .hero{position:relative}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000,transparent 70%)}
 .map-card{box-shadow:0 40px 80px -30px rgba(31,191,143,.35),0 0 0 1px rgba(255,255,255,.06)}
