@@ -7,6 +7,7 @@ Scripts: `geoprocessamento/rede_esgoto_pv.py` e `geoprocessamento/prancha_rede_p
 
 ## Método
 - PVs a cada 80 m sobre o eixo da rua (rota da Alt. B), a partir do PV-01.
+- Ruas: nomes do Overture Maps (só as ruas que têm nome no mapa; as demais ficam sem rótulo).
 - Terreno: SRTM 30 m (AWS Terrain Tiles), média móvel de 60 m. Precisão de alguns metros.
 - Declividade da rede = a do terreno, limitada entre 0,5% e 5%; cobertura mínima 1,20 m; DN 200; vala 0,80 m; lastro 0,15 m.
 - Escavação = profundidade da geratriz inferior + lastro. Reaterro = escavação − lastro − volume do tubo.
