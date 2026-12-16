@@ -1,0 +1,131 @@
+"""Gera o DXF e a prancha A3 (PDF/PNG) da rede PV-01 a PV-05 a partir de rede_esgoto_pv.py.
+Uso: python prancha_rede_pv.py PASTA_COM__rede.pkl SAIDA_SEM_EXTENSAO"""
+import sys, pickle, pathlib, math, textwrap, warnings
+warnings.filterwarnings("ignore")
+import numpy as np, matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle, Circle
+import ezdxf
+D = pathlib.Path(sys.argv[1]); OUT = sys.argv[2]
+R = pickle.load(open(D / "_rede.pkl", "rb")); G = R["G"]
+AZ, TEAL, ROSA, AMB, CINZA, INK = "#0a84ff", "#0f9a6b", "#e0245e", "#e08a00", "#c9d1da", "#33424f"
+pvs, est, ct, cf, H, q, tot, idec = R["pvs"], R["est"], R["ct"], R["cf"], R["H"], R["q"], R["tot"], R["idec"]
+def estaca(s): return f"{int(s // 20)}+{s % 20:05.2f}".replace(".", ",")
+
+# ---------------- DXF (coordenadas reais, metros) ----------------
+doc = ezdxf.new("R2000"); doc.units = 6; msp = doc.modelspace()
+for nome, cor in (("VIAS", 8), ("HIDROGRAFIA", 5), ("ESG-REDE", 4), ("ESG-PV", 1), ("ESG-PERFIL-TERRENO", 32), ("ESG-PERFIL-REDE", 4), ("ESG-COTA", 7), ("ESG-TEXTO", 7), ("PRANCHA-CARIMBO", 7)):
+    doc.layers.add(nome, color=cor)
+def lin(g, layer):
+    for p in (g.geoms if hasattr(g, "geoms") else [g]):
+        if p.geom_type == "LineString": msp.add_lwpolyline(list(p.coords), dxfattribs={"layer": layer})
+box = pvs[0].buffer(600).union(pvs[-1].buffer(600)).envelope
+for v in G["vias"]:
+    if v.intersects(box): lin(v, "VIAS")
+for r in G["rios"]:
+    if r.intersects(box): lin(r, "HIDROGRAFIA")
+for t in R["trechos"] if "trechos" in R else []: pass
+import pickle as _p
+for t in _p.load(open(D / "_rede.pkl", "rb"))["trechos"]: lin(t, "ESG-REDE")
+for j, p in enumerate(pvs):
+    msp.add_circle((p.x, p.y), 4.0, dxfattribs={"layer": "ESG-PV"}); msp.add_circle((p.x, p.y), 1.8, dxfattribs={"layer": "ESG-PV"})
+    msp.add_text(f"PV-0{j+1} (CT {ct[j]:.2f} / CF {cf[j]:.2f})", height=3.5, dxfattribs={"layer": "ESG-TEXTO", "insert": (p.x + 6, p.y + 6)})
+# perfil abaixo da planta: x = E do início + estaca, y = base + cota*10 (exagero vertical 10x)
+x0 = pvs[0].x; ymin = min(p.y for p in pvs) - 300; zb = math.floor(min(cf) - 1)
+Y = lambda z: ymin + (z - zb) * 10
+msp.add_text("PERFIL LONGITUDINAL - REDE DN 200 PVC (H 1:1, V 1:10 em metros)", height=5, dxfattribs={"layer": "ESG-TEXTO", "insert": (x0, Y(max(ct) + 3))})
+for s, z in zip(R["S"], R["zs"]): pass
+msp.add_lwpolyline([(x0 + s, Y(z)) for s, z in zip(R["S"], R["zs"])], dxfattribs={"layer": "ESG-PERFIL-TERRENO"})
+msp.add_lwpolyline([(x0 + s, Y(z)) for s, z in zip(est, cf)], dxfattribs={"layer": "ESG-PERFIL-REDE"})
+for j, s in enumerate(est):
+    msp.add_line((x0 + s, Y(cf[j])), (x0 + s, Y(ct[j])), dxfattribs={"layer": "ESG-PV"})
+    for k, tx in enumerate((f"PV-0{j+1}", f"Est {estaca(s)}", f"CT {ct[j]:.2f}", f"CF {cf[j]:.2f}", f"H {H[j]:.2f} m")):
+        msp.add_text(tx, height=3, dxfattribs={"layer": "ESG-COTA", "insert": (x0 + s - 10, Y(zb) - 8 - k * 5)})
+for j, t in enumerate(q):
+    msp.add_text(f"DN200 L={t['L']:.2f} m i={t['i']:.4f}", height=3, dxfattribs={"layer": "ESG-COTA", "insert": (x0 + (est[j] + est[j+1]) / 2 - 22, Y(zb) - 40)})
+msp.add_text("PROJETO DEMONSTRATIVO DE PORTFOLIO - SEM RESPONSABILIDADE TECNICA - amanda.geo", height=4, dxfattribs={"layer": "PRANCHA-CARIMBO", "insert": (x0, Y(zb) - 60)})
+doc.saveas(OUT + ".dxf")
+
+# ---------------- Prancha A3 ----------------
+fig = plt.figure(figsize=(16.54, 11.69), facecolor="white")
+fig.add_artist(Rectangle((0.008, 0.01), 0.984, 0.98, fill=False, ec=INK, lw=1.3, transform=fig.transFigure))
+fig.text(0.02, 0.962, "REDE COLETORA DE ESGOTO · PLANTA E PERFIL (PV-01 A PV-05)", fontsize=15, weight="bold", color="#14202b")
+fig.text(0.02, 0.940, "Trecho inicial da Alternativa B do estudo do coletor-tronco · Niterói / RJ · projeto demonstrativo de portfólio", fontsize=10.5, color=INK)
+ax = fig.add_axes([0.05, 0.50, 0.60, 0.415]); ax.set_aspect("equal")
+xs = [p.x for p in pvs]; ys = [p.y for p in pvs]
+cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+w = (max(xs) - min(xs)) / 2 + 45; hh = max(w / 2.1, (max(ys) - min(ys)) / 2 + 45)
+ax.set_xlim(cx - w, cx + w); ax.set_ylim(cy - hh * 1.0, cy + hh * 1.0); ax.set_facecolor("#f4f7fa")
+ax.ticklabel_format(useOffset=False, style="plain")
+for v in G["vias"]: ax.plot(*v.xy, color=CINZA, lw=.7, zorder=2)
+for r_ in G["rios"]: ax.plot(*r_.xy, color=AZ, lw=1.0, zorder=3)
+for t in _p.load(open(D / "_rede.pkl", "rb"))["trechos"]:
+    ax.plot(*t.xy, color=TEAL, lw=3, zorder=5)
+for j, p in enumerate(pvs):
+    ax.add_patch(Circle((p.x, p.y), 3.2, fc="white", ec=ROSA, lw=2, zorder=6))
+    up = (j % 2 == 0)
+    ax.annotate(f"PV-0{j+1}\nCT {ct[j]:.2f} / CF {cf[j]:.2f}", (p.x, p.y), (p.x - 4, p.y + (26 if up else -34)), fontsize=7.4, weight="bold", color="#14202b", zorder=8, ha="center",
+                bbox=dict(boxstyle="round,pad=.2", fc="white", ec=CINZA), arrowprops=dict(arrowstyle="-", color="#14202b", lw=.7))
+for j, t in enumerate(q):
+    m = (pvs[j].x + pvs[j+1].x) / 2, (pvs[j].y + pvs[j+1].y) / 2
+    ax.text(m[0], m[1] + (-12 if j % 2 == 0 else 10), f"{t['L']:.1f} m · i={t['i']*100:.2f}%", fontsize=6.8, color="#0b6e4d", ha="center", zorder=8, bbox=dict(boxstyle="round,pad=.1", fc="white", ec="none", alpha=.8))
+ax.tick_params(labelsize=7); ax.grid(color="#dbe3ec", lw=.5)
+for lb in ax.get_xticklabels() + ax.get_yticklabels(): lb.set_color(INK)
+ax.set_xlabel("E (m) · SIRGAS 2000 / UTM 23S", fontsize=7.5); ax.set_ylabel("N (m)", fontsize=7.5)
+for s in ax.spines.values(): s.set_color(INK)
+x1, x2 = ax.get_xlim(); y1, y2 = ax.get_ylim()
+for i in range(4): ax.add_patch(Rectangle((x1 + 12 + i * 25, y1 + 10), 25, 4, fc=("#14202b" if i % 2 == 0 else "white"), ec="#14202b", lw=.7, zorder=9))
+ax.text(x1 + 12, y1 + 17, "0", fontsize=7, zorder=9); ax.text(x1 + 112, y1 + 17, "100 m", fontsize=7, ha="center", zorder=9)
+ax.annotate("", (x2 - 20, y2 - 12), (x2 - 20, y2 - 40), arrowprops=dict(arrowstyle="-|>", color="#14202b", lw=1.6), zorder=9); ax.text(x2 - 20, y2 - 8, "N", ha="center", weight="bold", fontsize=10, zorder=9)
+fig.text(0.02, 0.926, "1. PLANTA · escala gráfica", fontsize=9, weight="bold", color=AZ)
+# perfil
+ap = fig.add_axes([0.075, 0.215, 0.575, 0.235]); S = R["S"]
+ap.plot(S, R["zb"], color="#c9d1da", lw=1, label="SRTM bruto"); ap.plot(S, R["zs"], color=AMB, lw=1.8, ls="--", label="Terreno (média móvel 60 m)")
+ap.plot(est, cf, color=TEAL, lw=2.6, label="Geratriz inferior do tubo (CF)")
+for j, s in enumerate(est): ap.plot([s, s], [cf[j], ct[j]], color=ROSA, lw=2.2); ap.text(s, ct[j] + .25, f"PV-0{j+1}", ha="center", fontsize=8, weight="bold")
+ap.set_xlim(-8, est[-1] + 8); ap.set_ylim(min(cf) - 1, max(ct) + 1.2); ap.grid(color="#dbe3ec", lw=.5); ap.legend(fontsize=7.5, loc="upper right", frameon=False)
+ap.set_ylabel("Cota (m)", fontsize=8); ap.tick_params(labelsize=7.5); ap.set_xticks(est); ap.set_xticklabels([estaca(s) for s in est]); ap.set_title("escala vertical exagerada · cotas do SRTM de 30 m", fontsize=7.5, color=INK, loc="right")
+fig.text(0.02, 0.455, "2. PERFIL LONGITUDINAL · DN 200 mm PVC", fontsize=9, weight="bold", color=AZ)
+# tabela do perfil
+at = fig.add_axes([0.02, 0.045, 0.63, 0.15]); at.axis("off")
+head = ["", *[f"PV-0{j+1}" for j in range(5)]]
+rows = [["Estaca", *[estaca(s) for s in est]], ["Cota do terreno (m)", *[f"{c:.2f}" for c in ct]], ["Cota de fundo (m)", *[f"{c:.2f}" for c in cf]], ["Profundidade (m)", *[f"{h:.2f}" for h in H]],
+        ["Trecho (extensão · i)", "", *[f"{t['L']:.2f} m · {t['i']*100:.2f}%" for t in q]]]
+tb = at.table(cellText=rows, colLabels=head, loc="center", cellLoc="center", colWidths=[.2] + [.16] * 5); tb.auto_set_font_size(False); tb.set_fontsize(8.2); tb.scale(1, 1.55)
+for (r_, c_), cell in tb.get_celld().items():
+    cell.set_edgecolor("#dfe5ec")
+    if r_ == 0: cell.set_facecolor("#eef4ff"); cell.set_text_props(weight="bold")
+    elif c_ == 0: cell.set_facecolor("#f6f9fc"); cell.set_text_props(weight="bold", ha="left")
+    else: cell.set_facecolor("white")
+# coluna direita
+fig.text(0.68, 0.925, "TABELA DE QUANTITATIVOS (DN 200)", fontsize=9, weight="bold", color=AZ)
+aq = fig.add_axes([0.68, 0.74, 0.30, 0.18]); aq.axis("off")
+qr = [[f"{t['de']} → {t['ate']}", f"{t['L']:.2f}", f"{t['i']:.4f}", f"{t['esc']:.2f}", f"{t['las']:.2f}"] for t in q] + [["TOTAL", f"{tot['L']:.2f}", "—", f"{tot['esc']:.2f}", f"{tot['las']:.2f}"]]
+tq = aq.table(cellText=qr, colLabels=["Trecho", "Ext. (m)", "i (m/m)", "Esc. (m³)", "Las. (m³)"], loc="center", cellLoc="center"); tq.auto_set_font_size(False); tq.set_fontsize(8.2); tq.scale(1, 1.5)
+for (r_, c_), cell in tq.get_celld().items():
+    cell.set_edgecolor("#dfe5ec")
+    if r_ == 0: cell.set_facecolor("#eef4ff"); cell.set_text_props(weight="bold")
+    elif r_ == len(qr): cell.set_facecolor("#e8f7f0"); cell.set_text_props(weight="bold")
+    else: cell.set_facecolor("white")
+fig.text(0.68, 0.725, f"Vala: largura {0.80:.2f} m · lastro de brita {0.15:.2f} m · profundidade de escavação = profundidade\nda geratriz inferior + lastro. Reaterro compactado: {tot['rea']:.2f} m³ (escavação − lastro − tubo).", fontsize=7.8, color=INK, va="top")
+fig.text(0.68, 0.655, "LEGENDA", fontsize=9, weight="bold", color=AZ)
+al = fig.add_axes([0.68, 0.545, 0.30, 0.10]); al.axis("off"); al.set_xlim(0, 1); al.set_ylim(0, 1)
+for i, (c, ls, lw, t) in enumerate([(TEAL, "-", 3, "Rede coletora DN 200 (eixo da rua)"), (ROSA, "-", 2.2, "Poço de visita e profundidade no perfil"), (AMB, "--", 1.8, "Terreno (SRTM suavizado)"), (AZ, "-", 1, "Curso d'água (Mapa 6, Plano Diretor 2019)"), (CINZA, "-", 1.2, "Sistema viário (Overture Maps)")]):
+    y = .9 - i * .2; al.plot([0, .08], [y, y], color=c, lw=lw, ls=ls); al.text(.11, y, t, va="center", fontsize=7.8)
+fig.text(0.68, 0.525, "NOTAS", fontsize=9, weight="bold", color=AZ)
+notas = ["Projeto demonstrativo, sem responsabilidade técnica. Não serve para execução.",
+         "PV-01 e a rota vêm do estudo de alternativa locacional (Alt. B). Os PVs foram espaçados em 80 m.",
+         "Cotas do terreno do SRTM de 30 m (erro de alguns metros, incluindo casas e árvores). Em projeto real, usar levantamento topográfico.",
+         f"Declividade: a do terreno, limitada entre 0,5% e 5%, com cobertura mínima de 1,20 m. Entre PV-04 e PV-05 o terreno sobe, então a rede segue com 0,5% e a profundidade chega a {H[-1]:.2f} m.",
+         "Dimensionamento hidráulico (vazão, lâmina, tensão trativa) e verificação com a NBR 9649 não foram feitos.",
+         "Coordenadas em SIRGAS 2000 / UTM 23S (EPSG:31983). Desenho editável: rede-esgoto-pv01-pv05.dxf."]
+y = .515
+for n in notas:
+    t = textwrap.fill("• " + n, 70); fig.text(0.68, y, t, fontsize=7.7, va="top", color="#14202b"); y -= 0.0165 * (t.count("\n") + 1) + 0.008
+fig.add_artist(Rectangle((0.68, 0.03), 0.30, 0.125, fill=False, ec=INK, lw=.9, transform=fig.transFigure))
+fig.text(0.688, 0.135, "amanda.geo", fontsize=11, weight="bold", color="#14202b")
+for i, (a, b) in enumerate([("Projeto", "Rede coletora de esgoto, planta e perfil (PV-01 a PV-05)"), ("Elaboração", "Amanda · estudante de Eng. Ambiental e Sanitária"), ("Local", "Niterói / RJ"), ("Revisão", "R01 · Dez/2026 · formato A3 · prancha 01/01"), ("Fontes", "Overture Maps (ruas); Prefeitura de Niterói (hidrografia); SRTM (relevo)")]):
+    fig.text(0.688, 0.115 - i * .0185, f"{a}: ", fontsize=7.4, weight="bold", color=INK); fig.text(0.735, 0.115 - i * .0185, b, fontsize=7.4, color=INK)
+fig.savefig(OUT + ".pdf"); fig.savefig(OUT + ".png", dpi=110)
+print("ok")

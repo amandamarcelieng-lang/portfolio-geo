@@ -1,0 +1,69 @@
+"""Rede coletora demonstrativa (PV-01 a PV-05) sobre a rota real da Alternativa B do estudo do coletor.
+Entradas: geom.pkl e resultados.json gerados por coletor_itaipu.py. Cotas do terreno: AWS Terrain Tiles (SRTM 30 m).
+Saídas: rede-esgoto-pv01-pv05.dxf, rede-esgoto-pv01-pv05.json, prancha A3 (PDF e PNG).
+Projeto DEMONSTRATIVO: sem responsabilidade técnica; cotas de terreno aproximadas.
+Uso: python rede_esgoto_pv.py PASTA_DO_ESTUDO PASTA_SAIDA"""
+import sys, io, json, math, pickle, pathlib, urllib.request, warnings
+warnings.filterwarnings("ignore")
+import numpy as np
+from PIL import Image
+from pyproj import Transformer
+from shapely.ops import linemerge, substring
+from shapely.geometry import Point, LineString
+ENT = pathlib.Path(sys.argv[1]); SAI = pathlib.Path(sys.argv[2]); SAI.mkdir(parents=True, exist_ok=True)
+to_ll = Transformer.from_crs(31983, 4326, always_xy=True).transform
+Z = 15; DN = 0.20; LARG = 0.80; LASTRO = 0.15; PROF_MIN = 1.20; H0 = 1.50; I_MIN = 0.005; N_PV = 5
+
+_tiles = {}
+def tile(x, y):
+    if (x, y) not in _tiles:
+        url = f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{Z}/{x}/{y}.png"
+        im = np.array(Image.open(io.BytesIO(urllib.request.urlopen(url, timeout=60).read())).convert("RGB"), dtype=float)
+        _tiles[(x, y)] = im[..., 0] * 256 + im[..., 1] + im[..., 2] / 256 - 32768
+    return _tiles[(x, y)]
+def cota(e, n):
+    lon, lat = to_ll(e, n); N = 2 ** Z
+    fx = (lon + 180) / 360 * N; fy = (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * N
+    tx, ty = int(fx), int(fy); a = tile(tx, ty); px, py = (fx - tx) * 256 - .5, (fy - ty) * 256 - .5
+    x0, y0 = int(max(0, min(254, math.floor(px)))), int(max(0, min(254, math.floor(py)))); dx, dy = px - x0, py - y0
+    return a[y0, x0] * (1 - dx) * (1 - dy) + a[y0, x0 + 1] * dx * (1 - dy) + a[y0 + 1, x0] * (1 - dx) * dy + a[y0 + 1, x0 + 1] * dx * dy
+
+G = pickle.load(open(ENT / "geom.pkl", "rb"))
+B = G["B"]; B = linemerge(B) if B.geom_type == "MultiLineString" else B
+if Point(G["pv"]).distance(Point(B.coords[0])) > Point(G["pv"]).distance(Point(B.coords[-1])): B = LineString(list(B.coords)[::-1])
+# PVs: em mudanças de direção (> 25°) ou, no máximo, a cada 90 m
+pts = list(B.coords); acum = [0.0]
+for a, b in zip(pts[:-1], pts[1:]): acum.append(acum[-1] + math.dist(a, b))
+def deflex(i):
+    a, b, c = pts[i - 1], pts[i], pts[i + 1]
+    v1 = (b[0] - a[0], b[1] - a[1]); v2 = (c[0] - b[0], c[1] - b[1])
+    return abs(math.degrees(math.atan2(v1[0] * v2[1] - v1[1] * v2[0], v1[0] * v2[0] + v1[1] * v2[1])))
+est = [0.0]
+while len(est) < N_PV:
+    s0 = est[-1]; cand = [acum[i] for i in range(1, len(pts) - 1) if 35 <= acum[i] - s0 <= 90 and deflex(i) > 25]
+    est.append(cand[0] if cand else s0 + 80)
+pvs = [B.interpolate(s) for s in est]
+# tubulação segue o eixo da rua entre PVs
+trechos = [substring(B, a, b) for a, b in zip(est[:-1], est[1:])]
+Ltr = [t.length for t in trechos]
+# terreno: amostra a cada 5 m, média móvel de 60 m (SRTM 30 m tem ruído)
+S = np.arange(0, est[-1] + 0.1, 5.0); zb = np.array([cota(*B.interpolate(s).coords[0]) for s in S])
+k = 13; zs = np.convolve(np.pad(zb, (k // 2, k // 2), mode="edge"), np.ones(k) / k, mode="valid")
+ct = [float(np.interp(s, S, zs)) for s in est]
+# greide: declividade do terreno suavizada, entre 0,5% e 5%, profundidade mínima 1,20 m
+cf = [ct[0] - H0]; idec = []
+for j, L in enumerate(Ltr):
+    it = (ct[j] - ct[j + 1]) / L; i = min(0.05, max(I_MIN, it)); idec.append(i)
+    cf.append(cf[-1] - i * L)
+    if ct[j + 1] - cf[-1] < PROF_MIN: cf[-1] = ct[j + 1] - PROF_MIN; idec[-1] = (cf[-2] - cf[-1]) / L
+H = [c - f for c, f in zip(ct, cf)]
+q = []
+for j, L in enumerate(Ltr):
+    hm = (H[j] + H[j + 1]) / 2; esc = L * LARG * (hm + LASTRO); las = L * LARG * LASTRO; tubo = L * math.pi * (DN / 2) ** 2
+    q.append(dict(de=f"PV-0{j+1}", ate=f"PV-0{j+2}", L=round(L, 2), i=round(idec[j], 4), esc=round(esc, 2), las=round(las, 2), rea=round(esc - las - tubo, 2)))
+tot = dict(L=round(sum(Ltr), 2), esc=round(sum(x["esc"] for x in q), 2), las=round(sum(x["las"] for x in q), 2), rea=round(sum(x["rea"] for x in q), 2))
+res = dict(est=[round(e, 2) for e in est], pv=[(round(p.x, 2), round(p.y, 2)) for p in pvs], ct=[round(c, 2) for c in ct], cf=[round(c, 2) for c in cf], H=[round(h, 2) for h in H], trechos=q, total=tot,
+           premissas=dict(DN=DN, largura_vala=LARG, lastro=LASTRO, prof_min=PROF_MIN, H0=H0, i_min=I_MIN, fonte_relevo="AWS Terrain Tiles / SRTM 30 m, média móvel de 60 m"))
+json.dump(res, open(SAI / "rede-esgoto-pv01-pv05.json", "w"), ensure_ascii=False, indent=1)
+pickle.dump(dict(B=B, trechos=trechos, pvs=pvs, est=est, ct=ct, cf=cf, H=H, S=S, zs=zs, zb=zb, q=q, tot=tot, idec=idec, G=G), open(SAI / "_rede.pkl", "wb"))
+print(json.dumps(dict(est=res["est"], ct=res["ct"], cf=res["cf"], H=res["H"], i=[x["i"] for x in q], total=tot), ensure_ascii=False))

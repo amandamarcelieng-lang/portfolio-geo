@@ -97,3 +97,6 @@ Confirmar datas, vagas e se o certificado é gratuito antes de se inscrever.
 - [ ] Seção "Projetos" com 4 a 6 destaques, não mais
 - [ ] Mapas e gráficos interativos em tons claros, estilo iPhone
 - [ ] Versão em inglês de um ou dois projetos (para vagas internacionais)
+
+- [x] Rede coletora PV-01 a PV-05: planta, perfil e quantitativos (DXF + prancha A3) em `estudos/rede-esgoto-pv01-pv05/`
+- [ ] Dimensionamento hidráulico da rede (NBR 9649)
