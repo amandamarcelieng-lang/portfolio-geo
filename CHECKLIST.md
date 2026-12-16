@@ -26,9 +26,11 @@ Base: anúncios de vaga atuais (QGIS + licenciamento + legislação são a dupla
 - [ ] Planilha de condicionantes de licença com alertas de prazo
 - [ ] Projeto simples de ETE de pequeno porte, com memória de cálculo
 - [ ] Dimensionamento de rede de esgoto/água com planilha aberta
+- [x] Estudo de alternativa locacional do coletor Piratininga/Cruz Nunes → ETE Itaipu, com ruas reais e interferência em APP medida (premissas e limites na prancha)
 - [ ] Estudo de drenagem: vazão pelo método racional, com mapa da bacia
 - [ ] PGRS completo de uma obra, empresa ou condomínio (modelo)
-- [ ] Mapa temático impresso em A3 e pranchas padronizadas (carimbo, escala, norte, legenda)
+- [x] Prancha padronizada (carimbo, escala, norte, legenda): estudo do coletor-tronco, em `estudos/coletor-itaipu/`
+- [ ] Mais pranchas no mesmo padrão (A3, outros temas)
 - [ ] Pasta de projetos no GitHub organizada, com README e dados
 - [ ] Um estudo de caso "antes e depois" explicando decisão técnica, não só o mapa
 
