@@ -645,7 +645,7 @@ footer a{color:#0a84ff;font-weight:600}
 @media(max-width:820px){.tp-home{grid-template-columns:minmax(0,1fr)}}
 
 /* Estudo de caso: prancha do coletor */
-.pj{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;max-width:1400px;align-items:stretch}
+.pj{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;max-width:1400px;align-items:start}
 .pj-img{display:block;padding:10px;border-radius:30px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px -22px rgba(20,60,110,.35)}
 .pj-img img{display:block;width:100%;height:auto;border-radius:20px}
 .pj-txt{display:flex;flex-direction:column;gap:14px;padding:24px 26px;border-radius:30px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px -22px rgba(20,60,110,.35)}
@@ -658,3 +658,21 @@ footer a{color:#0a84ff;font-weight:600}
 .pj-txt .actions{margin-top:auto}
 @media(max-width:1100px){.pj{grid-template-columns:1fr}}
 @media(max-width:720px){.pj-txt{padding:20px}.pj-img{padding:6px;border-radius:22px}.pj-img img{border-radius:16px}}
+
+/* Explicação do estudo na home */
+.ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1400px;margin-top:18px}
+.ex-card{padding:22px 24px;border-radius:26px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px -22px rgba(20,60,110,.35)}
+.ex-card h3{margin:0 0 8px;font-size:19px;color:#14202b}
+.ex-card p{margin:0 0 10px;font-size:15.5px;line-height:1.6;color:#33424f}
+.ex-card p:last-child{margin-bottom:0}
+.ex-wide{grid-column:1/-1}
+.ex-a,.ex-b{display:inline-block;min-width:22px;text-align:center;padding:1px 7px;border-radius:8px;font-size:13px}
+.ex-a{background:rgba(224,36,94,.12);color:#b3123f}.ex-b{background:rgba(15,154,107,.14);color:#0b6e4d}
+.ex-tab{border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(20,60,110,.1);margin:4px 0 12px}
+.ex-tab>div{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;padding:11px 16px;font-size:15px;color:#33424f;border-top:1px solid rgba(20,60,110,.08)}
+.ex-tab>div:first-child{border-top:0}
+.ex-tab .ex-h{background:#eef4ff;font-weight:800;color:#14202b}
+.ex-tab .ok{font-weight:700;color:#0b6e4d;background:rgba(15,154,107,.12);border-radius:8px;padding:2px 8px;margin:-2px 0}
+.ex-lim{grid-column:1/-1;background:rgba(255,159,10,.11)}
+.ex-lim ul{margin:0;padding-left:20px;display:grid;gap:4px;color:#5b4000;font-size:15.5px;line-height:1.55}
+@media(max-width:820px){.ex-grid{grid-template-columns:minmax(0,1fr)}.ex-tab>div{font-size:13.5px;padding:10px 12px}}
