@@ -10,7 +10,7 @@ crs = "EPSG:31983"
 def gdf(geoms, **cols): return gpd.GeoDataFrame(cols, geometry=list(geoms), crs=crs)
 camadas = {
     "vias": gdf(G["vias"], tipo=["via"] * len(G["vias"])),
-    "cursos_dagua": gdf(G["rios"] + G.get("canais", []), fonte=["Mapa 6 / Overture"] * (len(G["rios"]) + len(G.get("canais", [])))),
+    "cursos_dagua": gdf(G["rios"], fonte=["Mapa 6 / Overture"] * len(G["rios"])),
     "lagoa": gdf(G["lagoas"], nome=["Lagoa de Itaipu"] * len(G["lagoas"])),
     "app_30m": gdf([G["app"]], faixa_m=[R["faixa_app_m"]], obs=["triagem: 30 m de cada lado, fora da lagoa"]),
     "alternativa_A": gdf([G["A"]], alt=["A"], extensao_m=[R["A"]["L"]], em_app_m=[R["A"]["Lapp"]], interf_app=[R["A"]["n_int"]], travessias=[R["A"]["cruz"]]),

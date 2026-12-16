@@ -6,7 +6,10 @@ import numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
-import ezdxf
+import ezdxf, re
+_vg = lambda t: re.sub(r"(?<=\d)\.(?=\d)", ",", t)   # números com vírgula decimal (padrão do restante do portfólio)
+_st = matplotlib.text.Text.set_text
+matplotlib.text.Text.set_text = lambda self, t: _st(self, _vg(t) if isinstance(t, str) else t)
 D = pathlib.Path(sys.argv[1]); OUT = sys.argv[2]
 R = pickle.load(open(D / "_rede.pkl", "rb")); G = R["G"]
 AZ, TEAL, ROSA, AMB, CINZA, INK = "#0a84ff", "#0f9a6b", "#e0245e", "#e08a00", "#c9d1da", "#33424f"
@@ -26,6 +29,7 @@ def estaca(s): return f"{int(s // 20)}+{s % 20:05.2f}".replace(".", ",")
 
 # ---------------- DXF (coordenadas reais, metros) ----------------
 doc = ezdxf.new("R2000"); doc.units = 6; msp = doc.modelspace()
+_at = msp.add_text; msp.add_text = lambda t, *a, **k: _at(_vg(t), *a, **k)
 for nome, cor in (("VIAS", 8), ("VIAS-NOMES", 9), ("AGUA-LAGOA", 5), ("APP-30M", 40), ("ESG-ALT-B-CONTINUA", 3), ("HIDROGRAFIA", 5), ("ESG-REDE", 4), ("ESG-PV", 1), ("ESG-PERFIL-TERRENO", 32), ("ESG-PERFIL-REDE", 4), ("ESG-COTA", 7), ("ESG-GRADE", 253), ("ESG-TEXTO", 7), ("PRANCHA-CARIMBO", 7)):
     doc.layers.add(nome, color=cor)
 def lin(g, layer):

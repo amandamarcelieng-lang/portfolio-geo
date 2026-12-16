@@ -445,7 +445,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461391.790590278
+2461391.8441782407
   9
 $TDUCREATE
  40
@@ -453,7 +453,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461391.790590278
+2461391.8441782407
   9
 $TDUUPDATE
  40
@@ -885,11 +885,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{E231B266-47C0-47BE-89DE-F3FDA9B53B6B}
+{A816EFB5-1347-4837-82B5-A9047C94C462}
   9
 $VERSIONGUID
   2
-{6249E4E5-0176-4D1C-9E30-621D66D80438}
+{7D396715-FD31-4D03-B795-399E39D8E3A9}
   9
 $EXTNAMES
 290
@@ -4293,7 +4293,7 @@ AcDbText
  40
 3.5
   1
-PV-01 (CT 15.15 / CF 13.65)
+PV-01 (CT 15,15 / CF 13,65)
 100
 AcDbText
   0
@@ -4357,7 +4357,7 @@ AcDbText
  40
 3.5
   1
-PV-02 (CT 13.96 / CF 12.46)
+PV-02 (CT 13,96 / CF 12,46)
 100
 AcDbText
   0
@@ -4421,7 +4421,7 @@ AcDbText
  40
 3.5
   1
-PV-03 (CT 13.45 / CF 11.95)
+PV-03 (CT 13,45 / CF 11,95)
 100
 AcDbText
   0
@@ -4485,7 +4485,7 @@ AcDbText
  40
 3.5
   1
-PV-04 (CT 11.69 / CF 10.19)
+PV-04 (CT 11,69 / CF 10,19)
 100
 AcDbText
   0
@@ -4549,7 +4549,7 @@ AcDbText
  40
 3.5
   1
-PV-05 (CT 12.69 / CF 9.79)
+PV-05 (CT 12,69 / CF 9,79)
 100
 AcDbText
   0
@@ -6081,7 +6081,7 @@ AcDbText
  40
 3.0
   1
-CT 15.15
+CT 15,15
 100
 AcDbText
   0
@@ -6105,7 +6105,7 @@ AcDbText
  40
 3.0
   1
-CF 13.65
+CF 13,65
 100
 AcDbText
   0
@@ -6129,7 +6129,7 @@ AcDbText
  40
 3.0
   1
-H 1.50 m
+H 1,50 m
 100
 AcDbText
   0
@@ -6225,7 +6225,7 @@ AcDbText
  40
 3.0
   1
-CT 13.96
+CT 13,96
 100
 AcDbText
   0
@@ -6249,7 +6249,7 @@ AcDbText
  40
 3.0
   1
-CF 12.46
+CF 12,46
 100
 AcDbText
   0
@@ -6273,7 +6273,7 @@ AcDbText
  40
 3.0
   1
-H 1.50 m
+H 1,50 m
 100
 AcDbText
   0
@@ -6369,7 +6369,7 @@ AcDbText
  40
 3.0
   1
-CT 13.45
+CT 13,45
 100
 AcDbText
   0
@@ -6393,7 +6393,7 @@ AcDbText
  40
 3.0
   1
-CF 11.95
+CF 11,95
 100
 AcDbText
   0
@@ -6417,7 +6417,7 @@ AcDbText
  40
 3.0
   1
-H 1.50 m
+H 1,50 m
 100
 AcDbText
   0
@@ -6513,7 +6513,7 @@ AcDbText
  40
 3.0
   1
-CT 11.69
+CT 11,69
 100
 AcDbText
   0
@@ -6537,7 +6537,7 @@ AcDbText
  40
 3.0
   1
-CF 10.19
+CF 10,19
 100
 AcDbText
   0
@@ -6561,7 +6561,7 @@ AcDbText
  40
 3.0
   1
-H 1.50 m
+H 1,50 m
 100
 AcDbText
   0
@@ -6657,7 +6657,7 @@ AcDbText
  40
 3.0
   1
-CT 12.69
+CT 12,69
 100
 AcDbText
   0
@@ -6681,7 +6681,7 @@ AcDbText
  40
 3.0
   1
-CF 9.79
+CF 9,79
 100
 AcDbText
   0
@@ -6705,7 +6705,7 @@ AcDbText
  40
 3.0
   1
-H 2.90 m
+H 2,90 m
 100
 AcDbText
   0
@@ -6729,7 +6729,7 @@ AcDbText
  40
 3.0
   1
-DN200 L=80.00 m i=0.0148
+DN200 L=80,00 m i=0,0148
 100
 AcDbText
   0
@@ -6753,7 +6753,7 @@ AcDbText
  40
 3.0
   1
-DN200 L=80.00 m i=0.0064
+DN200 L=80,00 m i=0,0064
 100
 AcDbText
   0
@@ -6777,7 +6777,7 @@ AcDbText
  40
 3.0
   1
-DN200 L=80.00 m i=0.0220
+DN200 L=80,00 m i=0,0220
 100
 AcDbText
   0
@@ -6801,7 +6801,7 @@ AcDbText
  40
 3.0
   1
-DN200 L=80.00 m i=0.0050
+DN200 L=80,00 m i=0,0050
 100
 AcDbText
   0
@@ -7831,7 +7831,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-16T18:58:27.624702+00:00
+1.4.5 @ 2026-12-16T20:15:37.236152+00:00
   0
 DICTIONARYVAR
   5
@@ -7843,7 +7843,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-16T18:58:27.648378+00:00
+1.4.5 @ 2026-12-16T20:15:37.254835+00:00
   0
 ENDSEC
   0
