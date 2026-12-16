@@ -34,21 +34,22 @@ for k, (l, n) in enumerate(segs):
     elif votos[k] and votos[k].most_common(1)[0][1] >= 2 and votos[k].most_common(1)[0][1] / sum(votos[k].values()) >= .6: nome_seg.append((bonito(votos[k].most_common(1)[0][0]), "endereços"))
     else: nome_seg.append((None, None))
 def sequencia(linha, passo=5.0):
-    seq = []; n = max(2, int(linha.length / passo))
+    n = max(2, int(linha.length / passo)); dl = linha.length / n; seq = []
     for i in range(n):
-        p = linha.interpolate((i + .5) * linha.length / n); k = int(tree.nearest(p))
+        p = linha.interpolate((i + .5) * dl); k = int(tree.nearest(p))
         nome, fonte = nome_seg[k] if segs[k][0].distance(p) <= 12 else (None, None)
         nome = nome or "(sem nome no mapa)"
-        if seq and seq[-1]["rua"] == nome: seq[-1]["m"] += linha.length / n
-        else: seq.append(dict(rua=nome, m=linha.length / n, fonte=fonte))
-    # junta pedaços curtos sem nome (< 25 m) à rua vizinha, para a lista não virar ruído
+        if seq and seq[-1]["rua"] == nome: seq[-1]["s1"] = (i + 1) * dl
+        else: seq.append(dict(rua=nome, fonte=fonte, s0=i * dl, s1=(i + 1) * dl))
+    # pedaços curtos (< 25 m) sem nome são absorvidos pela rua anterior; vizinhos de mesmo nome se juntam
     out = []
-    for s in seq:
-        if out and (s["m"] < 25 or out[-1]["m"] < 25) and "(sem nome" not in s["rua"] and "(sem nome" in out[-1]["rua"] and out[-1]["m"] < 25: out[-1] = dict(s, m=s["m"] + out[-1]["m"])
-        elif out and s["m"] < 25 and out[-1]["rua"] != s["rua"] and "(sem nome" in s["rua"]: out[-1]["m"] += s["m"]
-        elif out and out[-1]["rua"] == s["rua"]: out[-1]["m"] += s["m"]
-        else: out.append(s)
-    for s in out: s["m"] = round(s["m"])
+    for q in seq:
+        if out and q["s1"] - q["s0"] < 25 and "(sem nome" in q["rua"]: out[-1]["s1"] = q["s1"]
+        elif out and out[-1]["rua"] == q["rua"]: out[-1]["s1"] = q["s1"]
+        else: out.append(q)
+    for q in out:
+        c = linha.interpolate((q["s0"] + q["s1"]) / 2); q["m"] = round(q["s1"] - q["s0"]); q["x"] = round(c.x, 1); q["y"] = round(c.y, 1)
+        del q["s0"], q["s1"]
     return out
 res = dict(A=sequencia(A), B=sequencia(B), rede=sequencia(REDE))
 res["B_primeiros_320m"] = sequencia(__import__("shapely.ops", fromlist=["substring"]).substring(B, 0, 320))

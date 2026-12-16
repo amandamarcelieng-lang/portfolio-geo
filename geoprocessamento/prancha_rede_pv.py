@@ -10,12 +10,23 @@ import ezdxf
 D = pathlib.Path(sys.argv[1]); OUT = sys.argv[2]
 R = pickle.load(open(D / "_rede.pkl", "rb")); G = R["G"]
 AZ, TEAL, ROSA, AMB, CINZA, INK = "#0a84ff", "#0f9a6b", "#e0245e", "#e08a00", "#c9d1da", "#33424f"
+AMBAR, AGUA = "#ff9f0a", "#cfe6fb"   # mesmas cores da prancha do coletor (01/02)
 pvs, est, ct, cf, H, q, tot, idec = R["pvs"], R["est"], R["ct"], R["cf"], R["H"], R["q"], R["tot"], R["idec"]
+def desenha(ax, g, **kw):
+    from matplotlib.path import Path
+    from matplotlib.patches import PathPatch
+    if g.is_empty: return
+    for p in (g.geoms if hasattr(g, "geoms") else [g]):
+        if p.geom_type == "Polygon":
+            rings = [p.exterior] + list(p.interiors); verts = np.concatenate([np.array(r.coords) for r in rings])
+            codes = np.concatenate([[Path.MOVETO] + [Path.LINETO] * (len(r.coords) - 2) + [Path.CLOSEPOLY] for r in rings])
+            ax.add_patch(PathPatch(Path(verts, codes), fc=kw.get("color"), ec="none", alpha=kw.get("alpha", 1), zorder=kw.get("zorder", 1)))
+        elif p.geom_type == "LineString": ax.plot(*p.xy, **kw)
 def estaca(s): return f"{int(s // 20)}+{s % 20:05.2f}".replace(".", ",")
 
 # ---------------- DXF (coordenadas reais, metros) ----------------
 doc = ezdxf.new("R2000"); doc.units = 6; msp = doc.modelspace()
-for nome, cor in (("VIAS", 8), ("VIAS-NOMES", 9), ("HIDROGRAFIA", 5), ("ESG-REDE", 4), ("ESG-PV", 1), ("ESG-PERFIL-TERRENO", 32), ("ESG-PERFIL-REDE", 4), ("ESG-COTA", 7), ("ESG-GRADE", 253), ("ESG-TEXTO", 7), ("PRANCHA-CARIMBO", 7)):
+for nome, cor in (("VIAS", 8), ("VIAS-NOMES", 9), ("AGUA-LAGOA", 5), ("APP-30M", 40), ("ESG-ALT-B-CONTINUA", 3), ("HIDROGRAFIA", 5), ("ESG-REDE", 4), ("ESG-PV", 1), ("ESG-PERFIL-TERRENO", 32), ("ESG-PERFIL-REDE", 4), ("ESG-COTA", 7), ("ESG-GRADE", 253), ("ESG-TEXTO", 7), ("PRANCHA-CARIMBO", 7)):
     doc.layers.add(nome, color=cor)
 def lin(g, layer):
     for p in (g.geoms if hasattr(g, "geoms") else [g]):
@@ -26,6 +37,10 @@ for v in G["vias"]:
     if v.intersects(win): lin(v.intersection(win), "VIAS")
 for r in G["rios"]:
     if r.intersects(win): lin(r.intersection(win), "HIDROGRAFIA")
+for l in G["lagoas"]:
+    if l.exterior.intersects(win): lin(l.exterior.intersection(win), "AGUA-LAGOA")
+if G["app"].intersects(win): lin(G["app"].boundary.intersection(win), "APP-30M")        # faixa de APP de 30 m (premissa do estudo)
+if G["B"].intersects(win): lin(G["B"].intersection(win), "ESG-ALT-B-CONTINUA")          # continuação da Alternativa B (prancha 01/02)
 for t in R["trechos"] if "trechos" in R else []: pass
 import pickle as _p
 for t in _p.load(open(D / "_rede.pkl", "rb"))["trechos"]: lin(t, "ESG-REDE")
@@ -68,14 +83,19 @@ doc.saveas(OUT + ".dxf")
 fig = plt.figure(figsize=(16.54, 11.69), facecolor="white")
 fig.add_artist(Rectangle((0.008, 0.01), 0.984, 0.98, fill=False, ec=INK, lw=1.3, transform=fig.transFigure))
 fig.text(0.02, 0.962, "REDE COLETORA DE ESGOTO · PLANTA E PERFIL (PV-01 A PV-05)", fontsize=15, weight="bold", color="#14202b")
-fig.text(0.02, 0.940, "Trecho inicial da Alternativa B do estudo do coletor-tronco · Niterói / RJ · projeto demonstrativo de portfólio", fontsize=10.5, color=INK)
+fig.text(0.02, 0.940, "Detalhe do trecho inicial da Alternativa B do coletor-tronco (Estrada Francisco da Cruz Nunes) · Niterói / RJ · exercício de portfólio com demanda fictícia", fontsize=10.5, color=INK)
+fig.text(0.985, 0.962, "SIRGAS 2000 / UTM 23S (EPSG:31983)", fontsize=9.5, ha="right", color=INK)
+fig.text(0.985, 0.940, "Prancha 02/02 · A3 paisagem", fontsize=9.5, ha="right", color=INK)
 ax = fig.add_axes([0.05, 0.50, 0.60, 0.415]); ax.set_aspect("equal")
 xs = [p.x for p in pvs]; ys = [p.y for p in pvs]
 cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
 w = (max(xs) - min(xs)) / 2 + 45; hh = max(w / 2.1, (max(ys) - min(ys)) / 2 + 45)
 ax.set_xlim(cx - w, cx + w); ax.set_ylim(cy - hh * 1.0, cy + hh * 1.0); ax.set_facecolor("#f4f7fa")
 ax.ticklabel_format(useOffset=False, style="plain")
+for l in G["lagoas"]: ax.fill(*l.exterior.xy, color=AGUA, lw=0, zorder=1)
 for v in G["vias"]: ax.plot(*v.xy, color=CINZA, lw=.7, zorder=2)
+desenha(ax, G["app"], color=AMBAR, alpha=.22, lw=0, zorder=3)
+desenha(ax, G["B"], color=TEAL, lw=1.8, alpha=.45, zorder=4)   # continuação da Alternativa B além do PV-05
 for r_ in G["rios"]: ax.plot(*r_.xy, color=AZ, lw=1.0, zorder=3)
 for t in _p.load(open(D / "_rede.pkl", "rb"))["trechos"]:
     ax.plot(*t.xy, color=TEAL, lw=3, zorder=5)
@@ -124,8 +144,23 @@ for (r_, c_), cell in tb.get_celld().items():
     elif c_ == 0: cell.set_facecolor("#f6f9fc"); cell.set_text_props(weight="bold", ha="left")
     else: cell.set_facecolor("white")
 # coluna direita
-fig.text(0.68, 0.925, "TABELA DE QUANTITATIVOS (DN 200)", fontsize=9, weight="bold", color=AZ)
-aq = fig.add_axes([0.68, 0.74, 0.30, 0.18]); aq.axis("off")
+# localização: a rota inteira do estudo, com o detalhe desta prancha em destaque
+fig.text(0.68, 0.925, "Localização · rota do coletor-tronco", fontsize=9, weight="bold", color="#14202b")
+ai = fig.add_axes([0.68, 0.768, 0.30, 0.148]); ai.set_aspect("equal"); ai.set_facecolor("#f4f7fa")
+for l in G["lagoas"]: ai.fill(*l.exterior.xy, color=AGUA, lw=0, zorder=1)
+for v in G["vias"]: ai.plot(*v.xy, color=CINZA, lw=.35, zorder=2)
+desenha(ai, G["A"], color=ROSA, lw=1.4, ls=(0, (4, 2)), zorder=6); desenha(ai, G["B"], color=TEAL, lw=1.6, zorder=7)
+_bb = G["A"].union(G["B"]).bounds; ai.set_xlim(_bb[0] - 250, _bb[2] + 250); ai.set_ylim(_bb[1] - 150, _bb[3] + 150)
+_bx0, _by0, _bx1, _by1 = min(xs) - 70, min(ys) - 70, max(xs) + 70, max(ys) + 70
+ai.add_patch(Rectangle((_bx0, _by0), _bx1 - _bx0, _by1 - _by0, fill=False, ec=ROSA, lw=1.6, zorder=9))
+ai.annotate("detalhe desta prancha", (_bx1, _by0), (_bx1 + 650, _by0 - 520), fontsize=6.4, weight="bold", color="#14202b", zorder=10, arrowprops=dict(arrowstyle="-", color="#14202b", lw=.6), bbox=dict(boxstyle="round,pad=.15", fc="white", ec=CINZA))
+for (px, py), t, dx, dy in ((G["pv"], "PV-01", -380, -250), (G["ete"], "ETE Itaipu", 80, 120)):
+    ai.plot(px, py, "o", ms=4, mfc="white", mec="#14202b", mew=1.2, zorder=9)
+ai.text(G["ete"][0] + 90, G["ete"][1] + 30, "ETE Itaipu", fontsize=6.2, weight="bold", zorder=10)
+ai.set_xticks([]); ai.set_yticks([])
+for _s in ai.spines.values(): _s.set_color(INK); _s.set_linewidth(.9)
+fig.text(0.68, 0.752, "TABELA DE QUANTITATIVOS (DN 200)", fontsize=9, weight="bold", color=AZ)
+aq = fig.add_axes([0.68, 0.605, 0.30, 0.14]); aq.axis("off")
 qr = [[f"{t['de']} → {t['ate']}", f"{t['L']:.2f}", f"{t['i']:.4f}", f"{t['esc']:.2f}", f"{t['las']:.2f}"] for t in q] + [["TOTAL", f"{tot['L']:.2f}", "—", f"{tot['esc']:.2f}", f"{tot['las']:.2f}"]]
 tq = aq.table(cellText=qr, colLabels=["Trecho", "Ext. (m)", "i (m/m)", "Esc. (m³)", "Las. (m³)"], loc="center", cellLoc="center"); tq.auto_set_font_size(False); tq.set_fontsize(8.2); tq.scale(1, 1.5)
 for (r_, c_), cell in tq.get_celld().items():
@@ -133,24 +168,27 @@ for (r_, c_), cell in tq.get_celld().items():
     if r_ == 0: cell.set_facecolor("#eef4ff"); cell.set_text_props(weight="bold")
     elif r_ == len(qr): cell.set_facecolor("#e8f7f0"); cell.set_text_props(weight="bold")
     else: cell.set_facecolor("white")
-fig.text(0.68, 0.725, f"Vala: largura {0.80:.2f} m · lastro de brita {0.15:.2f} m · profundidade de escavação = profundidade\nda geratriz inferior + lastro. Reaterro compactado: {tot['rea']:.2f} m³ (escavação − lastro − tubo).", fontsize=7.8, color=INK, va="top")
-fig.text(0.68, 0.655, "LEGENDA", fontsize=9, weight="bold", color=AZ)
-al = fig.add_axes([0.68, 0.545, 0.30, 0.10]); al.axis("off"); al.set_xlim(0, 1); al.set_ylim(0, 1)
-for i, (c, ls, lw, t) in enumerate([(TEAL, "-", 3, "Rede coletora DN 200 (eixo da rua)"), (ROSA, "-", 2.2, "Poço de visita e profundidade no perfil"), (AMB, "--", 1.8, "Terreno (SRTM suavizado)"), (AZ, "-", 1, "Curso d'água (Mapa 6, Plano Diretor 2019)"), (CINZA, "-", 1.2, "Sistema viário e nomes das ruas (Overture Maps, endereços)")]):
-    y = .9 - i * .2; al.plot([0, .08], [y, y], color=c, lw=lw, ls=ls); al.text(.11, y, t, va="center", fontsize=7.8)
-fig.text(0.68, 0.525, "NOTAS", fontsize=9, weight="bold", color=AZ)
+fig.text(0.68, 0.598, f"Vala: largura {0.80:.2f} m · lastro de brita {0.15:.2f} m · profundidade de escavação = profundidade\nda geratriz inferior + lastro. Reaterro compactado: {tot['rea']:.2f} m³ (escavação − lastro − tubo).", fontsize=7.8, color=INK, va="top")
+fig.text(0.68, 0.552, "Convenções cartográficas", fontsize=9, weight="bold", color=AZ)
+al = fig.add_axes([0.68, 0.428, 0.30, 0.118]); al.axis("off"); al.set_xlim(0, 1); al.set_ylim(0, 1)
+_it = [(TEAL, "-", 3, 1, "Rede coletora DN 200 (eixo da rua)"), (TEAL, "-", 1.8, .45, "Continuação da Alternativa B (prancha 01/02)"), (ROSA, "-", 2.2, 1, "Poço de visita e profundidade no perfil"),
+       (AMB, "--", 1.8, 1, "Terreno (SRTM suavizado)"), (AZ, "-", 1, 1, "Curso d'água (Mapa 6, Plano Diretor 2019)"), (CINZA, "-", 1.2, 1, "Sistema viário e nomes das ruas (Overture Maps, endereços)")]
+for i, (c, ls, lw, al_, t) in enumerate(_it):
+    y = .93 - i * .145; al.plot([0, .08], [y, y], color=c, lw=lw, ls=ls, alpha=al_); al.text(.11, y, t, va="center", fontsize=7.4)
+al.add_patch(Rectangle((0, .93 - 6 * .145 - .05), .08, .1, fc=AMBAR, alpha=.3, ec="none")); al.text(.11, .93 - 6 * .145, "Faixa de APP de 30 m (premissa)", va="center", fontsize=7.4)
+fig.text(0.68, 0.414, "Notas", fontsize=9, weight="bold", color=AZ)
 notas = ["Projeto demonstrativo, sem responsabilidade técnica. Não serve para execução.",
-         "PV-01 e a rota vêm do estudo de alternativa locacional (Alt. B). Os PVs foram espaçados em 80 m.",
-         "Cotas do terreno do SRTM de 30 m (erro de alguns metros, incluindo casas e árvores). Em projeto real, usar levantamento topográfico.",
-         f"Declividade: a do terreno, limitada entre 0,5% e 5%, com cobertura mínima de 1,20 m. Entre PV-04 e PV-05 o terreno sobe, então a rede segue com 0,5% e a profundidade chega a {H[-1]:.2f} m.",
-         "Verificação hidráulica demonstrativa (Manning, n = 0,013): população fictícia de 2.500 hab, 150 L/hab·dia, C = 0,8, k1 = 1,2, k2 = 1,5, infiltração 0,1 L/s·km, vazão de fim de plano 6,3 L/s em todos os trechos e vazão inicial de 1,5 L/s para a tensão trativa. Critérios: lâmina ≤ 75%, tensão ≥ 1 Pa, v ≤ 5 m/s. O trecho PV-04 → PV-05 passa com folga mínima. Não substitui o dimensionamento da bacia real nem a conferência da NBR 9649 vigente.",
-         "Coordenadas em SIRGAS 2000 / UTM 23S (EPSG:31983). Desenho editável: rede-esgoto-pv01-pv05.dxf."]
-y = .515
+         "PV-01 e a rota vêm do estudo de alternativa locacional (prancha 01/02, Alt. B). PVs espaçados em 80 m.",
+         "Cotas do SRTM de 30 m (erro de alguns metros). Em projeto real, usar levantamento topográfico.",
+         f"Declividade: a do terreno, entre 0,5% e 5%, cobertura mínima de 1,20 m. Entre PV-04 e PV-05 o terreno sobe: a rede segue com 0,5% e chega a {H[-1]:.2f} m de profundidade.",
+         "Verificação hidráulica demonstrativa (Manning, n = 0,013; população fictícia de 2.500 hab; vazão de fim de plano 6,3 L/s). Critérios: lâmina ≤ 75%, tensão trativa ≥ 1 Pa, v ≤ 5 m/s. O trecho PV-04 → PV-05 passa com folga mínima. Conferir a NBR 9649 vigente.",
+         "Desenho editável: rede-esgoto-pv01-pv05.dxf."]
+y = .404
 for n in notas:
-    t = textwrap.fill("• " + n, 70); fig.text(0.68, y, t, fontsize=7.7, va="top", color="#14202b"); y -= 0.0165 * (t.count("\n") + 1) + 0.008
+    t = textwrap.fill("• " + n, 74); fig.text(0.68, y, t, fontsize=7.3, va="top", color="#14202b"); y -= 0.0155 * (t.count("\n") + 1) + 0.006
 fig.add_artist(Rectangle((0.68, 0.03), 0.30, 0.125, fill=False, ec=INK, lw=.9, transform=fig.transFigure))
 fig.text(0.688, 0.135, "amanda.geo", fontsize=11, weight="bold", color="#14202b")
-for i, (a, b) in enumerate([("Projeto", "Rede coletora de esgoto, planta e perfil (PV-01 a PV-05)"), ("Elaboração", "Amanda · estudante de Eng. Ambiental e Sanitária"), ("Local", "Niterói / RJ"), ("Revisão", "R01 · Dez/2026 · formato A3 · prancha 01/01"), ("Fontes", "Overture Maps (ruas); Prefeitura de Niterói (hidrografia); SRTM (relevo)")]):
+for i, (a, b) in enumerate([("Projeto", "Rede coletora de esgoto · PV-01 a PV-05 (detalhe do coletor-tronco)"), ("Elaboração", "Amanda · estudante de Eng. Ambiental e Sanitária"), ("Local", "Niterói / RJ"), ("Revisão", "R01 · Dez/2026 · prancha 02/02 · demanda fictícia de portfólio"), ("Fontes", "Overture Maps (ruas); Prefeitura de Niterói (hidrografia); SRTM (relevo)")]):
     fig.text(0.688, 0.115 - i * .0185, f"{a}: ", fontsize=7.4, weight="bold", color=INK); fig.text(0.735, 0.115 - i * .0185, b, fontsize=7.4, color=INK)
 fig.savefig(OUT + ".pdf"); fig.savefig(OUT + ".png", dpi=110)
 print("ok")

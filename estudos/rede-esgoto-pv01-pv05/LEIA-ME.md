@@ -29,3 +29,6 @@ Os volumes de escavação foram conferidos por integração a cada 1 m (diferen�
 
 ## Limitações
 Projeto demonstrativo, sem responsável técnico. A vazão vem de população fictícia, não de uma bacia real; conferir a NBR 9649 vigente. Em projeto real, usar levantamento topográfico.
+
+## Série de pranchas
+Prancha 01/02: estudo do coletor-tronco (`../coletor-itaipu/`). Prancha 02/02: esta rede, detalhe dos primeiros 320 m da Alternativa B. As duas usam a mesma paleta, o mesmo cabeçalho, as mesmas convenções cartográficas, o mesmo carimbo e as mesmas fontes de dados. A 01/02 marca no mapa o retângulo do detalhe, e a 02/02 traz o quadro de localização com a rota inteira.

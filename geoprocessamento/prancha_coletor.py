@@ -33,7 +33,7 @@ fig.add_artist(Rectangle((0.012, 0.015), 0.976, 0.97, fill=False, ec=INK, lw=1.2
 fig.text(0.025, 0.955, "ESTUDO DE ALTERNATIVA LOCACIONAL · COLETOR-TRONCO DE ESGOTO", fontsize=12.5, weight="bold", color="#14202b")
 fig.text(0.025, 0.928, "Estrada Francisco da Cruz Nunes (PV-01) → ETE Itaipu · Niterói / RJ · exercício de portfólio com demanda fictícia", fontsize=8.6, color=INK)
 fig.text(0.975, 0.955, "SIRGAS 2000 / UTM 23S (EPSG:31983)", fontsize=7.8, ha="right", color=INK)
-fig.text(0.975, 0.932, "Prancha 01/01 · A4 paisagem", fontsize=7.8, ha="right", color=INK)
+fig.text(0.975, 0.932, "Prancha 01/02 · A4 paisagem", fontsize=7.8, ha="right", color=INK)
 
 ax = fig.add_axes([0.025, 0.07, 0.62, 0.84]); ax.set_aspect("equal")
 u = unary_union([G["A"], G["B"]]); x0, y0, x1, y1 = u.buffer(450).bounds
@@ -65,6 +65,11 @@ for (x, y), t, dx, dy in ((ini, "PV-01", -30, 70), (fim, "ETE Itaipu", 50, -90))
     ax.plot(x, y, "o", ms=8, mfc="white", mec="#14202b", mew=1.8, zorder=9)
     ax.annotate(t, (x, y), (x + dx, y + dy), fontsize=8, weight="bold", color="#14202b", zorder=10,
                 bbox=dict(boxstyle="round,pad=.25", fc="white", ec="#c9d1da"), arrowprops=dict(arrowstyle="-", color="#14202b", lw=.8))
+# moldura do detalhe que vira a prancha 02/02 (rede PV-01 a PV-05, primeiros 320 m da Alternativa B)
+_dx0, _dy0 = ini[0] - 70, ini[1] - 80
+ax.add_patch(Rectangle((_dx0, _dy0), 470, 210, fill=False, ec=ROSA, lw=1.8, zorder=8))
+ax.annotate("Detalhe na prancha 02/02:\nrede PV-01 a PV-05", (_dx0 + 470, _dy0 + 105), (_dx0 + 640, _dy0 + 330), fontsize=7.4, weight="bold", color="#14202b", zorder=10,
+            bbox=dict(boxstyle="round,pad=.25", fc="white", ec=ROSA), arrowprops=dict(arrowstyle="-", color=ROSA, lw=1))
 ax.set_xticks([]); ax.set_yticks([])
 for s in ax.spines.values(): s.set_color(INK); s.set_linewidth(1)
 # escala gráfica (500 m) e norte
