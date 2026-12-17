@@ -32,6 +32,11 @@
   <h1 class="dh">Alternativa locacional de um <em>coletor-tronco</em></h1>
   <p class="lead">Comparei rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói. O estudo tem três partes: a comparação das rotas (primeiro por distância e faixa de proteção, depois com uma análise multicritério), um pré-dimensionamento dos primeiros 320 m e o contexto da bacia que drena para a lagoa.</p><div class="actions es-top"><a class="btn" href="estudos/relatorio-tecnico-coletor-itaipu.pdf" target="_blank" rel="noopener">Baixar o relatório técnico (PDF)</a><a class="btn btn-ghost" href="#rede">Ver o pré-dimensionamento da rede</a></div><nav class="es-idx" aria-label="Neste estudo"><a href="#rotas">1 · As rotas</a><a href="#multicriterio">Multicritério</a><a href="#coletor3d">2 · Vista 3D</a><a href="#rede">3 · Rede PV-01 a PV-05</a><a href="#bacias">4 · Bacia (contexto)</a><a href="#arquivos">Arquivos</a></nav>
   <p class="es-flag">Exercício de portfólio: demanda fictícia, dados reais. Sem responsabilidade técnica.</p>
+  <section class="es-sec" id="resposta"><h2>Resposta curta</h2><ul class="es-read">
+    <li><b>Entre as duas rotas de partida, a B.</b> São 264 m a mais que a A, com 779 m a menos dentro da APP e 6 pontos de travessia a menos.</li>
+    <li><b>Contando 7 critérios, a C é a mais equilibrada</b>, por pouco: ela aceita 112 m a mais em APP que a B para passar menos em zona baixa e perto de edificações.</li>
+    <li><b>Nenhuma está pronta para projeto.</b> Falta topografia e comparar o traçado com a rede de esgoto que já existe.</li>
+  </ul></section>
   <section class="es-sec es-nivel" id="nivel"><h2>Nível deste estudo</h2>
     <p><b>É um estudo preliminar, de triagem.</b> Serve para comparar caminhos e mostrar o método, não para projetar nem licenciar.</p>
     <div class="es-two"><article class="es-alt b"><span>O que ele mostra</span><p>Que o traçado mais curto não é o melhor quando se contam APP, travessias, subida, zona baixa e edificações; que a escolha depende dos pesos e que dá para testar isso; e um pré-dimensionamento coerente dos primeiros 320 m.</p></article>
@@ -39,7 +44,7 @@
   </section>
 
   <a class="es-fig" href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener" aria-label="Abrir a prancha em PDF">
-    <img src="img/prancha-coletor-hd.jpg" width="3200" height="2264" alt="Prancha A4: mapa com as alternativas A e B do coletor-tronco, faixas de APP, quadro comparativo e carimbo">
+    <img src="img/prancha-coletor-hd.jpg" width="2480" height="1754" alt="Prancha A4: mapa com as alternativas A e B do coletor-tronco, faixas de APP, quadro comparativo e carimbo">
     <span>Abrir a prancha em PDF (A4)</span>
   </a>
 
@@ -54,7 +59,7 @@
     <h2>As duas alternativas de partida</h2>
     <div class="es-two">
       <article class="es-alt a"><span>Alternativa A</span><h3>Menor caminho</h3><p>O trajeto mais curto pelas ruas. É a referência: o que seria feito se só a distância contasse.</p></article>
-      <article class="es-alt b"><span>Alternativa B</span><h3>Evita a APP</h3><p>O caminho que mais evita a faixa de proteção dos rios e da lagoa, mesmo que fique um pouco mais longo.</p></article>
+      <article class="es-alt b"><span>Alternativa B</span><h3>Reduz o trecho em APP</h3><p>O caminho que procura ficar fora da faixa de proteção dos rios e da lagoa, mesmo que fique um pouco mais longo. Ainda passa 1.188 m dentro dela.</p></article>
     </div>
   </section>
 
@@ -71,7 +76,7 @@
       <div class="es-r" role="row"><span>Área em APP (faixa de obra de 6 m)</span><span>1,18 ha</span><span class="ok">0,71 ha</span></div>
     </div>
     <ul class="es-read">
-      <li><b>O desvio custa pouco.</b> São 264 m a mais, e o ganho em APP e travessias aparece na tabela.</li>
+      <li><b>Como contei.</b> Interferência é cada contato da rota com a faixa; ponto de travessia é onde o traçado passa sobre um curso d'água, e um mesmo curso pode ser cruzado mais de uma vez.</li><li><b>O desvio custa pouco.</b> São 264 m a mais, e o ganho em APP e travessias aparece na tabela.</li>
       <li><b>A lagoa e o canal ficam de fora.</b> Nenhuma das duas rotas toca a Lagoa de Itaipu nem o Canal do Camboatá. A interferência vem dos rios menores do bairro.</li>
     </ul>
   </section>
@@ -94,12 +99,12 @@
   <section class="es-sec" id="multicriterio">
     <h2>Análise multicritério: a escolha resiste?</h2>
     <p>A comparação A × B usa um critério só (a faixa de proteção). Para ir além, avaliei cada trecho de rua em <b>7 critérios</b> e deixei o algoritmo procurar o melhor caminho para cada combinação de pesos. A rota que atravessa a lagoa é uma <b>restrição</b> (proibida), não um critério com peso.</p>
-    <a class="es-fig" href="estudos/coletor-itaipu/prancha-multicriterio.pdf" target="_blank" rel="noopener" aria-label="Abrir a prancha 03 em PDF"><img src="img/mapa-multicriterio.jpg" width="2000" height="1620" alt="Mapa de robustez das rotas A, B e C: a faixa azul mais grossa marca os trechos escolhidos em mais sorteios de pesos" loading="lazy" decoding="async"><span>Abrir a prancha completa 03/03 em PDF (A3: critérios por trecho, pesos e sensibilidade)</span></a>
+    <a class="es-fig" href="estudos/coletor-itaipu/prancha-multicriterio-qgis.pdf" target="_blank" rel="noopener" aria-label="Abrir a prancha 03 em PDF"><img src="img/prancha-multicriterio-qgis-hd.jpg" width="3000" height="2121" alt="Prancha A3 com as rotas A, B e C, quadro dos 7 critérios, perfil padronizado e mapa das ruas dentro da APP" loading="lazy" decoding="async"><span>Abrir a prancha 03/03 em PDF (A3, feita no QGIS)</span></a><p class="es-src"><a href="estudos/coletor-itaipu/prancha-multicriterio.pdf" target="_blank" rel="noopener">Mapas complementares, feitos em Python: tráfego, zona baixa, edificações e sorteios de pesos (PDF)</a></p>
     <div class="es-tab" role="table" aria-label="Comparação multicritério">
-      <div class="es-r c4 es-h" role="row"><span role="columnheader">Critério (peso AHP)</span><span role="columnheader">A · menor</span><span role="columnheader">B · evita APP</span><span role="columnheader">C · multicritério</span></div>
+      <div class="es-r c4 es-h" role="row"><span role="columnheader">Critério (peso AHP)</span><span role="columnheader">A · menor</span><span role="columnheader">B · reduz APP</span><span role="columnheader">C · multicritério</span></div>
       <div class="es-r c4" role="row"><span>Extensão (16%)</span><span>4.716 m</span><span>4.980 m</span><span>4.837 m</span></div>
       <div class="es-r c4" role="row"><span>Em APP de 30 m (29%)</span><span>1.967 m</span><span>1.188 m</span><span>1.300 m</span></div>
-      <div class="es-r c4" role="row"><span>Travessias de curso d'água (16%)</span><span>11</span><span>5</span><span>6</span></div>
+      <div class="es-r c4" role="row"><span>Pontos de travessia (16%)</span><span>11</span><span>5</span><span>6</span></div>
       <div class="es-r c4" role="row"><span>Subida contra o fluxo (16%)</span><span>16,6 m</span><span>13,0 m</span><span>11,7 m</span></div>
       <div class="es-r c4" role="row"><span>Em cota ≤ 5 m, zona baixa (9%)</span><span>832 m</span><span>1.749 m</span><span>1.331 m</span></div>
       <div class="es-r c4" role="row"><span>Edificações a ≤ 12 m do eixo (9%)</span><span>106</span><span>224</span><span>175</span></div>
@@ -136,6 +141,19 @@
     </ul>
   </section>
 
+  <section class="es-sec">
+    <h2>Como foi feito (as rotas)</h2>
+    <ol class="es-steps">
+      <li><b>Dados.</b> Ruas do Overture Maps (2.630 trechos de via), cursos d'água do Mapa 6 do Plano Diretor de Niterói (2019), mais a Lagoa de Itaipu e o Canal do Camboatá do Overture.</li>
+      <li><b>Faixa de APP.</b> Área de 30 m de cada lado dos cursos d'água e ao redor da lagoa, só em terra. Tudo em SIRGAS 2000 / UTM 23S.</li>
+      <li><b>Rede viária.</b> Transformei as ruas em um grafo: cada cruzamento é um ponto, cada trecho de rua é uma ligação com seu comprimento.</li>
+      <li><b>Rotas.</b> A alternativa A é o caminho de menor comprimento. Na B, cada metro dentro da APP custa 13 vezes mais, então o algoritmo só entra na faixa quando não há saída melhor.</li>
+      <li><b>Medições.</b> Somei o trecho de rota dentro da APP, contei os pontos de contato e as travessias de cada curso d'água.</li>
+      <li><b>Relevo.</b> Cota do terreno a cada 20 m, com média móvel de 100 m para tirar ruído, a partir do AWS Terrain Tiles (base SRTM de 30 m).</li>
+      <li><b>Conferência no ArcGIS.</b> Refiz as medições com a calculadora de geometria do ArcGIS, com a mesma APP de 30 m em UTM 23S. A deu 4.716 m de extensão e 1.967 m em APP, e B deu 4.980 m e 1.186 m. Os valores batem com o cálculo em Python.</li>
+    </ol>
+  </section>
+
 <div class="rd rd-full" id="coletor3d">
 <div class="rd-head"><p class="kicker">Vista 3D</p><h3>As duas rotas no <em>relevo</em></h3><p>A rota inteira do coletor, do PV-01 até a ETE Itaipu, sobre o relevo e com os nomes das ruas. A rosa tracejada é a Alternativa A e a verde, a B.</p></div>
 <button type="button" class="btn" id="c3d-abrir">Abrir a vista 3D</button>
@@ -170,18 +188,7 @@
 <p class="rd-note">Limites: o relevo é um modelo de superfície (DSM) de 30 m, sem o efeito de ruas e galerias. O limite oficial foi tirado por cor do PDF do Mapa 6 e georreferenciado pela grade, então tem margem de poucas dezenas de metros, e a área oficial (25,2 km²) é uma estimativa minha, não um dado publicado. Simulação demonstrativa.</p></div>
 
 <section class="es-sec"><h2>Como foi feito</h2><ul class="es-read"><li><b>Relevo.</b> Copernicus GLO-30 (modelo de superfície, 30 m), dois blocos, reprojetado para SIRGAS 2000 / UTM 23S para que as unidades horizontais e verticais sejam metros.</li><li><b>Água como saída.</b> A Lagoa de Itaipu, o mar e os demais corpos d'água (Overture Maps) recebem a água; o resto é terra.</li><li><b>Condicionamento.</b> Priority-Flood com epsilon, que preenche depressões só até o transbordo (máximo de 7 m; só 0,14% das células da bacia subiram mais de 2 m). O ideal seria "breaching", que não estava disponível aqui.</li><li><b>Fluxo.</b> D8, com acumulação por ordem de inundação.</li><li><b>Rios.</b> Limiar de 130 células (0,12 km²), escolhido para igualar a extensão da hidrografia do Mapa 6 dentro da bacia. Outros limiares estão no arquivo de resultados.</li><li><b>Conferência.</b> Limite oficial extraído por cor do PDF do Mapa 6 (Plano Diretor, 2017) e georreferenciado pela grade: sobreposição de 86%, área 5,7% menor.</li></ul></section>
-  <section class="es-sec">
-    <h2>Como foi feito (as rotas)</h2>
-    <ol class="es-steps">
-      <li><b>Dados.</b> Ruas do Overture Maps (2.630 trechos de via), cursos d'água do Mapa 6 do Plano Diretor de Niterói (2019), mais a Lagoa de Itaipu e o Canal do Camboatá do Overture.</li>
-      <li><b>Faixa de APP.</b> Área de 30 m de cada lado dos cursos d'água e ao redor da lagoa, só em terra. Tudo em SIRGAS 2000 / UTM 23S.</li>
-      <li><b>Rede viária.</b> Transformei as ruas em um grafo: cada cruzamento é um ponto, cada trecho de rua é uma ligação com seu comprimento.</li>
-      <li><b>Rotas.</b> A alternativa A é o caminho de menor comprimento. Na B, cada metro dentro da APP custa 13 vezes mais, então o algoritmo só entra na faixa quando não há saída melhor.</li>
-      <li><b>Medições.</b> Somei o trecho de rota dentro da APP, contei os pontos de contato e as travessias de cada curso d'água.</li>
-      <li><b>Relevo.</b> Cota do terreno a cada 20 m, com média móvel de 100 m para tirar ruído, a partir do AWS Terrain Tiles (base SRTM de 30 m).</li>
-      <li><b>Conferência no ArcGIS.</b> Refiz as medições com a calculadora de geometria do ArcGIS, com a mesma APP de 30 m em UTM 23S. A deu 4.716 m de extensão e 1.967 m em APP, e B deu 4.980 m e 1.186 m. Os valores batem com o cálculo em Python.</li>
-    </ol>
-  </section>
+
 
   <section class="es-sec es-lim">
     <h2>O que este estudo ainda não faz</h2>
@@ -201,9 +208,9 @@
   <section class="es-sec" id="ferramentas">
     <h2>Ferramentas usadas</h2>
     <ul class="es-read">
-      <li><b>QGIS 3.44.</b> Camadas, simbologia e layouts das pranchas 01 e 02, e uma versão resumida da 03. Os layouts são montados por script em PyQGIS.</li>
-      <li><b>Python.</b> Rotas (NetworkX e Shapely), análise multicritério AHP (NumPy) e pré-dimensionamento da rede. A prancha 03 completa foi desenhada com Matplotlib.</li>
-      <li><b>ezdxf.</b> Geração do desenho CAD em DXF.</li>
+      <li><b>QGIS 3.44.</b> Camadas, simbologia e layouts das pranchas 01 a 03, e o DXF das rotas. Os layouts são montados por script em PyQGIS.</li>
+      <li><b>Python.</b> Rotas (NetworkX e Shapely), análise multicritério AHP (NumPy) e pré-dimensionamento da rede. Os mapas complementares da análise multicritério foram desenhados com Matplotlib.</li>
+      <li><b>AutoCAD.</b> Os desenhos saem em DXF: a rede (gerada com ezdxf) e as três rotas (exportadas do QGIS).</li>
       <li><b>ArcGIS.</b> Conferência das medições das rotas.</li>
     </ul>
     <div class="actions"><a class="btn" href="estudos/coletor-itaipu/projeto-qgis-coletor.zip" download>Baixar o projeto QGIS (ZIP, 1 MB)</a></div>
@@ -216,7 +223,7 @@
       <a href="estudos/coletor-itaipu/projeto-qgis-coletor.zip" download><b>Projeto QGIS</b><span>pranchas 01 a 03, ZIP</span></a>
       <a href="geoprocessamento/qgis_prancha_coletor.py"><b>Script da prancha 01</b><span>PyQGIS</span></a>
       <a href="geoprocessamento/qgis_pranchas_rede_multi.py"><b>Script das pranchas 02 e 03</b><span>PyQGIS</span></a>
-      <a href="estudos/relatorio-tecnico-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Relatório técnico</b><span>PDF, estudo completo</span></a>
+      <a href="estudos/relatorio-tecnico-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Relatório técnico</b><span>PDF; os anexos têm a versão anterior das pranchas</span></a>
       <a href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.pdf" target="_blank" rel="noopener"><b>Prancha 02/03 em PDF</b><span>rede PV-01 a PV-05, A3</span></a>
       <a href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dxf" download><b>Desenho CAD (DXF)</b><span>abre no AutoCAD</span></a>
       <a href="estudos/bacias-itaipu/bacias-itaipu.json" download><b>Resultados da bacia</b><span>áreas e conferência</span></a>
@@ -224,7 +231,7 @@
       <a href="geoprocessamento/bacias_itaipu.py"><b>Script da bacia</b><span>Python</span></a>
       <a href="estudos/coletor-itaipu/prancha-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Prancha 01/03 em PDF</b><span>rotas, A4 paisagem</span></a>
       <a href="estudos/coletor-itaipu/arcgis/coletor_itaipu.gpkg" download><b>Camadas em GeoPackage</b><span>para ArcGIS Pro e QGIS</span></a>
-      <a href="estudos/coletor-itaipu/prancha-multicriterio.pdf" target="_blank" rel="noopener"><b>Prancha 03/03 em PDF</b><span>multicritério, A3</span></a>
+      <a href="estudos/coletor-itaipu/prancha-multicriterio-qgis.pdf" target="_blank" rel="noopener"><b>Prancha 03/03 em PDF</b><span>multicritério, A3</span></a><a href="estudos/coletor-itaipu/rotas-coletor-itaipu.dxf" download><b>Rotas em DXF</b><span>A, B e C, abre no AutoCAD</span></a><a href="estudos/coletor-itaipu/prancha-multicriterio.pdf" target="_blank" rel="noopener"><b>Mapas complementares</b><span>feitos em Python, PDF</span></a>
       <a href="estudos/coletor-itaipu/multicriterio.json" download><b>Resultados multicritério</b><span>pesos, AHP, sensibilidade</span></a>
       <a href="geoprocessamento/multicriterio_coletor.py"><b>Script multicritério</b><span>Python</span></a>
       <a href="estudos/coletor-itaipu/resultados.json" download><b>Resultados</b><span>números das duas rotas</span></a>
