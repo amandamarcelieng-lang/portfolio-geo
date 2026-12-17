@@ -21,6 +21,19 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="style.css?v=lp33">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<style id="dz-ios-reorg">
+.dz-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px}
+.dz-head h2{margin-bottom:0}
+.dz-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;padding:4px;border-radius:999px;background:rgba(118,118,128,.12);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border:1px solid rgba(255,255,255,.75)}
+.dz-seg button{appearance:none;border:0;background:transparent;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"Plus Jakarta Sans",sans-serif;color:#3c3c43;padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .2s cubic-bezier(.25,.8,.25,1)}
+.dz-seg button:hover{color:#1c1c1e}
+.dz-seg button.is-active{background:#fff;color:#0a84ff;box-shadow:0 2px 8px rgba(0,0,0,.08),0 .5px 1px rgba(0,0,0,.06)}
+.dz-sec .dz{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.dz-sec .dz-card{height:100%}
+.dz-sec .dz-card.is-hidden{display:none}
+.dz-sec .dz-tx{flex:1}
+@media(max-width:900px){.dz-sec .dz{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#sobre">Ir para o conteúdo</a>
@@ -77,15 +90,25 @@
 
 
 <section id="destaques" class="sec dz-sec">
-<p class="kicker">Projetos em destaque</p>
-<h2>O que eu já <em>fiz com dados</em></h2>
+<div class="dz-head">
+  <div>
+    <p class="kicker">Projetos em destaque</p>
+    <h2>O que eu já <em>fiz com dados</em></h2>
+  </div>
+  <div class="dz-seg" role="tablist" aria-label="Filtrar projetos por área">
+    <button type="button" class="is-active" data-dz-filter="all" aria-selected="true">Todos (6)</button>
+    <button type="button" data-dz-filter="saneamento" aria-selected="false">Saneamento &amp; Dados (2)</button>
+    <button type="button" data-dz-filter="cad" aria-selected="false">CAD &amp; Engenharia (2)</button>
+    <button type="button" data-dz-filter="geo" aria-selected="false">Geoprocessamento (2)</button>
+  </div>
+</div>
 <div class="dz">
-<a class="dz-card dz-main" href="estudo-coletor.html"><span class="dz-img"><img src="img/prancha-coletor.jpg" alt="Prancha do estudo de alternativa locacional do coletor-tronco" width="1400" height="990" loading="lazy" decoding="async"></span><span class="dz-tx"><small>Estudo técnico · Python · CAD</small><b>Alternativa locacional de um coletor-tronco</b><span>Rotas comparadas com dados reais e uma análise multicritério com pesos testados, um pré-dimensionamento da rede inicial e o contexto da bacia da lagoa. Estudo preliminar, de triagem.</span></span></a>
-<a class="dz-card" href="estudo-parcelamento.html"><span class="dz-img"><img src="img/parcelamento-prancha.jpg" alt="Prancha do pré-dimensionamento de parcelamento e drenagem de uma gleba" width="1400" height="990" loading="lazy" decoding="async"></span><span class="dz-tx"><small>Pré-projeto · CAD · Agrimensura</small><b>Parcelamento e drenagem de uma gleba</b><span>Poligonal com azimutes, lotes, faixa de proteção e drenagem pluvial pelo método racional, com desenho em CAD. Gleba hipotética, nível de triagem.</span></span></a>
-<a class="dz-card" href="mapa-esgoto.html"><span class="dz-img dz-kpi"><b>92,9%</b><small>dos domicílios de Niterói ligados à rede geral ou pluvial</small></span><span class="dz-tx"><small>Mapa interativo · ArcGIS JS</small><b>Onde falta rede de esgoto</b><span>52 bairros coloridos pela cobertura de esgoto, com dados do Censo 2022.</span></span></a>
-<a class="dz-card" href="mapa-app.html"><span class="dz-img dz-kpi"><b>434</b><small>construções encostam em APP</small></span><span class="dz-tx"><small>Mapa interativo · ArcGIS</small><b>Onde a cidade encosta na área protegida</b><span>Edificações de Niterói sobrepostas às APPs de encosta e de topo de morro.</span></span></a>
-<a class="dz-card" href="estudo-restricoes.html"><span class="dz-img dz-kpi"><b>19,8%</b><small>do lote sem restrição mapeada</small></span><span class="dz-tx"><small>Estudo de caso · Prancha A3</small><b>O que dá para aproveitar de um lote em encosta</b><span>APP, declividade e quadro de áreas, com prancha e memorial descritivo.</span></span></a>
-<a class="dz-card" href="estudo-saneamento-snis.html"><span class="dz-img dz-kpi"><b>19,9%</b><small>perdas de água em Niterói · meta Portaria 490 ≤ 25%</small></span><span class="dz-tx"><small>Dashboard · Excel · Power BI (DAX/M)</small><b>Indicadores de Saneamento e Perdas de Água (SNIS)</b><span>Painel interativo da RMRJ (SINISA 2023–2024) com planilha Excel, tema Power BI e 17 medidas DAX prontas para baixar.</span></span></a>
+<a class="dz-card" data-cat="cad" href="estudo-coletor.html"><span class="dz-img"><img src="img/prancha-coletor.jpg" alt="Prancha do estudo de alternativa locacional do coletor-tronco" width="1400" height="990" loading="lazy" decoding="async"></span><span class="dz-tx"><small>Estudo técnico · Python · CAD</small><b>Alternativa locacional de um coletor-tronco</b><span>Rotas comparadas com dados reais, análise multicritério com pesos testados e pré-dimensionamento da rede inicial na bacia da lagoa.</span></span></a>
+<a class="dz-card" data-cat="cad" href="estudo-parcelamento.html"><span class="dz-img"><img src="img/parcelamento-prancha.jpg" alt="Prancha do pré-dimensionamento de parcelamento e drenagem de uma gleba" width="1400" height="990" loading="lazy" decoding="async"></span><span class="dz-tx"><small>Pré-projeto · CAD · Agrimensura</small><b>Parcelamento e drenagem de uma gleba</b><span>Poligonal com azimutes, lotes, faixa de proteção e drenagem pluvial pelo método racional, com desenho em CAD.</span></span></a>
+<a class="dz-card" data-cat="saneamento" href="estudo-saneamento-snis.html"><span class="dz-img dz-kpi"><b>19,9%</b><small>perdas de água em Niterói · meta Portaria 490 ≤ 25%</small></span><span class="dz-tx"><small>Dashboard · Excel · Power BI (DAX/M)</small><b>Indicadores de Saneamento e Perdas de Água</b><span>Painel interativo da RMRJ (SINISA 2023–2024) com planilha Excel, tema Power BI e medidas DAX prontas.</span></span></a>
+<a class="dz-card" data-cat="saneamento" href="mapa-esgoto.html"><span class="dz-img dz-kpi"><b>92,9%</b><small>dos domicílios de Niterói ligados à rede geral ou pluvial</small></span><span class="dz-tx"><small>Mapa interativo · ArcGIS JS</small><b>Onde falta rede de esgoto</b><span>52 bairros coloridos pela cobertura de esgoto, com dados do Censo 2022 do IBGE.</span></span></a>
+<a class="dz-card" data-cat="geo" href="mapa-app.html"><span class="dz-img dz-kpi"><b>434</b><small>construções encostam em APP</small></span><span class="dz-tx"><small>Mapa interativo · ArcGIS</small><b>Onde a cidade encosta na área protegida</b><span>Edificações de Niterói sobrepostas às APPs de encosta e de topo de morro.</span></span></a>
+<a class="dz-card" data-cat="geo" href="estudo-restricoes.html"><span class="dz-img dz-kpi"><b>19,8%</b><small>do lote sem restrição mapeada</small></span><span class="dz-tx"><small>Estudo de caso · Prancha A3</small><b>O que dá para aproveitar de um lote em encosta</b><span>APP, declividade e quadro de áreas, com prancha A3 e memorial descritivo.</span></span></a>
 </div>
 </section>
 
@@ -164,5 +187,16 @@
 <footer><span>Amanda M. Rodrigues · Niterói, RJ · <a href="#contato">Contato</a> · <a href="https://github.com/amandamarcelieng-lang" target="_blank" rel="noopener">GitHub</a></span><span>Design e site por Amanda · feitos no Figma e publicados no GitHub Pages, com apoio do Claude (IA)</span></footer>
 <script src="site.js?v=lp7"></script>
 <script src="rio.js?v=lp6"></script>
+<script id="dz-ios-filter">
+(function(){
+  const btns=document.querySelectorAll('[data-dz-filter]');
+  const cards=document.querySelectorAll('#destaques .dz-card');
+  btns.forEach(btn=>btn.addEventListener('click',()=>{
+    const f=btn.getAttribute('data-dz-filter');
+    btns.forEach(b=>{const a=b===btn;b.classList.toggle('is-active',a);b.setAttribute('aria-selected',a?'true':'false');});
+    cards.forEach(c=>c.classList.toggle('is-hidden',f!=='all'&&c.getAttribute('data-cat')!==f));
+  }));
+})();
+</script>
 </body>
 </html>
