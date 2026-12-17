@@ -814,3 +814,6 @@ footer a{color:#0a84ff;font-weight:600}
 #estudo .tl .cr-m span{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(10,132,255,.08);border:1px solid rgba(10,132,255,.16);color:#0b57b7;font-size:12px;font-weight:600;white-space:nowrap}
 #estudo .tl h3 em{font-family:inherit;background:linear-gradient(90deg,#0a84ff,#12b886);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-right:.08em}
 .fz-panel{box-sizing:border-box;width:100%;max-width:100%}
+#mapa .used{gap:8px;margin-top:16px}
+#mapa .used span,#mapa .used span:last-child{padding:7px 14px;border-radius:999px;background:rgba(10,132,255,.08);border:1px solid rgba(10,132,255,.16);color:#0b57b7;font-size:13px;font-weight:600;box-shadow:none}
+#mapa .mp-meta{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:#4a5a68}
