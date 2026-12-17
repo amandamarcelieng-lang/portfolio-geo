@@ -752,3 +752,39 @@ footer a{color:#0a84ff;font-weight:600}
 
 @media (max-width: 400px) { .nav { padding: 12px 16px; gap: 8px; } .logo { font-size: 15px; gap: 8px; } .logo .dot { flex: none; } .nav .btn-sm { padding: 10px 14px; font-size: 13px; white-space: nowrap; } }
 @media (max-width: 340px) { .nav { padding: 10px 12px; } .logo { font-size: 13.5px; gap: 6px; } .logo .dot { width: 22px; height: 22px; } .nav .btn-sm { padding: 8px 11px; font-size: 12px; } }
+
+/* ===== Reorganização: loop infinito, menos espaços vazios e contraste ===== */
+.tools { overflow: hidden; padding: 8px 0 28px; }
+.track { display: flex; gap: 0; width: max-content; animation: marq 40s linear infinite; will-change: transform; }
+.track:hover { animation-play-state: paused; }
+.track-group { display: flex; gap: 12px; padding-right: 12px; flex-shrink: 0; }
+@keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hero { padding: 36px 80px 44px; }
+.sec { padding: 44px 80px; }
+.sec h2 { margin-bottom: 24px; }
+.cta { padding: 52px 56px; }
+@media (min-width: 901px) {
+  .dz .dz-main { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; align-items: stretch; }
+  .dz .dz-main .dz-img { aspect-ratio: auto; height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+  .dz .dz-main .dz-tx { justify-content: center; padding: 28px 32px; gap: 10px; }
+  .dz .dz-main .dz-tx b { font-size: 24px; }
+  .dz .dz-main .dz-tx span { font-size: 15px; }
+}
+.fz-grid { margin: 8px 0 24px; }
+.fz-grid > .fz { grid-column: 1 / -1; }
+.fz.fz-main { padding: 26px 30px; }
+.fz-parts { align-items: start; gap: 20px; }
+.pj-txt.mp-home { max-width: 100%; }
+@media (min-width: 768px) {
+  .mp-home .pj-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+}
+.cta h2 em { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: #ffffff; color: #ffffff; padding-right: 0; }
+.cta p { max-width: 62ch; margin-inline: auto; }
+.cta .btn-glass:hover { background: rgba(255, 255, 255, 0.3); }
+@media (max-width: 720px) {
+  .hero { padding: 28px 20px 32px; }
+  .tools { padding: 4px 0 24px; }
+  .sec { padding: 36px 20px; }
+  .sec h2 { margin-bottom: 20px; }
+  .cta { padding: 36px 24px; }
+}
