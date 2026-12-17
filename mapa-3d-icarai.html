@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa 3D Real — Icaraí &amp; Orla da Baía · Amanda Marceli</title>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  :root {
+    --ios-glass: rgba(255, 255, 255, 0.82);
+    --ios-label: #1C1C1E;
+    --ios-secondary: #6E6E73;
+    --ios-blue: #007AFF;
+    --ios-teal: #0F9A6B;
+    --ios-border: rgba(255, 255, 255, 0.92);
+    --ios-shadow: 0 12px 32px rgba(15, 35, 60, 0.14), 0 1px 3px rgba(15, 35, 60, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    background: #DCE9F5;
+    color: var(--ios-label);
+    -webkit-font-smoothing: antialiased;
+  }
+  #map { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+  .glass {
+    background: var(--ios-glass);
+    backdrop-filter: saturate(180%) blur(22px);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    border: 1px solid var(--ios-border);
+    box-shadow: var(--ios-shadow);
+  }
+
+  .top-bar {
+    position: fixed; top: 14px; left: 14px; right: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; z-index: 10; pointer-events: none; flex-wrap: wrap;
+  }
+  .brand-pill {
+    pointer-events: auto;
+    display: flex; align-items: center; gap: 11px;
+    padding: 9px 16px; border-radius: 999px;
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 999px;
+    background: linear-gradient(135deg, #007AFF, #0F9A6B);
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.15);
+    flex-shrink: 0;
+  }
+  .brand-pill h1 { font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .brand-pill p { font-size: 11px; color: var(--ios-secondary); font-weight: 500; }
+
+  .seg {
+    pointer-events: auto;
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 4px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    box-shadow: 0 8px 24px rgba(15, 35, 60, 0.10);
+    overflow-x: auto; max-width: 100%;
+  }
+  .seg button {
+    border: 0; background: transparent; cursor: pointer;
+    padding: 7px 13px; border-radius: 999px; white-space: nowrap;
+    font: 600 12px/1 -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    color: #3C3C43; transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .seg button:hover { color: #1C1C1E; }
+  .seg button.active {
+    background: #FFFFFF; color: var(--ios-blue);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+  }
+
+  .layers-panel {
+    position: fixed; left: 14px; bottom: 14px; width: 252px;
+    border-radius: 24px; padding: 15px 16px; z-index: 10;
+  }
+  .panel-kicker {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ios-teal); margin-bottom: 8px;
+  }
+  .mode-seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+    padding: 3px; border-radius: 999px;
+    background: rgba(118, 118, 128, 0.14); margin-bottom: 10px;
+  }
+  .mode-seg button {
+    border: 0; background: transparent; cursor: pointer;
+    padding: 6px 8px; border-radius: 999px;
+    font: 600 11.5px/1 -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    color: #3C3C43; transition: all 0.18s ease;
+  }
+  .mode-seg button.active {
+    background: #FFFFFF; color: var(--ios-blue);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09);
+  }
+
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6.5px 0; font-size: 12.5px; font-weight: 600; color: var(--ios-label);
+    border-bottom: 1px solid rgba(60, 60, 67, 0.08);
+  }
+  .toggle-row:last-of-type { border-bottom: 0; }
+  .row-label { display: flex; align-items: center; gap: 8px; }
+  .swatch { width: 8px; height: 8px; border-radius: 999px; }
+
+  .ios-sw { position: relative; width: 38px; height: 22px; flex-shrink: 0; cursor: pointer; }
+  .ios-sw input { opacity: 0; width: 0; height: 0; }
+  .ios-sw span {
+    position: absolute; inset: 0; border-radius: 999px;
+    background: rgba(120, 120, 128, 0.28); transition: background 0.2s ease;
+  }
+  .ios-sw span::after {
+    content: ""; position: absolute; left: 2px; top: 2px;
+    width: 18px; height: 18px; border-radius: 999px; background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .ios-sw input:checked + span { background: #34C759; }
+  .ios-sw.blue input:checked + span { background: #007AFF; }
+  .ios-sw input:checked + span::after { transform: translateX(16px); }
+
+  .slider-wrap { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(60, 60, 67, 0.08); }
+  .slider-head {
+    display: flex; justify-content: space-between; font-size: 11px;
+    font-weight: 600; color: var(--ios-secondary); margin-bottom: 4px;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--ios-blue); cursor: pointer; height: 4px; }
+
+  .info-card {
+    position: fixed; right: 14px; bottom: 14px; width: 274px;
+    border-radius: 24px; padding: 15px 17px; z-index: 10;
+  }
+  .info-badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700;
+    background: rgba(0, 122, 255, 0.12); color: var(--ios-blue);
+    margin-bottom: 6px;
+  }
+  .info-card h2 { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 5px; }
+  .info-card p { font-size: 12px; line-height: 1.48; color: #3C3C43; }
+  .info-meta {
+    margin-top: 10px; padding-top: 8px;
+    border-top: 1px solid rgba(60, 60, 67, 0.08);
+    display: flex; justify-content: space-between;
+    font-size: 10.5px; color: var(--ios-secondary); font-weight: 600;
+  }
+
+  .ios-pin {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 10px 5px 7px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 6px 18px rgba(15, 35, 60, 0.22);
+    font: 600 11px/1 -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    color: #1C1C1E; cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .ios-pin:hover { transform: translateY(-2px) scale(1.04); }
+  .ios-pin.active { background: rgba(28, 28, 30, 0.92); color: #FFFFFF; border-color: rgba(255,255,255,0.25); }
+  .ios-pin i { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+
+  #status-pill {
+    position: fixed; left: 50%; top: 72px; transform: translateX(-50%);
+    z-index: 12; padding: 7px 14px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 600; color: #1C1C1E;
+    display: flex; align-items: center; gap: 8px;
+  }
+  #status-pill.hidden { display: none; }
+
+  .maplibregl-ctrl-top-right { top: 68px !important; right: 14px !important; }
+  .maplibregl-ctrl-group {
+    border-radius: 16px !important; overflow: hidden;
+    background: rgba(255,255,255,0.85) !important;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--ios-shadow) !important;
+    border: 1px solid rgba(255,255,255,0.9) !important;
+  }
+  .maplibregl-ctrl-attrib {
+    background: rgba(255,255,255,0.72) !important;
+    border-radius: 999px !important;
+    margin: 0 12px 6px 0 !important;
+    font-size: 10px !important;
+  }
+
+  @media (max-width: 780px) {
+    .layers-panel { width: calc(50% - 19px); padding: 11px; }
+    .info-card { width: calc(50% - 19px); padding: 11px; }
+    .brand-pill p { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="map"></div>
+<div id="status-pill" class="glass">Carregando mapa 3D de Icaraí...</div>
+
+<div class="top-bar">
+  <div class="brand-pill glass">
+    <a href="https://amandamarcelieng-lang.github.io/portfolio-geo/" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#007AFF;text-decoration:none;padding:5px 10px;border-radius:999px;background:rgba(0,122,255,.10)">← Portfólio</a>
+    <span class="brand-dot"></span>
+    <div>
+      <h1>Icaraí &amp; Orla da Baía · 3D Real</h1>
+      <p>MapLibre WebGL · Prédios OSM + Relevo DEM</p>
+    </div>
+  </div>
+  <div class="seg" role="tablist" aria-label="Pontos de vista em 3D">
+    <button type="button" class="active" data-view="icarai">Orla de Icaraí</button>
+    <button type="button" data-view="mac">MAC &amp; Boa Viagem</button>
+    <button type="button" data-view="itapuca">Pedra de Itapuca</button>
+    <button type="button" data-view="cavalao">Morro do Cavalão</button>
+    <button type="button" data-view="saoBento">Campo de São Bento</button>
+  </div>
+</div>
+
+<aside class="layers-panel glass">
+  <div class="panel-kicker">Mapa Base &amp; Camadas 3D</div>
+  <div class="mode-seg" role="tablist">
+    <button type="button" class="active" data-base="vector">Mapa iOS</button>
+    <button type="button" data-base="sat">Satélite 3D</button>
+  </div>
+  <label class="toggle-row">
+    <span class="row-label"><span class="swatch" style="background:#007AFF"></span>Prédios 3D (OSM)</span>
+    <span class="ios-sw blue"><input type="checkbox" id="chk-bld" checked><span></span></span>
+  </label>
+  <label class="toggle-row">
+    <span class="row-label"><span class="swatch" style="background:#0F9A6B"></span>Relevo 3D (DEM)</span>
+    <span class="ios-sw"><input type="checkbox" id="chk-dem" checked><span></span></span>
+  </label>
+  <label class="toggle-row">
+    <span class="row-label"><span class="swatch" style="background:#FF9500"></span>Marcos da orla</span>
+    <span class="ios-sw"><input type="checkbox" id="chk-poi" checked><span></span></span>
+  </label>
+  <label class="toggle-row">
+    <span class="row-label"><span class="swatch" style="background:#5856D6"></span>Órbita suave</span>
+    <span class="ios-sw blue"><input type="checkbox" id="chk-orb"><span></span></span>
+  </label>
+  <div class="slider-wrap">
+    <div class="slider-head"><span>Exagero do relevo</span><span id="ex-val">1.6×</span></div>
+    <input type="range" id="rng-ex" min="1.0" max="2.8" step="0.1" value="1.6">
+  </div>
+</aside>
+
+<aside class="info-card glass">
+  <span class="info-badge" id="info-tag">Orla &amp; Enseada</span>
+  <h2 id="info-title">Praia de Icaraí</h2>
+  <p id="info-desc">Enseada urbana voltada para a Baía de Guanabara, com alta densidade vertical na Av. Jornalista Alberto Francisco Torres e drenagem conectada às encostas de Santa Rosa e Cavalão.</p>
+  <div class="info-meta">
+    <span id="info-sub">Niterói, RJ · Zona Sul</span>
+    <span id="info-coord">-22.9054, -43.1112</span>
+  </div>
+</aside>
+
+<script>
+(() => {
+  const statusEl = document.getElementById("status-pill");
+
+  const VIEWS = {
+    icarai: {
+      center: [-43.1112, -22.9054], zoom: 15.6, pitch: 64, bearing: 28,
+      tag: "Orla & Enseada", title: "Praia de Icaraí",
+      desc: "Enseada urbana voltada para a Baía de Guanabara, com alta densidade vertical na Av. Jornalista Alberto Francisco Torres e drenagem conectada às encostas de Santa Rosa e Cavalão.",
+      sub: "Niterói, RJ · Zona Sul", coord: "-22.9054, -43.1112"
+    },
+    mac: {
+      center: [-43.1268, -22.9082], zoom: 16.0, pitch: 65, bearing: -42,
+      tag: "Patrimônio & Baía", title: "MAC & Ilha da Boa Viagem",
+      desc: "Mirante da Boa Viagem e Museu de Arte Contemporânea (Oscar Niemeyer) projetados sobre o promontório rochoso da Baía de Guanabara.",
+      sub: "Boa Viagem · Orla", coord: "-22.9082, -43.1268"
+    },
+    itapuca: {
+      center: [-43.1218, -22.9056], zoom: 16.2, pitch: 66, bearing: 18,
+      tag: "Marco Costeiro", title: "Pedra de Itapuca",
+      desc: "Formação rochosa icônica na extremidade norte de Icaraí, marcando a transição costeira entre a enseada de Icaraí e a Praia das Flechas.",
+      sub: "Orla Norte de Icaraí", coord: "-22.9056, -43.1218"
+    },
+    cavalao: {
+      center: [-43.0996, -22.9092], zoom: 15.2, pitch: 62, bearing: 52,
+      tag: "Relevo & APP", title: "Morro do Cavalão",
+      desc: "Encosta costeira de alta declividade com remanescentes de Mata Atlântica entre Icaraí e São Francisco — zona sensível para drenagem e ocupação em APP.",
+      sub: "Leste de Icaraí", coord: "-22.9092, -43.0996"
+    },
+    saoBento: {
+      center: [-43.1086, -22.9041], zoom: 16.3, pitch: 60, bearing: -18,
+      tag: "Área Verde Urbana", title: "Campo de São Bento",
+      desc: "Principal parque urbano de Icaraí, atuando como área permeável estratégica e microclima em meio à malha densamente verticalizada do bairro.",
+      sub: "Miolo de Icaraí", coord: "-22.9041, -43.1086"
+    }
+  };
+
+  const POIS = [
+    { id: "icarai",   lngLat: [-43.1112, -22.9054], label: "Praia de Icaraí",    col: "#007AFF" },
+    { id: "itapuca",  lngLat: [-43.1225, -22.9056], label: "Pedra de Itapuca",   col: "#FF9500" },
+    { id: "mac",      lngLat: [-43.1259, -22.9078], label: "MAC & Boa Viagem",   col: "#5856D6" },
+    { id: "cavalao",  lngLat: [-43.0996, -22.9092], label: "Morro do Cavalão",   col: "#0F9A6B" },
+    { id: "saoBento", lngLat: [-43.1086, -22.9041], label: "Campo de São Bento", col: "#34C759" }
+  ];
+
+  if (typeof maplibregl === "undefined") {
+    statusEl.textContent = "A prévia bloqueou o script externo do mapa — mas no seu GitHub Pages ele abre 100% em 3D.";
+    return;
+  }
+
+  // Inline style so map renders immediately even before vector/DEM layers finish loading
+  const baseStyle = {
+    version: 8,
+    sources: {
+      "carto-voyager": {
+        type: "raster",
+        tiles: [
+          "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+          "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+          "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png"
+        ],
+        tileSize: 256,
+        attribution: "© OpenStreetMap · CARTO"
+      },
+      "esri-sat": {
+        type: "raster",
+        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+        tileSize: 256,
+        attribution: "© Esri World Imagery"
+      }
+    },
+    layers: [
+      { id: "bg", type: "background", paint: { "background-color": "#DCE9F5" } },
+      { id: "carto-layer", type: "raster", source: "carto-voyager", paint: { "raster-opacity": 1 } },
+      { id: "esri-sat-layer", type: "raster", source: "esri-sat", layout: { visibility: "none" }, paint: { "raster-opacity": 1 } }
+    ]
+  };
+
+  let map;
+  try {
+    map = new maplibregl.Map({
+      container: "map",
+      style: baseStyle,
+      center: VIEWS.icarai.center,
+      zoom: VIEWS.icarai.zoom,
+      pitch: VIEWS.icarai.pitch,
+      bearing: VIEWS.icarai.bearing,
+      maxPitch: 78,
+      antialias: true
+    });
+  } catch (err) {
+    statusEl.textContent = "WebGL indisponível nesta prévia — o arquivo funciona normalmente ao abrir no navegador ou GitHub Pages.";
+    return;
+  }
+
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+  map.on("error", () => {});
+
+  const markers = [];
+  let demVisible = true;
+  let exag = 1.6;
+  let orbiting = false;
+  let orbRaf = null;
+
+  function setInfo(key) {
+    const v = VIEWS[key];
+    document.getElementById("info-tag").textContent = v.tag;
+    document.getElementById("info-title").textContent = v.title;
+    document.getElementById("info-desc").textContent = v.desc;
+    document.getElementById("info-sub").textContent = v.sub;
+    document.getElementById("info-coord").textContent = v.coord;
+    document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === key));
+    markers.forEach(m => m.el.classList.toggle("active", m.id === key));
+  }
+
+  function flyToView(key) {
+    const v = VIEWS[key];
+    setInfo(key);
+    map.flyTo({ center: v.center, zoom: v.zoom, pitch: v.pitch, bearing: v.bearing, speed: 0.9, curve: 1.35, essential: true });
+  }
+
+  map.on("load", () => {
+    statusEl.classList.add("hidden");
+
+    // 1. Progressive real 3D DEM terrain
+    try {
+      map.addSource("aws-dem", {
+        type: "raster-dem",
+        tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+        encoding: "terrarium",
+        tileSize: 256,
+        maxzoom: 14
+      });
+      map.setTerrain({ source: "aws-dem", exaggeration: exag });
+      map.addLayer({
+        id: "dem-hillshade",
+        type: "hillshade",
+        source: "aws-dem",
+        paint: {
+          "hillshade-exaggeration": 0.28,
+          "hillshade-shadow-color": "#2C4A6B",
+          "hillshade-highlight-color": "#FFFFFF"
+        }
+      });
+    } catch (e) {}
+
+    // 2. Progressive real 3D OSM buildings via OpenFreeMap vector tiles
+    try {
+      map.addSource("openmaptiles", {
+        type: "vector",
+        url: "https://tiles.openfreemap.org/planet"
+      });
+      map.addLayer({
+        id: "osm-3d-buildings",
+        source: "openmaptiles",
+        "source-layer": "building",
+        type: "fill-extrusion",
+        minzoom: 13.5,
+        paint: {
+          "fill-extrusion-color": [
+            "interpolate", ["linear"], ["coalesce", ["get", "render_height"], 12],
+            0, "#EEF3F8",
+            25, "#DAE8F6",
+            55, "#BBD7F5",
+            95, "#7DB6F7"
+          ],
+          "fill-extrusion-height": ["coalesce", ["get", "render_height"], 10],
+          "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+          "fill-extrusion-opacity": 0.88
+        }
+      });
+    } catch (e) {}
+
+    // 3. Interactive iOS POI pins
+    POIS.forEach(p => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "ios-pin" + (p.id === "icarai" ? " active" : "");
+      el.innerHTML = `<i style="background:${p.col}"></i><span>${p.label}</span>`;
+      el.addEventListener("click", () => flyToView(p.id));
+      const mk = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat(p.lngLat).addTo(map);
+      markers.push({ id: p.id, mk, el });
+    });
+  });
+
+  document.querySelectorAll("[data-base]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-base]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const sat = btn.dataset.base === "sat";
+      if (map.getLayer("esri-sat-layer")) {
+        map.setLayoutProperty("esri-sat-layer", "visibility", sat ? "visible" : "none");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-view]").forEach(btn => {
+    btn.addEventListener("click", () => flyToView(btn.dataset.view));
+  });
+
+  document.getElementById("chk-bld").addEventListener("change", e => {
+    if (map.getLayer("osm-3d-buildings")) {
+      map.setLayoutProperty("osm-3d-buildings", "visibility", e.target.checked ? "visible" : "none");
+    }
+  });
+
+  document.getElementById("chk-dem").addEventListener("change", e => {
+    demVisible = e.target.checked;
+    try { map.setTerrain(demVisible ? { source: "aws-dem", exaggeration: exag } : null); } catch (err) {}
+  });
+
+  document.getElementById("rng-ex").addEventListener("input", e => {
+    exag = parseFloat(e.target.value);
+    document.getElementById("ex-val").textContent = exag.toFixed(1) + "×";
+    if (demVisible) {
+      try { map.setTerrain({ source: "aws-dem", exaggeration: exag }); } catch (err) {}
+    }
+  });
+
+  document.getElementById("chk-poi").addEventListener("change", e => {
+    const show = e.target.checked;
+    markers.forEach(m => m.el.style.display = show ? "flex" : "none");
+  });
+
+  function stepOrbit() {
+    if (!orbiting) return;
+    map.rotateTo(map.getBearing() + 0.12, { duration: 0 });
+    orbRaf = requestAnimationFrame(stepOrbit);
+  }
+  document.getElementById("chk-orb").addEventListener("change", e => {
+    orbiting = e.target.checked;
+    if (orbiting) stepOrbit();
+    else if (orbRaf) cancelAnimationFrame(orbRaf);
+  });
+  map.on("mousedown", () => { if (orbiting) { orbiting = false; document.getElementById("chk-orb").checked = false; } });
+})();
+</script>
+</body>
+</html>
