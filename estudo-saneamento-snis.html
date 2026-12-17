@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Indicadores de Saneamento e Perdas de Água (SNIS/SINISA) — Amanda Marceli</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+body{font-family:'Inter',system-ui,sans-serif;background:#F2F6FA;color:#14202B}
+pre,code{font-family:'JetBrains Mono',monospace}
+.card{background:#fff;border:1px solid #D0DCE6;border-radius:14px;box-shadow:0 2px 10px rgba(15,53,84,.05)}
+.btn-pill.active{background:#0A7CFF;color:#fff;border-color:#0A7CFF}
+.code-tab.active{background:#0F3554;color:#fff;border-color:#0F3554}
+</style>
+</head>
+<body class="min-h-screen antialiased">
+<div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#0F3554] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-[#0F9A6B]">Pronto!</div>
+
+<header class="bg-[#0F3554] text-white border-b-4 border-[#0F9A6B]">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div>
+<div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#7DD3FC]">
+<a href="index.html" class="bg-[#17466E] hover:bg-[#1F5888] text-white px-2.5 py-1 rounded-lg border border-[#2A628F]">← Voltar ao portfólio</a>
+<span>·</span><span class="uppercase tracking-wider">amanda.geo · Excel &amp; Power BI</span>
+</div>
+<h1 id="dynamic-title" class="text-xl sm:text-2xl font-extrabold tracking-tight mt-2">Saneamento e Perdas de Água — Niterói &amp; Região Metropolitana do RJ (SINISA 2024)</h1>
+<p class="text-xs sm:text-sm text-[#CFE2F3] mt-0.5">Lei nº 14.026/2020 (Universalização até 2033) &amp; Portaria MDR nº 490/2021 (Perdas até 2034)</p>
+</div>
+<div class="flex flex-wrap items-center gap-3 bg-[#17466E] border border-[#2A628F] rounded-xl px-3.5 py-2.5">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-semibold text-[#93C5FD] uppercase">Ano:</span>
+<button type="button" id="btn-y23" class="btn-pill px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#3B73A1] text-white">2023</button>
+<button type="button" id="btn-y24" class="btn-pill active px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#3B73A1] text-white">2024</button>
+</div>
+<div class="flex items-center gap-1.5">
+<label for="sel-city" class="text-xs font-semibold text-[#93C5FD] uppercase">Município:</label>
+<select id="sel-city" class="bg-[#0F3554] text-white text-xs font-medium border border-[#3B73A1] rounded-lg px-2.5 py-1.5">
+<option value="ALL">Todos (RMRJ — 7 mun.)</option><option>Niterói</option><option>Rio de Janeiro</option><option>Nova Iguaçu</option><option>São João de Meriti</option><option>São Gonçalo</option><option>Duque de Caxias</option><option>Belford Roxo</option>
+</select>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="bg-white border-b border-[#D0DCE6] sticky top-0 z-30">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+<div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+<a href="#sec-dashboard" data-nav class="px-3 py-1.5 rounded-lg bg-[#E6EFF8] text-[#0F3554]">1. Dashboard</a>
+<a href="#sec-downloads" data-nav class="px-3 py-1.5 rounded-lg text-[#0F3554] hover:bg-[#E6EFF8]">2. Planilha &amp; Kit Power BI</a>
+<a href="#sec-codigos" data-nav class="px-3 py-1.5 rounded-lg text-[#0F3554] hover:bg-[#E6EFF8]">3. Códigos DAX / M / JSON</a>
+<a href="#sec-engenharia" data-nav class="px-3 py-1.5 rounded-lg text-[#0F3554] hover:bg-[#E6EFF8]">4. Análise Técnica</a>
+</div>
+<button type="button" id="btn-dl-top" class="bg-[#0F9A6B] hover:bg-[#0B7A53] text-white text-xs font-bold px-3.5 py-1.5 rounded-lg">↓ Baixar Planilha (.xlsx)</button>
+</div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+<div id="sec-dashboard" class="space-y-5 scroll-mt-16">
+<section class="card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+<div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium">
+<label class="inline-flex items-center gap-2 cursor-pointer"><input id="chk-w" type="checkbox" class="w-4 h-4 accent-[#0A7CFF]"><span>Ponderar por População IBGE</span></label>
+<label class="inline-flex items-center gap-2 cursor-pointer"><input id="chk-out" type="checkbox" checked class="w-4 h-4 accent-[#0F9A6B]"><span>Filtrar outliers SINISA (5%–80% IPD · ≤5.000 IPL)</span></label>
+</div>
+<div id="mode-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E6EFF8] text-[#0F3554]">Visão: Média Simples · Outliers Filtrados</div>
+</section>
+
+<section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<div class="card p-4 lg:col-span-7">
+<div class="mb-3 flex flex-wrap items-start justify-between gap-2">
+<div><h2 class="text-sm font-bold text-[#0F3554]">Água, Coleta e Tratamento de Esgoto (%)</h2><p class="text-xs text-[#566574]">Comparativo RMRJ frente ao Novo Marco Legal (2033)</p></div>
+<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#D1E7DD] text-[#0B7A53]">--- Meta Esgoto 90%</span>
+</div>
+<div class="relative h-72"><canvas id="c-cov"></canvas></div>
+</div>
+<div class="card p-4 lg:col-span-5">
+<div class="mb-3 flex flex-wrap items-start justify-between gap-2">
+<div><h2 class="text-sm font-bold text-[#0F3554]">Perdas na Distribuição — IPD (%)</h2><p class="text-xs text-[#566574]">Verde ≤25% · Vermelho &gt;25% · Âmbar outlier</p></div>
+<span id="out-badge" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FFF3CD] text-[#9A6400]"></span>
+</div>
+<div class="relative h-72"><canvas id="c-loss"></canvas></div>
+</div>
+</section>
+
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<div class="card p-4 lg:col-span-5">
+<div class="mb-3"><h2 class="text-sm font-bold text-[#0F3554]">Investimento per Capita × Coleta de Esgoto</h2><p class="text-xs text-[#566574]">Quadrantes: Ref. R$ 223,82/hab. &amp; Meta 90% · Bolha = População</p></div>
+<div class="relative h-72"><canvas id="c-scat"></canvas></div>
+</div>
+<div class="card p-4 lg:col-span-7 flex flex-col">
+<div class="flex items-center justify-between mb-3">
+<div><h2 class="text-sm font-bold text-[#0F3554]">Detalhamento Municipal Auditável (SINISA)</h2><p class="text-xs text-[#566574]">Clique em uma linha para filtrar · Meta IPL: ≤216 L/lig./dia</p></div>
+<button type="button" id="btn-reset" class="hidden text-xs font-semibold text-[#0A7CFF] hover:underline">Limpar filtro</button>
+</div>
+<div class="overflow-x-auto"><table class="w-full text-xs text-left border-collapse">
+<thead><tr class="bg-[#0F3554] text-white"><th class="py-2 px-2.5 rounded-tl-lg">Município</th><th class="py-2 px-2 text-center">Rank</th><th class="py-2 px-2 text-right">Água</th><th class="py-2 px-2 text-right">Esgoto</th><th class="py-2 px-2 text-right">IPD</th><th class="py-2 px-2 text-right">IPL</th><th class="py-2 px-2.5 rounded-tr-lg text-center">Status IPD</th></tr></thead>
+<tbody id="tbody" class="divide-y divide-[#E2E8F0]"></tbody>
+</table></div>
+<p id="eng-note" class="mt-3 text-[11px] text-[#566574] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg px-3 py-2"></p>
+</div>
+</section>
+</div>
+
+<section id="sec-downloads" class="card p-5 sm:p-6 scroll-mt-16">
+<span class="text-xs font-bold uppercase tracking-wider text-[#0A7CFF]">Arquivos do projeto</span>
+<h2 class="text-lg sm:text-xl font-extrabold text-[#0F3554] mb-4">Planilha Excel e Kit Power BI prontos para baixar</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+<div class="border border-[#D0DCE6] rounded-xl p-4 bg-[#F8FAFC] flex flex-col justify-between gap-3"><div><span class="font-bold px-2 py-0.5 rounded bg-[#D1E7DD] text-[#0B7A53]">Excel (.xlsx)</span><h3 class="text-sm font-bold text-[#0F3554] mt-2">Planilha SNIS/SINISA</h3><p class="text-[#566574] mt-1">4 abas prontas (Resumo_Executivo, Base_SNIS, Parametros_Metas e Guia_PowerBI).</p></div><button type="button" id="dl-xl" class="w-full bg-[#0F9A6B] text-white font-bold py-2 rounded-lg">↓ Baixar Planilha (.xlsx)</button></div>
+<div class="border border-[#D0DCE6] rounded-xl p-4 bg-[#F8FAFC] flex flex-col justify-between gap-3"><div><span class="font-bold px-2 py-0.5 rounded bg-[#E6EFF8] text-[#0F3554]">Power BI (.json)</span><h3 class="text-sm font-bold text-[#0F3554] mt-2">Tema Personalizado</h3><p class="text-[#566574] mt-1">Paleta amanda.geo (#0F3554, #0A7CFF, #0F9A6B) pronta para importar no Power BI.</p></div><a href="tema-amanda-geo.json" download class="block text-center w-full bg-[#0F3554] text-white font-bold py-2 rounded-lg">↓ Baixar Tema (.json)</a></div>
+<div class="border border-[#D0DCE6] rounded-xl p-4 bg-[#F8FAFC] flex flex-col justify-between gap-3"><div><span class="font-bold px-2 py-0.5 rounded bg-[#E6EFF8] text-[#0A7CFF]">Layout 16:9 (.png)</span><h3 class="text-sm font-bold text-[#0F3554] mt-2">Fundo 1920×1080</h3><p class="text-[#566574] mt-1">Template de tela de fundo com cabeçalho, KPIs e grid pronto para os visuais.</p></div><button type="button" id="dl-pn" class="w-full bg-[#0A7CFF] text-white font-bold py-2 rounded-lg">↓ Baixar Fundo (.png)</button></div>
+<div class="border border-[#D0DCE6] rounded-xl p-4 bg-[#F8FAFC] flex flex-col justify-between gap-3"><div><span class="font-bold px-2 py-0.5 rounded bg-[#FFF3CD] text-[#9A6400]">DAX &amp; M (.txt)</span><h3 class="text-sm font-bold text-[#0F3554] mt-2">Kit Scripts Completo</h3><p class="text-[#566574] mt-1">Script Power Query (M) + medidas DAX com filtro de outliers e médias ponderadas.</p></div><a href="kit-powerbi-dax-e-m.txt" download class="block text-center w-full bg-[#0F3554] text-white font-bold py-2 rounded-lg">↓ Baixar DAX &amp; M (.txt)</a></div>
+</div>
+</section>
+
+<section id="sec-codigos" class="card p-5 sm:p-6 scroll-mt-16">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<div><span class="text-xs font-bold uppercase tracking-wider text-[#0A7CFF]">Código reproduzível</span><h2 class="text-lg font-extrabold text-[#0F3554]">Medidas DAX, Power Query (M) e Tema JSON</h2></div>
+<div class="flex flex-wrap gap-2">
+<button type="button" id="t-dax" class="code-tab active text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#D0DCE6]">Medidas DAX</button>
+<button type="button" id="t-m" class="code-tab text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#D0DCE6] text-[#0F3554]">Power Query (M)</button>
+<button type="button" id="t-json" class="code-tab text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#D0DCE6] text-[#0F3554]">Tema JSON</button>
+<button type="button" id="btn-copy" class="bg-[#0F9A6B] text-white text-xs font-bold px-3.5 py-1.5 rounded-lg">Copiar código</button>
+</div>
+</div>
+<pre id="code-box" class="bg-[#0B1E30] text-[#E6EFF8] text-xs leading-relaxed p-4 rounded-xl overflow-x-auto max-h-96 overflow-y-auto"></pre>
+</section>
+
+<section id="sec-engenharia" class="grid grid-cols-1 lg:grid-cols-12 gap-4 scroll-mt-16">
+<article class="card p-5 lg:col-span-7 space-y-2.5 text-xs sm:text-sm text-[#334155]">
+<span class="text-xs font-bold uppercase tracking-wider text-[#0F9A6B]">Análise de Engenharia Sanitária</span>
+<h2 class="text-lg font-extrabold text-[#0F3554]">Conclusões técnicas (SINISA 2023–2024)</h2>
+<ul class="list-disc pl-5 space-y-1.5">
+<li><strong>Lei nº 14.026/2020 (meta 2033):</strong> Niterói cumpre integralmente água (100,0% vs. 99,0%) e coleta/tratamento de esgoto (95,6% e 97,9% vs. 90,0%); média simples da RMRJ em esgoto é 45,3%.</li>
+<li><strong>Portaria MDR nº 490/2021 (meta 2034):</strong> Niterói atende IPD ≤ 25,0% (19,9%), mas seu IPL (353,2 L/lig./dia) ainda supera o teto de 216 L/lig./dia.</li>
+<li><strong>Qualidade do dado:</strong> Nova Iguaçu apresenta anomalia de reporte de perdas (1,9% em 2023 e 96,1% em 2024), filtrada via DAX (5% ≤ IPD ≤ 80%) sem remover o registro auditável.</li>
+</ul>
+</article>
+<aside class="card p-5 lg:col-span-5 space-y-2.5 text-xs sm:text-sm">
+<span class="text-xs font-bold uppercase tracking-wider text-[#0A7CFF]">Fontes oficiais</span>
+<h2 class="text-lg font-extrabold text-[#0F3554]">Base documental</h2>
+<ul class="space-y-2">
+<li><a href="https://tratabrasil.org.br/wp-content/uploads/2025/07/Tabela-Resumo-Ranking_final.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0A7CFF] font-semibold hover:underline">Trata Brasil — Ranking 2025 (SINISA 2023) ↗</a></li>
+<li><a href="https://tratabrasil.org.br/wp-content/uploads/2026/03/Tabela-resumo.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0A7CFF] font-semibold hover:underline">Trata Brasil — Ranking 2026 (SINISA 2024) ↗</a></li>
+<li><a href="https://tratabrasil.org.br/wp-content/uploads/2025/07/Versao-Final-de-Estudo-da-GO-Associados-Ranking-do-Saneamento-de-2025_Rio-Corrigido-V4.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0A7CFF] font-semibold hover:underline">Estudo Completo GO Associados / Trata Brasil 2025 ↗</a></li>
+<li><a href="dados/saneamento-snis-rmrj.csv" download class="text-[#0F9A6B] font-semibold hover:underline">Base oficial estruturada (CSV) ↓</a></li>
+</ul>
+</aside>
+</section>
+
+<footer class="text-xs text-[#566574] flex flex-wrap justify-between gap-2 pt-2 pb-6">
+<span><strong class="text-[#0F3554]">Amanda Marceli Perez Rodrigues</strong> · Engenharia Ambiental e Sanitária · Niterói, RJ</span>
+<a href="index.html" class="font-semibold text-[#0A7CFF] hover:underline">← Voltar ao portfólio</a>
+</footer>
+</main>
+<script src="estudo-saneamento-snis.js"></script>
+</body>
+</html>
