@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alternativa locacional de um coletor-tronco de esgoto · amanda.geo</title>
+<title>Alternativa locacional de um coletor-tronco de esgoto · Amanda M. Rodrigues</title>
 <meta name="description" content="Estudo de caso em Niterói: duas rotas para um coletor-tronco de esgoto, comparadas por extensão, interferência em APP e travessias de cursos d'água, com ruas e hidrografia reais.">
 <meta property="og:title" content="Alternativa locacional de um coletor-tronco de esgoto">
 <meta property="og:description" content="Duas rotas, uma comparação com números e uma prancha A4. Exercício de portfólio com dados reais de Niterói.">
@@ -17,13 +17,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css?v=lp30">
+<link rel="stylesheet" href="style.css?v=lp31">
 <link rel="stylesheet" href="estudo.css?v=8">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body class="dash">
 <header class="nav">
-  <a class="logo" href="index.html"><span class="dot"></span>amanda.geo</a>
+  <a class="logo" href="index.html"><span class="dot"></span>Amanda M. Rodrigues</a>
   <nav class="menu"><a href="#rotas">Rotas</a><a href="#rede">Rede</a><a href="#bacias">Bacia</a><a href="#arquivos">Arquivos</a></nav>
   <a class="btn btn-sm btn-ghost" href="index.html#destaques">← Início</a>
 </header>
@@ -189,7 +189,7 @@
       <li><b>O relevo é aproximado.</b> O modelo de 30 m pode errar alguns metros, e casas e árvores entram na medida. Serve para ver a tendência, não para definir cota de fundo. Um projeto real precisa de levantamento topográfico.</li>
       <li><b>PV-01 e ETE são pontos assumidos.</b> Não são coordenadas de projeto.</li>
       <li><b>A APP é uma triagem conservadora.</b> O mapa de hidrografia tem trechos canalizados e talvegues sem água permanente, que inflam a faixa. Os valores servem para comparar A e B, não para licenciar. O teste de sensibilidade acima mostra que a conclusão se mantém com faixas de 15 m e 1,5 m.</li>
-      <li><b>Custo, desapropriação e interferências são só aproximados.</b> A análise multicritério usa edificações próximas ao eixo, zona baixa e classe da via como proxies. Não há orçamento, cadastro de redes (gás, drenagem), solo, lençol freático nem consulta à lei municipal.</li><li><b>Dimensiona só 320 m.</b> O trecho todo (cerca de 4,8 km) pediria vazões, diâmetros, perfil de fundo e verificação de elevatória.</li>
+      <li><b>Custo, desapropriação e interferências são só aproximados.</b> A análise multicritério usa edificações próximas ao eixo, zona baixa e classe da via como proxies. Não há orçamento, cadastro de redes (gás, drenagem), solo, lençol freático nem consulta à lei municipal.</li><li><b>Já existe rede no local.</b> Cerca de metade das duas rotas passa a até 15 m de rede de esgoto cadastrada no SIGeo Niterói, sem informação de diâmetro ou profundidade. Um estudo real precisa comparar o traçado com o sistema atual.</li><li><b>Dimensiona só 320 m.</b> O trecho todo (cerca de 4,8 km) pediria vazões, diâmetros, perfil de fundo e verificação de elevatória.</li>
     </ul>
   </section>
 
@@ -232,7 +232,7 @@
       <a href="estudos/coletor-itaipu/relevo.json" download><b>Perfil do terreno</b><span>cota a cada 20 m</span></a>
       <a href="geoprocessamento/coletor_itaipu.py"><b>Script em Python</b><span>reproduz o cálculo</span></a>
     </div>
-    <p class="es-src">Fontes: Prefeitura de Niterói, Mapa 6 do Plano Diretor (hidrografia, 2019; limite das bacias, 2017); Overture Maps Foundation (ruas, água e endereços, ODbL); AWS Terrain Tiles / SRTM e Copernicus GLO-30 (relevo).</p>
+    <p class="es-src">Fontes: Prefeitura de Niterói, Mapa 6 do Plano Diretor (hidrografia, 2019; limite das bacias, 2017); Overture Maps Foundation (ruas, água e endereços, ODbL); AWS Terrain Tiles / SRTM e Copernicus GLO-30 (relevo); SIGeo Niterói (rede de esgoto, faixa marginal da laguna e ETE).</p>
   </section>
 
 </main>
