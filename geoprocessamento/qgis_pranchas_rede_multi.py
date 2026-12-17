@@ -4,7 +4,7 @@ A 03/03 é salva como prancha-multicriterio-qgis: a original tem mapas que depen
 import json, os, pathlib
 
 from qgis.core import *
-from qgis.PyQt.QtCore import Qt
+from qgis.PyQt.QtCore import Qt, QFile, QIODevice
 from qgis.PyQt.QtGui import QColor, QFont, QImage
 
 GEO = pathlib.Path(__file__).resolve().parent
@@ -335,7 +335,7 @@ lag = do_estudo("lagoa", "Lagoa"); area(lag, "#cfe6fb", AZUL, .2)
 faixa = do_estudo("app_30m", "Faixa de APP de 30 m (premissa)"); area(faixa, "52,199,89,55")
 rios = do_estudo("cursos_dagua", "Curso d'água"); linha(rios, AZUL, .25)
 a = do_estudo("alternativa_A", "A: menor caminho"); linha(a, ALT, .7, "2.2;1.4")
-b = do_estudo("alternativa_B", "B: evita a APP"); linha(b, PROP, 1.0)
+b = do_estudo("alternativa_B", "B: reduz o trecho em APP"); linha(b, PROP, 1.0)
 gj = J["rota_C_geojson"]
 partes = gj["coordinates"] if gj["type"] == "MultiLineString" else [gj["coordinates"]]
 gc = QgsGeometry.fromMultiPolylineXY([[QgsPointXY(*p[:2]) for p in ln] for ln in partes])
@@ -388,17 +388,42 @@ s.texto("Prancha 03/03 · A3", 360, 9, 50, 5, 8, SUAVE, dir_=True)
 ext = QgsGeometry.unaryUnion([merged(a), merged(b), gc]).boundingBox(); ext.grow(320)
 s.caixa(10, 30, 224, 172)
 m = s.mapa(12, 32, 220, 168, [pontos, a, c, b, rios, faixa, lag, ruas], ext)
-s.norte_escala(m, 219, 35, 250, 15, 185)
+m.setScale(18000)
+s.norte_escala(m, 219, 42, 250, 15, 185)
+s.texto("N", 222, 38, 6, 4, 10, TINTA, True)
+g = QgsLayoutItemMapGrid("UTM 23S", m); m.grids().addGrid(g)
+g.setStyle(QgsLayoutItemMapGrid.Cross); g.setIntervalX(500); g.setIntervalY(500); g.setCrossLength(2)
+g.setLineSymbol(QgsLineSymbol.createSimple({"line_color": "#8593a3", "line_width": "0.15"}))
+g.setAnnotationEnabled(True); g.setAnnotationPrecision(0); g.setAnnotationTextFormat(formato(5.5, SUAVE))
+for lado in (QgsLayoutItemMapGrid.Left, QgsLayoutItemMapGrid.Top):
+    g.setAnnotationPosition(QgsLayoutItemMapGrid.InsideMapFrame, lado)
+for lado in (QgsLayoutItemMapGrid.Right, QgsLayoutItemMapGrid.Bottom):
+    g.setAnnotationDisplay(QgsLayoutItemMapGrid.HideAll, lado)
+g.setAnnotationDirection(QgsLayoutItemMapGrid.Vertical, QgsLayoutItemMapGrid.Left)
+s.texto(f"Escala 1:{round(m.scale(), -2):,.0f} (A3)".replace(",", "."), 180, 193, 50, 4, 8, TINTA, True)
 s.caixa(10, 206, 224, 81)
 s.texto("Quanto de cada rua está na APP", 14, 209, 120, 5, 9, neg=True)
 s.mapa(12, 216, 168, 69, [fino, m_app, lag], ext)
 s.texto("Parte do trecho na faixa\n\nLinha preta: rota C", 184, 216, 46, 20, 7, SUAVE)
-leg = s.legenda([m_app], 182, 236)
+leg = s.legenda([m_app], 182, 230)
+mun = []
+for arq, cor, borda in (("limite", "#ffffff", TINTA), ("loc_vizinhos", "#e2e7ee", "#aeb8c4"), ("loc_mar", "#bfdcf7", "0,0,0,0")):
+    fonte = GEO / "dados" / "limite_niteroi.geojson" if arq == "limite" else QM / f"{arq}.gpkg"
+    l = QgsVectorLayer(str(fonte), "Niterói" if arq == "limite" else arq, "ogr")
+    assert l.isValid(), arq
+    area(l, cor, borda, .25)
+    P.addMapLayer(l)
+    mun.append(l)
+cx_ni = QgsCoordinateTransform(mun[0].crs(), crs, P).transformBoundingBox(mun[0].extent()); cx_ni.grow(900)
+s.texto("Onde fica: Niterói (RJ)", 184, 247, 46, 4, 7, TINTA, True)
+geral = s.mapa(184, 252, 46, 32, mun, cx_ni, "#e2e7ee")
+ov = geral.overview(); ov.setLinkedMap(m)
+ov.setFrameSymbol(QgsFillSymbol.createSimple({"color": "224,36,94,110", "outline_color": ALT, "outline_width": "0.4"}))
 CX = 240
 s.caixa(CX, 30, 170, 30)
 s.texto("Legenda", CX + 4, 33, 60, 5, 9, neg=True)
-s.legenda([c, b, a, pontos, faixa, rios], CX + 2, 39, 2)
-NOMES = {"ext": "Extensão (m)", "app": "Trecho em APP (m)", "trav": "Travessias (por trecho)", "traf": "Impacto no tráfego (m pond.)",
+s.legenda([c, b, a, pontos, faixa, rios, lag, ruas], CX + 2, 39, 2)
+NOMES = {"ext": "Extensão (m)", "app": "Trecho em APP (m)", "trav": "Pontos de travessia", "traf": "Impacto no tráfego (m pond.)",
          "sub": "Subida contra o fluxo (m)", "baixa": "Cota de até 5 m (m)", "edif": "Edificações a até 12 m"}
 F = J["rotas"]
 W = J["ahp"]["pesos"]
@@ -423,14 +448,25 @@ s.texto("A escolha resiste?", CX + 4, 193, 80, 5, 9, neg=True)
 iguais = sum(1 for o in J["oat"] if o["igual_base"])
 s.texto(f"• Um peso por vez, ±20%: a rota C não muda em {iguais} de {len(J['oat'])} testes.\n"
         f"• Monte Carlo: C em {freq}%; B em {br(mc['mais_frequentes'][1]['freq_pct'], 1)}%; {mc['rotas_distintas']} rotas distintas.\n"
-        f"• C tem {br(F[2]['ext'] - F[0]['ext'])} m a mais que A e {round((1 - F[2]['app'] / F[0]['app']) * 100)}% menos trecho em APP.\n"
+        f"• C tem {br(round(F[2]['ext']) - round(F[0]['ext']))} m a mais que A e {round((1 - F[2]['app'] / F[0]['app']) * 100)}% menos trecho em APP.\n"
         "• B é melhor em APP e travessias, mas pior em cota baixa\n  e edificações próximas.\n\n"
         "Limites\n• Relevo de 30 m é grosseiro para cota baixa e subida.\n"
-        "• Sem cadastro de redes, solo, lençol, custo nem lei municipal.\n"
+        "• Redes existentes, solo, lençol, custo e lei municipal não\n  entraram nos critérios.\n"
         "• Pesos julgados pela autora, sem especialista.\n"
-        "• Os mapas de tráfego, cota baixa, edificações e sorteios\n  estão na versão anterior desta prancha, feita em Python.", CX + 4, 201, 163, 60, 7.2)
+        "• Os mapas de tráfego, cota baixa, edificações e sorteios\n  estão nos mapas complementares, feitos em Python.", CX + 4, 201, 163, 60, 7.2)
 s.carimbo(CX, 267, 170, "Fontes: Prefeitura de Niterói (Mapa 6, 2019); Overture Maps; Copernicus GLO-30 · cálculo do estudo em Python")
+# desenho das rotas para o AutoCAD
+dxf = QgsDxfExport()
+dxf.setDestinationCrs(crs)
+camadas = [a, b, c, pontos, rios, faixa]
+dxf.addLayers([QgsDxfExport.DxfLayer(l) for l in camadas])
+dxf.setExtent(QgsGeometry.unaryUnion([merged(a), merged(b), gc]).boundingBox().buffered(400))
+dxf.setSymbologyScale(10000); dxf.setSymbologyExport(Qgis.FeatureSymbologyExport.PerFeature)
+saida = QFile(str(EST / "rotas-coletor-itaipu.dxf"))
+assert saida.open(QIODevice.WriteOnly | QIODevice.Truncate)
+assert dxf.writeToFile(saida, "CP1252") == QgsDxfExport.ExportResult.Success
+saida.close()
 assert P.write(str(QM / "multicriterio.qgz"))
-s.exportar(EST / "prancha-multicriterio-qgis", ())
+s.exportar(EST / "prancha-multicriterio-qgis", (("prancha-multicriterio-qgis-hd.jpg", 3000),))
 print("prancha 03 ok")
 app.exitQgis()
