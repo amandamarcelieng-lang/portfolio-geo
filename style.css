@@ -788,3 +788,8 @@ footer a{color:#0a84ff;font-weight:600}
   .sec h2 { margin-bottom: 20px; }
   .cta { padding: 36px 24px; }
 }
+.ab-points{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.ab-points li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.45;color:#2c3a47}
+.ab-points li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:999px;background:#0f9a6b}
+.ab-card .used{gap:8px;padding-top:14px;border-top:1px solid rgba(60,60,67,.08)}
+.ab-card .used span,.ab-card .used span:last-child{padding:7px 14px;border-radius:999px;background:rgba(10,132,255,.07);border:1px solid rgba(10,132,255,.16);color:#0b57b7;font-size:13px;font-weight:600;box-shadow:none;white-space:nowrap}
