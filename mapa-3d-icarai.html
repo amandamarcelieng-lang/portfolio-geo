@@ -474,12 +474,12 @@
   const SEWER_PVS = {
     type: "FeatureCollection",
     features: [
-      { type: "Feature", properties: { id: "PV-01", nome: "PV-01 · Foz Ary Parreiras × Orla" }, geometry: { type: "Point", coordinates: [-43.1083, -22.9118] } },
-      { type: "Feature", properties: { id: "PV-02", nome: "PV-02 · Ary Parreiras × Sete de Setembro" }, geometry: { type: "Point", coordinates: [-43.1066, -22.9104] } },
-      { type: "Feature", properties: { id: "PV-03", nome: "PV-03 · Ary Parreiras × Roberto Silveira" }, geometry: { type: "Point", coordinates: [-43.1045, -22.9097] } },
-      { type: "Feature", properties: { id: "PV-04", nome: "PV-04 · Mariz e Barros × Planície" }, geometry: { type: "Point", coordinates: [-43.1076, -22.9084] } },
-      { type: "Feature", properties: { id: "PV-05", nome: "PV-05 · Entorno ETE Icaraí" }, geometry: { type: "Point", coordinates: [-43.1024, -22.9087] } },
-      { type: "Feature", properties: { id: "PV-06", nome: "PV-06 · Orla × Otávio Carneiro" }, geometry: { type: "Point", coordinates: [-43.1092, -22.9090] } }
+      { type: "Feature", properties: { id: "PV-01", nome: "PV-01 · Foz Canal Ary Parreiras", risco: "Remanso direto na foz", cota: "Baixada costeira" }, geometry: { type: "Point", coordinates: [-43.1091, -22.9116] } },
+      { type: "Feature", properties: { id: "PV-02", nome: "PV-02 · Confluência Rio Icaraí × Ary Parreiras", risco: "Sobrecarga de galeria e retorno", cota: "Fundo de vale" }, geometry: { type: "Point", coordinates: [-43.1046, -22.9096] } },
+      { type: "Feature", properties: { id: "PV-03", nome: "PV-03 · Eixo ETE Icaraí / Av. Ary Parreiras", risco: "Infiltração pluvial no coletor", cota: "Fundo de vale" }, geometry: { type: "Point", coordinates: [-43.1028, -22.9088] } },
+      { type: "Feature", properties: { id: "PV-04", nome: "PV-04 · Rua Gavião Peixoto × Rio Icaraí", risco: "Acúmulo em planície baixa", cota: "Planície Icaraí" }, geometry: { type: "Point", coordinates: [-43.1048, -22.9078] } },
+      { type: "Feature", properties: { id: "PV-05", nome: "PV-05 · Entorno Campo de São Bento", risco: "Contribuição de montante", cota: "Planície Icaraí" }, geometry: { type: "Point", coordinates: [-43.1062, -22.9059] } },
+      { type: "Feature", properties: { id: "PV-06", nome: "PV-06 · Av. Roberto Silveira / Planície", risco: "Sobrecarga em chuva intensa", cota: "Planície Icaraí" }, geometry: { type: "Point", coordinates: [-43.1036, -22.9062] } }
     ]
   };
 
@@ -547,38 +547,41 @@
     features: [
       {
         type: "Feature",
-        properties: { id: "valao-corridor", tier: 1, nome: "Entorno Canal Ary Parreiras (triagem)" },
+        properties: { id: "valao-corridor", tier: 1, nome: "Calha Plana do Canal Ary Parreiras (triagem)" },
         geometry: {
           type: "Polygon",
           coordinates: [[
-            [-43.0968, -22.9053], [-43.0996, -22.9067], [-43.1024, -22.9081], [-43.1056, -22.9098],
-            [-43.1083, -22.9112], [-43.1091, -22.9117], [-43.1088, -22.9123], [-43.1072, -22.9119],
-            [-43.1044, -22.9106], [-43.1014, -22.9091], [-43.0985, -22.9075], [-43.0961, -22.9061],
-            [-43.0968, -22.9053]
+            [-43.0982, -22.9056], [-43.0987, -22.9065], [-43.1010, -22.9081],
+            [-43.1028, -22.9093], [-43.1046, -22.9100], [-43.1068, -22.9108],
+            [-43.1088, -22.9116], [-43.1094, -22.9119], [-43.1096, -22.9114],
+            [-43.1083, -22.9108], [-43.1062, -22.9100], [-43.1044, -22.9092],
+            [-43.1022, -22.9081], [-43.1000, -22.9067], [-43.0986, -22.9053],
+            [-43.0982, -22.9056]
           ]]
         }
       },
       {
         type: "Feature",
-        properties: { id: "planicie-baixa", tier: 2, nome: "Planície Baixa de Icaraí (triagem)" },
+        properties: { id: "planicie-baixa", tier: 2, nome: "Planície do Rio Icaraí / Gavião Peixoto (triagem)" },
         geometry: {
           type: "Polygon",
           coordinates: [[
-            [-43.1056, -22.9046], [-43.1076, -22.9048], [-43.1092, -22.9061], [-43.1096, -22.9079],
-            [-43.1090, -22.9099], [-43.1080, -22.9109], [-43.1056, -22.9098], [-43.1036, -22.9084],
-            [-43.1034, -22.9066], [-43.1043, -22.9053], [-43.1056, -22.9046]
+            [-43.1072, -22.9046], [-43.1052, -22.9037], [-43.1032, -22.9047],
+            [-43.1016, -22.9063], [-43.1024, -22.9083], [-43.1042, -22.9095],
+            [-43.1048, -22.9092], [-43.1048, -22.9081], [-43.1062, -22.9066],
+            [-43.1069, -22.9058], [-43.1072, -22.9046]
           ]]
         }
       },
       {
         type: "Feature",
-        properties: { id: "orla-terrestre", tier: 3, nome: "Faixa Terrestre da Orla (triagem)" },
+        properties: { id: "orla-terrestre", tier: 3, nome: "Faixa Viária Plana da Orla (triagem)" },
         geometry: {
           type: "Polygon",
           coordinates: [[
-            [-43.1088, -22.9121], [-43.1091, -22.9105], [-43.1097, -22.9086], [-43.1105, -22.9068],
-            [-43.1114, -22.9055], [-43.1107, -22.9052], [-43.1097, -22.9066], [-43.1089, -22.9085],
-            [-43.1083, -22.9104], [-43.1080, -22.9116], [-43.1088, -22.9121]
+            [-43.1095, -22.9119], [-43.1100, -22.9107], [-43.1111, -22.9089],
+            [-43.1124, -22.9074], [-43.1120, -22.9071], [-43.1107, -22.9086],
+            [-43.1096, -22.9105], [-43.1090, -22.9117], [-43.1095, -22.9119]
           ]]
         }
       }
