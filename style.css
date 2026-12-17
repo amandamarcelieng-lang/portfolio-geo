@@ -793,3 +793,13 @@ footer a{color:#0a84ff;font-weight:600}
 .ab-points li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:999px;background:#0f9a6b}
 .ab-card .used{gap:8px;padding-top:14px;border-top:1px solid rgba(60,60,67,.08)}
 .ab-card .used span,.ab-card .used span:last-child{padding:7px 14px;border-radius:999px;background:rgba(10,132,255,.07);border:1px solid rgba(10,132,255,.16);color:#0b57b7;font-size:13px;font-weight:600;box-shadow:none;white-space:nowrap}
+.fz-tabs{position:relative;margin-top:8px}
+.fz-tabs>input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.fz-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:18px;border-radius:999px;background:rgba(118,118,128,.12);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border:1px solid rgba(255,255,255,.78);max-width:100%}
+.fz-seg label{cursor:pointer;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:600;color:#3c3c43;line-height:1;transition:all .2s cubic-bezier(.25,.8,.25,1);user-select:none}
+.fz-seg label:hover{color:#1c1c1e}
+#fz-t1:checked~.fz-seg label[for=fz-t1],#fz-t2:checked~.fz-seg label[for=fz-t2],#fz-t3:checked~.fz-seg label[for=fz-t3],#fz-t4:checked~.fz-seg label[for=fz-t4],#fz-t5:checked~.fz-seg label[for=fz-t5],#fz-t6:checked~.fz-seg label[for=fz-t6]{background:#fff;color:#0a84ff;box-shadow:0 2px 8px rgba(0,0,0,.09),0 .5px 1px rgba(0,0,0,.06)}
+.fz-panel{display:none!important}
+#fz-t1:checked~.fz-panels .fz-panel[data-p="1"],#fz-t2:checked~.fz-panels .fz-panel[data-p="2"],#fz-t3:checked~.fz-panels .fz-panel[data-p="3"],#fz-t4:checked~.fz-panels .fz-panel[data-p="4"],#fz-t5:checked~.fz-panels .fz-panel[data-p="5"],#fz-t6:checked~.fz-panels .fz-panel[data-p="6"]{display:flex!important;flex-direction:column;gap:14px}
+.fz-panel .used{gap:8px}
+.fz-panel .used span,.fz-panel .used span:last-child{padding:7px 14px;border-radius:999px;background:rgba(10,132,255,.07);border:1px solid rgba(10,132,255,.16);color:#0b57b7;font-size:13px;font-weight:600;box-shadow:none}
