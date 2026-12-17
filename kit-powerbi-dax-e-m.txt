@@ -1,0 +1,27 @@
+// POWER QUERY (M) — LIMPEZA DA ABA Base_SNIS
+let
+    CaminhoArquivo = "C:\Caminho\Para\saneamento-perdas-snis-rmrj.xlsx",
+    Fonte = Excel.Workbook(File.Contents(CaminhoArquivo), null, true),
+    AbaBase = Fonte{[Item="Base_SNIS",Kind="Sheet"]}[Data],
+    Cabecalhos = Table.PromoteHeaders(Table.Skip(AbaBase, 3), [PromoteAllScalars=true]),
+    Validos = Table.SelectRows(Cabecalhos, each ([Município] <> null and [Município] <> "")),
+    Tipado = Table.TransformColumnTypes(Validos,{{"Município", type text},{"Ano_Base", Int64.Type},{"Ranking_Brasil", Int64.Type},{"População_IBGE", Int64.Type},{"Atend_Água_Pct", type number},{"Atend_Esgoto_Pct", type number},{"Trat_Esgoto_Pct", type number},{"Invest_5Anos_MM", type number},{"Invest_PerCapita_BRL", type number},{"Perdas_Distrib_Pct", type number},{"Perdas_Lig_L_Dia", type number}}),
+    ComFlag = Table.AddColumn(Tipado, "Flag_Perdas_Valida", each if [Perdas_Distrib_Pct] >= 0.05 and [Perdas_Distrib_Pct] <= 0.80 then "Válido" else "Outlier SINISA", type text)
+in
+    ComFlag
+
+-- MEDIDAS DAX PRONTAS (TABELA: Base_SNIS)
+Atendimento Água (%) = AVERAGE(Base_SNIS[Atend_Água_Pct])
+Atendimento Esgoto (%) = AVERAGE(Base_SNIS[Atend_Esgoto_Pct])
+Tratamento Esgoto (%) = AVERAGE(Base_SNIS[Trat_Esgoto_Pct])
+Atendimento Água Ponderado (%) = DIVIDE(SUMX(Base_SNIS, Base_SNIS[Atend_Água_Pct] * Base_SNIS[População_IBGE]), SUM(Base_SNIS[População_IBGE]))
+Atendimento Esgoto Ponderado (%) = DIVIDE(SUMX(Base_SNIS, Base_SNIS[Atend_Esgoto_Pct] * Base_SNIS[População_IBGE]), SUM(Base_SNIS[População_IBGE]))
+Perdas na Distribuição (%) = CALCULATE(AVERAGE(Base_SNIS[Perdas_Distrib_Pct]), Base_SNIS[Perdas_Distrib_Pct] >= 0.05, Base_SNIS[Perdas_Distrib_Pct] <= 0.80)
+Perdas por Ligação (L/lig./dia) = CALCULATE(AVERAGE(Base_SNIS[Perdas_Lig_L_Dia]), Base_SNIS[Perdas_Lig_L_Dia] <= 5000)
+Investimento per Capita (R$) = AVERAGE(Base_SNIS[Invest_PerCapita_BRL])
+Gap Meta Água 2033 (p.p.) = MAX(0, 0.99 - [Atendimento Água (%)])
+Gap Meta Esgoto 2033 (p.p.) = MAX(0, 0.90 - [Atendimento Esgoto (%)])
+Var. Esgoto YoY (p.p.) = VAR Atual = [Atendimento Esgoto (%)] VAR AnoAtual = MAX(Base_SNIS[Ano_Base]) VAR Anterior = CALCULATE([Atendimento Esgoto (%)], ALL(Base_SNIS[Ano_Base]), Base_SNIS[Ano_Base] = AnoAtual - 1) RETURN IF(NOT ISBLANK(Anterior), Atual - Anterior)
+Status Meta Perdas (IPD) = VAR ipd = AVERAGE(Base_SNIS[Perdas_Distrib_Pct]) RETURN SWITCH(TRUE(), ipd < 0.05 || ipd > 0.80, "Revisar Dado (Outlier)", ipd <= 0.25, "Na Meta (<=25%)", "Acima da Meta")
+Status Universalização 2033 = IF([Atendimento Água (%)] >= 0.99 && [Atendimento Esgoto (%)] >= 0.90, "Universalizado (Lei 14.026)", "Em Universalização")
+Cor Status Perdas (HEX) = VAR ipd = AVERAGE(Base_SNIS[Perdas_Distrib_Pct]) RETURN SWITCH(TRUE(), ipd < 0.05 || ipd > 0.80, "#D97706", ipd <= 0.25, "#0F9A6B", "#B42318")
