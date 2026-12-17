@@ -394,7 +394,7 @@
     <div class="kpi-tile"><span>Carga canal</span><strong id="kpi-load">52%</strong></div>
     <div class="kpi-tile sewer-warn" id="kpi-sewer-tile"><span>Risco esgoto</span><strong id="kpi-sewer">Infiltração</strong></div>
   </div>
-  <div class="scale-hint">* Clique em qualquer tubulação azul para ver o diâmetro oficial (SECONSER).</div>
+  <div class="scale-hint">* Clique nas redes (drenagem/esgoto), PVs ou Canal para ver detalhes técnicos.</div>
 
   <div class="info-divider"></div>
 
@@ -502,6 +502,43 @@
         ]
       }
     }]
+  };
+
+    // Exact Praia de Icaraí shoreline crescent (strictly seaward in Guanabara Bay, zero land overlap in Ingá/Boa Viagem)
+  const TIDE_BAY = {
+    type: "FeatureCollection",
+    features: [
+      {
+        type: "Feature",
+        properties: { zone: "bay_water" },
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [-43.11330, -22.90615], [-43.11238, -22.90719], [-43.11144, -22.90801],
+            [-43.11067, -22.90877], [-43.11015, -22.90970], [-43.10959, -22.91065],
+            [-43.10922, -22.91169], [-43.11003, -22.91226], [-43.10992, -22.91255],
+            [-43.10971, -22.91275], [-43.11080, -22.91360], [-43.11480, -22.91680],
+            [-43.12100, -22.91650], [-43.12350, -22.91250], [-43.12120, -22.90920],
+            [-43.11720, -22.90720], [-43.11330, -22.90615]
+          ]]
+        }
+      },
+      {
+        type: "Feature",
+        properties: { zone: "beach_surge" },
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [-43.11330, -22.90615], [-43.11262, -22.90614], [-43.11180, -22.90698],
+            [-43.11072, -22.90794], [-43.10989, -22.90877], [-43.10931, -22.90989],
+            [-43.10873, -22.91076], [-43.10895, -22.91185], [-43.10971, -22.91275],
+            [-43.10992, -22.91255], [-43.11003, -22.91226], [-43.10922, -22.91169],
+            [-43.10959, -22.91065], [-43.11015, -22.90970], [-43.11067, -22.90877],
+            [-43.11144, -22.90801], [-43.11238, -22.90719], [-43.11330, -22.90615]
+          ]]
+        }
+      }
+    ]
   };
 
   // Conceptual screening flood zones strictly on land
@@ -688,15 +725,31 @@
       scenTag.textContent = "Tempo Seco"; canalColor = "#0EA5E9"; floodColor = "#38BDF8";
     }
 
-    const hTier1 = combined < 0.15 ? 0 : +(0.5 + combined * 2.5).toFixed(2);
-    const hTier2 = combined < 0.38 ? 0 : +(0.4 + (combined - 0.35) * 2.0).toFixed(2);
-    const hTier3 = tide < 1.15 ? 0 : +(0.5 + (tide - 1.1) * 1.9).toFixed(2);
-    const floodOpacity = combined < 0.15 && tide < 1.15 ? 0 : +(0.24 + combined * 0.28).toFixed(2);
+    const op1 = combined < 0.15 ? 0 : +(0.26 + combined * 0.36).toFixed(2);
+    const op2 = combined < 0.35 ? 0 : +(0.18 + (combined - 0.30) * 0.42).toFixed(2);
+    const op3 = tide < 1.10 ? 0 : +(0.24 + (tide - 1.05) * 0.35).toFixed(2);
 
     if (map.getLayer("flood-zones-3d")) {
-      map.setPaintProperty("flood-zones-3d", "fill-extrusion-color", floodColor);
-      map.setPaintProperty("flood-zones-3d", "fill-extrusion-opacity", floodOpacity);
-      map.setPaintProperty("flood-zones-3d", "fill-extrusion-height", ["match", ["get", "tier"], 1, hTier1, 2, hTier2, 3, hTier3, 0]);
+      map.setPaintProperty("flood-zones-3d", "fill-color", floodColor);
+      map.setPaintProperty("flood-zones-3d", "fill-opacity", ["match", ["get", "tier"], 1, op1, 2, op2, 3, op3, 0]);
+    }
+    if (map.getLayer("flood-zones-outline")) {
+      map.setPaintProperty("flood-zones-outline", "line-opacity", combined < 0.15 && tide < 1.10 ? 0 : 0.60);
+    }
+    // Dynamic Tide Bay & Beach Surge visual response to Maré slider (0.0m to 2.2m)
+    const bayOp = +(0.12 + (tide / 2.2) * 0.44).toFixed(2);
+    const surgeOp = tide < 0.9 ? 0 : +Math.min(0.72, (tide - 0.85) * 0.52).toFixed(2);
+    const tideCol = tide >= 1.6 ? "#1D4ED8" : tide >= 1.1 ? "#0284C7" : "#38BDF8";
+    if (map.getLayer("tide-bay-fill")) {
+      map.setPaintProperty("tide-bay-fill", "fill-color", tideCol);
+      map.setPaintProperty("tide-bay-fill", "fill-opacity", bayOp);
+    }
+    if (map.getLayer("tide-surge-fill")) {
+      map.setPaintProperty("tide-surge-fill", "fill-color", tideCol);
+      map.setPaintProperty("tide-surge-fill", "fill-opacity", surgeOp);
+    }
+    if (map.getLayer("tide-front-line")) {
+      map.setPaintProperty("tide-front-line", "line-opacity", tide < 0.9 ? 0 : 0.82);
     }
     if (map.getLayer("canal-line")) map.setPaintProperty("canal-line", "line-color", canalColor);
     if (map.getLayer("storm-pipes-line")) map.setPaintProperty("storm-pipes-line", "line-color", pipeColor);
@@ -728,11 +781,15 @@
     map.addSource("mask-externa", { type: "geojson", data: SIGEO.mask });
     map.addSource("bacia-oficial", { type: "geojson", data: SIGEO.bacia });
 
-    // 3. Conceptual flood zones (strictly on land)
+    // 3. Conceptual flood zones draped smoothly on 3D terrain (zero terrain-bump holes!)
     map.addSource("flood-zones", { type: "geojson", data: FLOOD_ZONES });
     map.addLayer({
-      id: "flood-zones-3d", type: "fill-extrusion", source: "flood-zones",
-      paint: { "fill-extrusion-color": "#007AFF", "fill-extrusion-height": 1.6, "fill-extrusion-base": 0, "fill-extrusion-opacity": 0.36 }
+      id: "flood-zones-3d", type: "fill", source: "flood-zones",
+      paint: { "fill-color": "#007AFF", "fill-opacity": 0.36 }
+    });
+    map.addLayer({
+      id: "flood-zones-outline", type: "line", source: "flood-zones",
+      paint: { "line-color": "#0284C7", "line-width": 1.5, "line-opacity": 0.55 }
     });
 
     // 4. Official SECONSER Rede de Drenagem (800 real stormwater pipes)
@@ -761,6 +818,24 @@
     map.addLayer({
       id: "bacia-outline", type: "line", source: "bacia-oficial",
       paint: { "line-color": "#0F9A6B", "line-width": 2.6, "line-dasharray": [3, 2], "line-opacity": 0.90 }
+    });
+
+    // 5c. Visible Tide Layer on Guanabara Bay & Praia de Icaraí (above mask so tide rise & backwater at Foz are clearly visible)
+    map.addSource("tide-bay", { type: "geojson", data: TIDE_BAY });
+    map.addLayer({
+      id: "tide-bay-fill", type: "fill", source: "tide-bay",
+      filter: ["==", ["get", "zone"], "bay_water"],
+      paint: { "fill-color": "#0EA5E9", "fill-opacity": 0.28 }
+    });
+    map.addLayer({
+      id: "tide-surge-fill", type: "fill", source: "tide-bay",
+      filter: ["==", ["get", "zone"], "beach_surge"],
+      paint: { "fill-color": "#0284C7", "fill-opacity": 0.42 }
+    });
+    map.addLayer({
+      id: "tide-front-line", type: "line", source: "tide-bay",
+      filter: ["==", ["get", "zone"], "beach_surge"],
+      paint: { "line-color": "#0369A1", "line-width": 2.2, "line-opacity": 0.72 }
     });
 
     // 6. Official SMARHS Canal da Ari Parreiras - Rio Icaraí
@@ -904,7 +979,7 @@
   document.getElementById("chk-canal").addEventListener("change", e => { setLayerVis("canal-glow", e.target.checked); setLayerVis("canal-line", e.target.checked); });
   document.getElementById("chk-bacia").addEventListener("change", e => setLayerVis("bacia-outline", e.target.checked));
   document.getElementById("chk-mask").addEventListener("change", e => setLayerVis("mask-outside-bacia", e.target.checked));
-  document.getElementById("chk-flood").addEventListener("change", e => setLayerVis("flood-zones-3d", e.target.checked));
+  document.getElementById("chk-flood").addEventListener("change", e => { setLayerVis("flood-zones-3d", e.target.checked); setLayerVis("flood-zones-outline", e.target.checked); });
   document.getElementById("chk-pvs").addEventListener("change", e => { setLayerVis("sewer-pv-plume", e.target.checked); setLayerVis("sewer-pv-core", e.target.checked); });
   document.getElementById("chk-emiss").addEventListener("change", e => setLayerVis("emissario-line", e.target.checked));
   document.getElementById("chk-3d").addEventListener("change", e => {
