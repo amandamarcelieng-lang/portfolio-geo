@@ -808,3 +808,7 @@ footer a{color:#0a84ff;font-weight:600}
 .fz-panel .fz-parts{gap:24px}
 .fz-panel .used{margin:10px 0 6px}
 #estudo .tl{margin-top:44px}
+#estudo .tl .cr-list{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.9)}
+#estudo .tl .cr-list li{transition:background-color .18s ease}
+#estudo .tl .cr-list li:hover{background:rgba(10,132,255,.03)}
+#estudo .tl .cr-m span{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(10,132,255,.08);border:1px solid rgba(10,132,255,.16);color:#0b57b7;font-size:12px;font-weight:600;white-space:nowrap}
