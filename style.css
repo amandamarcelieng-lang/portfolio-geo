@@ -749,3 +749,6 @@ footer a{color:#0a84ff;font-weight:600}
 
 /* nome mais longo no topo: cabe na mesma linha do botao no celular */
 @media (max-width: 430px) { .logo { font-size: 16px; white-space: nowrap; } }
+
+@media (max-width: 400px) { .nav { padding: 12px 16px; gap: 8px; } .logo { font-size: 15px; gap: 8px; } .logo .dot { flex: none; } .nav .btn-sm { padding: 10px 14px; font-size: 13px; white-space: nowrap; } }
+@media (max-width: 340px) { .nav { padding: 10px 12px; } .logo { font-size: 13.5px; gap: 6px; } .logo .dot { width: 22px; height: 22px; } .nav .btn-sm { padding: 8px 11px; font-size: 12px; } }
