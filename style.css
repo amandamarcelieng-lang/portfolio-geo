@@ -803,3 +803,8 @@ footer a{color:#0a84ff;font-weight:600}
 #fz-t1:checked~.fz-panels .fz-panel[data-p="1"],#fz-t2:checked~.fz-panels .fz-panel[data-p="2"],#fz-t3:checked~.fz-panels .fz-panel[data-p="3"],#fz-t4:checked~.fz-panels .fz-panel[data-p="4"],#fz-t5:checked~.fz-panels .fz-panel[data-p="5"],#fz-t6:checked~.fz-panels .fz-panel[data-p="6"]{display:flex!important;flex-direction:column;gap:14px}
 .fz-panel .used{gap:8px}
 .fz-panel .used span,.fz-panel .used span:last-child{padding:7px 14px;border-radius:999px;background:rgba(10,132,255,.07);border:1px solid rgba(10,132,255,.16);color:#0b57b7;font-size:13px;font-weight:600;box-shadow:none}
+.fz-seg{margin-bottom:24px}
+.fz-panel{padding:32px 34px}
+.fz-panel .fz-parts{gap:24px}
+.fz-panel .used{margin:10px 0 6px}
+#estudo .tl{margin-top:44px}
