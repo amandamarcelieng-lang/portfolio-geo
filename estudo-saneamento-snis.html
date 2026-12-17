@@ -1,160 +1,845 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Indicadores de Saneamento e Perdas de Água (SNIS/SINISA) — Amanda Marceli</title>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-body{font-family:'Inter',system-ui,sans-serif;background:#F2F6FA;color:#14202B}
-pre,code{font-family:'JetBrains Mono',monospace}
-.card{background:#fff;border:1px solid #D0DCE6;border-radius:14px;box-shadow:0 2px 10px rgba(15,53,84,.05)}
-.btn-pill.active{background:#0A7CFF;color:#fff;border-color:#0A7CFF}
-.code-tab.active{background:#0F3554;color:#fff;border-color:#0F3554}
+
+:root {
+  --ios-bg: #F2F2F7;
+  --ios-card: rgba(255, 255, 255, 0.82);
+  --ios-card-solid: #FFFFFF;
+  --ios-label: #1C1C1E;
+  --ios-secondary: #6E6E73;
+  --ios-tertiary: #8E8E93;
+  --ios-blue: #007AFF;
+  --ios-green: #0F9A6B;
+  --ios-iosgreen: #34C759;
+  --ios-orange: #FF9500;
+  --ios-red: #FF3B30;
+  --ios-navy: #0F3554;
+  --ios-sep: rgba(60, 60, 67, 0.10);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  background-color: var(--ios-bg);
+  background-image:
+    radial-gradient(900px 520px at 8% -5%, rgba(0, 122, 255, 0.10), transparent 60%),
+    radial-gradient(800px 500px at 92% 4%, rgba(15, 154, 107, 0.09), transparent 58%),
+    radial-gradient(700px 500px at 50% 100%, rgba(0, 122, 255, 0.05), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ios-label);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+pre, code { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; }
+
+/* iOS Frosted Glass Surfaces */
+.ios-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 10px 32px rgba(15, 23, 42, 0.05),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ios-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 24px;
+  box-shadow:
+    0 4px 24px rgba(15, 23, 42, 0.045),
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 0 0 1px rgba(60, 60, 67, 0.05);
+  transition: transform 0.22s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.22s ease;
+}
+
+.ios-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.075),
+    0 1px 3px rgba(15, 23, 42, 0.04),
+    0 0 0 1px rgba(0, 122, 255, 0.14);
+}
+
+/* iOS Segmented Control */
+.ios-segment {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background: rgba(118, 118, 128, 0.12);
+  border-radius: 9999px;
+  gap: 2px;
+}
+
+.ios-segment button,
+.ios-segment a {
+  border-radius: 9999px;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  color: #3C3C43;
+}
+
+.ios-segment button.active,
+.ios-segment a.active {
+  background: #FFFFFF;
+  color: #1C1C1E;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+}
+
+/* Native iOS Toggle Switch */
+.ios-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ios-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ios-switch-track {
+  width: 44px;
+  height: 26px;
+  background: rgba(120, 120, 128, 0.26);
+  border-radius: 9999px;
+  position: relative;
+  transition: background-color 0.22s ease;
+  flex-shrink: 0;
+}
+
+.ios-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  background: #FFFFFF;
+  border-radius: 9999px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18), 0 0.5px 1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.ios-switch input:checked + .ios-switch-track {
+  background: #34C759;
+}
+
+.ios-switch.blue input:checked + .ios-switch-track {
+  background: #007AFF;
+}
+
+.ios-switch input:checked + .ios-switch-track::after {
+  transform: translateX(18px);
+}
+
+/* iOS Select */
+.ios-select {
+  appearance: none;
+  background-color: rgba(118, 118, 128, 0.12);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236E6E73' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  border-radius: 9999px;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ios-select:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.22);
+}
+
+/* iOS Primary & Tinted Buttons */
+.ios-btn-primary {
+  background: #007AFF;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.26);
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.ios-btn-primary:hover { background: #0066D6; transform: translateY(-1px); }
+.ios-btn-primary:active { transform: scale(0.98); }
+
+.ios-btn-green {
+  background: #0F9A6B;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(15, 154, 107, 0.24);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+.ios-btn-green:hover { background: #0B7A53; transform: translateY(-1px); }
+.ios-btn-green:active { transform: scale(0.98); }
+
+.ios-btn-soft {
+  background: rgba(0, 122, 255, 0.10);
+  color: #007AFF;
+  border-radius: 9999px;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+.ios-btn-soft:hover { background: rgba(0, 122, 255, 0.16); transform: translateY(-1px); }
+
+/* Dynamic Island Toast */
+#toast {
+  background: rgba(28, 28, 30, 0.90);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+}
+
+/* Subtle Scrollbar */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-thumb { background: rgba(60, 60, 67, 0.22); border-radius: 9999px; }
+::-webkit-scrollbar-track { background: transparent; }
 </style>
 </head>
-<body class="min-h-screen antialiased">
-<div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#0F3554] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-[#0F9A6B]">Pronto!</div>
+<body class="min-h-screen">
 
-<header class="bg-[#0F3554] text-white border-b-4 border-[#0F9A6B]">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-<div>
-<div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#7DD3FC]">
-<a href="index.html" class="bg-[#17466E] hover:bg-[#1F5888] text-white px-2.5 py-1 rounded-lg border border-[#2A628F]">← Voltar ao portfólio</a>
-<span>·</span><span class="uppercase tracking-wider">amanda.geo · Excel &amp; Power BI</span>
-</div>
-<h1 id="dynamic-title" class="text-xl sm:text-2xl font-extrabold tracking-tight mt-2">Saneamento e Perdas de Água — Niterói &amp; Região Metropolitana do RJ (SINISA 2024)</h1>
-<p class="text-xs sm:text-sm text-[#CFE2F3] mt-0.5">Lei nº 14.026/2020 (Universalização até 2033) &amp; Portaria MDR nº 490/2021 (Perdas até 2034)</p>
-</div>
-<div class="flex flex-wrap items-center gap-3 bg-[#17466E] border border-[#2A628F] rounded-xl px-3.5 py-2.5">
-<div class="flex items-center gap-1.5">
-<span class="text-xs font-semibold text-[#93C5FD] uppercase">Ano:</span>
-<button type="button" id="btn-y23" class="btn-pill px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#3B73A1] text-white">2023</button>
-<button type="button" id="btn-y24" class="btn-pill active px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#3B73A1] text-white">2024</button>
-</div>
-<div class="flex items-center gap-1.5">
-<label for="sel-city" class="text-xs font-semibold text-[#93C5FD] uppercase">Município:</label>
-<select id="sel-city" class="bg-[#0F3554] text-white text-xs font-medium border border-[#3B73A1] rounded-lg px-2.5 py-1.5">
-<option value="ALL">Todos (RMRJ — 7 mun.)</option><option>Niterói</option><option>Rio de Janeiro</option><option>Nova Iguaçu</option><option>São João de Meriti</option><option>São Gonçalo</option><option>Duque de Caxias</option><option>Belford Roxo</option>
-</select>
-</div>
-</div>
-</div>
-</header>
-
-<nav class="bg-white border-b border-[#D0DCE6] sticky top-0 z-30">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-<div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-<a href="#sec-dashboard" data-nav class="px-3 py-1.5 rounded-lg bg-[#E6EFF8] text-[#0F3554]">1. Dashboard</a>
-<a href="#sec-downloads" data-nav class="px-3 py-1.5 rounded-lg text-[#0F3554] hover:bg-[#E6EFF8]">2. Planilha &amp; Kit Power BI</a>
-<a href="#sec-codigos" data-nav class="px-3 py-1.5 rounded-lg text-[#0F3554] hover:bg-[#E6EFF8]">3. Códigos DAX / M / JSON</a>
-<a href="#sec-engenharia" data-nav class="px-3 py-1.5 rounded-lg text-[#0F3554] hover:bg-[#E6EFF8]">4. Análise Técnica</a>
-</div>
-<button type="button" id="btn-dl-top" class="bg-[#0F9A6B] hover:bg-[#0B7A53] text-white text-xs font-bold px-3.5 py-1.5 rounded-lg">↓ Baixar Planilha (.xlsx)</button>
-</div>
-</nav>
-
-<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-<div id="sec-dashboard" class="space-y-5 scroll-mt-16">
-<section class="card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-<div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium">
-<label class="inline-flex items-center gap-2 cursor-pointer"><input id="chk-w" type="checkbox" class="w-4 h-4 accent-[#0A7CFF]"><span>Ponderar por População IBGE</span></label>
-<label class="inline-flex items-center gap-2 cursor-pointer"><input id="chk-out" type="checkbox" checked class="w-4 h-4 accent-[#0F9A6B]"><span>Filtrar outliers SINISA (5%–80% IPD · ≤5.000 IPL)</span></label>
-</div>
-<div id="mode-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E6EFF8] text-[#0F3554]">Visão: Média Simples · Outliers Filtrados</div>
-</section>
-
-<section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
-
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-<div class="card p-4 lg:col-span-7">
-<div class="mb-3 flex flex-wrap items-start justify-between gap-2">
-<div><h2 class="text-sm font-bold text-[#0F3554]">Água, Coleta e Tratamento de Esgoto (%)</h2><p class="text-xs text-[#566574]">Comparativo RMRJ frente ao Novo Marco Legal (2033)</p></div>
-<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#D1E7DD] text-[#0B7A53]">--- Meta Esgoto 90%</span>
-</div>
-<div class="relative h-72"><canvas id="c-cov"></canvas></div>
-</div>
-<div class="card p-4 lg:col-span-5">
-<div class="mb-3 flex flex-wrap items-start justify-between gap-2">
-<div><h2 class="text-sm font-bold text-[#0F3554]">Perdas na Distribuição — IPD (%)</h2><p class="text-xs text-[#566574]">Verde ≤25% · Vermelho &gt;25% · Âmbar outlier</p></div>
-<span id="out-badge" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FFF3CD] text-[#9A6400]"></span>
-</div>
-<div class="relative h-72"><canvas id="c-loss"></canvas></div>
-</div>
-</section>
-
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-<div class="card p-4 lg:col-span-5">
-<div class="mb-3"><h2 class="text-sm font-bold text-[#0F3554]">Investimento per Capita × Coleta de Esgoto</h2><p class="text-xs text-[#566574]">Quadrantes: Ref. R$ 223,82/hab. &amp; Meta 90% · Bolha = População</p></div>
-<div class="relative h-72"><canvas id="c-scat"></canvas></div>
-</div>
-<div class="card p-4 lg:col-span-7 flex flex-col">
-<div class="flex items-center justify-between mb-3">
-<div><h2 class="text-sm font-bold text-[#0F3554]">Detalhamento Municipal Auditável (SINISA)</h2><p class="text-xs text-[#566574]">Clique em uma linha para filtrar · Meta IPL: ≤216 L/lig./dia</p></div>
-<button type="button" id="btn-reset" class="hidden text-xs font-semibold text-[#0A7CFF] hover:underline">Limpar filtro</button>
-</div>
-<div class="overflow-x-auto"><table class="w-full text-xs text-left border-collapse">
-<thead><tr class="bg-[#0F3554] text-white"><th class="py-2 px-2.5 rounded-tl-lg">Município</th><th class="py-2 px-2 text-center">Rank</th><th class="py-2 px-2 text-right">Água</th><th class="py-2 px-2 text-right">Esgoto</th><th class="py-2 px-2 text-right">IPD</th><th class="py-2 px-2 text-right">IPL</th><th class="py-2 px-2.5 rounded-tr-lg text-center">Status IPD</th></tr></thead>
-<tbody id="tbody" class="divide-y divide-[#E2E8F0]"></tbody>
-</table></div>
-<p id="eng-note" class="mt-3 text-[11px] text-[#566574] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg px-3 py-2"></p>
-</div>
-</section>
+<!-- Dynamic Island Toast -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden text-white text-xs font-semibold px-4 py-2.5 rounded-full flex items-center gap-2 border border-white/10">
+  <span class="w-2 h-2 rounded-full bg-[#34C759]"></span>
+  <span id="toast-msg">Pronto!</span>
 </div>
 
-<section id="sec-downloads" class="card p-5 sm:p-6 scroll-mt-16">
-<span class="text-xs font-bold uppercase tracking-wider text-[#0A7CFF]">Arquivos do projeto</span>
-<h2 class="text-lg sm:text-xl font-extrabold text-[#0F3554] mb-4">Planilha Excel e Kit Power BI prontos para baixar</h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-<div class="border border-[#D0DCE6] rounded-xl p-4 bg-[#F8FAFC] flex flex-col justify-between gap-3"><div><span class="font-bold px-2 py-0.5 rounded bg-[#D1E7DD] text-[#0B7A53]">Excel (.xlsx)</span><h3 class="text-sm font-bold text-[#0F3554] mt-2">Planilha SNIS/SINISA</h3><p class="text-[#566574] mt-1">4 abas prontas (Resumo_Executivo, Base_SNIS, Parametros_Metas e Guia_PowerBI).</p></div><button type="button" id="dl-xl" class="w-full bg-[#0F9A6B] text-white font-bold py-2 rounded-lg">↓ Baixar Planilha (.xlsx)</button></div>
-<div class="border border-[#D0DCE6] rounded-xl p-4 bg-[#F8FAFC] flex flex-col justify-between gap-3"><div><span class="font-bold px-2 py-0.5 rounded bg-[#E6EFF8] text-[#0F3554]">Power BI (.json)</span><h3 class="text-sm font-bold text-[#0F3554] mt-2">Tema Personalizado</h3><p class="text-[#566574] mt-1">Paleta amanda.geo (#0F3554, #0A7CFF, #0F9A6B) pronta para importar no Power BI.</p></div><a href="tema-amanda-geo.json" download class="block text-center w-full bg-[#0F3554] text-white font-bold py-2 rounded-lg">↓ Baixar Tema (.json)</a></div>
-<div class="border border-[#D0DCE6] rounded-xl p-4 bg-[#F8FAFC] flex flex-col justify-between gap-3"><div><span class="font-bold px-2 py-0.5 rounded bg-[#E6EFF8] text-[#0A7CFF]">Layout 16:9 (.png)</span><h3 class="text-sm font-bold text-[#0F3554] mt-2">Fundo 1920×1080</h3><p class="text-[#566574] mt-1">Template de tela de fundo com cabeçalho, KPIs e grid pronto para os visuais.</p></div><button type="button" id="dl-pn" class="w-full bg-[#0A7CFF] text-white font-bold py-2 rounded-lg">↓ Baixar Fundo (.png)</button></div>
-<div class="border border-[#D0DCE6] rounded-xl p-4 bg-[#F8FAFC] flex flex-col justify-between gap-3"><div><span class="font-bold px-2 py-0.5 rounded bg-[#FFF3CD] text-[#9A6400]">DAX &amp; M (.txt)</span><h3 class="text-sm font-bold text-[#0F3554] mt-2">Kit Scripts Completo</h3><p class="text-[#566574] mt-1">Script Power Query (M) + medidas DAX com filtro de outliers e médias ponderadas.</p></div><a href="kit-powerbi-dax-e-m.txt" download class="block text-center w-full bg-[#0F3554] text-white font-bold py-2 rounded-lg">↓ Baixar DAX &amp; M (.txt)</a></div>
-</div>
-</section>
+<!-- Floating iOS Pill Navigation -->
+<div class="sticky top-3 z-40 px-3 sm:px-6 pt-3">
+  <nav class="ios-glass max-w-6xl mx-auto rounded-full px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <a href="https://amandamarcelieng-lang.github.io/portfolio-geo/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007AFF] hover:bg-[#007AFF]/10 px-3 py-1.5 rounded-full transition">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Portfólio</span>
+      </a>
+      <span class="hidden sm:inline-block h-4 w-px bg-black/10"></span>
+      <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C1C1E] tracking-tight">
+        <span class="w-2 h-2 rounded-full bg-[#0F9A6B]"></span>
+        amanda.geo
+      </span>
+    </div>
 
-<section id="sec-codigos" class="card p-5 sm:p-6 scroll-mt-16">
-<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-<div><span class="text-xs font-bold uppercase tracking-wider text-[#0A7CFF]">Código reproduzível</span><h2 class="text-lg font-extrabold text-[#0F3554]">Medidas DAX, Power Query (M) e Tema JSON</h2></div>
-<div class="flex flex-wrap gap-2">
-<button type="button" id="t-dax" class="code-tab active text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#D0DCE6]">Medidas DAX</button>
-<button type="button" id="t-m" class="code-tab text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#D0DCE6] text-[#0F3554]">Power Query (M)</button>
-<button type="button" id="t-json" class="code-tab text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#D0DCE6] text-[#0F3554]">Tema JSON</button>
-<button type="button" id="btn-copy" class="bg-[#0F9A6B] text-white text-xs font-bold px-3.5 py-1.5 rounded-lg">Copiar código</button>
-</div>
-</div>
-<pre id="code-box" class="bg-[#0B1E30] text-[#E6EFF8] text-xs leading-relaxed p-4 rounded-xl overflow-x-auto max-h-96 overflow-y-auto"></pre>
-</section>
+    <div class="ios-segment text-xs font-semibold overflow-x-auto max-w-full">
+      <a href="#sec-dashboard" data-nav class="active px-3 py-1.5 whitespace-nowrap">Dashboard</a>
+      <a href="#sec-downloads" data-nav class="px-3 py-1.5 whitespace-nowrap">Arquivos</a>
+      <a href="#sec-codigos" data-nav class="px-3 py-1.5 whitespace-nowrap">DAX &amp; M</a>
+      <a href="#sec-engenharia" data-nav class="px-3 py-1.5 whitespace-nowrap">Análise</a>
+    </div>
 
-<section id="sec-engenharia" class="grid grid-cols-1 lg:grid-cols-12 gap-4 scroll-mt-16">
-<article class="card p-5 lg:col-span-7 space-y-2.5 text-xs sm:text-sm text-[#334155]">
-<span class="text-xs font-bold uppercase tracking-wider text-[#0F9A6B]">Análise de Engenharia Sanitária</span>
-<h2 class="text-lg font-extrabold text-[#0F3554]">Conclusões técnicas (SINISA 2023–2024)</h2>
-<ul class="list-disc pl-5 space-y-1.5">
-<li><strong>Lei nº 14.026/2020 (meta 2033):</strong> Niterói cumpre integralmente água (100,0% vs. 99,0%) e coleta/tratamento de esgoto (95,6% e 97,9% vs. 90,0%); média simples da RMRJ em esgoto é 45,3%.</li>
-<li><strong>Portaria MDR nº 490/2021 (meta 2034):</strong> Niterói atende IPD ≤ 25,0% (19,9%), mas seu IPL (353,2 L/lig./dia) ainda supera o teto de 216 L/lig./dia.</li>
-<li><strong>Qualidade do dado:</strong> Nova Iguaçu apresenta anomalia de reporte de perdas (1,9% em 2023 e 96,1% em 2024), filtrada via DAX (5% ≤ IPD ≤ 80%) sem remover o registro auditável.</li>
-</ul>
-</article>
-<aside class="card p-5 lg:col-span-5 space-y-2.5 text-xs sm:text-sm">
-<span class="text-xs font-bold uppercase tracking-wider text-[#0A7CFF]">Fontes oficiais</span>
-<h2 class="text-lg font-extrabold text-[#0F3554]">Base documental</h2>
-<ul class="space-y-2">
-<li><a href="https://tratabrasil.org.br/wp-content/uploads/2025/07/Tabela-Resumo-Ranking_final.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0A7CFF] font-semibold hover:underline">Trata Brasil — Ranking 2025 (SINISA 2023) ↗</a></li>
-<li><a href="https://tratabrasil.org.br/wp-content/uploads/2026/03/Tabela-resumo.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0A7CFF] font-semibold hover:underline">Trata Brasil — Ranking 2026 (SINISA 2024) ↗</a></li>
-<li><a href="https://tratabrasil.org.br/wp-content/uploads/2025/07/Versao-Final-de-Estudo-da-GO-Associados-Ranking-do-Saneamento-de-2025_Rio-Corrigido-V4.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0A7CFF] font-semibold hover:underline">Estudo Completo GO Associados / Trata Brasil 2025 ↗</a></li>
-<li><a href="dados/saneamento-snis-rmrj.csv" download class="text-[#0F9A6B] font-semibold hover:underline">Base oficial estruturada (CSV) ↓</a></li>
-</ul>
-</aside>
-</section>
+    <button type="button" id="btn-dl-top" class="ios-btn-green inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Planilha .xlsx</span>
+    </button>
+  </nav>
+</div>
 
-<footer class="text-xs text-[#566574] flex flex-wrap justify-between gap-2 pt-2 pb-6">
-<span><strong class="text-[#0F3554]">Amanda Marceli Perez Rodrigues</strong> · Engenharia Ambiental e Sanitária · Niterói, RJ</span>
-<a href="index.html" class="font-semibold text-[#0A7CFF] hover:underline">← Voltar ao portfólio</a>
-</footer>
+<main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-12 space-y-6">
+
+  <!-- iOS Luminous Hero Card -->
+  <header class="ios-card p-6 sm:p-7">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+      <div class="space-y-2 max-w-2xl">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#007AFF] bg-[#007AFF]/10 px-3 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#007AFF]"></span>
+          <span>SNIS / SINISA 2023–2024 · Excel &amp; Power BI</span>
+        </div>
+        <h1 id="dynamic-title" class="text-2xl sm:text-[28px] font-bold tracking-[-0.025em] text-[#1C1C1E] leading-tight">
+          Saneamento e Perdas de Água — Niterói &amp; Região Metropolitana do RJ (SINISA 2024)
+        </h1>
+        <p class="text-xs sm:text-sm text-[#6E6E73]">
+          Lei nº 14.026/2020 (Universalização até 2033) · Portaria MDR nº 490/2021 (Perdas até 2034)
+        </p>
+      </div>
+
+      <!-- iOS Filter Capsule -->
+      <div class="flex flex-wrap items-center gap-3 bg-[#F2F2F7]/85 border border-black/[0.05] rounded-[20px] p-2.5 self-start lg:self-center">
+        <div class="flex items-center gap-2 pl-1">
+          <span class="text-[11px] font-semibold text-[#8E8E93] uppercase tracking-wider">Ano</span>
+          <div class="ios-segment text-xs font-semibold">
+            <button type="button" id="btn-y23" class="px-3.5 py-1.5">2023</button>
+            <button type="button" id="btn-y24" class="active px-3.5 py-1.5">2024</button>
+          </div>
+        </div>
+        <div class="h-6 w-px bg-black/10 hidden sm:block"></div>
+        <div class="flex items-center gap-2">
+          <label for="sel-city" class="text-[11px] font-semibold text-[#8E8E93] uppercase tracking-wider pl-1">Município</label>
+          <select id="sel-city" class="ios-select text-xs font-semibold text-[#1C1C1E] px-3.5 py-1.5 cursor-pointer">
+            <option value="ALL">Todos (RMRJ — 7 mun.)</option>
+            <option>Niterói</option>
+            <option>Rio de Janeiro</option>
+            <option>Nova Iguaçu</option>
+            <option>São João de Meriti</option>
+            <option>São Gonçalo</option>
+            <option>Duque de Caxias</option>
+            <option>Belford Roxo</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Dashboard -->
+  <div id="sec-dashboard" class="space-y-5 scroll-mt-24">
+
+    <!-- iOS Toggle Controls Bar -->
+    <section class="ios-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-6 text-xs sm:text-[13px] font-medium text-[#1C1C1E]">
+        <label class="ios-switch blue gap-2.5">
+          <input id="chk-w" type="checkbox">
+          <span class="ios-switch-track"></span>
+          <span>Ponderar por População IBGE</span>
+        </label>
+        <label class="ios-switch gap-2.5">
+          <input id="chk-out" type="checkbox" checked>
+          <span class="ios-switch-track"></span>
+          <span>Filtrar outliers SINISA <span class="text-[#8E8E93]">(5%–80% IPD · ≤5.000 IPL)</span></span>
+        </label>
+      </div>
+      <div id="mode-pill" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-[#007AFF]/10 text-[#007AFF]">
+        Visão: Média Simples · Outliers Filtrados
+      </div>
+    </section>
+
+    <!-- iOS KPI Widgets -->
+    <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- Charts Row 1 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="ios-card p-5 lg:col-span-7">
+        <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-[15px] font-bold tracking-tight text-[#1C1C1E]">Água, Coleta e Tratamento de Esgoto (%)</h2>
+            <p class="text-xs text-[#6E6E73] mt-0.5">Comparativo RMRJ frente ao Novo Marco Legal (2033)</p>
+          </div>
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#34C759]/15 text-[#0B7A53]">--- Meta Esgoto 90%</span>
+        </div>
+        <div class="relative h-72"><canvas id="c-cov"></canvas></div>
+      </div>
+
+      <div class="ios-card p-5 lg:col-span-5">
+        <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-[15px] font-bold tracking-tight text-[#1C1C1E]">Perdas na Distribuição — IPD (%)</h2>
+            <p class="text-xs text-[#6E6E73] mt-0.5">Verde ≤25% · Vermelho &gt;25% · Âmbar outlier</p>
+          </div>
+          <span id="out-badge" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#FF9500]/15 text-[#B25E00]"></span>
+        </div>
+        <div class="relative h-72"><canvas id="c-loss"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Charts Row 2 + Inset Grouped Table -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="ios-card p-5 lg:col-span-5">
+        <div class="mb-4">
+          <h2 class="text-[15px] font-bold tracking-tight text-[#1C1C1E]">Investimento per Capita × Coleta de Esgoto</h2>
+          <p class="text-xs text-[#6E6E73] mt-0.5">Quadrantes: Ref. R$ 223,82/hab. &amp; Meta 90% · Bolha = População</p>
+        </div>
+        <div class="relative h-72"><canvas id="c-scat"></canvas></div>
+      </div>
+
+      <div class="ios-card p-5 lg:col-span-7 flex flex-col">
+        <div class="flex items-center justify-between mb-3.5">
+          <div>
+            <h2 class="text-[15px] font-bold tracking-tight text-[#1C1C1E]">Detalhamento Municipal Auditável (SINISA)</h2>
+            <p class="text-xs text-[#6E6E73] mt-0.5">Toque em um município para filtrar · Meta IPL: ≤216 L/lig./dia</p>
+          </div>
+          <button type="button" id="btn-reset" class="hidden ios-btn-soft text-xs font-semibold px-3 py-1">Limpar filtro</button>
+        </div>
+
+        <div class="overflow-x-auto rounded-[18px] border border-black/[0.06] bg-white/80">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-[#F2F2F7]/90 text-[#6E6E73] border-b border-black/[0.06] text-[11px] uppercase tracking-wider">
+                <th class="py-2.5 px-3 font-semibold">Município</th>
+                <th class="py-2.5 px-2 font-semibold text-center">Rank</th>
+                <th class="py-2.5 px-2 font-semibold text-right">Água</th>
+                <th class="py-2.5 px-2 font-semibold text-right">Esgoto</th>
+                <th class="py-2.5 px-2 font-semibold text-right">IPD</th>
+                <th class="py-2.5 px-2 font-semibold text-right">IPL</th>
+                <th class="py-2.5 px-3 font-semibold text-center">Status IPD</th>
+              </tr>
+            </thead>
+            <tbody id="tbody" class="divide-y divide-black/[0.05] tnum"></tbody>
+          </table>
+        </div>
+
+        <div id="eng-note" class="mt-3.5 text-xs text-[#3C3C43] bg-[#F2F2F7]/80 border border-black/[0.05] rounded-[16px] px-3.5 py-2.5 leading-relaxed"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Section 2: Downloads -->
+  <section id="sec-downloads" class="ios-card p-6 scroll-mt-24">
+    <div class="mb-5">
+      <span class="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">Arquivos do projeto</span>
+      <h2 class="text-xl font-bold tracking-[-0.02em] text-[#1C1C1E] mt-0.5">Planilha Excel e Kit Power BI prontos para baixar</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+      <div class="rounded-[20px] p-4 bg-[#F2F2F7]/75 border border-black/[0.05] flex flex-col justify-between gap-4 hover:bg-white transition">
+        <div>
+          <span class="inline-flex items-center font-semibold px-2.5 py-1 rounded-full bg-[#34C759]/15 text-[#0B7A53]">Excel (.xlsx)</span>
+          <h3 class="text-sm font-bold text-[#1C1C1E] mt-3">Planilha SNIS/SINISA</h3>
+          <p class="text-[#6E6E73] mt-1 leading-relaxed">4 abas prontas (Resumo_Executivo, Base_SNIS, Parametros_Metas e Guia_PowerBI).</p>
+        </div>
+        <button type="button" id="dl-xl" class="ios-btn-green w-full font-semibold py-2.5">Baixar Planilha (.xlsx)</button>
+      </div>
+
+      <div class="rounded-[20px] p-4 bg-[#F2F2F7]/75 border border-black/[0.05] flex flex-col justify-between gap-4 hover:bg-white transition">
+        <div>
+          <span class="inline-flex items-center font-semibold px-2.5 py-1 rounded-full bg-[#007AFF]/12 text-[#007AFF]">Power BI (.json)</span>
+          <h3 class="text-sm font-bold text-[#1C1C1E] mt-3">Tema Personalizado</h3>
+          <p class="text-[#6E6E73] mt-1 leading-relaxed">Paleta amanda.geo (#0F3554, #0A7CFF, #0F9A6B) pronta para importar no Power BI.</p>
+        </div>
+        <button type="button" id="dl-js" class="ios-btn-soft w-full font-semibold py-2.5">Baixar Tema (.json)</button>
+      </div>
+
+      <div class="rounded-[20px] p-4 bg-[#F2F2F7]/75 border border-black/[0.05] flex flex-col justify-between gap-4 hover:bg-white transition">
+        <div>
+          <span class="inline-flex items-center font-semibold px-2.5 py-1 rounded-full bg-[#5856D6]/12 text-[#5856D6]">Layout 16:9 (.png)</span>
+          <h3 class="text-sm font-bold text-[#1C1C1E] mt-3">Fundo 1920×1080</h3>
+          <p class="text-[#6E6E73] mt-1 leading-relaxed">Template de tela de fundo estilo iOS com cabeçalho, KPIs e grid pronto para os visuais.</p>
+        </div>
+        <button type="button" id="dl-pn" class="ios-btn-primary w-full font-semibold py-2.5">Baixar Fundo (.png)</button>
+      </div>
+
+      <div class="rounded-[20px] p-4 bg-[#F2F2F7]/75 border border-black/[0.05] flex flex-col justify-between gap-4 hover:bg-white transition">
+        <div>
+          <span class="inline-flex items-center font-semibold px-2.5 py-1 rounded-full bg-[#FF9500]/15 text-[#B25E00]">DAX &amp; M (.txt)</span>
+          <h3 class="text-sm font-bold text-[#1C1C1E] mt-3">Kit Scripts Completo</h3>
+          <p class="text-[#6E6E73] mt-1 leading-relaxed">Script Power Query (M) + medidas DAX com filtro de outliers e médias ponderadas.</p>
+        </div>
+        <button type="button" id="dl-tx" class="ios-btn-soft w-full font-semibold py-2.5">Baixar DAX &amp; M (.txt)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Code Viewer (macOS/iOS Sheet) -->
+  <section id="sec-codigos" class="ios-card p-6 scroll-mt-24">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">Código reproduzível</span>
+        <h2 class="text-xl font-bold tracking-[-0.02em] text-[#1C1C1E] mt-0.5">Medidas DAX, Power Query (M) e Tema JSON</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="ios-segment text-xs font-semibold">
+          <button type="button" id="t-dax" class="active px-3.5 py-1.5">Medidas DAX</button>
+          <button type="button" id="t-m" class="px-3.5 py-1.5">Power Query (M)</button>
+          <button type="button" id="t-json" class="px-3.5 py-1.5">Tema JSON</button>
+        </div>
+        <button type="button" id="btn-copy" class="ios-btn-primary text-xs font-semibold px-4 py-1.5">Copiar código</button>
+      </div>
+    </div>
+
+    <div class="rounded-[20px] overflow-hidden bg-[#1C1C1E] border border-black/15 shadow-inner">
+      <div class="flex items-center justify-between px-4 py-2.5 bg-[#2C2C2E]/90 border-b border-white/10">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F57]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#28C840]"></span>
+        </div>
+        <span id="code-filename" class="text-[11px] font-medium text-[#AEAEB2]">medidas-snis.dax</span>
+        <span class="w-10"></span>
+      </div>
+      <pre id="code-box" class="text-[#F2F2F7] text-xs leading-relaxed p-4 overflow-x-auto max-h-96 overflow-y-auto"></pre>
+    </div>
+  </section>
+
+  <!-- Section 4: Engineering Analysis & Sources -->
+  <section id="sec-engenharia" class="grid grid-cols-1 lg:grid-cols-12 gap-4 scroll-mt-24">
+    <article class="ios-card p-6 lg:col-span-7 space-y-3 text-xs sm:text-[13.5px] text-[#3C3C43]">
+      <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0F9A6B]">Análise de Engenharia Sanitária</span>
+      <h2 class="text-xl font-bold tracking-[-0.02em] text-[#1C1C1E]">Conclusões técnicas (SINISA 2023–2024)</h2>
+      <div class="space-y-2.5 pt-1">
+        <div class="rounded-[16px] bg-[#F2F2F7]/75 border border-black/[0.04] p-3.5">
+          <strong class="text-[#1C1C1E]">Lei nº 14.026/2020 (meta 2033):</strong> Niterói cumpre integralmente água (<span class="tnum font-semibold text-[#0F9A6B]">100,0%</span> vs. 99,0%) e coleta/tratamento de esgoto (<span class="tnum font-semibold text-[#0F9A6B]">95,6%</span> e <span class="tnum font-semibold text-[#0F9A6B]">97,9%</span> vs. 90,0%); a média simples da RMRJ em esgoto é <span class="tnum font-semibold">45,3%</span>.
+        </div>
+        <div class="rounded-[16px] bg-[#F2F2F7]/75 border border-black/[0.04] p-3.5">
+          <strong class="text-[#1C1C1E]">Portaria MDR nº 490/2021 (meta 2034):</strong> Niterói atende IPD ≤ 25,0% (<span class="tnum font-semibold text-[#0F9A6B]">19,9%</span>), mas seu IPL (<span class="tnum font-semibold text-[#B25E00]">353,2 L/lig./dia</span>) ainda supera o teto de 216 L/lig./dia.
+        </div>
+        <div class="rounded-[16px] bg-[#F2F2F7]/75 border border-black/[0.04] p-3.5">
+          <strong class="text-[#1C1C1E]">Qualidade do dado:</strong> Nova Iguaçu apresenta anomalia de reporte de perdas (1,9% em 2023 e 96,1% em 2024), filtrada via DAX (<code class="text-[11px]">5% ≤ IPD ≤ 80%</code>) sem remover o registro auditável.
+        </div>
+      </div>
+    </article>
+
+    <aside class="ios-card p-6 lg:col-span-5 flex flex-col justify-between gap-4">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">Fontes oficiais</span>
+        <h2 class="text-xl font-bold tracking-[-0.02em] text-[#1C1C1E] mt-0.5 mb-3">Base documental</h2>
+        <div class="rounded-[18px] bg-[#F2F2F7]/75 border border-black/[0.05] divide-y divide-black/[0.06] text-xs sm:text-[13px]">
+          <a href="https://tratabrasil.org.br/wp-content/uploads/2025/07/Tabela-Resumo-Ranking_final.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 text-[#1C1C1E] hover:bg-white/70 transition rounded-t-[18px]">
+            <span class="font-medium">Trata Brasil — Ranking 2025 (SINISA 2023)</span>
+            <span class="text-[#007AFF] font-semibold">↗</span>
+          </a>
+          <a href="https://tratabrasil.org.br/wp-content/uploads/2026/03/Tabela-resumo.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 text-[#1C1C1E] hover:bg-white/70 transition">
+            <span class="font-medium">Trata Brasil — Ranking 2026 (SINISA 2024)</span>
+            <span class="text-[#007AFF] font-semibold">↗</span>
+          </a>
+          <a href="https://tratabrasil.org.br/wp-content/uploads/2025/07/Versao-Final-de-Estudo-da-GO-Associados-Ranking-do-Saneamento-de-2025_Rio-Corrigido-V4.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 text-[#1C1C1E] hover:bg-white/70 transition">
+            <span class="font-medium">Estudo Completo GO Associados 2025</span>
+            <span class="text-[#007AFF] font-semibold">↗</span>
+          </a>
+          <button type="button" id="dl-csv" class="w-full text-left flex items-center justify-between px-4 py-3 text-[#0F9A6B] font-semibold hover:bg-white/70 transition rounded-b-[18px]">
+            <span>Base oficial estruturada (CSV)</span>
+            <span>↓</span>
+          </button>
+        </div>
+      </div>
+      <div class="text-[11px] text-[#8E8E93] pt-1">
+        Indicadores auditados e prontos para reprodução em Excel, Power BI e Python.
+      </div>
+    </aside>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-xs text-[#6E6E73] flex flex-wrap items-center justify-between gap-2 pt-2 pb-4 px-1">
+    <span><strong class="text-[#1C1C1E]">Amanda Marceli Perez Rodrigues</strong> · Engenharia Ambiental e Sanitária · Niterói, RJ</span>
+    <a href="https://amandamarcelieng-lang.github.io/portfolio-geo/" class="font-semibold text-[#007AFF] hover:underline">← Voltar ao portfólio</a>
+  </footer>
+
 </main>
-<script src="estudo-saneamento-snis.js"></script>
+
+<script>
+const DATA=[
+  {c:"Niterói",y:2023,r:3,p:481749,ag:100,es:95.6,tr:100,i5:197.04,ip:81.8,pd:19.92,pl:361.63,pr:"CAN",nt:"Dado consistente"},
+  {c:"Niterói",y:2024,r:7,p:516720,ag:100,es:95.55,tr:97.9,i5:189.99,ip:73.54,pd:19.9,pl:353.23,pr:"CAN",nt:"Dado consistente"},
+  {c:"Rio de Janeiro",y:2023,r:59,p:6211223,ag:89.17,es:87.06,tr:89.47,i5:2886.72,ip:92.95,pd:50.49,pl:1292.59,pr:"ADR4; IGUARJ; ADR1; RIO+",nt:"Dado consistente"},
+  {c:"Rio de Janeiro",y:2024,r:50,p:6729894,ag:91.32,es:85.78,tr:85.98,i5:3869.26,ip:114.99,pd:38.92,pl:852.72,pr:"IGUARJ; ADR1; RIO+; ADR4",nt:"Queda relevante nas perdas em 2024"},
+  {c:"Nova Iguaçu",y:2023,r:74,p:785867,ag:98.91,es:30.05,tr:17.63,i5:1125.52,ip:286.44,pd:1.89,pl:282.35,pr:"CEDAE; ADR4",nt:"Atenção: perdas 2023 atipicamente baixas"},
+  {c:"Nova Iguaçu",y:2024,r:78,p:843046,ag:99.59,es:27.62,tr:18.31,i5:1363.21,ip:323.4,pd:96.09,pl:15878.96,pr:"CEDAE; ADR4",nt:"Outlier de perdas reportado no SINISA 2024"},
+  {c:"São João de Meriti",y:2023,r:88,p:440962,ag:89.96,es:64.11,tr:0,i5:59.33,ip:26.91,pd:26.42,pl:281.18,pr:"ADR4",nt:"Sem tratamento de esgoto reportado"},
+  {c:"São João de Meriti",y:2024,r:87,p:466536,ag:94.58,es:60.33,tr:0,i5:105.34,ip:45.16,pd:25.9,pl:300.1,pr:"ADR4",nt:"Sem tratamento de esgoto reportado"},
+  {c:"São Gonçalo",y:2023,r:94,p:896744,ag:95.86,es:11.07,tr:22.02,i5:305.71,ip:68.18,pd:26.91,pl:601.39,pr:"CEDAE; ADR1",nt:"Dado consistente"},
+  {c:"São Gonçalo",y:2024,r:88,p:960652,ag:96.95,es:19.99,tr:23.2,i5:454.75,ip:94.68,pd:40.38,pl:916.91,pr:"CEDAE; ADR1",nt:"Avanço de +8,9 p.p. em coleta de esgoto"},
+  {c:"Duque de Caxias",y:2023,r:90,p:808161,ag:81.38,es:14.17,tr:6.17,i5:306.09,ip:75.75,pd:11.71,pl:143.13,pr:"CEDAE; ADR4",nt:"Dado consistente"},
+  {c:"Duque de Caxias",y:2024,r:89,p:866347,ag:86.79,es:19.95,tr:6.21,i5:421.85,ip:97.39,pd:27.77,pl:444.53,pr:"CEDAE; ADR4",nt:"Avanço em água e esgoto; alta nas perdas"},
+  {c:"Belford Roxo",y:2023,r:96,p:483087,ag:95.11,es:6.59,tr:9.94,i5:143.21,ip:59.29,pd:38.8,pl:378.73,pr:"ADR4",nt:"Dado consistente"},
+  {c:"Belford Roxo",y:2024,r:95,p:518263,ag:97,es:7.62,tr:10,i5:193.55,ip:74.69,pd:37.73,pl:391.85,pr:"ADR4",nt:"Dado consistente"}
+];
+
+const CODES={
+  dax:`-- MEDIDAS DAX (TABELA: Base_SNIS)
+Atendimento Água (%) = AVERAGE(Base_SNIS[Atend_Água_Pct])
+Atendimento Esgoto (%) = AVERAGE(Base_SNIS[Atend_Esgoto_Pct])
+Tratamento Esgoto (%) = AVERAGE(Base_SNIS[Trat_Esgoto_Pct])
+Atendimento Esgoto Ponderado (%) = DIVIDE(SUMX(Base_SNIS, Base_SNIS[Atend_Esgoto_Pct] * Base_SNIS[População_IBGE]), SUM(Base_SNIS[População_IBGE]))
+Perdas na Distribuição (%) = CALCULATE(AVERAGE(Base_SNIS[Perdas_Distrib_Pct]), Base_SNIS[Perdas_Distrib_Pct] >= 0.05, Base_SNIS[Perdas_Distrib_Pct] <= 0.80)
+Perdas por Ligação (L/lig./dia) = CALCULATE(AVERAGE(Base_SNIS[Perdas_Lig_L_Dia]), Base_SNIS[Perdas_Lig_L_Dia] <= 5000)
+Investimento per Capita (R$) = AVERAGE(Base_SNIS[Invest_PerCapita_BRL])
+Gap Meta Esgoto 2033 (p.p.) = MAX(0, 0.90 - [Atendimento Esgoto (%)])
+Var. Esgoto YoY (p.p.) = VAR A=[Atendimento Esgoto (%)] VAR Y=MAX(Base_SNIS[Ano_Base]) VAR P=CALCULATE([Atendimento Esgoto (%)],ALL(Base_SNIS[Ano_Base]),Base_SNIS[Ano_Base]=Y-1) RETURN IF(NOT ISBLANK(P),A-P)
+Status Meta Perdas = VAR ipd=AVERAGE(Base_SNIS[Perdas_Distrib_Pct]) RETURN SWITCH(TRUE(),ipd<0.05||ipd>0.80,"Revisar Dado (Outlier)",ipd<=0.25,"Na Meta (≤25%)","Acima da Meta")`,
+  m:`// POWER QUERY (M) — LIMPEZA DA ABA Base_SNIS
+let
+  Fonte = Excel.Workbook(File.Contents("C:\\Caminho\\saneamento-perdas-snis-rmrj.xlsx"), null, true),
+  Aba = Fonte{[Item="Base_SNIS",Kind="Sheet"]}[Data],
+  Cabecalho = Table.PromoteHeaders(Table.Skip(Aba, 3), [PromoteAllScalars=true]),
+  Validos = Table.SelectRows(Cabecalho, each ([Município] <> null and [Município] <> "")),
+  Tipado = Table.TransformColumnTypes(Validos,{{"Município",type text},{"Ano_Base",Int64.Type},{"Ranking_Brasil",Int64.Type},{"População_IBGE",Int64.Type},{"Atend_Água_Pct",type number},{"Atend_Esgoto_Pct",type number},{"Trat_Esgoto_Pct",type number},{"Invest_5Anos_MM",type number},{"Invest_PerCapita_BRL",type number},{"Perdas_Distrib_Pct",type number},{"Perdas_Lig_L_Dia",type number}}),
+  ComFlag = Table.AddColumn(Tipado,"Flag_Perdas_Valida",each if [Perdas_Distrib_Pct]>=0.05 and [Perdas_Distrib_Pct]<=0.80 then "Válido" else "Outlier SINISA",type text)
+in ComFlag`,
+  json:`{
+  "name": "Amanda.Geo — Saneamento SNIS (iOS)",
+  "dataColors": ["#007AFF", "#0F9A6B", "#1C1C1E", "#FF9500", "#FF3B30", "#5AC8FA"],
+  "good": "#0F9A6B",
+  "neutral": "#FF9500",
+  "bad": "#FF3B30",
+  "background": "#FFFFFF",
+  "foreground": "#1C1C1E",
+  "tableAccent": "#007AFF"
+}`
+};
+
+const CODE_FILES={dax:"medidas-snis.dax",m:"limpeza-base-snis.pq",json:"tema-amanda-geo.json"};
+const st={y:2024,c:"ALL",w:false,o:true,tab:"dax"};
+let ch1,ch2,ch3,tm;
+
+const pct=v=>v==null?"—":v.toFixed(1).replace(".",",")+"%";
+const brl=v=>v==null?"—":"R$ "+v.toFixed(2).replace(".",",");
+const num=v=>v==null?"—":v.toLocaleString("pt-BR",{maximumFractionDigits:1});
+const isOut=v=>v<5||v>80;
+const avg=(rows,k)=>!rows.length?null:st.w?rows.reduce((s,r)=>s+r[k]*r.p,0)/rows.reduce((s,r)=>s+r.p,0):rows.reduce((s,r)=>s+r[k],0)/rows.length;
+
+function toast(m){
+  const e=document.getElementById("toast");
+  document.getElementById("toast-msg").textContent=m;
+  e.classList.remove("hidden");
+  clearTimeout(tm);
+  tm=setTimeout(()=>e.classList.add("hidden"),2400);
+}
+
+const dl=(b,n)=>{
+  const u=URL.createObjectURL(b),a=document.createElement("a");
+  a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);
+  toast("Download iniciado: "+n);
+};
+
+function dlExcel(){
+  if(typeof XLSX==="undefined"){toast("Carregando biblioteca Excel...");return;}
+  const wb=XLSX.utils.book_new();
+  const base=DATA.map(r=>({Município:r.c,Ano_Base:r.y,Ranking_Brasil:r.r,População_IBGE:r.p,Atend_Água_Pct:r.ag/100,Atend_Esgoto_Pct:r.es/100,Trat_Esgoto_Pct:r.tr/100,Invest_5Anos_MM:r.i5,Invest_PerCapita_BRL:r.ip,Perdas_Distrib_Pct:r.pd/100,Perdas_Lig_L_Dia:r.pl,Prestador_Água:r.pr,Nota_Qualidade_Dado:r.nt}));
+  const res=DATA.filter(r=>r.y===2024).map(r=>({Município:r.c,Rank_2024:r.r,Água_Pct:r.ag/100,Esgoto_Pct:r.es/100,Trat_Esgoto_Pct:r.tr/100,Perdas_IPD_Pct:r.pd/100,Perdas_IPL_L_Dia:r.pl,Status_Perdas:isOut(r.pd)?"Revisar Dado":(r.pd<=25?"Na Meta":"Acima da Meta")}));
+  const par=[{Código:"META_AGUA",Indicador:"Universalização Água (2033)",Valor:0.99,Base_Legal:"Lei 14.026/2020"},{Código:"META_ESG",Indicador:"Universalização Esgoto (2033)",Valor:0.90,Base_Legal:"Lei 14.026/2020"},{Código:"META_IPD",Indicador:"Perdas Distribuição (2034)",Valor:0.25,Base_Legal:"Portaria MDR 490/2021"},{Código:"META_IPL",Indicador:"Perdas por Ligação (2034)",Valor:216,Base_Legal:"Portaria MDR 490/2021"},{Código:"INV_UNIV",Indicador:"Investimento anual necessário",Valor:223.82,Base_Legal:"Trata Brasil 2025"}];
+  const guia=CODES.dax.split("\n").filter(l=>l.includes("=")).map(l=>{const [k,...v]=l.split("=");return{Medida_DAX:k.trim(),Formula:v.join("=").trim()}});
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(res),"Resumo_Executivo");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(base),"Base_SNIS");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(par),"Parametros_Metas");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(guia),"Guia_PowerBI");
+  XLSX.writeFile(wb,"saneamento-perdas-snis-rmrj.xlsx");
+  toast("Planilha baixada (4 abas)");
+}
+
+function dlCsv(){
+  const hdr="Município,Ano_Base,Ranking_Brasil,População_IBGE,Atend_Água_Pct,Atend_Esgoto_Pct,Trat_Esgoto_Pct,Invest_5Anos_MM,Invest_PerCapita_BRL,Perdas_Distrib_Pct,Perdas_Lig_L_Dia,Prestador_Água,Nota_Qualidade_Dado";
+  const rows=DATA.map(r=>[`"${r.c}"`,r.y,r.r,r.p,r.ag,r.es,r.tr,r.i5,r.ip,r.pd,r.pl,`"${r.pr}"`,`"${r.nt}"`].join(","));
+  dl(new Blob(["\uFEFF"+hdr+"\n"+rows.join("\n")],{type:"text/csv;charset=utf-8"}),"saneamento-snis-rmrj.csv");
+}
+
+function dlPng(){
+  const cv=document.createElement("canvas");cv.width=1920;cv.height=1080;const x=cv.getContext("2d");
+  x.fillStyle="#F2F2F7";x.fillRect(0,0,1920,1080);
+  const box=(a,b,w,h,r=24)=>{x.fillStyle="#FFFFFF";x.strokeStyle="rgba(60,60,67,0.10)";x.lineWidth=1.5;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();x.stroke();};
+  box(36,28,1848,108,28);
+  x.fillStyle="#1C1C1E";x.font="700 28px -apple-system, Inter, sans-serif";x.fillText("Indicadores de Saneamento e Perdas de Água — Niterói & RMRJ",68,78);
+  x.fillStyle="#6E6E73";x.font="500 16px -apple-system, Inter, sans-serif";x.fillText("SINISA 2023–2024 · Lei nº 14.026/2020 & Portaria MDR nº 490/2021 · amanda.geo",68,110);
+  const kw=(1848-66)/4;
+  for(let i=0;i<4;i++)box(36+i*(kw+22),158,kw,136,24);
+  box(36,316,970,360,24);box(1028,316,856,360,24);
+  box(36,698,780,346,24);box(838,698,1046,346,24);
+  cv.toBlob(b=>dl(b,"background-dashboard-snis-16x9.png"),"image/png");
+}
+
+Chart.defaults.font.family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif';
+Chart.defaults.color="#6E6E73";
+
+Chart.register({id:"refLn",afterDatasetsDraw(ch,_,op){
+  if(!op||!op.lines)return;
+  const{ctx,chartArea:{left,right,top,bottom},scales}=ch;
+  op.lines.forEach(l=>{
+    ctx.save();ctx.strokeStyle=l.col||"#0F9A6B";ctx.lineWidth=1.6;ctx.setLineDash([5,4]);
+    if(l.ax==="y"){
+      const y=scales.y.getPixelForValue(l.v);
+      ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+      if(l.lb){
+        ctx.font="600 10px -apple-system, Inter, sans-serif";
+        const w=ctx.measureText(l.lb).width;
+        ctx.fillStyle="rgba(255,255,255,0.92)";
+        ctx.beginPath();ctx.roundRect(left+6,y-17,w+12,16,8);ctx.fill();
+        ctx.fillStyle=l.col;ctx.fillText(l.lb,left+12,y-5.5);
+      }
+    }else{
+      const x=scales.x.getPixelForValue(l.v);
+      ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();
+      if(l.lb){
+        ctx.font="600 10px -apple-system, Inter, sans-serif";
+        const w=ctx.measureText(l.lb).width;
+        const lx=Math.min(x+6,right-w-12);
+        ctx.fillStyle="rgba(255,255,255,0.92)";
+        ctx.beginPath();ctx.roundRect(lx-4,top+4,w+10,16,8);ctx.fill();
+        ctx.fillStyle=l.col;ctx.fillText(l.lb,lx+1,top+15);
+      }
+    }
+    ctx.restore();
+  });
+}});
+
+function renderCode(){
+  document.getElementById("code-box").textContent=CODES[st.tab];
+  document.getElementById("code-filename").textContent=CODE_FILES[st.tab];
+  ["dax","m","json"].forEach(k=>document.getElementById("t-"+k).classList.toggle("active",st.tab===k));
+}
+
+const ICONS={
+  water:`<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+  sewage:`<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>`,
+  loss:`<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>`,
+  invest:`<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0"/><line x1="12" y1="6.5" x2="12" y2="17.5"/></svg>`
+};
+
+function render(){
+  const yr=DATA.filter(d=>d.y===st.y),act=st.c==="ALL"?yr:yr.filter(d=>d.c===st.c);
+  document.getElementById("dynamic-title").textContent=`Saneamento e Perdas de Água — ${st.c==="ALL"?"Niterói & Região Metropolitana do RJ":st.c} (SINISA ${st.y})`;
+  document.getElementById("mode-pill").textContent=`Visão: ${st.w?"Ponderada por População":"Média Simples"} · ${st.o?"Outliers Filtrados":"Dados Brutos"}`;
+  document.getElementById("btn-y23").classList.toggle("active",st.y===2023);
+  document.getElementById("btn-y24").classList.toggle("active",st.y===2024);
+  document.getElementById("sel-city").value=st.c;
+  document.getElementById("btn-reset").classList.toggle("hidden",st.c==="ALL");
+
+  const ag=avg(act,"ag"),es=avg(act,"es"),ip=avg(act,"ip");
+  const pdRows=st.o?act.filter(r=>!isOut(r.pd)):act,pd=avg(pdRows,"pd");
+  let esSub="Meta 2033: 90,0%";
+  if(st.y===2024){
+    const p=avg(DATA.filter(d=>d.y===2023&&(st.c==="ALL"||d.c===st.c)),"es");
+    if(p!=null)esSub+=` · YoY: ${es-p>=0?"+":""}${(es-p).toFixed(1).replace(".",",")} p.p.`;
+  }
+
+  const kpis=[
+    {t:"Atendimento Água",ic:ICONS.water,ib:"bg-[#007AFF]/12 text-[#007AFF]",v:pct(ag),b:ag>=99?"Na Meta":"Em Avanço",bc:ag>=99?"bg-[#34C759]/15 text-[#0B7A53]":"bg-[#FF9500]/15 text-[#B25E00]",s:ag>=99?"Universalizado (≥99%)":`Gap p/ 2033: ${(99-ag).toFixed(1).replace(".",",")} p.p.`},
+    {t:"Coleta de Esgoto",ic:ICONS.sewage,ib:"bg-[#0F9A6B]/12 text-[#0F9A6B]",v:pct(es),b:es>=90?"Na Meta":"Abaixo 90%",bc:es>=90?"bg-[#34C759]/15 text-[#0B7A53]":"bg-[#FF3B30]/12 text-[#C81E1E]",s:esSub},
+    {t:"Perdas Distrib. (IPD)",ic:ICONS.loss,ib:"bg-[#FF9500]/12 text-[#B25E00]",v:pd==null?"Outlier":pct(pd),b:pd==null?"Revisar Dado":(pd<=25?"Na Meta":"Acima Meta"),bc:pd==null?"bg-[#FF9500]/15 text-[#B25E00]":(pd<=25?"bg-[#34C759]/15 text-[#0B7A53]":"bg-[#FF3B30]/12 text-[#C81E1E]"),s:pd==null?"Filtrado (anomalia SINISA)":(pd<=25?"Na Meta Portaria 490 (≤25%)":`+${(pd-25).toFixed(1).replace(".",",")} p.p. acima do teto`)},
+    {t:"Invest. per Capita",ic:ICONS.invest,ib:"bg-[#5856D6]/12 text-[#5856D6]",v:brl(ip),b:"Ref. R$ 223,82",bc:"bg-[#007AFF]/10 text-[#007AFF]",s:`${Math.round((ip/223.82)*100)}% da ref. Trata Brasil`}
+  ];
+
+  document.getElementById("kpi-grid").innerHTML=kpis.map(k=>`
+    <div class="ios-card ios-card-hover p-5 flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2">
+        <span class="w-8 h-8 rounded-[11px] inline-flex items-center justify-center ${k.ib}">${k.ic}</span>
+        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${k.bc}">${k.b}</span>
+      </div>
+      <div class="mt-3.5">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">${k.t}</div>
+        <div class="text-[30px] font-bold tracking-[-0.03em] text-[#1C1C1E] tnum leading-tight mt-0.5">${k.v}</div>
+        <div class="text-xs text-[#6E6E73] mt-1">${k.s}</div>
+      </div>
+    </div>
+  `).join("");
+
+  const gridCol="rgba(60, 60, 67, 0.08)";
+
+  if(ch1)ch1.destroy();
+  ch1=new Chart(document.getElementById("c-cov"),{
+    type:"bar",
+    data:{
+      labels:act.map(r=>r.c),
+      datasets:[
+        {label:"Água (%)",data:act.map(r=>r.ag),backgroundColor:"#007AFF",borderRadius:7,borderSkipped:false},
+        {label:"Esgoto (%)",data:act.map(r=>r.es),backgroundColor:"#0F9A6B",borderRadius:7,borderSkipped:false},
+        {label:"Trat. Esgoto (%)",data:act.map(r=>r.tr),backgroundColor:"#1C1C1E",borderRadius:7,borderSkipped:false}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"circle",boxWidth:8,padding:16,font:{size:11,weight:"600"}}},
+        refLn:{lines:[{ax:"y",v:90,col:"#0F9A6B"}]}
+      },
+      scales:{
+        x:{grid:{display:false},border:{display:false}},
+        y:{beginAtZero:true,max:105,grid:{color:gridCol},border:{display:false},ticks:{callback:v=>v+"%"}}
+      }
+    }
+  });
+
+  const hid=st.o?act.filter(r=>isOut(r.pd)):[];
+  const ob=document.getElementById("out-badge");
+  if(hid.length){ob.textContent=`${hid.length} outlier oculto (${hid.map(o=>o.c).join(", ")})`;ob.classList.remove("hidden");}
+  else ob.classList.add("hidden");
+
+  if(ch2)ch2.destroy();
+  ch2=new Chart(document.getElementById("c-loss"),{
+    type:"bar",
+    data:{
+      labels:pdRows.map(r=>r.c),
+      datasets:[{
+        data:pdRows.map(r=>r.pd),
+        backgroundColor:pdRows.map(r=>isOut(r.pd)?"#FF9500":(r.pd<=25?"#0F9A6B":"#FF3B30")),
+        borderRadius:8,
+        borderSkipped:false
+      }]
+    },
+    options:{
+      indexAxis:"y",responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},refLn:{lines:[{ax:"x",v:25,col:"#0F9A6B",lb:"Meta 25%"}]}},
+      scales:{
+        x:{beginAtZero:true,suggestedMax:st.o?60:100,grid:{color:gridCol},border:{display:false},ticks:{callback:v=>v+"%"}},
+        y:{grid:{display:false},border:{display:false}}
+      }
+    }
+  });
+
+  if(ch3)ch3.destroy();
+  ch3=new Chart(document.getElementById("c-scat"),{
+    type:"bubble",
+    data:{
+      datasets:[{
+        data:act.map(r=>({x:r.ip,y:r.es,r:Math.max(7,Math.min(22,Math.sqrt(r.p/35000))),c:r.c})),
+        backgroundColor:act.map(r=>r.c==="Niterói"?"rgba(15,154,107,0.85)":"rgba(0,122,255,0.65)"),
+        borderColor:act.map(r=>r.c==="Niterói"?"#0B7A53":"#0055B8"),
+        borderWidth:1.5
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        refLn:{lines:[{ax:"x",v:223.82,col:"#1C1C1E",lb:"Ref. R$ 223,82"},{ax:"y",v:90,col:"#0F9A6B",lb:"Meta 90%"}]},
+        tooltip:{callbacks:{label:c=>`${c.raw.c}: ${brl(c.raw.x)}/hab · Esgoto ${pct(c.raw.y)}`}}
+      },
+      scales:{
+        x:{title:{display:true,text:"Invest. per Capita (R$/hab.)",font:{size:11,weight:"600"}},beginAtZero:true,grid:{color:gridCol},border:{display:false}},
+        y:{title:{display:true,text:"Coleta de Esgoto (%)",font:{size:11,weight:"600"}},beginAtZero:true,max:105,grid:{color:gridCol},border:{display:false}}
+      }
+    }
+  });
+
+  const tb=document.getElementById("tbody");tb.innerHTML="";
+  yr.forEach(r=>{
+    const b=isOut(r.pd)
+      ?'<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#FF9500]/15 text-[#B25E00]">Outlier</span>'
+      :(r.pd<=25
+        ?'<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#34C759]/15 text-[#0B7A53]">Na Meta</span>'
+        :'<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#FF3B30]/12 text-[#C81E1E]">Acima Meta</span>');
+    const tr=document.createElement("tr");
+    tr.className=`cursor-pointer transition-colors hover:bg-[#007AFF]/[0.06] ${st.c===r.c?"bg-[#007AFF]/[0.11] font-semibold":(r.c==="Niterói"?"bg-[#34C759]/[0.06]":"bg-white")}`;
+    tr.innerHTML=`<td class="py-2.5 px-3 font-semibold text-[#1C1C1E]">${r.c}</td><td class="py-2.5 px-2 text-center text-[#6E6E73]">${r.r}º</td><td class="py-2.5 px-2 text-right">${pct(r.ag)}</td><td class="py-2.5 px-2 text-right">${pct(r.es)}</td><td class="py-2.5 px-2 text-right">${pct(r.pd)}</td><td class="py-2.5 px-2 text-right">${num(r.pl)}</td><td class="py-2.5 px-3 text-center">${b}</td>`;
+    tr.addEventListener("click",()=>{st.c=st.c===r.c?"ALL":r.c;render();});
+    tb.appendChild(tr);
+  });
+
+  const ne=document.getElementById("eng-note");
+  if(st.c==="ALL"){
+    const n=yr.find(r=>r.c==="Niterói");
+    ne.innerHTML=`<strong class="text-[#1C1C1E]">Nota técnica (${st.y}):</strong> Niterói cumpre a meta de IPD (${pct(n.pd)} ≤ 25,0%), mas o IPL de ${num(n.pl)} L/lig./dia supera o teto de 216 L/lig./dia (Portaria MDR nº 490/2021).`;
+  }else{
+    const c=act[0];
+    ne.innerHTML=`<strong class="text-[#1C1C1E]">Nota técnica (${c.c} · ${st.y}):</strong> ${c.nt}. IPD ${pct(c.pd)} · IPL ${num(c.pl)} L/lig./dia · Prestador: ${c.pr}.`;
+  }
+}
+
+document.getElementById("btn-y23").addEventListener("click",()=>{st.y=2023;render()});
+document.getElementById("btn-y24").addEventListener("click",()=>{st.y=2024;render()});
+document.getElementById("sel-city").addEventListener("change",e=>{st.c=e.target.value;render()});
+document.getElementById("btn-reset").addEventListener("click",()=>{st.c="ALL";render()});
+document.getElementById("chk-w").addEventListener("change",e=>{st.w=e.target.checked;render()});
+document.getElementById("chk-out").addEventListener("change",e=>{st.o=e.target.checked;render()});
+["dax","m","json"].forEach(k=>document.getElementById("t-"+k).addEventListener("click",()=>{st.tab=k;renderCode()}));
+document.getElementById("btn-copy").addEventListener("click",()=>{
+  const t=CODES[st.tab];
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("Código copiado!"));
+  else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("Código copiado!");}
+});
+document.getElementById("btn-dl-top").addEventListener("click",dlExcel);
+document.getElementById("dl-xl").addEventListener("click",dlExcel);
+document.getElementById("dl-js").addEventListener("click",()=>dl(new Blob([CODES.json],{type:"application/json"}),"tema-amanda-geo.json"));
+document.getElementById("dl-pn").addEventListener("click",dlPng);
+document.getElementById("dl-tx").addEventListener("click",()=>dl(new Blob([CODES.m+"\n\n"+CODES.dax],{type:"text/plain"}),"kit-powerbi-dax-e-m.txt"));
+document.getElementById("dl-csv").addEventListener("click",dlCsv);
+document.querySelectorAll("[data-nav]").forEach(l=>l.addEventListener("click",()=>{
+  document.querySelectorAll("[data-nav]").forEach(e=>e.classList.remove("active"));
+  l.classList.add("active");
+}));
+
+renderCode();
+render();
+</script>
 </body>
 </html>
