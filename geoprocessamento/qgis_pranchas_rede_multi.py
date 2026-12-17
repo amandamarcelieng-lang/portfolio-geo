@@ -244,7 +244,19 @@ s.texto("Prancha 02/03 · A3", 360, 9, 50, 5, 8, SUAVE, dir_=True)
 s.caixa(10, 30, 270, 112)
 ext = eixo.boundingBox(); ext.grow(30)
 m = s.mapa(12, 32, 266, 108, [nomes, pvs, rede, cont, ruas], ext)
-s.norte_escala(m, 265, 35, 50, 15, 126)
+s.norte_escala(m, 265, 38, 50, 15, 126)
+s.texto("N", 268, 34, 6, 4, 10, TINTA, True)
+m.setScale(1200)
+g = QgsLayoutItemMapGrid("UTM 23S", m); m.grids().addGrid(g)
+g.setStyle(QgsLayoutItemMapGrid.Cross); g.setIntervalX(50); g.setIntervalY(50); g.setCrossLength(2)
+g.setLineSymbol(QgsLineSymbol.createSimple({"line_color": "#8593a3", "line_width": "0.15"}))
+g.setAnnotationEnabled(True); g.setAnnotationPrecision(0); g.setAnnotationTextFormat(formato(5.5, SUAVE))
+for lado in (QgsLayoutItemMapGrid.Left, QgsLayoutItemMapGrid.Top):
+    g.setAnnotationPosition(QgsLayoutItemMapGrid.InsideMapFrame, lado)
+for lado in (QgsLayoutItemMapGrid.Right, QgsLayoutItemMapGrid.Bottom):
+    g.setAnnotationDisplay(QgsLayoutItemMapGrid.HideAll, lado)
+g.setAnnotationDirection(QgsLayoutItemMapGrid.Vertical, QgsLayoutItemMapGrid.Left)
+s.texto("Escala 1:1.200 (A3)", 200, 133, 50, 4, 8, TINTA, True)
 s.texto("Planta", 16, 35, 30, 5, 9, neg=True)
 s.caixa(10, 146, 270, 90)
 s.texto("Perfil longitudinal · DN 200 · exagero vertical de 14×", 15, 149, 150, 5, 9, neg=True)
@@ -266,11 +278,26 @@ s.tabela(15, 243, [""] + [f"PV-0{i+1}" for i in range(5)],
 CX = 286
 s.caixa(CX, 30, 124, 52)
 s.texto("Onde fica", CX + 4, 33, 60, 5, 9, neg=True)
-s.texto("O quadro rosa é o\ntrecho desta prancha,\nno começo da rota que\nsegue até a ETE Itaipu.", CX + 4, 41, 40, 30, 7, SUAVE)
+
 rota_toda = nova(QR, "rota_completa", "Rota", "LineString", [(alt_b, "")]); linha(rota_toda, PROP, .6)
 lag = do_estudo("lagoa", "Lagoa"); area(lag, "#cfe6fb")
 ex2 = alt_b.boundingBox(); ex2.grow(250)
 loc = s.mapa(CX + 50, 32, 71, 48, [rota_toda, lag, ruas], ex2)
+QL = EST / "qgis"
+mun = []
+for arq, cor, borda in (("limite", "#ffffff", TINTA), ("loc_vizinhos", "#e2e7ee", "#aeb8c4"), ("loc_mar", "#bfdcf7", "0,0,0,0")):
+    fonte = GEO / "dados" / "limite_niteroi.geojson" if arq == "limite" else QL / f"{arq}.gpkg"
+    l = QgsVectorLayer(str(fonte), "Niterói" if arq == "limite" else arq, "ogr")
+    assert l.isValid(), arq
+    area(l, cor, borda, .25)
+    P.addMapLayer(l)
+    mun.append(l)
+ni = mun[0]
+cx_ni = QgsCoordinateTransform(ni.crs(), crs, P).transformBoundingBox(ni.extent()); cx_ni.grow(900)
+geral = s.mapa(CX + 4, 38, 44, 36, mun, cx_ni, "#e2e7ee")
+ov2 = geral.overview(); ov2.setLinkedMap(loc)
+ov2.setFrameSymbol(QgsFillSymbol.createSimple({"color": "224,36,94,110", "outline_color": ALT, "outline_width": "0.4"}))
+s.texto("Niterói (RJ)", CX + 4, 75, 30, 4, 7, TINTA, True)
 ov = loc.overview(); ov.setLinkedMap(m)
 ov.setFrameSymbol(QgsFillSymbol.createSimple({"color": "0,0,0,0", "outline_color": ALT, "outline_width": "0.5"}))
 s.caixa(CX, 86, 124, 38)
@@ -289,12 +316,12 @@ s.caixa(CX, 180, 124, 82)
 s.texto("Como ler", CX + 4, 183, 60, 5, 9, neg=True)
 s.texto("• Pré-dimensionamento demonstrativo: não é projeto executivo.\n"
         "• Cotas do modelo SRTM de 30 m, com erro de alguns metros.\n  Em projeto real, usar levantamento topográfico.\n"
-        "• Declividade do terreno entre 0,5% e 5%; cobertura mínima de 1,20 m.\n"
+        "• Declividade do tubo entre 0,5% e 5%; cobertura mínima de 1,20 m.\n"
         f"• Entre PV-04 e PV-05 o terreno sobe: a rede segue com 0,5%\n  e chega a {br(R['H'][-1], 2)} m de profundidade.\n"
         f"• Manning (n = 0,013), população fictícia de {br(h['populacao_fictícia'])} hab.,\n  vazão de fim de plano de {br(h['vazao_fim_plano_Ls'], 1)} L/s.\n"
         "• Critérios: lâmina até 75%, tensão trativa de 1 Pa ou mais\n  e velocidade até 5 m/s. Conferir a NBR 9649 vigente.\n"
-        "• Desenho editável: rede-esgoto-pv01-pv05.dxf.", CX + 4, 191, 117, 68, 7.2)
-s.carimbo(CX, 267, 124, "Fontes: Overture Maps (ruas, ODbL); relevo SRTM (AWS Terrain Tiles)")
+        "• Há rede de esgoto cadastrada junto a este trecho (SIGeo);\n  um projeto real precisa considerá-la.", CX + 4, 191, 117, 68, 7.2)
+s.carimbo(CX, 267, 124, "Fontes: Overture Maps (ruas, ODbL); relevo SRTM (AWS Terrain Tiles); SIGeo (rede)")
 assert P.write(str(QR / "rede_pv01_pv05.qgz"))
 s.exportar(RED / "rede-esgoto-pv01-pv05", (("prancha-rede-pv-hd.jpg", 3000), ("prancha-rede-pv.jpg", 1200)))
 print("prancha 02 ok", flush=True)
