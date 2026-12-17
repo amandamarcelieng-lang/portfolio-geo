@@ -159,7 +159,7 @@ class Prancha:
 
     def carimbo(self, x, y, w, fontes):
         self.caixa(x, y, w, 20)
-        self.texto("amanda.geo", x + 4, y + 2, 30, 4, 8, AZUL, True)
+        self.texto("Amanda M. Rodrigues", x + 4, y + 2, 30, 4, 8, AZUL, True)
         self.texto("SIRGAS 2000 / UTM 23S · dez/2026", x + w - 54, y + 2.4, 50, 3.5, 5.8, SUAVE, dir_=True)
         self.texto(fontes + "\nElaboração: Amanda, estudante de Eng. Ambiental e Sanitária · feito no QGIS\n"
                    "Exercício de portfólio, sem responsabilidade técnica", x + 4, y + 7, w - 8, 12, 5.5, SUAVE)
@@ -237,7 +237,7 @@ topo.renderer().setSymbol(QgsMarkerSymbol.createSimple({"name": "circle", "size"
 rotular(topo, 6.5, TINTA, True, 0)
 
 s = Prancha("Prancha 02 - Rede PV-01 a PV-05", 420, 297)
-s.texto("Como os primeiros 320 m da rede se comportam no terreno?", 10, 7, 340, 11, 22, neg=True)
+s.texto("Planta e perfil da rede coletora de esgoto, PV-01 a PV-05", 10, 7, 340, 11, 22, neg=True)
 s.texto("Pré-dimensionamento, nível de triagem · trecho comum às rotas B e C (Estrada Francisco da Cruz Nunes), Niterói (RJ) · demanda fictícia",
         10, 19, 340, 6, 10, SUAVE)
 s.texto("Prancha 02/03 · A3", 360, 9, 50, 5, 8, SUAVE, dir_=True)
@@ -354,7 +354,7 @@ fino = nova(QM, "rota_c_fina", "Rota C", "MultiLineString", [(gc, "")]); linha(f
 
 s = Prancha("Prancha 03 - Multicritério", 420, 297)
 freq = br(J["monte_carlo"]["freq_rota_C_pct"], 1)
-s.texto("A escolha da rota resiste quando os pesos mudam?", 10, 7, 340, 11, 22, neg=True)
+s.texto("Análise multicritério das alternativas de traçado", 10, 7, 340, 11, 22, neg=True)
 s.texto(f"A rota equilibrada (C) é escolhida em {freq}% de {br(J['monte_carlo']['n'])} sorteios de pesos · 7 critérios, AHP com CR = {br(J['ahp']['CR'], 3)} · demanda fictícia",
         10, 19, 340, 6, 10, SUAVE)
 s.texto("Prancha 03/03 · A3", 360, 9, 50, 5, 8, SUAVE, dir_=True)

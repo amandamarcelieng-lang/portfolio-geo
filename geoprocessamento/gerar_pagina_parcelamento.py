@@ -8,7 +8,7 @@ f = lambda v, n=0: f"{v:,.{n}f}".replace(",", "X").replace(".", ",").replace("X"
 src = open(R / "estudo-coletor.html").read()
 head = src[:src.index("<body")]
 sub = lambda pat, new, s: re.sub(pat, lambda m: new, s, flags=re.S)
-head = sub(r"<title>.*?</title>", "<title>Parcelamento e drenagem de uma gleba · amanda.geo</title>", head)
+head = sub(r"<title>.*?</title>", "<title>Parcelamento e drenagem de uma gleba · Amanda M. Rodrigues</title>", head)
 head = sub(r'<meta name="description" content="[^"]*">', "<meta name=\"description\" content=\"Pré-dimensionamento de parcelamento e drenagem pluvial de uma gleba hipotética em Niterói: poligonal, lotes, galerias pelo método racional e desenho em CAD (DXF). Estudo de triagem.\">", head)
 head = sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="Parcelamento e drenagem de uma gleba">', head)
 head = sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Poligonal, lotes, drenagem pluvial e CAD. Estudo de triagem, gleba hipotética.">', head)

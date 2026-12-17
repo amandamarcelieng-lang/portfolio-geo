@@ -80,7 +80,7 @@ for j, s in enumerate(est):
         msp.add_text(tx, height=3, dxfattribs={"layer": "ESG-COTA", "insert": (x0 + s - 10, Y(zb) - 8 - k * 5)})
 for j, t in enumerate(q):
     msp.add_text(f"DN200 L={t['L']:.2f} m i={t['i']:.4f}", height=3, dxfattribs={"layer": "ESG-COTA", "insert": (x0 + (est[j] + est[j+1]) / 2 - 22, Y(zb) - 40)})
-msp.add_text("PRE-DIMENSIONAMENTO DEMONSTRATIVO DE PORTFOLIO - SEM RESPONSABILIDADE TECNICA - amanda.geo", height=4, dxfattribs={"layer": "PRANCHA-CARIMBO", "insert": (x0, Y(zb) - 60)})
+msp.add_text("PRE-DIMENSIONAMENTO DEMONSTRATIVO DE PORTFOLIO - SEM RESPONSABILIDADE TECNICA - Amanda M. Rodrigues", height=4, dxfattribs={"layer": "PRANCHA-CARIMBO", "insert": (x0, Y(zb) - 60)})
 doc.saveas(OUT + ".dxf")
 
 # ---------------- Prancha A3 ----------------
@@ -191,7 +191,7 @@ y = .404
 for n in notas:
     t = textwrap.fill("• " + n, 74); fig.text(0.68, y, t, fontsize=7.3, va="top", color="#14202b"); y -= 0.0155 * (t.count("\n") + 1) + 0.006
 fig.add_artist(Rectangle((0.68, 0.03), 0.30, 0.125, fill=False, ec=INK, lw=.9, transform=fig.transFigure))
-fig.text(0.688, 0.135, "amanda.geo", fontsize=11, weight="bold", color="#14202b")
+fig.text(0.688, 0.135, "Amanda M. Rodrigues", fontsize=11, weight="bold", color="#14202b")
 for i, (a, b) in enumerate([("Documento", "Pré-dimensionamento · rede inicial PV-01 a PV-05 (nível de triagem)"), ("Elaboração", "Amanda · estudante de Eng. Ambiental e Sanitária"), ("Local", "Niterói / RJ"), ("Revisão", "R01 · Dez/2026 · prancha 02/03 · demanda fictícia de portfólio"), ("Fontes", "Overture Maps (ruas); Prefeitura de Niterói (hidrografia); SRTM (relevo)")]):
     fig.text(0.688, 0.115 - i * .0185, f"{a}: ", fontsize=7.4, weight="bold", color=INK); fig.text(0.735, 0.115 - i * .0185, b, fontsize=7.4, color=INK)
 fig.savefig(OUT + ".pdf"); fig.savefig(OUT + ".png", dpi=300)

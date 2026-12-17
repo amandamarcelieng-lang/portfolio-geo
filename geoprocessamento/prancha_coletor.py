@@ -125,7 +125,7 @@ fig.text(0.665, 0.29, "\n".join(textwrap.wrap(nota, 62)), fontsize=7, va="top", 
 fig.text(0.665, 0.205, "\n".join(textwrap.wrap("Limitações: a hidrografia é a de um mapa de planejamento e inclui trechos canalizados e talvegues sem água permanente, "
          "então a APP aqui é uma triagem conservadora. Sem dados de relevo. PV-01 e ETE são pontos assumidos. Sem responsabilidade técnica.", 62)), fontsize=6.6, va="top", color=INK)
 fig.add_artist(Rectangle((0.665, 0.03), 0.31, 0.085, fill=False, ec=INK, lw=.9, transform=fig.transFigure))
-fig.text(0.672, 0.095, "amanda.geo", fontsize=9, weight="bold", color="#14202b")
+fig.text(0.672, 0.095, "Amanda M. Rodrigues", fontsize=9, weight="bold", color="#14202b")
 fig.text(0.672, 0.074, "Elaboração: Amanda · estudante de Eng. Ambiental e Sanitária", fontsize=6.8, color=INK)
 fig.text(0.672, 0.056, "Fontes: Prefeitura de Niterói (Mapa 6, 2019); Overture Maps (ruas, ODbL)", fontsize=6.8, color=INK)
 fig.text(0.672, 0.038, "Demanda fictícia de portfólio · dados reais", fontsize=6.8, color=INK)

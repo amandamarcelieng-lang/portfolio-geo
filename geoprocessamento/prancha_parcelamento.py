@@ -46,7 +46,7 @@ for l in lados:
     msp.add_text(f"{l['az_dms']} · {fmt(l['L'],2)} m", height=3, rotation=ang, dxfattribs={"layer": "GLEBA-AZIMUTE-DISTANCIA", "insert": ((x0 + x1) / 2, (y0 + y1) / 2)})
 x0, y0, x1, y1 = G.buffer(60).bounds
 msp.add_lwpolyline([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], close=True, dxfattribs={"layer": "PRANCHA-MOLDURA"})
-msp.add_text("PRE-DIMENSIONAMENTO DE PARCELAMENTO (NIVEL DE TRIAGEM) - GLEBA HIPOTETICA - SEM RESPONSABILIDADE TECNICA - amanda.geo", height=4, dxfattribs={"layer": "PRANCHA-CARIMBO", "insert": (x0 + 5, y0 - 12)})
+msp.add_text("PRE-DIMENSIONAMENTO DE PARCELAMENTO (NIVEL DE TRIAGEM) - GLEBA HIPOTETICA - SEM RESPONSABILIDADE TECNICA - Amanda M. Rodrigues", height=4, dxfattribs={"layer": "PRANCHA-CARIMBO", "insert": (x0 + 5, y0 - 12)})
 msp.add_text(f"Area da gleba {fmt(res['gleba']['area_m2'],2)} m2 | {res['lotes']['n']} lotes | SIRGAS 2000 / UTM 23S (EPSG:31983)", height=3.5, dxfattribs={"layer": "TEXTO", "insert": (x0 + 5, y0 - 20)})
 doc.saveas(OUT + ".dxf")
 # ---------------- prancha A3 ----------------
