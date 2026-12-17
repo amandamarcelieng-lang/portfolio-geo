@@ -1,0 +1,13 @@
+{
+  "name": "Amanda.Geo — Saneamento & Perdas (SNIS/SINISA)",
+  "dataColors": ["#0A7CFF", "#0F9A6B", "#0F3554", "#D97706", "#B42318", "#38BDF8", "#14B8A6", "#64748B"],
+  "good": "#0F9A6B",
+  "neutral": "#D97706",
+  "bad": "#B42318",
+  "maximum": "#0F3554",
+  "center": "#0A7CFF",
+  "minimum": "#E6EFF8",
+  "background": "#FFFFFF",
+  "foreground": "#14202B",
+  "tableAccent": "#0F3554"
+}
