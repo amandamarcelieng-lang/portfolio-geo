@@ -812,3 +812,5 @@ footer a{color:#0a84ff;font-weight:600}
 #estudo .tl .cr-list li{transition:background-color .18s ease}
 #estudo .tl .cr-list li:hover{background:rgba(10,132,255,.03)}
 #estudo .tl .cr-m span{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(10,132,255,.08);border:1px solid rgba(10,132,255,.16);color:#0b57b7;font-size:12px;font-weight:600;white-space:nowrap}
+#estudo .tl h3 em{font-family:inherit;background:linear-gradient(90deg,#0a84ff,#12b886);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-right:.08em}
+.fz-panel{box-sizing:border-box;width:100%;max-width:100%}
