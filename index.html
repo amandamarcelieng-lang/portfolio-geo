@@ -143,15 +143,91 @@
 <section id="estudo" class="sec">
 <p class="kicker">Em cada projeto</p>
 <h2>O que eu <em>fiz</em> e com o que</h2>
-<div class="fz-grid">
-<article class="fz fz-main"><div class="fz-h"><p class="kicker">Estudo técnico</p><h3>Alternativa locacional de um coletor-tronco</h3></div><div class="fz-parts"><div><b>1 · Comparação das rotas</b><ul><li>Rotas de 4,7 a 5,0 km entre o PV-01 e a ETE Itaipu, comparadas em APP, travessias de rio e interferências.</li><li>Análise multicritério (7 critérios, pesos por AHP): a rota equilibrada é a escolhida em 77% de 1.000 sorteios de pesos.</li><li>Pranchas A4 e A3 e vista 3D das rotas no relevo.</li></ul></div><div><b>2 · Pré-dimensionamento PV-01 a PV-05</b><ul><li>320 m de rede em 4 trechos, com planta, perfil e quantitativos (467 m³ de escavação).</li><li>Verificação hidráulica por Manning.</li><li>Desenho CAD (DXF) em camadas e prancha A3.</li></ul></div><div><b>3 · Contexto: bacia da Lagoa de Itaipu</b><ul><li>Bacia delimitada pelo relevo (23,7 km²) e rios modelados.</li><li>Comparada com o limite oficial do Plano Diretor: 86% de sobreposição.</li><li>É contexto da drenagem, não define a vazão da rede.</li></ul></div></div><div class="used"><span>Python</span><span>APP e hidrografia</span><span>DXF (CAD)</span><span>AHP e Monte Carlo</span><span>Prancha A4 e A3</span><span>Manning</span><span>Copernicus GLO-30</span></div><div class="actions"><a class="btn" href="estudo-coletor.html">Ver o estudo e baixar o relatório →</a></div></article>
-<article class="fz"><div class="fz-h"><p class="kicker">Mapa interativo</p><h3>Onde falta rede de esgoto</h3></div><ul><li>Cruzei o Censo 2022 do IBGE com os limites dos 52 bairros de Niterói.</li><li>Publiquei um mapa interativo, em que o clique mostra os números do bairro.</li></ul><div class="used"><span>ArcGIS JS</span><span>Censo 2022</span></div><a class="btn btn-ghost btn-sm" href="mapa-esgoto.html">Ver o mapa →</a></article>
+<div class="fz-tabs">
+  <input type="radio" name="fz-tab" id="fz-t1" checked>
+  <input type="radio" name="fz-tab" id="fz-t2">
+  <input type="radio" name="fz-tab" id="fz-t3">
+  <input type="radio" name="fz-tab" id="fz-t4">
+  <input type="radio" name="fz-tab" id="fz-t5">
+  <input type="radio" name="fz-tab" id="fz-t6">
+  <div class="fz-seg" role="tablist" aria-label="Selecionar projeto">
+    <label for="fz-t1">Coletor-tronco</label>
+    <label for="fz-t2">Parcelamento</label>
+    <label for="fz-t3">Saneamento SNIS</label>
+    <label for="fz-t4">Rede de esgoto</label>
+    <label for="fz-t5">APP em Niterói</label>
+    <label for="fz-t6">Lote em encosta</label>
+  </div>
+  <div class="fz-panels">
+    <article class="fz fz-panel" data-p="1">
+      <div class="fz-h"><p class="kicker">CAD &amp; Engenharia · Estudo técnico</p><h3>Alternativa locacional de um coletor-tronco</h3></div>
+      <div class="fz-parts">
+        <div><b>1 · Comparação de rotas</b><ul><li>Rotas de 4,7 a 5,0 km entre o PV-01 e a ETE Itaipu comparadas em APP, travessias e interferências.</li><li>Análise multicritério (AHP, 7 critérios) com rota equilibrada escolhida em 77% de 1.000 sorteios.</li></ul></div>
+        <div><b>2 · Pré-dimensionamento</b><ul><li>320 m de rede (PV-01 a PV-05) com planta, perfil, verificação por Manning e 467 m³ de escavação.</li><li>Desenho CAD (DXF) em camadas e pranchas A4 e A3.</li></ul></div>
+        <div><b>3 · Contexto da bacia</b><ul><li>Bacia da Lagoa de Itaipu delimitada pelo relevo (23,7 km²) com 86% de sobreposição ao limite oficial.</li></ul></div>
+      </div>
+      <div class="used"><span>Python</span><span>AutoCAD (DXF)</span><span>AHP e Monte Carlo</span><span>Manning</span><span>Copernicus GLO-30</span><span>Pranchas A4/A3</span></div>
+      <div class="actions"><a class="btn" href="estudo-coletor.html">Abrir estudo e relatório →</a></div>
+    </article>
+    <article class="fz fz-panel" data-p="2">
+      <div class="fz-h"><p class="kicker">CAD &amp; Agrimensura · Pré-projeto</p><h3>Parcelamento e drenagem de uma gleba</h3></div>
+      <div class="fz-parts">
+        <div><b>1 · Poligonal e lotes</b><ul><li>Levantamento planialtimétrico hipotético com azimutes, quadro de coordenadas e divisão em lotes.</li><li>Delimitação da faixa de proteção ambiental (APP) e arruamento.</li></ul></div>
+        <div><b>2 · Drenagem pluvial</b><ul><li>Pré-dimensionamento pelo método racional com bacias de contribuição, vazões e sarjetas/bocas de lobo.</li></ul></div>
+        <div><b>3 · Prancha técnica</b><ul><li>Desenho técnico padronizado em CAD com planta, legenda, quadro de áreas e notas de triagem.</li></ul></div>
+      </div>
+      <div class="used"><span>AutoCAD</span><span>Agrimensura</span><span>Método racional</span><span>Drenagem urbana</span><span>Prancha técnica</span></div>
+      <div class="actions"><a class="btn" href="estudo-parcelamento.html">Abrir estudo →</a></div>
+    </article>
+    <article class="fz fz-panel" data-p="3">
+      <div class="fz-h"><p class="kicker">Saneamento &amp; BI · Dashboard</p><h3>Indicadores de Saneamento e Perdas de Água (SNIS/SINISA)</h3></div>
+      <div class="fz-parts">
+        <div><b>1 · Base auditável</b><ul><li>Dados oficiais SINISA 2023–2024 (Trata Brasil) para 7 municípios da RMRJ frente às metas da Lei 14.026/2020 e Portaria 490/2021.</li><li>Tratamento de outliers (Nova Iguaçu) sem apagar o registro bruto.</li></ul></div>
+        <div><b>2 · Modelagem Power BI</b><ul><li>Script Power Query (M), tema JSON no padrão amanda.geo e medidas DAX com médias simples e ponderadas.</li></ul></div>
+        <div><b>3 · Entrega completa</b><ul><li>Dashboard interativo em estilo iOS, planilha Excel com 4 abas e base CSV pronta para download.</li></ul></div>
+      </div>
+      <div class="used"><span>Power BI (DAX/M)</span><span>Excel (.xlsx)</span><span>SNIS / SINISA</span><span>Chart.js</span><span>JSON &amp; CSV</span></div>
+      <div class="actions"><a class="btn" href="estudo-saneamento-snis.html">Abrir dashboard e códigos →</a></div>
+    </article>
+    <article class="fz fz-panel" data-p="4">
+      <div class="fz-h"><p class="kicker">Saneamento &amp; Dados · Mapa interativo</p><h3>Onde falta rede de esgoto em Niterói</h3></div>
+      <div class="fz-parts">
+        <div><b>1 · Cruzamento espacial</b><ul><li>Base do Censo 2022 (IBGE) cruzada com os limites oficiais dos 52 bairros de Niterói.</li><li>Cálculo de domicílios ligados à rede geral ou pluvial (92,9% no município).</li></ul></div>
+        <div><b>2 · Visualização web</b><ul><li>Mapa interativo em ArcGIS JS com popup detalhado ao clicar em cada bairro e legenda temática clara.</li></ul></div>
+      </div>
+      <div class="used"><span>ArcGIS JS</span><span>Censo 2022 (IBGE)</span><span>Python</span><span>GeoPandas</span></div>
+      <div class="actions"><a class="btn" href="mapa-esgoto.html">Abrir mapa interativo →</a></div>
+    </article>
+    <article class="fz fz-panel" data-p="5">
+      <div class="fz-h"><p class="kicker">Geoprocessamento · Mapa interativo</p><h3>Onde a cidade encosta na área protegida</h3></div>
+      <div class="fz-parts">
+        <div><b>1 · Sobreposição de camadas</b><ul><li>Edificações de Niterói sobrepostas às Áreas de Preservação Permanente (APP) de encosta e topo de morro.</li><li>Identificação de 434 construções em contato com áreas protegidas.</li></ul></div>
+        <div><b>2 · Leitura territorial</b><ul><li>Publicação em mapa interativo para apoio à triagem ambiental, fiscalização e planejamento urbano.</li></ul></div>
+      </div>
+      <div class="used"><span>ArcGIS</span><span>APP e relevo</span><span>Análise espacial</span><span>Bases abertas</span></div>
+      <div class="actions"><a class="btn" href="mapa-app.html">Abrir mapa interativo →</a></div>
+    </article>
+    <article class="fz fz-panel" data-p="6">
+      <div class="fz-h"><p class="kicker">Geoprocessamento &amp; CAD · Estudo de caso</p><h3>O que dá para aproveitar de um lote em encosta</h3></div>
+      <div class="fz-parts">
+        <div><b>1 · Restrições ambientais</b><ul><li>Mapeamento de faixas de APP e classes de declividade sobre o perímetro do lote.</li><li>Cálculo da área útil sem restrição mapeada (19,8% do lote).</li></ul></div>
+        <div><b>2 · Documentação técnica</b><ul><li>Prancha A3 diagramada com legenda, escala e quadro de áreas, acompanhada de memorial descritivo.</li></ul></div>
+      </div>
+      <div class="used"><span>Prancha A3</span><span>APP e declividade</span><span>Quadro de áreas</span><span>Memorial descritivo</span></div>
+      <div class="actions"><a class="btn" href="estudo-restricoes.html">Abrir estudo e prancha →</a></div>
+    </article>
+  </div>
 </div>
 <div class="tl"><p class="kicker">Ferramentas</p><h3>O que eu <em>sei fazer</em> com elas</h3>
-<ul class="cr-list"><li><span class="cr-ic" style="--g:var(--gi-chart)"></span><div class="cr-t"><b>Python e análise espacial</b><small>Automatizo cálculos e mapas que seriam feitos à mão: rotas, faixa de APP, interferências, quantitativos e bacias a partir do relevo.</small></div><div class="cr-m"><span>Nos projetos</span></div></li><li><span class="cr-ic" style="--g:var(--gi-ruler)"></span><div class="cr-t"><b>Desenho CAD (DXF)</b><small>Entrego planta e perfil em arquivo editável, com camadas organizadas, que abre no AutoCAD.</small></div><div class="cr-m"><span>Projeto</span></div></li><li><span class="cr-ic" style="--g:var(--gi-globe)"></span><div class="cr-t"><b>Dados abertos e públicos</b><small>Trabalho com hidrografia da Prefeitura, relevo SRTM e Copernicus, e ruas do Overture Maps, sempre citando a fonte.</small></div><div class="cr-m"><span>Fontes</span></div></li><li><span class="cr-ic" style="--g:var(--gi-clip)"></span><div class="cr-t"><b>Pranchas e relatórios técnicos</b><small>Pranchas A4 e A3 padronizadas, com legenda, escala, carimbo e limitações explicadas.</small></div><div class="cr-m"><span>Entrega</span></div></li><li><span class="cr-ic" style="--g:var(--gi-map)"></span><div class="cr-t"><b>ArcGIS</b><small>Mapa interativo publicado com ArcGIS JS. A prancha do coletor será refeita no ArcGIS Pro.</small></div><div class="cr-m"><span>Em andamento</span></div></li></ul>
+<ul class="cr-list">
+  <li><span class="cr-ic" style="--g:var(--gi-chart)"></span><div class="cr-t"><b>Excel, Power BI (DAX / M) e Python</b><small>Planilhas auditáveis, scripts de limpeza, medidas DAX, dashboards interativos e automação de análises espaciais e quantitativos.</small></div><div class="cr-m"><span>Dados &amp; BI</span></div></li>
+  <li><span class="cr-ic" style="--g:var(--gi-ruler)"></span><div class="cr-t"><b>Desenho CAD (DXF / AutoCAD)</b><small>Plantas, perfis, parcelamento, drenagem e coletores em arquivos editáveis com camadas organizadas e pranchas A4/A3.</small></div><div class="cr-m"><span>Projetos</span></div></li>
+  <li><span class="cr-ic" style="--g:var(--gi-map)"></span><div class="cr-t"><b>ArcGIS e Geoprocessamento</b><small>Mapas interativos publicados em ArcGIS JS, análise de sobreposição de APP, bacias hidrográficas e leitura de relevo.</small></div><div class="cr-m"><span>Mapas</span></div></li>
+  <li><span class="cr-ic" style="--g:var(--gi-globe)"></span><div class="cr-t"><b>Bases oficiais e dados abertos</b><small>SNIS/SINISA (Trata Brasil), Censo 2022 (IBGE), hidrografia da Prefeitura, relevo SRTM/Copernicus e Overture Maps, sempre citando a fonte.</small></div><div class="cr-m"><span>Fontes</span></div></li>
+  <li><span class="cr-ic" style="--g:var(--gi-clip)"></span><div class="cr-t"><b>Pranchas e relatórios técnicos</b><small>Documentação padronizada com legenda, escala, carimbo, premissas legais e limitações técnicas explicitadas.</small></div><div class="cr-m"><span>Entrega</span></div></li>
+</ul>
 </div>
 </section>
-
 <section id="mapa" class="sec">
 <p class="kicker">Mapa interativo</p>
 <h2>Onde falta <em>rede de esgoto</em> em Niterói</h2>
