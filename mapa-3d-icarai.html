@@ -1650,11 +1650,11 @@
   const statusEl = document.getElementById("status-pill");
   let SIGEO;
   try {
-    const sigeoResp = await fetch("dados/sigeo-icarai-3d.json");
+    const sigeoResp = await fetch("sigeo-icarai-3d.json");
     if (!sigeoResp.ok) throw new Error("HTTP " + sigeoResp.status);
     SIGEO = await sigeoResp.json();
   } catch (err) {
-    if (statusEl) statusEl.textContent = "Erro ao carregar camadas SIGeo (dados/sigeo-icarai-3d.json).";
+    if (statusEl) statusEl.textContent = "Erro ao carregar camadas SIGeo (sigeo-icarai-3d.json).";
     return;
   }
   const VIEWS = {
