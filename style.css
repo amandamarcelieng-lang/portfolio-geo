@@ -817,3 +817,38 @@ footer a{color:#0a84ff;font-weight:600}
 #mapa .used{gap:8px;margin-top:16px}
 #mapa .used span,#mapa .used span:last-child{padding:7px 14px;border-radius:999px;background:rgba(10,132,255,.08);border:1px solid rgba(10,132,255,.16);color:#0b57b7;font-size:13px;font-weight:600;box-shadow:none}
 #mapa .mp-meta{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:#4a5a68}
+
+/* === Sofia + Ramon: Padronização iOS dos botões (preservando paleta original) === */
+.btn, .btn-ghost {
+  border-radius: 999px;
+  transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+.btn:active, .btn-ghost:active {
+  transform: scale(.98);
+}
+/* Corrige .btn-sm para controlar apenas tamanho, sem sobrescrever .btn-ghost (Voltar / Início) */
+.btn.btn-sm.btn-ghost {
+  background: rgba(10, 132, 255, .12);
+  color: #0a84ff;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+}
+.btn.btn-sm.btn-ghost:hover {
+  background: rgba(10, 132, 255, .20);
+  color: #0066d6;
+  box-shadow: none;
+}
+.bc-zoom button {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .10);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  transition: transform .16s ease, background-color .16s ease;
+}
+.bc-zoom button:active, .bc-list button:active {
+  transform: scale(.97);
+}
