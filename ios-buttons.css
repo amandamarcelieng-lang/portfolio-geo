@@ -1,0 +1,305 @@
+/* ==========================================================================
+   Portfólio Geo — Padronização Global de Botões & Controles (Estilo iOS)
+   Aplicado em todas as 8 páginas | Sofia (Apple UI) + Ramon (Front-end)
+   Preserva integralmente a paleta original (#0A84FF / #007AFF / #0F9A6B).
+   ========================================================================== */
+
+/* Base tátil e foco acessível para todos os botões e controles iOS */
+.btn,
+.btn-ghost,
+.btn-glass,
+.btn-white,
+.menu a,
+.es-idx a,
+.es-dl a,
+.rd-tabs button,
+.tabs .tab,
+.dz-seg button,
+.fz-seg label,
+.bc-zoom button,
+.bc-list button,
+.ios-btn-primary,
+.ios-btn-green,
+.ios-btn-soft,
+.ios-segment button,
+.ios-segment a,
+.tcc-jump a,
+.tcc-seg button,
+.tcc-act-btn,
+.tcc-footer-bar a,
+.exp-btn,
+.back-btn,
+.ui-toggle-btn,
+.scroll-tcc-btn,
+.help-btn,
+.help-close,
+.seg button,
+.preset-seg button,
+.mode-seg button {
+  -webkit-tap-highlight-color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+.btn:focus-visible,
+.es-idx a:focus-visible,
+.tcc-jump a:focus-visible,
+.tcc-act-btn:focus-visible,
+.tcc-footer-bar a:focus-visible,
+.ios-btn-primary:focus-visible,
+.ios-btn-green:focus-visible,
+.ios-btn-soft:focus-visible,
+.help-btn:focus-visible,
+.back-btn:focus-visible,
+.exp-btn:focus-visible {
+  outline: 2px solid #0A84FF;
+  outline-offset: 2px;
+}
+
+/* 1. Botões principais e variantes (.btn, .btn-ghost, .btn-sm, .btn-glass, .btn-white) */
+.btn {
+  border-radius: 999px;
+  border: 0;
+  font-weight: 600;
+  transition: transform 0.16s cubic-bezier(0.25, 0.8, 0.25, 1),
+              background-color 0.18s ease,
+              box-shadow 0.18s ease,
+              color 0.18s ease;
+}
+.btn:active,
+.btn-ghost:active,
+.btn-glass:active,
+.btn-white:active {
+  transform: scale(0.97);
+}
+
+/* Corrige cascata .btn-sm sobre .btn-ghost (Voltar / Início em todas as páginas) */
+.btn.btn-ghost,
+.btn.btn-sm.btn-ghost {
+  background: rgba(10, 132, 255, 0.12);
+  color: #0A84FF;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+}
+.btn.btn-ghost:hover,
+.btn.btn-sm.btn-ghost:hover {
+  background: rgba(10, 132, 255, 0.20);
+  color: #0066D6;
+  box-shadow: none;
+}
+
+.btn.btn-glass,
+.cta .btn-glass {
+  border-radius: 999px;
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+/* 2. Barras de navegação rápida / âncoras (.es-idx no Coletor e .tcc-jump no Mapa 3D Icaraí) */
+.es-idx a,
+.tcc-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05), 0 0.5px 1px rgba(15, 23, 42, 0.06);
+  color: #0A84FF;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.16s cubic-bezier(0.25, 0.8, 0.25, 1),
+              background-color 0.18s ease,
+              box-shadow 0.18s ease,
+              color 0.18s ease;
+}
+.es-idx a:hover,
+.tcc-jump a:hover {
+  background: rgba(10, 132, 255, 0.12);
+  border-color: rgba(10, 132, 255, 0.22);
+  color: #0066D6;
+  box-shadow: 0 4px 14px rgba(10, 132, 255, 0.14);
+  transform: translateY(-1px);
+}
+.es-idx a:active,
+.tcc-jump a:active {
+  transform: scale(0.97);
+}
+
+/* 3. Controles segmentados (iOS UISegmentedControl) em todas as páginas */
+.rd-tabs,
+.tcc-seg,
+.ios-segment,
+.dz-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(118, 118, 128, 0.12);
+  border: 0;
+  box-shadow: none;
+}
+.rd-tabs button,
+.tcc-seg button,
+.ios-segment button,
+.ios-segment a,
+.dz-seg button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #3C3C43;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.rd-tabs button:hover,
+.tcc-seg button:hover,
+.ios-segment button:hover,
+.ios-segment a:hover,
+.dz-seg button:hover {
+  color: #1C1C1E;
+}
+.rd-tabs button[aria-selected="true"],
+.tcc-seg button.is-active,
+.tcc-seg button.active,
+.ios-segment button.active,
+.ios-segment a.active,
+.dz-seg button.is-active {
+  background: #FFFFFF;
+  color: #0A84FF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+}
+.rd-tabs button:active,
+.tcc-seg button:active,
+.ios-segment button:active,
+.ios-segment a:active,
+.dz-seg button:active,
+.fz-seg label:active,
+.seg button:active,
+.preset-seg button:active,
+.mode-seg button:active,
+.menu a:active {
+  transform: scale(0.97);
+}
+
+/* 4. Botões de ação do Dossiê e WebGIS 3D (mapa-3d-icarai.html) */
+.tcc-act-btn {
+  border: 0;
+  border-radius: 999px;
+  background: rgba(10, 132, 255, 0.12);
+  color: #0A84FF;
+  padding: 7px 14px;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.tcc-act-btn:hover {
+  background: rgba(10, 132, 255, 0.20);
+  transform: translateY(-1px);
+}
+.tcc-act-btn.primary {
+  background: #0A84FF;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(10, 132, 255, 0.26);
+}
+.tcc-act-btn.primary:hover {
+  background: #0066D6;
+}
+.tcc-act-btn.teal {
+  background: #0F9A6B;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(15, 154, 107, 0.24);
+}
+.tcc-act-btn.teal:hover {
+  background: #0B7A53;
+}
+.tcc-act-btn:active,
+.exp-btn:active,
+.back-btn:active,
+.ui-toggle-btn:active,
+.scroll-tcc-btn:active,
+.help-btn:active,
+.help-close:active {
+  transform: scale(0.97);
+}
+
+.exp-btn {
+  border: 0;
+  border-radius: 999px;
+  transition: transform 0.16s ease, background-color 0.18s ease;
+}
+
+.help-btn {
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  color: #0A84FF;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.help-btn:hover {
+  background: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(10, 132, 255, 0.18);
+}
+
+.tcc-footer-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(10, 132, 255, 0.12);
+  color: #0A84FF;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.16s ease, background-color 0.18s ease;
+}
+.tcc-footer-bar a:hover {
+  background: rgba(10, 132, 255, 0.20);
+  color: #0066D6;
+  transform: translateY(-1px);
+}
+.tcc-footer-bar a:active {
+  transform: scale(0.97);
+}
+
+/* 5. Controles de mapa & lista de bacias + cartões de download */
+.bc-zoom button {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  transition: transform 0.16s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.bc-zoom button:hover {
+  background: #FFFFFF;
+  color: #0A84FF;
+}
+.bc-zoom button:active,
+.bc-list button:active {
+  transform: scale(0.97);
+}
+
+.es-dl a {
+  transition: transform 0.18s cubic-bezier(0.25, 0.8, 0.25, 1),
+              box-shadow 0.18s ease,
+              background-color 0.18s ease;
+}
+.es-dl a:hover {
+  background: #FFFFFF;
+  box-shadow: 0 8px 22px -10px rgba(10, 132, 255, 0.24);
+  transform: translateY(-2px);
+}
+.es-dl a:active {
+  transform: scale(0.985);
+}
