@@ -546,14 +546,13 @@
     .tcc-bar-row{grid-template-columns:1fr}
   }
 
-
-  /* === Controles iOS de Câmera 3D (Sofia + Ramon + Ricardito) === */
+  /* === Controles iOS de Câmera 3D v2 (Sofia + Ramon + Ricardito) === */
   .cam3d-dock {
     position: absolute;
     left: 50%;
     bottom: 62px;
     transform: translateX(-50%);
-    z-index: 12;
+    z-index: 30;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -561,21 +560,18 @@
     pointer-events: auto;
   }
   .cam3d-seg {
-    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 2px;
     padding: 3px;
     border-radius: 999px;
-    background: rgba(118, 118, 128, 0.16);
+    background: rgba(118, 118, 128, 0.18);
     backdrop-filter: saturate(180%) blur(18px);
     -webkit-backdrop-filter: saturate(180%) blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.86);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
   }
   .cam3d-seg button {
-    position: relative;
-    z-index: 1;
     appearance: none;
     border: 0;
     background: transparent;
@@ -585,18 +581,14 @@
     color: #3c3c43;
     white-space: nowrap;
     cursor: pointer;
-    transition: color 0.2s ease, transform 0.14s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
     -webkit-tap-highlight-color: transparent;
   }
   .cam3d-seg button:hover { color: #1c1c1e; }
   .cam3d-seg button.is-active {
     background: #FFFFFF;
     color: #0a84ff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09), 0 0.5px 1px rgba(0, 0, 0, 0.06);
-  }
-  .cam3d-seg.has-ios-thumb button.is-active {
-    background: transparent !important;
-    box-shadow: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06);
   }
   .cam3d-bar {
     display: inline-flex;
@@ -604,11 +596,11 @@
     gap: 2px;
     padding: 3px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.86);
     backdrop-filter: saturate(180%) blur(18px);
     -webkit-backdrop-filter: saturate(180%) blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
   }
   .cam3d-btn {
     appearance: none;
@@ -635,8 +627,8 @@
     color: #FFFFFF;
     box-shadow: 0 4px 12px -4px rgba(15, 154, 107, 0.65);
   }
-  #map.cam3d-orbit-cursor canvas { cursor: grab !important; }
-  #map.cam3d-orbit-cursor.cam3d-dragging canvas { cursor: grabbing !important; }
+  #map.cam3d-orbit-cursor, #map.cam3d-orbit-cursor canvas { cursor: grab !important; }
+  #map.cam3d-orbit-cursor.cam3d-dragging, #map.cam3d-orbit-cursor.cam3d-dragging canvas { cursor: grabbing !important; }
   @media (max-width: 768px) {
     .cam3d-dock { bottom: 68px; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; }
     .cam3d-dock::-webkit-scrollbar { display: none; }
@@ -644,15 +636,13 @@
   }
 
 </style>
-  <link rel="stylesheet" href="ios-buttons.css?v=3">
+  <link rel="stylesheet" href="ios-buttons.css?v=4">
 </head>
 <body>
 <section id="webgis-stage">
-
-
-    <!-- Controles iOS de Rotação & Órbita 3D (Sofia + Ramon + Ricardito) -->
+    <!-- Controles iOS de Rotação & Órbita 3D v2 -->
   <div class="cam3d-dock" aria-label="Controles de câmera 3D">
-    <div class="cam3d-seg ios-segment" id="cam3d-mode" role="tablist">
+    <div class="cam3d-seg" id="cam3d-mode" role="tablist">
       <button type="button" data-cam-mode="pan" class="is-active" title="Arrastar para mover o mapa">🖐 Mover</button>
       <button type="button" data-cam-mode="orbit" title="Arrastar com botão esquerdo para girar e inclinar em 3D">🔄 Girar 3D</button>
     </div>
@@ -2091,7 +2081,7 @@
 
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
 
-  // === Controles iOS de Rotação & Órbita 3D (revisado pelo Ricardito) ===
+  // === Controles iOS de Rotação & Órbita 3D v2 (capture-phase + window drag) ===
   (function initCam3DControls() {
     var modeSeg = document.getElementById("cam3d-mode");
     var btnL = document.getElementById("cam3d-rot-l");
@@ -2105,6 +2095,7 @@
     var orbiting = false;
     var rafId = null;
     var lastTs = 0;
+    var dragging = false;
     var activePointerId = null;
     var lastX = 0, lastY = 0;
 
@@ -2134,6 +2125,8 @@
         map.dragPan.disable();
         mapEl.classList.add("cam3d-orbit-cursor");
       } else {
+        dragging = false;
+        activePointerId = null;
         map.dragPan.enable();
         mapEl.classList.remove("cam3d-orbit-cursor", "cam3d-dragging");
       }
@@ -2146,65 +2139,73 @@
       });
     });
 
-    // Arrastar com botão esquerdo (ou 1 dedo) no modo Girar 3D
-    var canvas = map.getCanvasContainer();
-    canvas.addEventListener("pointerdown", function (e) {
+    // Capture-phase no #map + window pointermove/pointerup: impossível do MapLibre bloquear
+    mapEl.addEventListener("pointerdown", function (e) {
       stopOrbit();
       if (camMode !== "orbit") return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
-      if (activePointerId !== null) return; // preserva pinch-zoom com 2 dedos
+      if (dragging) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      map.stop();
+      dragging = true;
       activePointerId = e.pointerId;
       lastX = e.clientX;
       lastY = e.clientY;
       mapEl.classList.add("cam3d-dragging");
-      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-    });
+    }, true);
 
-    canvas.addEventListener("pointermove", function (e) {
-      if (camMode !== "orbit" || e.pointerId !== activePointerId) return;
+    window.addEventListener("pointermove", function (e) {
+      if (!dragging || camMode !== "orbit") return;
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
       var dx = e.clientX - lastX;
       var dy = e.clientY - lastY;
       lastX = e.clientX;
       lastY = e.clientY;
-      var nextBearing = map.getBearing() + dx * 0.42;
-      var nextPitch = Math.max(0, Math.min(76, map.getPitch() - dy * 0.32));
-      map.jumpTo({ bearing: nextBearing, pitch: nextPitch });
+      map.setBearing(map.getBearing() + dx * 0.45);
+      map.setPitch(Math.max(0, Math.min(76, map.getPitch() - dy * 0.35)));
       sync2d3dLabel();
     });
 
     function endDrag(e) {
-      if (e.pointerId !== activePointerId) return;
+      if (!dragging) return;
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      dragging = false;
       activePointerId = null;
       mapEl.classList.remove("cam3d-dragging");
     }
-    canvas.addEventListener("pointerup", endDrag);
-    canvas.addEventListener("pointercancel", endDrag);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
 
     if (btnL) btnL.addEventListener("click", function () {
       stopOrbit();
+      map.stop();
       map.easeTo({ bearing: map.getBearing() - 45, duration: 480 });
     });
     if (btnR) btnR.addEventListener("click", function () {
       stopOrbit();
+      map.stop();
       map.easeTo({ bearing: map.getBearing() + 45, duration: 480 });
     });
     if (btn2d3d) btn2d3d.addEventListener("click", function () {
       stopOrbit();
+      map.stop();
       var go3d = map.getPitch() <= 8;
       map.easeTo({ pitch: go3d ? 58 : 0, duration: 520 });
     });
     if (btnOrbit) btnOrbit.addEventListener("click", function () {
       if (orbiting) { stopOrbit(); return; }
+      map.stop();
       orbiting = true;
       btnOrbit.classList.add("orbit-on");
       btnOrbit.textContent = "⏸ Pausar";
-      if (map.getPitch() < 35) map.easeTo({ pitch: 56, duration: 450 });
+      if (map.getPitch() < 35) map.setPitch(56);
       lastTs = performance.now();
       function step(ts) {
         if (!orbiting) return;
         var dt = Math.min(0.08, (ts - lastTs) / 1000);
         lastTs = ts;
-        map.setBearing(map.getBearing() + dt * 12);
+        map.setBearing(map.getBearing() + dt * 15);
         rafId = requestAnimationFrame(step);
       }
       rafId = requestAnimationFrame(step);
@@ -2218,7 +2219,7 @@
     sync2d3dLabel();
   })();
 
-  map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "top-left");
+map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "top-left");
   map.on("error", () => {});
 
   let rain = 45, tide = 1.2;
@@ -3062,7 +3063,7 @@
 })();
 </script>
 
-  <script src="ios-seg.js?v=2" defer></script>
+  <script src="ios-seg.js?v=3" defer></script>
 </body>
 </html>
 

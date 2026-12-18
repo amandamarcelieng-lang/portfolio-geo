@@ -102,19 +102,8 @@
     });
   }
 
-  function initZoomBadges() {
-    document.querySelectorAll('.tcc-map-card, .tcc-cad-card').forEach(function (card) {
-      if (card.querySelector('.ios-zoom-badge')) return;
-      var badge = document.createElement('span');
-      badge.className = 'ios-zoom-badge';
-      badge.textContent = '🔍 Ampliar imagem';
-      card.appendChild(badge);
-    });
-  }
-
   function boot() {
     document.querySelectorAll(SELECTORS).forEach(initTrack);
-    initZoomBadges();
   }
 
   if (document.readyState === 'loading') {

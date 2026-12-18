@@ -238,36 +238,7 @@
   background: #0B7A53 !important;
 }
 
-/* Selo fosco "🔍 Ampliar imagem" centralizado no topo (sem cobrir seta Norte nem coordenadas) */
-.ios-zoom-badge {
-  position: absolute;
-  left: 50%;
-  top: 20px;
-  transform: translateX(-50%);
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-  color: #0b57b7;
-  font-size: 11px;
-  font-weight: 600;
-  pointer-events: none;
-  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
-}
-.tcc-map-card:hover .ios-zoom-badge,
-.tcc-cad-card:hover .ios-zoom-badge {
-  background: #0a84ff;
-  border-color: #0a84ff;
-  color: #FFFFFF;
-  transform: translateX(-50%) translateY(-1px);
-}
+
 
 /* 5. Controles auxiliares (WebGIS, Bacias e Downloads) */
 .exp-btn {
