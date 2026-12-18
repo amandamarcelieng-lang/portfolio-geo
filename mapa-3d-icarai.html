@@ -954,9 +954,9 @@
     
       <section class="cad00-card" id="prancha-cad-00">
     <div class="cad00-head">
-      <span class="cad00-kicker">Prancha CAD-00 · Rev. 02 · Corte Esquemático Comparativo</span>
+      <span class="cad00-kicker">Prancha CAD-00 · Rev. 03 · Corte Esquemático Comparativo</span>
       <h2>Eixo 01 — Av. Alm. Ary Parreiras / Foz (Antes × Depois)</h2>
-      <p>Desenho técnico vetorial revisado segundo NBR 16752, NBR 9649 e NBR 10844, separando explicitamente a titularidade das redes (<strong>Drenagem: SECONSER</strong> · <strong>Esgoto/ETE: Águas de Niterói</strong>).</p>
+      <p>Foco no comportamento real do alagamento em Icaraí: quando a galeria enche sob maré alta (<strong>~1,4 m DHN</strong> / extr. +1,8–1,9 m c/ ressaca), o <strong>bueiro devolve água para o asfalto</strong>. A solução combina retenção a montante (<strong>SBN-07</strong>), bloqueio do refluxo na foz (<strong>SBN-08</strong>) e preservação do <strong>Sistema Separador Absoluto</strong>.</p>
     </div>
 
     <div class="cad00-controls">
@@ -971,40 +971,38 @@
     </div>
 
     <div class="cad-stage" id="cad-stage">
-      <!-- CAMADA BASE: ANTES (REV. 02) -->
+      <!-- CAMADA BASE: ANTES (REV. 03) -->
       <div class="cad-layer">
-        <svg viewBox="0 0 960 540" aria-label="Prancha CAD-00 Rev 02 Antes - Cenário Atual">
+        <svg viewBox="0 0 960 540" aria-label="Prancha CAD-00 Rev 03 Antes - Bueiro em retorno">
           <defs>
-            <pattern id="gridB" width="24" height="24" patternUnits="userSpaceOnUse">
+            <pattern id="gridB3" width="24" height="24" patternUnits="userSpaceOnUse">
               <path d="M24,0 L0,0 0,24" fill="none" stroke="#1E293B" stroke-width="0.6"/>
             </pattern>
-            <pattern id="soilB" width="12" height="12" patternUnits="userSpaceOnUse">
+            <pattern id="soilB3" width="12" height="12" patternUnits="userSpaceOnUse">
               <path d="M0,12 L12,0 M-3,3 L3,-3 M9,15 L15,9" stroke="#475569" stroke-width="0.65" opacity="0.5"/>
             </pattern>
-            <pattern id="concB" width="8" height="8" patternUnits="userSpaceOnUse">
+            <pattern id="concB3" width="8" height="8" patternUnits="userSpaceOnUse">
               <path d="M0,8 L8,0" stroke="#64748B" stroke-width="0.5" opacity="0.4"/>
               <circle cx="3" cy="3" r="0.6" fill="#94A3B8" opacity="0.45"/>
             </pattern>
-            <pattern id="floodHatch" width="10" height="6" patternUnits="userSpaceOnUse">
+            <pattern id="floodHatch3" width="10" height="6" patternUnits="userSpaceOnUse">
               <line x1="0" y1="3" x2="10" y2="3" stroke="#EF4444" stroke-width="0.65" opacity="0.45"/>
             </pattern>
           </defs>
           <rect width="960" height="540" fill="#0B1220"/>
-          <rect x="14" y="14" width="932" height="512" fill="url(#gridB)" stroke="#334155" stroke-width="1.4"/>
+          <rect x="14" y="14" width="932" height="512" fill="url(#gridB3)" stroke="#334155" stroke-width="1.4"/>
           <rect x="18" y="18" width="924" height="504" fill="none" stroke="#475569" stroke-width="0.7"/>
 
-          <!-- Tag ANTES -->
-          <rect x="24" y="24" width="286" height="22" fill="#450A0A" stroke="#EF4444" stroke-width="1"/>
-          <text x="34" y="39" font-size="10" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">● ANTES — CENÁRIO ATUAL (SOBRECARGA)</text>
+          <rect x="24" y="24" width="318" height="22" fill="#450A0A" stroke="#EF4444" stroke-width="1"/>
+          <text x="34" y="39" font-size="9.8" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">● ANTES — GALERIA AFOGADA / BUEIRO EM RETORNO</text>
 
           <!-- Subsolo -->
-          <polygon points="24,220 712,220 756,282 936,336 936,448 24,448" fill="url(#soilB)"/>
-          <!-- NA raso -->
+          <polygon points="24,220 712,220 756,294 936,378 936,448 24,448" fill="url(#soilB3)"/>
           <path d="M24,344 Q420,340 580,296 Q690,268 756,260" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="6,4" opacity="0.72"/>
           <text x="582" y="283" font-size="7.2" fill="#7DD3FC" font-family="ui-monospace,monospace">NA RASO (&lt; 2,0 m)</text>
 
           <!-- Pavimento / Greide -->
-          <rect x="172" y="206" width="540" height="14" fill="url(#concB)" stroke="#94A3B8" stroke-width="1.2"/>
+          <rect x="172" y="206" width="540" height="14" fill="url(#concB3)" stroke="#94A3B8" stroke-width="1.2"/>
           <line x1="24" y1="206" x2="712" y2="206" stroke="#E2E8F0" stroke-width="1.4"/>
           <polygon points="700,192 716,192 722,262 700,262" fill="#334155" stroke="#94A3B8" stroke-width="1.1"/>
           <text x="650" y="186" text-anchor="middle" font-size="7.3" fill="#CBD5E1" font-family="ui-monospace,monospace">ORLA / CALÇADÃO</text>
@@ -1028,40 +1026,55 @@
           </g>
           <text x="98" y="57" text-anchor="middle" font-size="7.8" fill="#CBD5E1" font-family="ui-monospace,monospace">EDIFICAÇÃO (AV. ARY PARREIRAS)</text>
 
-          <!-- LIGAÇÃO PLUVIAL IRREGULAR (telhado -> coletor de esgoto) -->
-          <polyline points="154,66 154,394 218,394" fill="none" stroke="#EF4444" stroke-width="2.3" stroke-dasharray="5,3"/>
-          <polyline points="208,389 219,394 208,399" fill="none" stroke="#EF4444" stroke-width="2"/>
-          <circle cx="154" cy="126" r="2.6" fill="#EF4444"/>
-          <line x1="154" y1="126" x2="196" y2="126" stroke="#EF4444" stroke-width="0.9"/>
-          <rect x="196" y="114" width="206" height="26" fill="#0B1220" fill-opacity="0.92" stroke="#EF4444" stroke-width="0.8"/>
-          <text x="204" y="125" font-size="7.8" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">LIGAÇÃO PLUVIAL IRREGULAR</text>
-          <text x="204" y="135" font-size="6.9" fill="#F87171" font-family="ui-monospace,monospace">Água de telhado → coletor de esgoto</text>
+          <!-- Condutor AP (NBR 10844) descarregando na sarjeta (sem cruzar a galeria!) -->
+          <polyline points="154,66 154,202 178,202" fill="none" stroke="#38BDF8" stroke-width="2"/>
+          <circle cx="154" cy="118" r="2.6" fill="#38BDF8"/>
+          <line x1="154" y1="118" x2="194" y2="118" stroke="#38BDF8" stroke-width="0.9"/>
+          <rect x="194" y="106" width="204" height="25" fill="#0B1220" fill-opacity="0.92" stroke="#38BDF8" stroke-width="0.8"/>
+          <text x="202" y="117" font-size="7.6" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">CONDUTOR AP (NBR 10844)</text>
+          <text x="202" y="127" font-size="6.8" fill="#BAE6FD" font-family="ui-monospace,monospace">Descarrega na sarjeta (padrão legal)</text>
 
           <!-- Baía de Guanabara -->
-          <polygon points="716,192 936,192 936,336 756,282 716,220" fill="#0A84FF" fill-opacity="0.28"/>
-          <line x1="716" y1="192" x2="936" y2="192" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6,3"/>
-          <text x="832" y="184" text-anchor="middle" font-size="8.4" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">MARÉ ALTA (+1,90 m)</text>
-          <line x1="734" y1="248" x2="936" y2="248" stroke="#64748B" stroke-width="0.9" stroke-dasharray="3,3"/>
-          <text x="838" y="242" text-anchor="middle" font-size="7.2" fill="#94A3B8" font-family="ui-monospace,monospace">MARÉ BAIXA (+0,50 m)</text>
-          <text x="860" y="302" text-anchor="middle" font-size="8.8" font-weight="700" fill="#BAE6FD" font-family="ui-monospace,monospace">PRAIA DE ICARAÍ</text>
-          <text x="860" y="314" text-anchor="middle" font-size="7.4" fill="#7DD3FC" font-family="ui-monospace,monospace">BAÍA DE GUANABARA</text>
+          <polygon points="722,268 936,268 936,378 756,342 722,328" fill="#0A84FF" fill-opacity="0.30"/>
+          <line x1="722" y1="268" x2="936" y2="268" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6,3"/>
+          <text x="836" y="260" text-anchor="middle" font-size="6.9" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">MARÉ ALTA (~1,4 m) / EXTR. +1,9 m</text>
+          <line x1="744" y1="334" x2="936" y2="334" stroke="#64748B" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="842" y="346" text-anchor="middle" font-size="7.2" fill="#94A3B8" font-family="ui-monospace,monospace">MARÉ BAIXA (~0,3 m · NR)</text>
+          <text x="860" y="294" text-anchor="middle" font-size="8.6" font-weight="700" fill="#BAE6FD" font-family="ui-monospace,monospace">PRAIA DE ICARAÍ</text>
+          <text x="860" y="306" text-anchor="middle" font-size="7.2" fill="#7DD3FC" font-family="ui-monospace,monospace">BAÍA DE GUANABARA</text>
 
-          <!-- LÂMINA DE ALAGAMENTO ANTES (h ≈ 0,65 m) -->
-          <rect x="172" y="170" width="528" height="36" fill="url(#floodHatch)" stroke="#EF4444" stroke-width="1"/>
-          <line x1="172" y1="170" x2="700" y2="170" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="6,3"/>
-          <!-- Cota vertical h ≈ 0,65 m -->
-          <line x1="398" y1="170" x2="398" y2="206" stroke="#F59E0B" stroke-width="1.3"/>
-          <line x1="392" y1="170" x2="404" y2="170" stroke="#F59E0B" stroke-width="1.3"/>
-          <line x1="392" y1="206" x2="404" y2="206" stroke="#F59E0B" stroke-width="1.3"/>
-          <rect x="410" y="174" width="126" height="17" fill="#0B1220" stroke="#EF4444" stroke-width="0.9"/>
-          <text x="473" y="186" text-anchor="middle" font-size="8" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">h ≈ 0,65 m (CRÍTICO)</text>
+          <!-- LÂMINA DE ALAGAMENTO ANTES (h ≈ 0,65 m — escala real vs. veículo 1,45 m) -->
+          <rect x="172" y="185" width="528" height="21" fill="url(#floodHatch3)" stroke="#EF4444" stroke-width="1"/>
+          <line x1="172" y1="185" x2="700" y2="185" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="6,3"/>
+          <line x1="432" y1="185" x2="432" y2="206" stroke="#F59E0B" stroke-width="1.3"/>
+          <line x1="426" y1="185" x2="438" y2="185" stroke="#F59E0B" stroke-width="1.3"/>
+          <line x1="426" y1="206" x2="438" y2="206" stroke="#F59E0B" stroke-width="1.3"/>
+          <rect x="444" y="176" width="126" height="17" fill="#0B1220" stroke="#EF4444" stroke-width="0.9"/>
+          <text x="507" y="188" text-anchor="middle" font-size="7.9" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">h ≈ 0,65 m (CRÍTICO)</text>
 
-          <!-- Veículo em corte (escala) -->
-          <g transform="translate(268,174)" stroke="#E2E8F0" stroke-width="1.2" fill="none">
-            <path d="M4,24 L4,14 L18,12 L28,2 L54,2 L66,12 L78,15 L78,24 Z" fill="#1E293B"/>
-            <line x1="29" y1="5" x2="53" y2="5" stroke="#64748B" stroke-width="0.9"/>
-            <circle cx="19" cy="25" r="7" fill="#0B1220"/>
-            <circle cx="61" cy="25" r="7" fill="#0B1220"/>
+          <!-- BOCA DE LOBO / BUEIRO EM RETORNO (JOGANDO ÁGUA PARA FORA!) -->
+          <rect x="330" y="206" width="22" height="88" fill="#1E293B" stroke="#EF4444" stroke-width="1.5"/>
+          <line x1="326" y1="206" x2="356" y2="206" stroke="#EF4444" stroke-width="3" stroke-dasharray="4,2"/>
+          <!-- Setas de retorno subindo pelo bueiro -->
+          <g stroke="#FCA5A5" stroke-width="2" fill="none" stroke-linecap="round">
+            <line x1="341" y1="286" x2="341" y2="212"/>
+            <polyline points="335,222 341,211 347,222"/>
+            <path d="M341,206 Q326,192 316,198"/>
+            <path d="M341,206 Q356,192 366,198"/>
+          </g>
+          <rect x="234" y="232" width="90" height="32" fill="#450A0A" stroke="#EF4444" stroke-width="0.9"/>
+          <text x="279" y="245" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">BUEIRO AFOGADO</text>
+          <text x="279" y="256" text-anchor="middle" font-size="6.4" fill="#F87171" font-family="ui-monospace,monospace">joga água p/ rua ↑</text>
+
+          <!-- Veículo em corte -->
+          <g transform="translate(196,160)" stroke="#E2E8F0" stroke-width="1.2" fill="none">
+            <path d="M4,36 L4,22 L20,18 L34,2 L70,2 L86,18 L104,22 L104,36 Z" fill="#1E293B"/>
+            <path d="M35,5 L52,5 L52,17 L24,17 Z" fill="#0B1220" stroke="#64748B" stroke-width="0.8"/>
+            <path d="M56,5 L69,5 L82,17 L56,17 Z" fill="#0B1220" stroke="#64748B" stroke-width="0.8"/>
+            <circle cx="24" cy="36" r="10" fill="#0B1220"/>
+            <circle cx="24" cy="36" r="4.5" fill="none" stroke="#64748B" stroke-width="0.9"/>
+            <circle cx="84" cy="36" r="10" fill="#0B1220"/>
+            <circle cx="84" cy="36" r="4.5" fill="none" stroke="#64748B" stroke-width="0.9"/>
           </g>
 
           <!-- GALERIA PLUVIAL / CANAL ARY PARREIRAS (100% SOBRECARGA + REFLUXO) -->
@@ -1069,89 +1082,84 @@
           <rect x="26" y="296" width="694" height="30" fill="#0284C7" fill-opacity="0.45"/>
           <rect x="196" y="301" width="320" height="20" fill="#0B1220" fill-opacity="0.82"/>
           <text x="356" y="314" text-anchor="middle" font-size="8.2" font-weight="700" fill="#E0F2FE" font-family="ui-monospace,monospace">GALERIA / CANAL ARY PARREIRAS — 100% CARGA</text>
-          <!-- Seta refluxo da maré -->
           <g stroke="#FCA5A5" stroke-width="2" fill="none">
             <line x1="712" y1="311" x2="622" y2="311"/>
             <polyline points="632,306 620,311 632,316"/>
           </g>
-          <text x="666" y="343" text-anchor="middle" font-size="7.4" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">REFLUXO MARÉ (+1,90 m)</text>
+          <text x="666" y="343" text-anchor="middle" font-size="7.4" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">REFLUXO MARÉ (+1,4–1,9 m)</text>
           <text x="666" y="353" text-anchor="middle" font-size="6.9" fill="#F87171" font-family="ui-monospace,monospace">SEM VÁLVULA FLAP</text>
 
-          <!-- FIX #1: PV SANITÁRIO EM PROJEÇÃO DESLOCADA (TRACEJADO, NÃO PERFURA A GALERIA!) -->
-          <rect x="546" y="206" width="18" height="176" fill="#0F172A" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="4,3"/>
-          <line x1="542" y1="206" x2="568" y2="206" stroke="#EF4444" stroke-width="2.5"/>
-          <!-- Linha de chamada limpa acima da lâmina -->
-          <circle cx="555" cy="206" r="2.6" fill="#EF4444"/>
-          <polyline points="555,204 555,146 588,146" fill="none" stroke="#EF4444" stroke-width="0.9"/>
-          <rect x="588" y="132" width="166" height="27" fill="#0B1220" fill-opacity="0.92" stroke="#EF4444" stroke-width="0.8"/>
-          <text x="595" y="144" font-size="7.5" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">PV EM CARGA (PROJ. DESLOC.)</text>
-          <text x="595" y="154" font-size="6.6" fill="#F87171" font-family="ui-monospace,monospace">Afast. horiz. ≥ 1,0 m (NBR 9649)</text>
+          <!-- PV SANITÁRIO EM PROJEÇÃO DESLOCADA -->
+          <rect x="568" y="206" width="18" height="176" fill="#0F172A" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="564" y1="206" x2="590" y2="206" stroke="#EF4444" stroke-width="2.5"/>
+          <circle cx="577" cy="206" r="2.6" fill="#EF4444"/>
+          <polyline points="577,204 577,146 604,146" fill="none" stroke="#EF4444" stroke-width="0.9"/>
+          <rect x="604" y="132" width="166" height="27" fill="#0B1220" fill-opacity="0.92" stroke="#EF4444" stroke-width="0.8"/>
+          <text x="611" y="144" font-size="7.4" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">PV EM CARGA (PROJ. DESLOC.)</text>
+          <text x="611" y="154" font-size="6.6" fill="#F87171" font-family="ui-monospace,monospace">Afast. horiz. ≥ 1,0 m (NBR 9649)</text>
 
-          <!-- FIX #3: COLETOR ESGOTO -> SETA DE CONTINUIDADE PARA ETE ICARAÍ (NÃO CAIXA ENTERRADA NA AREIA!) -->
+          <!-- COLETOR ESGOTO -> ETE ICARAÍ -->
           <rect x="24" y="382" width="590" height="24" fill="#431407" stroke="#F59E0B" stroke-width="1.4"/>
-          <rect x="76" y="386" width="444" height="16" fill="#0B1220" fill-opacity="0.72"/>
-          <text x="298" y="397" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FDE68A" font-family="ui-monospace,monospace">COLETOR ESGOTO — MISTURA CHUVA + ESGOTO (SOBRECARGA)</text>
-          <!-- Seta de continuidade ABNT -->
+          <rect x="60" y="386" width="490" height="16" fill="#0B1220" fill-opacity="0.72"/>
+          <text x="305" y="397" text-anchor="middle" font-size="7.6" font-weight="700" fill="#FDE68A" font-family="ui-monospace,monospace">COLETOR ESGOTO — RISCO DE INFILTRAÇÃO / LIGAÇÕES CRUZADAS</text>
           <line x1="614" y1="394" x2="660" y2="394" stroke="#EF4444" stroke-width="2.2" stroke-dasharray="5,3"/>
           <polyline points="650,389 661,394 650,399" fill="none" stroke="#EF4444" stroke-width="2"/>
           <rect x="665" y="378" width="168" height="32" fill="#450A0A" stroke="#EF4444" stroke-width="1"/>
           <text x="674" y="391" font-size="7.8" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">→ ETE ICARAÍ (1.350 l/s)</text>
           <text x="674" y="403" font-size="6.8" fill="#F87171" font-family="ui-monospace,monospace">Excesso de vazão parasitária</text>
 
-          <!-- Selo Técnico ABNT -->
+          <!-- Selo Técnico ABNT (CORRIGIDO: Estudante de Engenharia) -->
           <g font-family="ui-monospace,monospace">
             <rect x="18" y="454" width="924" height="68" fill="#0F172A" stroke="#475569" stroke-width="1.2"/>
             <line x1="590" y1="454" x2="590" y2="522" stroke="#475569" stroke-width="1"/>
             <line x1="770" y1="454" x2="770" y2="522" stroke="#475569" stroke-width="1"/>
             <line x1="18" y1="486" x2="942" y2="486" stroke="#334155" stroke-width="0.9"/>
-            <text x="30" y="474" font-size="9.5" font-weight="700" fill="#F8FAFC">PRANCHA CAD-00 (REV. 02) — CORTE ESQUEMÁTICO COMPARATIVO</text>
+            <text x="30" y="474" font-size="9.5" font-weight="700" fill="#F8FAFC">PRANCHA CAD-00 (REV. 03) — CORTE ESQUEMÁTICO COMPARATIVO</text>
             <text x="30" y="502" font-size="7.7" fill="#CBD5E1">LOCAL: Eixo 01 · Av. Alm. Ary Parreiras / Foz — Drenagem (SECONSER) × Esgoto (Águas de Niterói)</text>
             <text x="30" y="515" font-size="6.9" fill="#64748B">*Triagem conceitual. Projeto executivo requer MDT LiDAR 2019, EPA SWMM/HEC-RAS 2D e sondagem SPT.</text>
             <text x="602" y="474" font-size="8" fill="#CBD5E1">SIST.: SIRGAS 2000 / UTM 23S</text>
             <text x="602" y="502" font-size="7.8" fill="#94A3B8">ESCALA: S/ ESCALA (ESQ.)</text>
-            <text x="602" y="515" font-size="7.2" fill="#64748B">NORMAS: NBR 16752 · 9649</text>
+            <text x="602" y="515" font-size="7.2" fill="#64748B">NORMAS: NBR 16752 · 9649 · 10844</text>
             <text x="782" y="474" font-size="8" fill="#38BDF8" font-weight="700">AUTORIA TÉCNICA</text>
             <text x="782" y="502" font-size="7.7" fill="#E2E8F0">Amanda M. P. Rodrigues</text>
-            <text x="782" y="515" font-size="6.9" fill="#94A3B8">Eng. Ambiental e Sanitária</text>
+            <text x="782" y="515" font-size="6.9" fill="#94A3B8">Estudante de Engenharia</text>
           </g>
         </svg>
       </div>
 
-      <!-- CAMADA RECORTADA: DEPOIS (REV. 02) -->
+      <!-- CAMADA RECORTADA: DEPOIS (REV. 03) -->
       <div class="cad-layer cad-after-clip" id="cad-after-clip">
-        <svg viewBox="0 0 960 540" aria-label="Prancha CAD-00 Rev 02 Depois - Solução Integrada">
+        <svg viewBox="0 0 960 540" aria-label="Prancha CAD-00 Rev 03 Depois - Captação SBN-07 + Flap SBN-08">
           <defs>
-            <pattern id="gridA" width="24" height="24" patternUnits="userSpaceOnUse">
+            <pattern id="gridA3" width="24" height="24" patternUnits="userSpaceOnUse">
               <path d="M24,0 L0,0 0,24" fill="none" stroke="#1E293B" stroke-width="0.6"/>
             </pattern>
-            <pattern id="soilA" width="12" height="12" patternUnits="userSpaceOnUse">
+            <pattern id="soilA3" width="12" height="12" patternUnits="userSpaceOnUse">
               <path d="M0,12 L12,0 M-3,3 L3,-3 M9,15 L15,9" stroke="#475569" stroke-width="0.65" opacity="0.5"/>
             </pattern>
-            <pattern id="gravelA" width="8" height="8" patternUnits="userSpaceOnUse">
+            <pattern id="gravelA3" width="8" height="8" patternUnits="userSpaceOnUse">
               <circle cx="2" cy="2" r="1.2" fill="#34D399" opacity="0.6"/>
               <circle cx="6" cy="6" r="1.3" fill="#38BDF8" opacity="0.5"/>
             </pattern>
-            <pattern id="concA" width="8" height="8" patternUnits="userSpaceOnUse">
+            <pattern id="concA3" width="8" height="8" patternUnits="userSpaceOnUse">
               <path d="M0,8 L8,0" stroke="#64748B" stroke-width="0.5" opacity="0.4"/>
               <circle cx="3" cy="3" r="0.6" fill="#94A3B8" opacity="0.45"/>
             </pattern>
           </defs>
           <rect width="960" height="540" fill="#0B1220"/>
-          <rect x="14" y="14" width="932" height="512" fill="url(#gridA)" stroke="#334155" stroke-width="1.4"/>
+          <rect x="14" y="14" width="932" height="512" fill="url(#gridA3)" stroke="#334155" stroke-width="1.4"/>
           <rect x="18" y="18" width="924" height="504" fill="none" stroke="#475569" stroke-width="0.7"/>
 
-          <!-- Tag DEPOIS -->
           <rect x="614" y="24" width="322" height="22" fill="#052E16" stroke="#34D399" stroke-width="1"/>
-          <text x="926" y="39" text-anchor="end" font-size="10" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">● DEPOIS — SBN-07 + SBN-08 + SEPARADOR ABSOLUTO</text>
+          <text x="926" y="39" text-anchor="end" font-size="9.8" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">● DEPOIS — BOCA DE LOBO → SBN-07 + FLAP SBN-08</text>
 
           <!-- Subsolo -->
-          <polygon points="24,220 712,220 756,282 936,336 936,448 24,448" fill="url(#soilA)"/>
-          <!-- NA raso -->
+          <polygon points="24,220 712,220 756,294 936,378 936,448 24,448" fill="url(#soilA3)"/>
           <path d="M24,344 Q420,340 580,296 Q690,268 756,260" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="6,4" opacity="0.72"/>
           <text x="582" y="283" font-size="7.2" fill="#7DD3FC" font-family="ui-monospace,monospace">NA RASO (&lt; 2,0 m)</text>
 
           <!-- Pavimento / Greide -->
-          <rect x="172" y="206" width="540" height="14" fill="url(#concA)" stroke="#94A3B8" stroke-width="1.2"/>
+          <rect x="172" y="206" width="540" height="14" fill="url(#concA3)" stroke="#94A3B8" stroke-width="1.2"/>
           <line x1="24" y1="206" x2="712" y2="206" stroke="#E2E8F0" stroke-width="1.4"/>
           <polygon points="700,192 716,192 722,262 700,262" fill="#334155" stroke="#94A3B8" stroke-width="1.1"/>
           <text x="650" y="186" text-anchor="middle" font-size="7.3" fill="#CBD5E1" font-family="ui-monospace,monospace">ORLA / CALÇADÃO</text>
@@ -1175,52 +1183,62 @@
           </g>
           <text x="98" y="57" text-anchor="middle" font-size="7.8" fill="#CBD5E1" font-family="ui-monospace,monospace">EDIFICAÇÃO (AV. ARY PARREIRAS)</text>
 
-          <!-- DESCONEXÃO PLUVIAL (telhado -> SBN-07) -->
-          <polyline points="154,66 154,238 258,238" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
-          <polyline points="248,233 259,238 248,243" fill="none" stroke="#38BDF8" stroke-width="2"/>
-          <circle cx="154" cy="126" r="2.6" fill="#38BDF8"/>
-          <line x1="154" y1="126" x2="196" y2="126" stroke="#38BDF8" stroke-width="0.9"/>
-          <rect x="196" y="114" width="218" height="26" fill="#0B1220" fill-opacity="0.92" stroke="#38BDF8" stroke-width="0.8"/>
-          <text x="204" y="125" font-size="7.8" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">DESCONEXÃO PLUVIAL (FUMAÇA/VÍDEO)</text>
-          <text x="204" y="135" font-size="6.9" fill="#38BDF8" font-family="ui-monospace,monospace">Redirecionado p/ drenagem / SBN-07</text>
+          <!-- Condutor AP (NBR 10844) descarregando na sarjeta -->
+          <polyline points="154,66 154,202 178,202" fill="none" stroke="#38BDF8" stroke-width="2"/>
+          <circle cx="154" cy="118" r="2.6" fill="#38BDF8"/>
+          <line x1="154" y1="118" x2="194" y2="118" stroke="#38BDF8" stroke-width="0.9"/>
+          <rect x="194" y="106" width="204" height="25" fill="#0B1220" fill-opacity="0.92" stroke="#38BDF8" stroke-width="0.8"/>
+          <text x="202" y="117" font-size="7.6" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">CONDUTOR AP (NBR 10844)</text>
+          <text x="202" y="127" font-size="6.8" fill="#BAE6FD" font-family="ui-monospace,monospace">Descarrega na sarjeta (separado)</text>
+
+          <!-- BOCA DE LOBO / GRELHA DE SARJETA CAPTANDO ÁGUA DA RUA -> SBN-07 -->
+          <rect x="318" y="206" width="46" height="16" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
+          <line x1="318" y1="206" x2="364" y2="206" stroke="#34D399" stroke-width="3" stroke-dasharray="5,3"/>
+          <g stroke="#34D399" stroke-width="2" fill="none" stroke-linecap="round">
+            <line x1="341" y1="194" x2="341" y2="220"/>
+            <polyline points="335,213 341,221 347,213"/>
+          </g>
 
           <!-- SBN-07: CAIXA DE DETENÇÃO + TRINCHEIRA RASA -->
-          <rect x="258" y="220" width="168" height="50" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
-          <rect x="262" y="224" width="160" height="24" fill="#0A84FF" fill-opacity="0.28"/>
-          <rect x="262" y="248" width="160" height="18" fill="url(#gravelA)" stroke="#34D399" stroke-width="0.8" stroke-dasharray="3,2"/>
-          <text x="342" y="240" text-anchor="middle" font-size="7.8" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">SBN-07 · DETENÇÃO</text>
-          <text x="342" y="260" text-anchor="middle" font-size="6.5" fill="#A7F3D0" font-family="ui-monospace,monospace">BRITA + GEOTÊXTIL (TRINCHEIRA)</text>
+          <rect x="256" y="222" width="170" height="48" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
+          <rect x="260" y="226" width="162" height="22" fill="#0A84FF" fill-opacity="0.28"/>
+          <rect x="260" y="248" width="162" height="18" fill="url(#gravelA3)" stroke="#34D399" stroke-width="0.8" stroke-dasharray="3,2"/>
+          <text x="341" y="241" text-anchor="middle" font-size="7.7" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">SBN-07 · DETENÇÃO</text>
+          <text x="341" y="260" text-anchor="middle" font-size="6.4" fill="#A7F3D0" font-family="ui-monospace,monospace">BRITA + GEOTÊXTIL (TRINCHEIRA)</text>
 
-          <!-- FIX #2: EXTRAVASOR / ORIFÍCIO REGULADO (SBN-07 -> GALERIA PLUVIAL) -->
+          <!-- EXTRAVASOR REGULADO Ø200 mm (SBN-07 -> GALERIA) -->
           <rect x="412" y="270" width="8" height="24" fill="#0F172A" stroke="#38BDF8" stroke-width="1.3"/>
           <polyline points="416,272 416,292" fill="none" stroke="#38BDF8" stroke-width="1.6"/>
           <polyline points="412,286 416,293 420,286" fill="none" stroke="#38BDF8" stroke-width="1.3"/>
           <text x="426" y="284" font-size="6.8" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">EXTRAVASOR Ø200 mm</text>
 
           <!-- Baía de Guanabara -->
-          <polygon points="716,192 936,192 936,336 756,282 716,220" fill="#0A84FF" fill-opacity="0.28"/>
-          <line x1="716" y1="192" x2="936" y2="192" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6,3"/>
-          <text x="832" y="184" text-anchor="middle" font-size="8.4" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">MARÉ ALTA (+1,90 m)</text>
-          <line x1="734" y1="248" x2="936" y2="248" stroke="#64748B" stroke-width="0.9" stroke-dasharray="3,3"/>
-          <text x="838" y="242" text-anchor="middle" font-size="7.2" fill="#94A3B8" font-family="ui-monospace,monospace">MARÉ BAIXA (+0,50 m)</text>
-          <text x="860" y="302" text-anchor="middle" font-size="8.8" font-weight="700" fill="#BAE6FD" font-family="ui-monospace,monospace">PRAIA DE ICARAÍ</text>
-          <text x="860" y="314" text-anchor="middle" font-size="7.4" fill="#7DD3FC" font-family="ui-monospace,monospace">BAÍA DE GUANABARA</text>
+          <polygon points="722,268 936,268 936,378 756,342 722,328" fill="#0A84FF" fill-opacity="0.30"/>
+          <line x1="722" y1="268" x2="936" y2="268" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6,3"/>
+          <text x="836" y="260" text-anchor="middle" font-size="6.9" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">MARÉ ALTA (~1,4 m) / EXTR. +1,9 m</text>
+          <line x1="744" y1="334" x2="936" y2="334" stroke="#64748B" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="842" y="346" text-anchor="middle" font-size="7.2" fill="#94A3B8" font-family="ui-monospace,monospace">MARÉ BAIXA (~0,3 m · NR)</text>
+          <text x="860" y="294" text-anchor="middle" font-size="8.6" font-weight="700" fill="#BAE6FD" font-family="ui-monospace,monospace">PRAIA DE ICARAÍ</text>
+          <text x="860" y="306" text-anchor="middle" font-size="7.2" fill="#7DD3FC" font-family="ui-monospace,monospace">BAÍA DE GUANABARA</text>
 
-          <!-- FIX #4: LÂMINA REDUZIDA COM COTA VERTICAL h ≈ 0,40 m (-38% EST.) -->
-          <rect x="172" y="186" width="528" height="20" fill="#0A84FF" fill-opacity="0.22" stroke="#34D399" stroke-width="1"/>
-          <line x1="172" y1="186" x2="700" y2="186" stroke="#34D399" stroke-width="1.6" stroke-dasharray="6,3"/>
-          <line x1="398" y1="186" x2="398" y2="206" stroke="#34D399" stroke-width="1.3"/>
-          <line x1="392" y1="186" x2="404" y2="186" stroke="#34D399" stroke-width="1.3"/>
-          <line x1="392" y1="206" x2="404" y2="206" stroke="#34D399" stroke-width="1.3"/>
-          <rect x="410" y="174" width="136" height="17" fill="#0B1220" stroke="#34D399" stroke-width="0.9"/>
-          <text x="478" y="186" text-anchor="middle" font-size="8" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">h ≈ 0,40 m (-38% EST.)</text>
+          <!-- LÂMINA REDUZIDA DEPOIS (h ≈ 0,40 m — escala real vs. veículo 1,45 m) -->
+          <rect x="172" y="193" width="528" height="13" fill="#0A84FF" fill-opacity="0.24" stroke="#34D399" stroke-width="1"/>
+          <line x1="172" y1="193" x2="700" y2="193" stroke="#34D399" stroke-width="1.6" stroke-dasharray="6,3"/>
+          <line x1="432" y1="193" x2="432" y2="206" stroke="#34D399" stroke-width="1.3"/>
+          <line x1="426" y1="193" x2="438" y2="193" stroke="#34D399" stroke-width="1.3"/>
+          <line x1="426" y1="206" x2="438" y2="206" stroke="#34D399" stroke-width="1.3"/>
+          <rect x="444" y="176" width="138" height="17" fill="#0B1220" stroke="#34D399" stroke-width="0.9"/>
+          <text x="513" y="188" text-anchor="middle" font-size="7.9" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">h ≈ 0,40 m (-38% EST.)</text>
 
           <!-- Veículo em corte -->
-          <g transform="translate(268,174)" stroke="#E2E8F0" stroke-width="1.2" fill="none">
-            <path d="M4,24 L4,14 L18,12 L28,2 L54,2 L66,12 L78,15 L78,24 Z" fill="#1E293B"/>
-            <line x1="29" y1="5" x2="53" y2="5" stroke="#64748B" stroke-width="0.9"/>
-            <circle cx="19" cy="25" r="7" fill="#0B1220"/>
-            <circle cx="61" cy="25" r="7" fill="#0B1220"/>
+          <g transform="translate(196,160)" stroke="#E2E8F0" stroke-width="1.2" fill="none">
+            <path d="M4,36 L4,22 L20,18 L34,2 L70,2 L86,18 L104,22 L104,36 Z" fill="#1E293B"/>
+            <path d="M35,5 L52,5 L52,17 L24,17 Z" fill="#0B1220" stroke="#64748B" stroke-width="0.8"/>
+            <path d="M56,5 L69,5 L82,17 L56,17 Z" fill="#0B1220" stroke="#64748B" stroke-width="0.8"/>
+            <circle cx="24" cy="36" r="10" fill="#0B1220"/>
+            <circle cx="24" cy="36" r="4.5" fill="none" stroke="#64748B" stroke-width="0.9"/>
+            <circle cx="84" cy="36" r="10" fill="#0B1220"/>
+            <circle cx="84" cy="36" r="4.5" fill="none" stroke="#64748B" stroke-width="0.9"/>
           </g>
 
           <!-- GALERIA ALIVIADA (70%) + SBN-08 VÁLVULA FLAP -->
@@ -1228,46 +1246,45 @@
           <rect x="26" y="304" width="686" height="22" fill="#0284C7" fill-opacity="0.38"/>
           <rect x="196" y="301" width="320" height="20" fill="#0B1220" fill-opacity="0.82"/>
           <text x="356" y="314" text-anchor="middle" font-size="8.2" font-weight="700" fill="#BAE6FD" font-family="ui-monospace,monospace">GALERIA ALIVIADA — 70% CARGA (-30% PICO)</text>
-          <!-- Válvula Flap SBN-08 -->
           <rect x="712" y="286" width="12" height="48" fill="#052E16" stroke="#34D399" stroke-width="2.2"/>
           <circle cx="718" cy="292" r="3" fill="#34D399"/>
           <text x="662" y="343" text-anchor="middle" font-size="7.4" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">SBN-08 · VÁLVULA FLAP</text>
           <text x="662" y="353" text-anchor="middle" font-size="6.9" fill="#34D399" font-family="ui-monospace,monospace">REFLUXO CONTIDO*</text>
 
-          <!-- FIX #1: PV VEDADO EM PROJEÇÃO DESLOCADA -->
-          <rect x="546" y="206" width="18" height="176" fill="#0F172A" fill-opacity="0.35" stroke="#34D399" stroke-width="1.2" stroke-dasharray="4,3"/>
-          <rect x="542" y="202" width="26" height="6" fill="#34D399"/>
-          <circle cx="555" cy="204" r="2.6" fill="#34D399"/>
-          <polyline points="555,202 555,146 588,146" fill="none" stroke="#34D399" stroke-width="0.9"/>
-          <rect x="588" y="132" width="166" height="27" fill="#0B1220" fill-opacity="0.92" stroke="#34D399" stroke-width="0.8"/>
-          <text x="595" y="144" font-size="7.5" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">PV VEDADO (PROJ. DESLOC.)</text>
-          <text x="595" y="154" font-size="6.6" fill="#34D399" font-family="ui-monospace,monospace">Afast. horiz. ≥ 1,0 m (NBR 9649)</text>
+          <!-- PV VEDADO EM PROJEÇÃO DESLOCADA -->
+          <rect x="568" y="206" width="18" height="176" fill="#0F172A" fill-opacity="0.35" stroke="#34D399" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <rect x="564" y="202" width="26" height="6" fill="#34D399"/>
+          <circle cx="577" cy="204" r="2.6" fill="#34D399"/>
+          <polyline points="577,202 577,146 604,146" fill="none" stroke="#34D399" stroke-width="0.9"/>
+          <rect x="604" y="132" width="166" height="27" fill="#0B1220" fill-opacity="0.92" stroke="#34D399" stroke-width="0.8"/>
+          <text x="611" y="144" font-size="7.4" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">PV VEDADO (PROJ. DESLOC.)</text>
+          <text x="611" y="154" font-size="6.6" fill="#34D399" font-family="ui-monospace,monospace">Afast. horiz. ≥ 1,0 m (NBR 9649)</text>
 
-          <!-- FIX #3: COLETOR SEPARADOR ABSOLUTO -> SETA DE CONTINUIDADE P/ ETE ICARAÍ -->
+          <!-- COLETOR SEPARADOR ABSOLUTO -> ETE ICARAÍ -->
           <rect x="24" y="382" width="590" height="24" fill="#052E16" stroke="#34D399" stroke-width="1.4"/>
-          <rect x="76" y="386" width="444" height="16" fill="#0B1220" fill-opacity="0.72"/>
-          <text x="298" y="397" text-anchor="middle" font-size="7.8" font-weight="700" fill="#A7F3D0" font-family="ui-monospace,monospace">SISTEMA SEPARADOR ABSOLUTO — SÓ ESGOTO SANITÁRIO →</text>
+          <rect x="60" y="386" width="490" height="16" fill="#0B1220" fill-opacity="0.72"/>
+          <text x="305" y="397" text-anchor="middle" font-size="7.6" font-weight="700" fill="#A7F3D0" font-family="ui-monospace,monospace">SISTEMA SEPARADOR ABSOLUTO — SÓ ESGOTO SANITÁRIO →</text>
           <line x1="614" y1="394" x2="660" y2="394" stroke="#34D399" stroke-width="2.2"/>
           <polyline points="650,389 661,394 650,399" fill="none" stroke="#34D399" stroke-width="2"/>
           <rect x="665" y="378" width="168" height="32" fill="#052E16" stroke="#34D399" stroke-width="1.2"/>
           <text x="674" y="391" font-size="7.8" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">→ ETE ICARAÍ (1.350 l/s)</text>
           <text x="674" y="403" font-size="6.8" fill="#A7F3D0" font-family="ui-monospace,monospace">Vazão sanitária protegida</text>
 
-          <!-- Selo Técnico ABNT -->
+          <!-- Selo Técnico ABNT (CORRIGIDO: Estudante de Engenharia) -->
           <g font-family="ui-monospace,monospace">
             <rect x="18" y="454" width="924" height="68" fill="#0F172A" stroke="#475569" stroke-width="1.2"/>
             <line x1="590" y1="454" x2="590" y2="522" stroke="#475569" stroke-width="1"/>
             <line x1="770" y1="454" x2="770" y2="522" stroke="#475569" stroke-width="1"/>
             <line x1="18" y1="486" x2="942" y2="486" stroke="#334155" stroke-width="0.9"/>
-            <text x="30" y="474" font-size="9.5" font-weight="700" fill="#F8FAFC">PRANCHA CAD-00 (REV. 02) — CORTE ESQUEMÁTICO COMPARATIVO</text>
+            <text x="30" y="474" font-size="9.5" font-weight="700" fill="#F8FAFC">PRANCHA CAD-00 (REV. 03) — CORTE ESQUEMÁTICO COMPARATIVO</text>
             <text x="30" y="502" font-size="7.7" fill="#CBD5E1">LOCAL: Eixo 01 · Av. Alm. Ary Parreiras / Foz — Drenagem (SECONSER) × Esgoto (Águas de Niterói)</text>
             <text x="30" y="515" font-size="6.9" fill="#64748B">*Durante pico de maré, a flap exige retenção na SBN-07 (ou bombeio auxiliar em projeto executivo).</text>
             <text x="602" y="474" font-size="8" fill="#CBD5E1">SIST.: SIRGAS 2000 / UTM 23S</text>
             <text x="602" y="502" font-size="7.8" fill="#94A3B8">ESCALA: S/ ESCALA (ESQ.)</text>
-            <text x="602" y="515" font-size="7.2" fill="#64748B">NORMAS: NBR 16752 · 9649</text>
+            <text x="602" y="515" font-size="7.2" fill="#64748B">NORMAS: NBR 16752 · 9649 · 10844</text>
             <text x="782" y="474" font-size="8" fill="#38BDF8" font-weight="700">AUTORIA TÉCNICA</text>
             <text x="782" y="502" font-size="7.7" fill="#E2E8F0">Amanda M. P. Rodrigues</text>
-            <text x="782" y="515" font-size="6.9" fill="#94A3B8">Eng. Ambiental e Sanitária</text>
+            <text x="782" y="515" font-size="6.9" fill="#94A3B8">Estudante de Engenharia</text>
           </g>
         </svg>
       </div>
@@ -1283,7 +1300,7 @@
     <div class="cad00-kpi-row">
       <div class="cad00-kpi"><div class="cad00-kpi-l">Lâmina no Eixo 01 (Matriz)</div><div class="cad00-kpi-v"><s>65 cm</s> → ~40 cm</div><span class="cad00-kpi-t">-38% est. (SBN-07+08)</span></div>
       <div class="cad00-kpi"><div class="cad00-kpi-l">Carga na Galeria</div><div class="cad00-kpi-v"><s>100%</s> → 70%</div><span class="cad00-kpi-t">-30% de pico</span></div>
-      <div class="cad00-kpi"><div class="cad00-kpi-l">Remanso na Foz (+1,9 m)</div><div class="cad00-kpi-v"><s>Livre</s> → Contido*</div><span class="cad00-kpi-t warn">Flap + retenção/bombeio*</span></div>
+      <div class="cad00-kpi"><div class="cad00-kpi-l">Remanso (DHN +1,4 / extr. +1,9 m)</div><div class="cad00-kpi-v"><s>Livre</s> → Contido*</div><span class="cad00-kpi-t warn">Flap + retenção/bombeio*</span></div>
       <div class="cad00-kpi"><div class="cad00-kpi-l">Esgoto &amp; ETE Icaraí</div><div class="cad00-kpi-v"><s>Mistura</s> → Separador OK</div><span class="cad00-kpi-t">Desconexão + PV vedado</span></div>
     </div>
   </section>
