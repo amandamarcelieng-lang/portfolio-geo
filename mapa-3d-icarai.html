@@ -2809,3 +2809,32 @@
 
 </body>
 </html>
+
+
+<!-- Opções de exportação QGIS/CAD e remoção da dica duplicada de ampliação -->
+<script id="qgis-cad-download-options">
+(() => {
+  document.querySelectorAll('.tcc-zoom-pill').forEach(el => el.remove());
+  const downloadDxf = (svg, slug) => {
+    const vb=(svg.getAttribute('viewBox')||'0 0 460 340').split(/[ ,]+/).map(Number), vx=vb[0]||0, vy=vb[1]||0, w=vb[2]||460, h=vb[3]||340, out=[];
+    const pt=(x,y)=>[+(x-vx).toFixed(3),+(vy+h-y).toFixed(3)];
+    const poly=(pts,closed=false)=>{if(pts.length<2)return;let s='0\nLWPOLYLINE\n8\n0\n90\n'+pts.length+'\n70\n'+(closed?1:0)+'\n';pts.forEach(p=>{let q=pt(p[0],p[1]);s+='10\n'+q[0]+'\n20\n'+q[1]+'\n'});out.push(s)};
+    const n=(e,a)=>parseFloat(e.getAttribute(a))||0;
+    svg.querySelectorAll('path,line,rect,polyline,polygon,circle,ellipse,text').forEach(e=>{
+      if(e.closest('defs'))return; const t=e.tagName.toLowerCase();
+      if(t==='path'){try{let len=e.getTotalLength(),steps=Math.max(2,Math.min(1000,Math.ceil(len/2))),p=[];for(let i=0;i<=steps;i++){let q=e.getPointAtLength(len*i/steps);p.push([q.x,q.y])}poly(p,/[zZ]/.test(e.getAttribute('d')||''))}catch(_){}}
+      else if(t==='line'){let a=pt(n(e,'x1'),n(e,'y1')),b=pt(n(e,'x2'),n(e,'y2'));out.push('0\nLINE\n8\n0\n10\n'+a[0]+'\n20\n'+a[1]+'\n30\n0\n11\n'+b[0]+'\n21\n'+b[1]+'\n31\n0\n')}
+      else if(t==='rect'){let x=n(e,'x'),y=n(e,'y'),a=n(e,'width'),b=n(e,'height');if(a&&b)poly([[x,y],[x+a,y],[x+a,y+b],[x,y+b]],true)}
+      else if(t==='circle'||t==='ellipse'){let cx=n(e,'cx'),cy=n(e,'cy'),rx=n(e,t==='circle'?'r':'rx'),ry=n(e,t==='circle'?'r':'ry'),p=[];for(let i=0;i<=48;i++){let a=2*Math.PI*i/48;p.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}if(rx&&ry)poly(p,true)}
+      else if(t==='polyline'||t==='polygon'){let a=(e.getAttribute('points')||'').match(/-?\d*\.?\d+(?:[eE][+-]?\d+)?/g)||[],p=[];for(let i=0;i+1<a.length;i+=2)p.push([+a[i],+a[i+1]]);poly(p,t==='polygon')}
+      else if(t==='text'){let value=(e.textContent||'').replace(/\s+/g,' ').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,'');if(!value)return;let p=pt(n(e,'x'),n(e,'y'));out.push('0\nTEXT\n8\n0\n10\n'+p[0]+'\n20\n'+p[1]+'\n30\n0\n40\n'+Math.max(1,n(e,'font-size')||10)+'\n1\n'+value+'\n')}
+    });
+    const d='0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n'+out.join('')+'0\nENDSEC\n0\nEOF\n', url=URL.createObjectURL(new Blob([d],{type:'application/dxf'})), a=document.createElement('a');a.href=url;a.download=slug+'.dxf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  document.querySelectorAll('.tcc-map-card, .tcc-cad-card').forEach(card => {
+    const actions=card.querySelector('.tcc-card-actions'), slug=card.dataset.lbSlug||'arquivo'; if(!actions)return;
+    if(card.matches('.tcc-map-card')&&!actions.querySelector('[data-codex-qgis]')){const b=document.createElement('button');b.type='button';b.className='tcc-act-btn';b.dataset.codexQgis='';b.textContent='⬇ Camadas para QGIS (.geojson)';b.title='Baixar camadas vetoriais para abrir no QGIS';b.onclick=()=>document.getElementById('btn-geojson')?.click();actions.appendChild(b)}
+    if(card.matches('.tcc-cad-card')&&!actions.querySelector('[data-codex-dxf]')){const b=document.createElement('button');b.type='button';b.className='tcc-act-btn';b.dataset.codexDxf='';b.textContent='⬇ Arquivo DXF para CAD';b.title='Baixar desenho esquemático editável em CAD';b.onclick=()=>{const svg=card.querySelector('svg');if(svg)downloadDxf(svg,slug)};actions.appendChild(b)}
+  });
+})();
+</script>
