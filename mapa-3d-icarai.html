@@ -546,12 +546,123 @@
     .tcc-bar-row{grid-template-columns:1fr}
   }
 
+
+  /* === Controles iOS de Câmera 3D (Sofia + Ramon + Ricardito) === */
+  .cam3d-dock {
+    position: absolute;
+    left: 50%;
+    bottom: 62px;
+    transform: translateX(-50%);
+    z-index: 12;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: calc(100vw - 24px);
+    pointer-events: auto;
+  }
+  .cam3d-seg {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(118, 118, 128, 0.16);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+  }
+  .cam3d-seg button {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 6.5px 11px;
+    border-radius: 999px;
+    font: 600 11.5px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    color: #3c3c43;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.14s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cam3d-seg button:hover { color: #1c1c1e; }
+  .cam3d-seg button.is-active {
+    background: #FFFFFF;
+    color: #0a84ff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+  }
+  .cam3d-seg.has-ios-thumb button.is-active {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .cam3d-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+  }
+  .cam3d-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #3c3c43;
+    padding: 6.5px 10px;
+    border-radius: 999px;
+    font: 600 11.5px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cam3d-btn:hover { background: rgba(10, 132, 255, 0.09); color: #0a84ff; }
+  .cam3d-btn:active { transform: scale(0.95); }
+  .cam3d-btn.is-active {
+    background: #0a84ff;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px -4px rgba(10, 132, 255, 0.65);
+  }
+  .cam3d-btn.orbit-on {
+    background: #0f9a6b;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px -4px rgba(15, 154, 107, 0.65);
+  }
+  #map.cam3d-orbit-cursor canvas { cursor: grab !important; }
+  #map.cam3d-orbit-cursor.cam3d-dragging canvas { cursor: grabbing !important; }
+  @media (max-width: 768px) {
+    .cam3d-dock { bottom: 68px; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+    .cam3d-dock::-webkit-scrollbar { display: none; }
+    .cam3d-seg button, .cam3d-btn { padding: 6px 8.5px; font-size: 11px; }
+  }
+
 </style>
   <link rel="stylesheet" href="ios-buttons.css?v=3">
 </head>
 <body>
 <section id="webgis-stage">
 
+
+    <!-- Controles iOS de Rotação & Órbita 3D (Sofia + Ramon + Ricardito) -->
+  <div class="cam3d-dock" aria-label="Controles de câmera 3D">
+    <div class="cam3d-seg ios-segment" id="cam3d-mode" role="tablist">
+      <button type="button" data-cam-mode="pan" class="is-active" title="Arrastar para mover o mapa">🖐 Mover</button>
+      <button type="button" data-cam-mode="orbit" title="Arrastar com botão esquerdo para girar e inclinar em 3D">🔄 Girar 3D</button>
+    </div>
+    <div class="cam3d-bar">
+      <button type="button" class="cam3d-btn" id="cam3d-rot-l" title="Girar 45° à esquerda">⟲ -45°</button>
+      <button type="button" class="cam3d-btn" id="cam3d-rot-r" title="Girar 45° à direita">⟳ +45°</button>
+      <button type="button" class="cam3d-btn is-active" id="cam3d-2d3d" title="Alternar vista 2D / 3D">3D</button>
+      <button type="button" class="cam3d-btn" id="cam3d-orbit" title="Órbita automática 360°">▶ 360°</button>
+    </div>
+  </div>
 
   <div class="bottom-stage-bar"><div class="geo-pill glass" aria-label="Coordenadas em tempo real">
   <span class="geo-tag">SIRGAS 2000 · UTM 23S</span>
@@ -1979,6 +2090,134 @@
   }
 
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+
+  // === Controles iOS de Rotação & Órbita 3D (revisado pelo Ricardito) ===
+  (function initCam3DControls() {
+    var modeSeg = document.getElementById("cam3d-mode");
+    var btnL = document.getElementById("cam3d-rot-l");
+    var btnR = document.getElementById("cam3d-rot-r");
+    var btn2d3d = document.getElementById("cam3d-2d3d");
+    var btnOrbit = document.getElementById("cam3d-orbit");
+    var mapEl = document.getElementById("map");
+    if (!modeSeg || !mapEl || typeof map === "undefined") return;
+
+    var camMode = "pan";
+    var orbiting = false;
+    var rafId = null;
+    var lastTs = 0;
+    var activePointerId = null;
+    var lastX = 0, lastY = 0;
+
+    function stopOrbit() {
+      if (!orbiting) return;
+      orbiting = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (btnOrbit) {
+        btnOrbit.classList.remove("orbit-on");
+        btnOrbit.textContent = "▶ 360°";
+      }
+    }
+
+    function sync2d3dLabel() {
+      if (!btn2d3d) return;
+      var is3d = map.getPitch() > 8;
+      btn2d3d.textContent = is3d ? "3D" : "2D";
+      btn2d3d.classList.toggle("is-active", is3d);
+    }
+
+    function setCamMode(nextMode) {
+      camMode = nextMode;
+      modeSeg.querySelectorAll("button").forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-cam-mode") === nextMode);
+      });
+      if (nextMode === "orbit") {
+        map.dragPan.disable();
+        mapEl.classList.add("cam3d-orbit-cursor");
+      } else {
+        map.dragPan.enable();
+        mapEl.classList.remove("cam3d-orbit-cursor", "cam3d-dragging");
+      }
+    }
+
+    modeSeg.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        stopOrbit();
+        setCamMode(b.getAttribute("data-cam-mode"));
+      });
+    });
+
+    // Arrastar com botão esquerdo (ou 1 dedo) no modo Girar 3D
+    var canvas = map.getCanvasContainer();
+    canvas.addEventListener("pointerdown", function (e) {
+      stopOrbit();
+      if (camMode !== "orbit") return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (activePointerId !== null) return; // preserva pinch-zoom com 2 dedos
+      activePointerId = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      mapEl.classList.add("cam3d-dragging");
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    canvas.addEventListener("pointermove", function (e) {
+      if (camMode !== "orbit" || e.pointerId !== activePointerId) return;
+      var dx = e.clientX - lastX;
+      var dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      var nextBearing = map.getBearing() + dx * 0.42;
+      var nextPitch = Math.max(0, Math.min(76, map.getPitch() - dy * 0.32));
+      map.jumpTo({ bearing: nextBearing, pitch: nextPitch });
+      sync2d3dLabel();
+    });
+
+    function endDrag(e) {
+      if (e.pointerId !== activePointerId) return;
+      activePointerId = null;
+      mapEl.classList.remove("cam3d-dragging");
+    }
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    if (btnL) btnL.addEventListener("click", function () {
+      stopOrbit();
+      map.easeTo({ bearing: map.getBearing() - 45, duration: 480 });
+    });
+    if (btnR) btnR.addEventListener("click", function () {
+      stopOrbit();
+      map.easeTo({ bearing: map.getBearing() + 45, duration: 480 });
+    });
+    if (btn2d3d) btn2d3d.addEventListener("click", function () {
+      stopOrbit();
+      var go3d = map.getPitch() <= 8;
+      map.easeTo({ pitch: go3d ? 58 : 0, duration: 520 });
+    });
+    if (btnOrbit) btnOrbit.addEventListener("click", function () {
+      if (orbiting) { stopOrbit(); return; }
+      orbiting = true;
+      btnOrbit.classList.add("orbit-on");
+      btnOrbit.textContent = "⏸ Pausar";
+      if (map.getPitch() < 35) map.easeTo({ pitch: 56, duration: 450 });
+      lastTs = performance.now();
+      function step(ts) {
+        if (!orbiting) return;
+        var dt = Math.min(0.08, (ts - lastTs) / 1000);
+        lastTs = ts;
+        map.setBearing(map.getBearing() + dt * 12);
+        rafId = requestAnimationFrame(step);
+      }
+      rafId = requestAnimationFrame(step);
+    });
+
+    document.querySelectorAll(".seg button").forEach(function (b) {
+      b.addEventListener("click", stopOrbit);
+    });
+    map.on("pitch", sync2d3dLabel);
+    map.on("wheel", stopOrbit);
+    sync2d3dLabel();
+  })();
+
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "top-left");
   map.on("error", () => {});
 
