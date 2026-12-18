@@ -2834,7 +2834,7 @@
   document.querySelectorAll('.tcc-map-card, .tcc-cad-card').forEach(card => {
     const actions=card.querySelector('.tcc-card-actions'), slug=card.dataset.lbSlug||'arquivo'; if(!actions)return;
     if(card.matches('.tcc-map-card')&&!actions.querySelector('[data-codex-qgis]')){const b=document.createElement('button');b.type='button';b.className='tcc-act-btn';b.dataset.codexQgis='';b.textContent='⬇ Camadas para QGIS (.geojson)';b.title='Baixar camadas vetoriais para abrir no QGIS';b.onclick=()=>document.getElementById('btn-geojson')?.click();actions.appendChild(b)}
-    if(card.matches('.tcc-cad-card')&&!actions.querySelector('[data-codex-dxf]')){const b=document.createElement('button');b.type='button';b.className='tcc-act-btn';b.dataset.codexDxf='';b.textContent='⬇ Arquivo DXF para CAD';b.title='Baixar desenho esquemático editável em CAD';b.onclick=()=>{const svg=card.querySelector('svg');if(svg)downloadDxf(svg,slug)};actions.appendChild(b)}
+    if((card.matches('.tcc-cad-card')||card.matches('.tcc-map-card'))&&!actions.querySelector('[data-codex-dxf]')){const b=document.createElement('button');b.type='button';b.className='tcc-act-btn';b.dataset.codexDxf='';b.textContent='⬇ Arquivo DXF para CAD';b.title='Baixar desenho esquemático editável em CAD';b.onclick=()=>{const svg=card.querySelector('svg');if(svg)downloadDxf(svg,slug)};actions.appendChild(b)}
   });
 })();
 </script>
