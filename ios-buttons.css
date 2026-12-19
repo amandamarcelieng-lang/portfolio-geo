@@ -303,3 +303,46 @@
   flex: 0 0 auto;
   white-space: nowrap;
 }
+
+
+/* ==========================================================================
+   Revisão de acessibilidade e movimento — dezembro/2026
+   Mantém a identidade visual e reforça teclado e preferência por movimento.
+   ========================================================================== */
+
+:where(
+  .menu a, .tcc-jump a, .es-idx a, .tcc-seg button, .rd-tabs button,
+  .dz-seg button, .fz-seg label, .ios-segment button, .ios-segment a,
+  .tcc-act-btn, .tcc-footer-bar a, .bc-zoom button, .bc-list button,
+  .exp-btn, .back-btn, .ui-toggle-btn, .scroll-tcc-btn, .help-btn,
+  .help-close, .btn
+):focus-visible {
+  outline: 2px solid #0a84ff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.16);
+}
+
+/* Evita animações excessivas para quem habilitou redução de movimento. */
+@media (prefers-reduced-motion: reduce) {
+  .ios-seg-thumb,
+  .btn, .btn-ghost, .btn-glass, .btn-white,
+  .tcc-act-btn, .menu a, .es-dl a,
+  .help-btn, .bc-zoom button {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn:active, .btn-ghost:active, .btn-glass:active, .btn-white:active,
+  .tcc-act-btn:active, .menu a:active {
+    transform: none;
+  }
+}
+
+/* Controles desabilitados não devem parecer acionáveis. */
+:where(.btn, .tcc-act-btn, .ios-segment button, .dz-seg button):disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+  transform: none;
+}
