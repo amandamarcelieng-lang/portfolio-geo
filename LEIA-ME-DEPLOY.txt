@@ -1,0 +1,8 @@
+DEPLOY — mapa-3d-icarai.html (Gêmeo Digital IoT Rev. 03 + Botões iOS Translúcidos)
+
+1. Copie o arquivo `mapa-3d-icarai.html` para a raiz do seu repositório local `portfolio-geo`
+   (garantindo que `ios-buttons.css` e `ios-seg.js` já estejam na raiz — também inclusos aqui por segurança).
+2. No PowerShell, dentro da pasta do repositório:
+   git add mapa-3d-icarai.html ios-buttons.css ios-seg.js
+   git commit -m "feat(icarai): adiciona secao 7 Gemeo Digital IoT com HUD iOS translucido"
+   git push origin main
