@@ -1,0 +1,12 @@
+﻿Item;Descrição;Unid;Custo_Unit_BRL;Qtd_Alt_A;Custo_Alt_A_BRL;Qtd_Alt_B;Custo_Alt_B_BRL;Qtd_Alt_C;Custo_Alt_C_BRL
+1.1;Implantação de coletor-tronco (escavação, lastro, tubo DN 250-300, reaterro e recomposição);m;1150.00;4716.00;5423400.00;4980.00;5727000.00;4837.00;5562550.00
+1.2;Poços de visita pré-moldados (estimativa 1 PV a cada 80 m);un;8500.00;60.00;510000.00;63.00;535500.00;61.00;518500.00
+1.3;Travessias de cursos d'água (proteção / solução especial unitária);un;65000.00;11.00;715000.00;5.00;325000.00;6.00;390000.00
+1.4;Adicional de obra em zona baixa (cota <= 5 m: escoramento + rebaixamento de lençol);m;420.00;832.00;349440.00;1749.00;734580.00;1331.00;559020.00
+1.5;Condicionantes e compensação ambiental em APP (faixa de obra de 6 m);ha;180000.00;1.18;212400.00;0.71;127800.00;0.78;140400.00
+1.6;Engenharia, topografia cadastral RTK, sondagem SPT e licenciamento;vb;320000.00;1.00;320000.00;1.00;320000.00;1.00;320000.00
+;Subtotal Direto;;;;7530240.00;;7769880.00;;7490470.00
+;Contingência de Triagem (15%);;;;1129536.00;;1165482.00;;1123570.50
+;CAPEX Conceitual Base (AACE Classe 4/5);;;;8659776.00;;8935362.00;;8614040.50
+;Cenário Otimista (-30%);;;;6061843.20;;6254753.40;;6029828.35
+;Cenário Conservador (+30%);;;;11257708.80;;11615970.60;;11198252.65

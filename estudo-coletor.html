@@ -54,7 +54,7 @@
 <main class="es-wrap es-wide">
   <p class="kicker">Estudo de caso · Saneamento · Geoprocessamento</p>
   <h1 class="dh">Alternativa locacional de um <em>coletor-tronco</em></h1>
-  <p class="lead">Comparei rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói. O estudo tem três partes: a comparação das rotas (primeiro por distância e faixa de proteção, depois com uma análise multicritério), um pré-dimensionamento dos primeiros 320 m e o contexto da bacia que drena para a lagoa.</p><div class="actions es-top"><a class="btn" href="estudos/coletor-itaipu/mapa_coletor_itaipu_qgis_300dpi.pdf" target="_blank" rel="noopener">Abrir Mapa QGIS (PDF 300 DPI)</a><a class="btn btn-ghost" href="#rede">Ver Pranchas AutoCAD ABNT</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/projeto-qgis-coletor.zip" download>Pacote QGIS (.ZIP)</a></div><nav class="es-idx" aria-label="Neste estudo"><a href="#rotas">1 · As rotas</a><a href="#multicriterio">Multicritério</a><a href="#coletor3d">2 · Vista 3D</a><a href="#rede">3 · Rede PV-01 a PV-05</a><a href="#bacias">4 · Bacia (contexto)</a><a href="#arquivos">Arquivos</a></nav>
+  <p class="lead">Comparei rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói. O estudo tem três partes: a comparação das rotas (primeiro por distância e faixa de proteção, depois com uma análise multicritério), um pré-dimensionamento dos primeiros 320 m e o contexto da bacia que drena para a lagoa.</p><div class="actions es-top"><a class="btn" href="estudos/coletor-itaipu/mapa_coletor_itaipu_qgis_300dpi.pdf" target="_blank" rel="noopener">Abrir Mapa QGIS (PDF 300 DPI)</a><a class="btn btn-ghost" href="#rede">Ver Pranchas AutoCAD ABNT</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/projeto-qgis-coletor.zip" download>Pacote QGIS (.ZIP)</a></div><nav class="es-idx" aria-label="Neste estudo"><a href="#rotas">1 · As rotas</a><a href="#multicriterio">Multicritério</a><a href="#orcamento">Custos (CAPEX)</a><a href="#coletor3d">2 · Vista 3D</a><a href="#rede">3 · Rede PV-01 a PV-05</a><a href="#bacias">4 · Bacia (contexto)</a><a href="#arquivos">Arquivos</a></nav>
   <p class="es-flag">Exercício de portfólio: demanda fictícia, dados reais. Sem responsabilidade técnica.</p>
   <section class="es-sec" id="resposta"><h2>Resposta curta</h2><ul class="es-read">
     <li><b>Entre as duas rotas de partida, a B.</b> São 264 m a mais que a A, com 779 m a menos dentro da APP e 6 pontos de travessia a menos.</li>
@@ -141,6 +141,28 @@
       <li><b>Teste de sensibilidade.</b> Variando cada peso em ±20% (14 testes) a rota C não muda. Em 1.000 sorteios de pesos (Monte Carlo) ela é a escolhida em 77,4% das vezes e a B em 11,3%.</li>
       <li><b>Conclusão honesta.</b> A rota C é a mais equilibrada nos critérios que medi, mas a diferença para a B é pequena e depende de critérios aproximados (relevo de 30 m, edificações como proxy de desapropriação). É uma hipótese para checar em campo, não uma decisão.</li>
     </ul>
+  </section>
+
+  <section class="es-sec" id="orcamento">
+    <h2>Estimativa conceitual de CAPEX (A × B × C)</h2>
+    <p>Para fechar a comparação sob a ótica econômica (nível de triagem, <b>Classe AACE 4/5 · margem ±30%</b>), apliquei custos paramétricos referenciais de saneamento (ordem de grandeza SINAPI/EMOP-RJ) sobre os quantitativos medidos em cada rota — todos vinculados por fórmulas na planilha Excel abaixo.</p>
+    <div class="es-tab" role="table" aria-label="Orçamento conceitual comparativo A, B e C">
+      <div class="es-r c4 es-h" role="row"><span role="columnheader">Componente (paramétrico)</span><span role="columnheader">Alt. A · menor</span><span role="columnheader">Alt. B · reduz APP</span><span role="columnheader">Alt. C · AHP</span></div>
+      <div class="es-r c4" role="row"><span>Rede coletora enterrada (R$ 1.150/m)</span><span>R$ 5.423.400</span><span>R$ 5.727.000</span><span>R$ 5.562.550</span></div>
+      <div class="es-r c4" role="row"><span>Poços de visita — 1 a cada 80 m (R$ 8.500/un)</span><span>R$ 510.000</span><span>R$ 535.500</span><span>R$ 518.500</span></div>
+      <div class="es-r c4" role="row"><span>Travessias de cursos d'água (R$ 65.000/un)</span><span>R$ 715.000</span><span>R$ 325.000</span><span>R$ 390.000</span></div>
+      <div class="es-r c4" role="row"><span>Adicional zona baixa ≤ 5 m (R$ 420/m)</span><span>R$ 349.440</span><span>R$ 734.580</span><span>R$ 559.020</span></div>
+      <div class="es-r c4" role="row"><span>Condicionantes/compensação APP (R$ 180 mil/ha)</span><span>R$ 212.400</span><span>R$ 127.800</span><span>R$ 140.400</span></div>
+      <div class="es-r c4" role="row"><span>Engenharia, topografia RTK, SPT e licenciamento</span><span>R$ 320.000</span><span>R$ 320.000</span><span>R$ 320.000</span></div>
+      <div class="es-r c4" role="row"><span>Contingência de triagem (15%)</span><span>R$ 1.129.536</span><span>R$ 1.165.482</span><span>R$ 1.123.571</span></div>
+      <div class="es-r c4" role="row"><span><b>CAPEX Conceitual Base</b></span><span><b>R$ 8.659.776</b></span><span><b>R$ 8.935.362</b></span><span class="ok"><b>R$ 8.614.041</b></span></div>
+      <div class="es-r c4" role="row"><span>Faixa AACE Classe 4/5 (−30% / +30%)</span><span>R$ 6,06–11,26 mi</span><span>R$ 6,25–11,62 mi</span><span class="ok">R$ 6,03–11,20 mi</span></div>
+    </div>
+    <ul class="es-read">
+      <li><b>A Alternativa C também vence no CAPEX conceitual.</b> Apesar de 121 m mais longa que a A, ela reduz em R$ 325 mil o custo de travessias e R$ 72 mil em APP — ficando <b>R$ 321 mil abaixo da B</b> (que paga caro por correr 1.749 m em zona baixa) e <b>R$ 46 mil abaixo da A</b>.</li>
+      <li><b>Limites de orçamento preliminar.</b> Valores paramétricos comparativos sem BDI contratual, desapropriações ou eventual estação elevatória (EEE), que dependem do levantamento topográfico e sondagem SPT em campo.</li>
+    </ul>
+    <div class="actions"><a class="btn" href="estudos/coletor-itaipu/orcamento_conceitual_coletor_itaipu.xlsx" download>Baixar Planilha Excel (.XLSX com fórmulas)</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/orcamento_conceitual_coletor_itaipu.csv" download>Tabela de Custos (.CSV UTF-8)</a></div>
   </section>
 
   <section class="es-sec">
@@ -257,6 +279,8 @@
       <a href="estudos/coletor-itaipu/rotas-coletor-itaipu_autocad.pdf" target="_blank" rel="noopener"><b>Rotas A/B/C + APP — AutoCAD (PDF)</b><span>Plotagem A3 nativa do AutoCAD 2027</span></a>
       <a href="estudos/coletor-itaipu/rotas-coletor-itaipu.dwg" download><b>Rotas A/B/C + APP (.DWG)</b><span>Arquivo nativo AutoCAD 2027</span></a>
       <a href="estudos/coletor-itaipu/prancha-multicriterio-qgis.pdf" target="_blank" rel="noopener"><b>Prancha Multicritério AHP (PDF A3)</b><span>Comparação A × B × C no QGIS</span></a>
+      <a href="estudos/coletor-itaipu/orcamento_conceitual_coletor_itaipu.xlsx" download><b>Planilha de CAPEX Conceitual (.XLSX)</b><span>3 abas com fórmulas reais (A × B × C)</span></a>
+      <a href="estudos/coletor-itaipu/orcamento_conceitual_coletor_itaipu.csv" download><b>Orçamento Conceitual (.CSV)</b><span>Tabela UTF-8 idêntica ao Excel</span></a>
       <a href="estudos/relatorio-tecnico-coletor-itaipu.pdf" target="_blank" rel="noopener"><b>Relatório Técnico Completo (PDF)</b><span>Memória metodológica e resultados</span></a>
     </div>
     <p class="es-src">Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia · Fontes públicas oficiais: Prefeitura de Niterói, Mapa 6 do Plano Diretor (hidrografia, 2019; limite das bacias, 2017); Overture Maps Foundation (ruas, água e endereços, ODbL); AWS Terrain Tiles / SRTM e Copernicus GLO-30 (relevo); HUB SIGeo Niterói (rede de esgoto, faixa marginal da laguna e ETE).</p>
