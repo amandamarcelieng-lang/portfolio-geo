@@ -36,7 +36,7 @@
 .dz-sec .dz-tx{flex:1}
 @media(max-width:900px){.dz-sec .dz{grid-template-columns:minmax(0,1fr)}}
 </style>
-  <link rel="stylesheet" href="ios-buttons.css?v=3">
+  <link rel="stylesheet" href="ios-buttons.css?v=4">
 </head>
 <body>
 <a class="skip" href="#sobre">Ir para o conteúdo</a>
@@ -95,7 +95,7 @@
 <h2>Drenagem, Esgoto e <em>Alagamento em Icaraí</em></h2>
 <div class="pj-txt mp-home">
 <p>WebGIS 3D georreferenciado da Bacia do Rio Icaraí (7,50 km², Niterói/RJ) integrando redes oficiais do HUB SIGeo Niterói (drenagem SECONSER, esgoto sanitário, Canal da Ari Parreiras e ETE Icaraí) com triagem conceitual 3D de chuva intensa × maré na Baía de Guanabara, máscara de foco na bacia, coordenadas em SIRGAS 2000 / UTM 23S e exportação em GeoJSON para QGIS.</p>
-<ul class="pj-kpis"><li><b>886 trechos oficiais</b><small>675 trechos de drenagem (SECONSER) e 211 de rede coletora de esgoto (SIGeo) recortados na Bacia do Rio Icaraí</small></li><li><b>Triagem Chuva × Maré</b><small>simulação indicativa de remanso na foz, sobrecarga no Canal Ary Parreiras, PVs críticos e maré costeira na enseada</small></li><li><b>SIRGAS 2000 · UTM 23S</b><small>geolocalização em tempo real (EPSG:31983), escala métrica, popups técnicos e exportação direta em GeoJSON e PNG</small></li></ul>
+<ul class="pj-kpis"><li><b>970 trechos oficiais</b><small>773 trechos de drenagem (SECONSER) e 197 de rede coletora de esgoto (SIGeo) recortados na Bacia do Rio Icaraí</small></li><li><b>Triagem Chuva × Maré</b><small>simulação indicativa de remanso na foz, sobrecarga no Canal Ary Parreiras, PVs críticos e maré costeira na enseada</small></li><li><b>SIRGAS 2000 · UTM 23S</b><small>geolocalização em tempo real (EPSG:31983), escala métrica, popups técnicos e exportação direta em GeoJSON e PNG</small></li></ul>
 <p class="mp-meta"><strong>Bases oficiais e ferramentas:</strong> HUB SIGeo Niterói (SECONSER Drenagem e Esgoto, SMARHS Hidrografia, Microbacia Plano Diretor 2019 e ETE Icaraí 1.350 l/s), MapLibre GL JS (WebGL), prédios 3D OpenStreetMap, relevo DEM, Esri Street/Imagery e interface interativa em HTML, CSS e JavaScript.</p>
 <div class="used"><span>HUB SIGeo Niterói</span><span>SIRGAS 2000 · UTM 23S</span><span>MapLibre GL 3D</span><span>QGIS GeoJSON</span><span>Drenagem &amp; Esgoto</span></div>
   <div class="actions"><a class="btn" href="mapa-3d-icarai.html">Abrir WebGIS 3D interativo →</a></div>
@@ -210,8 +210,8 @@
 <ul class="cr-list">
   <li><span class="cr-ic" style="--g:var(--gi-chart)"></span><div class="cr-t"><b>Excel, Power BI (DAX / M) e Python</b><small>Planilhas auditáveis, scripts de limpeza, medidas DAX, dashboards interativos e automação de análises espaciais e quantitativos.</small></div><div class="cr-m"><span>Dados &amp; BI</span></div></li>
   <li><span class="cr-ic" style="--g:var(--gi-ruler)"></span><div class="cr-t"><b>Desenho CAD (DXF / AutoCAD)</b><small>Plantas, perfis, parcelamento, drenagem e coletores em arquivos editáveis com camadas organizadas e pranchas A4/A3.</small></div><div class="cr-m"><span>Projetos</span></div></li>
-  <li><span class="cr-ic" style="--g:var(--gi-map)"></span><div class="cr-t"><b>ArcGIS, QGIS e GeoPandas</b><small>Mapas interativos publicados em ArcGIS JS, análise de sobreposição de APP, bacias hidrográficas e leitura de relevo.</small></div><div class="cr-m"><span>Mapas</span></div></li>
-  <li><span class="cr-ic" style="--g:var(--gi-globe)"></span><div class="cr-t"><b>Bases oficiais e dados abertos</b><small>SNIS/SINISA (Trata Brasil), Censo 2022 (IBGE), hidrografia da Prefeitura, relevo SRTM/Copernicus e Overture Maps, sempre citando a fonte.</small></div><div class="cr-m"><span>Fontes</span></div></li>
+  <li><span class="cr-ic" style="--g:var(--gi-map)"></span><div class="cr-t"><b>QGIS, GeoPandas e ArcGIS JS</b><small>Cartografia em SIRGAS 2000 (EPSG:31983), mapas interativos em WebGIS/ArcGIS JS, análise de sobreposição de APP, bacias hidrográficas e leitura de relevo.</small></div><div class="cr-m"><span>Mapas</span></div></li>
+  <li><span class="cr-ic" style="--g:var(--gi-globe)"></span><div class="cr-t"><b>Bases oficiais e dados abertos</b><small>HUB SIGeo Niterói, SNIS/SINISA (Trata Brasil), Censo 2022 (IBGE), hidrografia da Prefeitura, relevo SRTM/Copernicus e Overture Maps, sempre citando a fonte.</small></div><div class="cr-m"><span>Fontes</span></div></li>
   <li><span class="cr-ic" style="--g:var(--gi-clip)"></span><div class="cr-t"><b>Pranchas e relatórios técnicos</b><small>Documentação padronizada conforme normas ABNT, com legenda, escala, carimbo, premissas legais e limitações técnicas explicitadas.</small></div><div class="cr-m"><span>Entrega</span></div></li>
 </ul>
 </div>
@@ -223,23 +223,23 @@
   <h2>Da obra ao <em>dado</em></h2>
   <div class="ab">
     <aside class="ab-me">
-      <div class="mono photo"><img src="img/amanda.jpg" alt="Foto de Amanda" width="640" height="640" loading="lazy" decoding="async"><small>Niterói, RJ</small></div>
+      <div class="mono" aria-label="Amanda Rodrigues"><span style="display:inline-block;padding:0 12px;line-height:1.15">AR</span><small>Niterói, RJ</small></div>
       <ul class="ab-facts">
         <li><small>Atuação</small>Saneamento e setor público</li>
-        <li><small>Formação</small>Engenharia Ambiental e Sanitária (em curso)<br>8 cursos complementares · <a href="#cursos">ver certificados</a></li>
-        <li><small>Foco</small>Saneamento · Geoprocessamento · Dados &amp; BI</li>
+        <li><small>Formação</small>Engenharia Ambiental e Sanitária (em curso)<br>Tecnóloga em Gestão Ambiental (IFF) · <a href="#cursos">ver certificados</a></li>
+        <li><small>Foco</small>Saneamento · Geoprocessamento (QGIS) · Dados &amp; BI</li>
       </ul>
       <span class="made">Design e site feitos por mim</span>
     </aside>
     <article class="ab-card">
       <h3>Na rotina</h3>
-      <p>Trabalho com saneamento em Niterói, no apoio técnico à engenharia: acompanho contratos e medições, controlo manifestos de resíduos e conduzo processos junto a órgãos públicos. Antes, atuei em prefeitura com contratação, análise de relatórios técnicos e planejamento.</p>
-      <ul class="ab-points"><li>Acompanhamento de contratos, medições e prazos</li><li>Controle de manifestos e destinação de resíduos (MTR/INEA)</li><li>Relatórios técnicos, planejamento e interface com órgãos públicos</li></ul><div class="used"><span>Contratos e prazos</span><span>Resíduos e MTR (INEA)</span><span>Órgãos públicos</span></div>
+      <p>Atuo no suporte técnico, ambiental e administrativo ao setor de Engenharia em operações de saneamento em Niterói, com foco em controle de campo e conformidade documental. Antes, atuei em gestão climática e sustentabilidade no setor público e em consultoria ambiental.</p>
+      <ul class="ab-points"><li>Gestão e conferência de resíduos da construção civil (RCC) e MTRs no INEA</li><li>Controle de equipamentos (BDEs) e Relatórios Diários de Obra (RDOs)</li><li>Apoio à conferência de medições, centros de custo e planilhas de controle</li></ul><div class="used"><span>Resíduos e MTR (INEA)</span><span>BDE e RDO</span><span>Medições e controles</span></div>
     </article>
     <article class="ab-card">
       <h3>Projetos e dados</h3>
-      <p>Integro AutoCAD, ArcGIS, Python e Power BI (DAX/M) para transformar rotinas técnicas e bases oficiais de saneamento (como SNIS/SINISA e Censo IBGE) em mapas, pranchas e painéis claros para tomada de decisão.</p>
-      <ul class="ab-points"><li>Pranchas de drenagem, loteamento e coletores em AutoCAD</li><li>Mapas interativos e análises espaciais em ArcGIS e Python</li><li>Dashboards e planilhas auditáveis (Excel, Power BI e SINISA)</li></ul><div class="used"><span>AutoCAD e pranchas</span><span>ArcGIS e Python</span><span>Excel e Power BI</span></div>
+      <p>Em projetos autorais, integro QGIS, AutoCAD, Python e Power BI (DAX/M) para transformar bases públicas oficiais de saneamento (HUB SIGeo Niterói, SNIS/SINISA e Censo IBGE) em mapas, pranchas e painéis auditáveis para tomada de decisão.</p>
+      <ul class="ab-points"><li>Cartografia em QGIS (SIRGAS 2000 / UTM 23S), WebGIS 3D e automações em Python</li><li>Pranchas conceituais de drenagem, parcelamento e coletores em AutoCAD (DXF/PDF)</li><li>Dashboards e planilhas auditáveis (Excel avançado, Power BI e SNIS/SINISA)</li></ul><div class="used"><span>QGIS e Python</span><span>AutoCAD e pranchas</span><span>Excel e Power BI</span></div>
     </article>
   </div>
 </section>
@@ -257,15 +257,16 @@
 <section id="contato" class="sec">
   <div class="cta">
     <h2>Vamos <em>conversar</em>?</h2>
-    <p>Estudante de Engenharia Ambiental e Sanitária, aberta a estágio, vagas de apoio técnico e parcerias em projetos. Também apoio em planilhas e painéis, sob combinado.</p>
+    <p>Atuo no apoio técnico à engenharia de saneamento e curso Engenharia Ambiental e Sanitária. Estou aberta a oportunidades em saneamento, geoprocessamento e análise de dados, além de parcerias em projetos.</p>
     <div class="actions">
-      <!-- LINKEDIN: <a class="btn btn-glass" href="#">LinkedIn</a> --><a class="btn btn-glass" href="https://github.com/amandamarcelieng-lang" target="_blank" rel="noopener">GitHub</a><!-- E-MAIL: <a class="btn btn-white" href="mailto:">E-mail</a> --><!-- CURRICULO: <a class="btn btn-glass" href="curriculo.pdf">Currículo</a> -->
+      <a class="btn btn-white" href="mailto:amandamarceli.eng@gmail.com">E-mail</a><a class="btn btn-glass" href="https://www.linkedin.com/in/amanda-r-419938242" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn btn-glass" href="https://github.com/amandamarcelieng-lang/portfolio-geo" target="_blank" rel="noopener noreferrer">GitHub</a><!-- CURRICULO: <a class="btn btn-glass" href="curriculo.pdf">Currículo</a> -->
     </div>
+    <p style="margin:18px auto 0;font-size:14px;opacity:.92">amandamarceli.eng@gmail.com</p>
   </div>
 </section>
 </main>
 
-<footer><span>Amanda M. Rodrigues · Niterói, RJ · <a href="#contato">Contato</a> · <a href="https://github.com/amandamarcelieng-lang" target="_blank" rel="noopener">GitHub</a></span><span>Design e site por Amanda · feitos no Figma e publicados no GitHub Pages, com apoio do Claude (IA)</span></footer>
+<footer><span>Amanda M. P. Rodrigues — Estudante de Engenharia · Niterói, RJ · <a href="mailto:amandamarceli.eng@gmail.com">amandamarceli.eng@gmail.com</a> · <a href="https://www.linkedin.com/in/amanda-r-419938242" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/amandamarcelieng-lang/portfolio-geo" target="_blank" rel="noopener noreferrer">GitHub</a></span><span>Design e site por Amanda · publicados no GitHub Pages</span></footer>
 <script src="site.js?v=lp7"></script>
 <script src="rio.js?v=lp6"></script>
 <script id="dz-ios-filter">
@@ -279,6 +280,6 @@
   }));
 })();
 </script>
-  <script src="ios-seg.js?v=2" defer></script>
+  <script src="ios-seg.js?v=3" defer></script>
 </body>
 </html>
