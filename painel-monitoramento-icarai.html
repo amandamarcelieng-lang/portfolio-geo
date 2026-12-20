@@ -38,7 +38,7 @@
       color: var(--ink);
       line-height: 1.5;
       min-height: 100vh;
-      padding: 16px 16px 56px;
+      padding: 96px 16px 56px;
     }
 
     .app-shell {
@@ -47,6 +47,108 @@
       display: flex;
       flex-direction: column;
       gap: 22px;
+    }
+
+
+    /* Exact Home & Mapa 3D Sticky Frosted Navbar (.site-nav) */
+    #sec-visao, #sec-chuva, #sec-mapa, #sec-rtc, #sec-hidro, #sec-grade {
+      scroll-margin-top: 96px;
+    }
+    .site-nav {
+      position: fixed;
+      top: 10px;
+      left: 14px;
+      right: 14px;
+      z-index: 650;
+      max-width: 1360px;
+      margin: 0 auto;
+      height: 68px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow: 0 8px 26px -14px rgba(20, 40, 60, 0.18);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+    }
+    .site-nav .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #14202b;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 1px 2px rgba(20, 40, 60, 0.05), 0 12px 32px -12px rgba(20, 40, 60, 0.14);
+      padding: 8px 16px 8px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .site-nav .dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f9a6b, #2b7de9);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .site-nav .menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 1px 2px rgba(20, 40, 60, 0.05), 0 12px 32px -12px rgba(20, 40, 60, 0.14);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .site-nav .menu a {
+      text-decoration: none;
+      color: #566574;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .site-nav .menu a:hover { color: #14202b; background: rgba(20, 40, 60, 0.05); }
+    .site-nav .menu a.on { background: rgba(10, 132, 255, 0.12); color: #0a84ff; }
+    .site-nav .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: rgba(10, 132, 255, 0.12);
+      color: #0a84ff;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .site-nav .btn-nav:hover { background: rgba(10, 132, 255, 0.20); transform: translateY(-1px); }
+    @media (max-width: 960px) {
+      body { padding-top: 128px; }
+      .site-nav { height: auto; min-height: 60px; padding: 8px 10px; flex-wrap: wrap; }
+      .site-nav .menu a { padding: 6px 10px; font-size: 12px; }
+    }
+    .hero-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
     }
 
     /* Sticky Frosted Glass Topbar (Home DNA) */
@@ -858,22 +960,18 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Topbar -->
-    <header class="topbar">
-      <div class="brand-group">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-text">CCO Hidrológico · Bacia do Rio Icaraí</span>
-      </div>
-      <div class="live-pill" id="global-status-pill">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span id="global-status-text">Atenção · Redes em sobrecarga</span>
-      </div>
-      <div class="topbar-actions">
-        <button type="button" class="btn btn-primary" id="btn-play-event">▶ Reproduzir Evento (11h30)</button>
-        <button type="button" class="btn btn-danger-soft" id="btn-failsafe">Simular Queda 4G/Internet</button>
-        <button type="button" class="btn btn-soft" id="btn-export-csv">Exportar Telemetria CSV</button>
-        <a class="btn btn-soft" href="mapa-3d-icarai.html" style="text-decoration:none;">← Mapa 3D</a>
-      </div>
+    <!-- Home-Consistent Sticky Glass Navbar -->
+    <header class="site-nav">
+      <a class="logo" href="index.html"><span class="dot"></span>Amanda M. Rodrigues</a>
+      <nav class="menu" aria-label="Seções do painel">
+        <a href="#sec-visao" class="on">Visão Geral</a>
+        <a href="#sec-chuva">Chuva</a>
+        <a href="#sec-mapa">Mapa &amp; Nós</a>
+        <a href="#sec-rtc">Caio Martins</a>
+        <a href="#sec-hidro">Hidrograma</a>
+        <a href="#sec-grade">8 Nós IoT</a>
+      </nav>
+      <a class="btn-nav" href="mapa-3d-icarai.html">← Mapa 3D</a>
     </header>
 
     <!-- Fail-Safe Banner -->
@@ -883,11 +981,20 @@
     </div>
 
     <!-- Header -->
-    <section class="hero-head">
+    <section class="hero-head" id="sec-visao">
       <div>
         <span class="kicker">Centro de Controle Operacional · SCADA IoT + RTC · Niterói/RJ</span>
         <h1>Monitoramento em tempo real e <em>operação</em></h1>
         <p class="hero-sub">Protótipo interativo da tela de supervisão da Bacia do Rio Icaraí (7,5 km²), integrando os 8 nós IoT sobre o cadastro SIGeo, a curva de maré DHN e o Reservatório Subterrâneo do Estádio Caio Martins (102.659 m³).</p>
+      </div>
+      <div class="hero-toolbar">
+        <div class="live-pill" id="global-status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="global-status-text">Atenção · Redes em sobrecarga</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-play-event">▶ Reproduzir Evento (11h30)</button>
+        <button type="button" class="btn btn-danger-soft" id="btn-failsafe">Simular Queda 4G/Internet</button>
+        <button type="button" class="btn btn-soft" id="btn-export-csv">Exportar CSV</button>
       </div>
     </section>
 
@@ -999,7 +1106,7 @@
     </section>
 
     <!-- Map + Node Inspector -->
-    <section class="main-grid">
+    <section class="main-grid" id="sec-mapa">
       <div class="glass-card">
         <div class="card-head">
           <div>
@@ -1075,7 +1182,7 @@
     </section>
 
     <!-- Caio Martins Tank + RTC Rules -->
-    <section class="glass-card">
+    <section class="glass-card" id="sec-rtc">
       <div class="card-head">
         <div>
           <h2>Operação em tempo real (RTC) · <em>Caio Martins</em></h2>
@@ -1163,7 +1270,7 @@
     </section>
 
     <!-- Bottom: Hydrograph Chart + Nodes Table & Event Log -->
-    <section class="bottom-grid">
+    <section class="bottom-grid" id="sec-hidro">
       <div class="glass-card">
         <div class="card-head">
           <div>
@@ -1191,7 +1298,7 @@
     </section>
 
     <!-- Full 8-Node Telemetry Table -->
-    <section class="glass-card">
+    <section class="glass-card" id="sec-grade">
       <div class="card-head">
         <div>
           <h2>Grade completa dos <em>8 nós em campo</em></h2>
@@ -1503,7 +1610,25 @@
         mk.bindTooltip(n.id + " · " + n.local, { direction: "top" });
         mk.on("click", () => {
           state.selectedId = n.id;
-          renderAll();
+    
+      // Scrollspy for .site-nav .menu (matching index.html & mapa-3d-icarai.html)
+      const navLinks = Array.from(document.querySelectorAll(".site-nav .menu a[href^='#']"));
+      function updateNavActive() {
+        const y = window.scrollY + 140;
+        let current = navLinks[0];
+        navLinks.forEach(a => {
+          const sec = document.querySelector(a.getAttribute("href"));
+          if (sec && sec.offsetTop <= y) current = a;
+        });
+        navLinks.forEach(a => a.classList.toggle("on", a === current));
+      }
+      window.addEventListener("scroll", updateNavActive, { passive: true });
+      navLinks.forEach(a => a.addEventListener("click", () => {
+        navLinks.forEach(x => x.classList.remove("on"));
+        a.classList.add("on");
+      }));
+
+      renderAll();
         });
         markers[n.id] = mk;
       });
