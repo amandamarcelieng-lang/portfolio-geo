@@ -26,7 +26,7 @@
 </head>
 <body class="dash">
 <header class="nav">
-  <a class="logo" href="index.html"><span class="dot"></span>Amanda M. Rodrigues</a>
+  <a class="logo" href="index.html"><span class="dot"></span>Amanda M. P. Rodrigues</a>
   <a class="btn btn-sm btn-ghost" href="index.html#destaques">← Voltar</a>
 </header>
 <main class="es-wrap">
@@ -45,6 +45,15 @@
       <span><i style="background:#e8590c"></i>Construção que encosta em APP</span>
     </div>
   </div>
+
+  <section class="es-sec">
+    <h2>Prancha Cartográfica (QGIS 3.44 · 300 DPI · 1:1)</h2>
+    <p>Mesmo cruzamento espacial exportado diretamente do Layout de Impressão do QGIS 3.44 LTR em SIRGAS 2000 / UTM 23S (escala 1:115.000).</p>
+    <a class="es-fig" href="estudos/app-niteroi/mapa_app_niteroi_qgis_300dpi.pdf" target="_blank" rel="noopener" aria-label="Abrir prancha QGIS 300 DPI em PDF">
+      <img src="estudos/app-niteroi/mapa_app_niteroi_qgis_300dpi.png?v=1" width="3508" height="2480" alt="Prancha A4 QGIS 3.44 com as APPs de declividade e topo de morro e as 434 construções em Niterói" loading="lazy" decoding="async">
+      <span>Abrir prancha QGIS 3.44 em PDF (A4 · 300 DPI)</span>
+    </a>
+  </section>
 
   <section class="es-sec">
     <h2>O que o mapa mostra</h2>
@@ -79,8 +88,14 @@
     </ul>
   </section>
 
-  <section class="es-sec">
-    <p class="es-src">Fontes: Prefeitura de Niterói, SIGeo (edificações e APPs), consulta em dezembro de 2026; mapa de fundo Esri.</p>
+  <section class="es-sec" id="arquivos">
+    <h2>Arquivos (Fidelidade 1:1 · QGIS 3.44)</h2>
+    <div class="es-dl mp-dl">
+      <a href="estudos/app-niteroi/mapa_app_niteroi_qgis_300dpi.pdf" target="_blank" rel="noopener"><b>Prancha Cartográfica QGIS (PDF)</b><span>A4 · 300 DPI · EPSG:31983</span></a>
+      <a href="estudos/app-niteroi/mapa_app_niteroi_qgis_300dpi.png" download><b>Mapa Cartográfico (PNG 300 DPI)</b><span>Idêntico à prancha acima</span></a>
+      <a href="estudos/app-niteroi/projeto_app_niteroi_qgis_epsg31983.zip" download><b>Projeto QGIS 3.44 (.QGZ + camadas)</b><span>ZIP com caminhos relativos</span></a>
+    </div>
+    <p class="es-src">Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia · Fontes: Prefeitura de Niterói, SIGeo (edificações e APPs), consulta em dezembro de 2026; mapa de fundo Esri.</p>
   </section>
 </main>
 <script src="https://js.arcgis.com/4.31/"></script>

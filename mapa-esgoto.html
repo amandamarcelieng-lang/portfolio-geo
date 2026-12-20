@@ -26,7 +26,7 @@
 </head>
 <body class="dash">
 <header class="nav">
-  <a class="logo" href="index.html"><span class="dot"></span>Amanda M. Rodrigues</a>
+  <a class="logo" href="index.html"><span class="dot"></span>Amanda M. P. Rodrigues</a>
   <a class="btn btn-sm btn-ghost" href="index.html#destaques">← Voltar</a>
 </header>
 <main class="es-wrap">
@@ -47,6 +47,15 @@
       <span><i style="background:#0a84ff"></i>99% ou mais</span>
     </div>
   </div>
+
+  <section class="es-sec">
+    <h2>Prancha Cartográfica (QGIS 3.44 · 300 DPI · 1:1)</h2>
+    <p>Mapa coroplético dos 52 bairros exportado diretamente do Layout de Impressão do QGIS 3.44 LTR em SIRGAS 2000 / UTM 23S (escala 1:115.000).</p>
+    <a class="es-fig" href="estudos/esgoto-niteroi/mapa_esgoto_bairros_qgis_300dpi.pdf" target="_blank" rel="noopener" aria-label="Abrir prancha QGIS 300 DPI em PDF">
+      <img src="estudos/esgoto-niteroi/mapa_esgoto_bairros_qgis_300dpi.png?v=1" width="3508" height="2480" alt="Prancha A4 QGIS 3.44 com a cobertura da rede de esgoto por bairro em Niterói segundo o Censo 2022" loading="lazy" decoding="async">
+      <span>Abrir prancha QGIS 3.44 em PDF (A4 · 300 DPI)</span>
+    </a>
+  </section>
 
   <section class="es-sec">
     <h2>O que o mapa mostra</h2>
@@ -81,13 +90,15 @@
     </ul>
   </section>
 
-  <section class="es-sec">
-    <h2>Arquivos</h2>
+  <section class="es-sec" id="arquivos">
+    <h2>Arquivos (Fidelidade 1:1 · QGIS 3.44)</h2>
     <div class="es-dl mp-dl">
-      <a href="dados/esgoto-bairros-niteroi-censo2022.json" download><b>Dados por bairro</b><span>JSON, 52 bairros</span></a>
+      <a href="estudos/esgoto-niteroi/mapa_esgoto_bairros_qgis_300dpi.pdf" target="_blank" rel="noopener"><b>Prancha Cartográfica QGIS (PDF)</b><span>A4 · 300 DPI · EPSG:31983</span></a>
+      <a href="estudos/esgoto-niteroi/mapa_esgoto_bairros_qgis_300dpi.png" download><b>Mapa Cartográfico (PNG 300 DPI)</b><span>Idêntico à prancha acima</span></a>
+      <a href="estudos/esgoto-niteroi/projeto_esgoto_niteroi_qgis_epsg31983.zip" download><b>Projeto QGIS 3.44 (.QGZ + 52 bairros)</b><span>ZIP com caminhos relativos</span></a>
       <a href="https://www.arcgis.com/apps/mapviewer/index.html?webmap=2e65f0b548494248957a912e10c150a6" target="_blank" rel="noopener"><b>Mapa no ArcGIS Online</b><span>Web map com o mesmo estilo e pop-up</span></a>
     </div>
-    <p class="es-src">Fontes: IBGE, Censo Demográfico 2022, agregados por bairro; Prefeitura de Niterói, SIGeo (limite de bairros); mapa de fundo Esri.</p>
+    <p class="es-src">Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia · Fontes: IBGE, Censo Demográfico 2022, agregados por bairro; Prefeitura de Niterói, SIGeo (limite de bairros); mapa de fundo Esri.</p>
   </section>
 </main>
 <script>window.ESGOTO={"Cachoeira":[35.0,1275,829],"Maceió":[46.7,1562,833],"Cantagalo":[50.2,3958,1973],"Ititioca":[56.4,2069,903],"Sapê":[59.4,2337,949],"Muriqui":[59.8,376,151],"Largo da Batalha":[68.0,3659,1170],"Varzea das Moças":[68.2,1109,353],"Badu":[70.2,2872,856],"Rio do Ouro":[70.3,1342,399],"Vila Progresso":[75.4,1464,360],"Jacaré":[79.0,1675,352],"Viçoso Jardim":[84.4,1659,259],"Caramujo":[87.0,3163,412],"Matapaca":[87.9,380,46],"Jurujuba":[88.1,1498,179],"Tenente Jardim":[89.3,1198,128],"Baldeador":[90.4,1736,166],"Maria Paula":[91.1,2488,221],"Santa Bárbara":[91.5,2560,217],"Santana":[91.9,2845,231],"Engenhoca":[94.6,6263,339],"Fonseca":[94.8,18490,966],"Engenho do Mato":[95.7,4983,215],"Viradouro":[95.8,1021,43],"Cafubá":[96.6,1638,55],"Ilha da Conceição":[97.8,2184,47],"Maravista":[97.8,3810,84],"Barreto":[98.0,7395,149],"Cubango":[98.0,3466,70],"Santa Rosa":[98.3,13945,243],"Charitas":[98.4,3975,63],"Bairro de Fátima":[98.9,1642,18],"Serra Grande":[98.9,3709,39],"São Francisco":[99.0,3617,36],"Piratininga":[99.1,6910,63],"São Lourenço":[99.1,2813,24],"Centro":[99.2,8356,63],"Icaraí":[99.4,33799,190],"Pé Pequeno":[99.5,1363,7],"Itaipu":[99.6,2922,12],"São Domingos":[99.6,1890,7],"Vital Brazil":[99.7,1198,4],"Ponta D'Areia":[99.8,2306,5],"Ingá":[99.9,6528,4],"Santo Antônio":[99.9,2036,3],"Boa Viagem":[100.0,906,0],"Camboínhas":[100.0,2284,0],"Gragoata":[100.0,83,0],"Itacoatiara":[100.0,865,0],"Morro do Estado":[100.0,1166,0],"Jardim Imbui":[100.0,457,0]};</script>
