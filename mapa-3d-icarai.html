@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://server.arcgisonline.com https://s3.amazonaws.com https://tiles.openfreemap.org; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://server.arcgisonline.com https://s3.amazonaws.com https://tiles.openfreemap.org; worker-src 'self' blob:; child-src 'self' blob:; font-src 'self' data: https://tiles.openfreemap.org; object-src 'none'; base-uri 'self'; form-action 'none';">
-<title>WebGIS 3D — Drenagem, Esgoto &amp; Alagamento em Icaraí · Amanda Marceli</title>
+<title>Estudo de Caso · Bacia do Rio Icaraí — Caio Martins (102.659 m³) × IoT × Maré · Amanda M. P. Rodrigues</title>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <style>
@@ -435,7 +435,7 @@
 
 
   #webgis-stage { position: relative; overflow: hidden !important; contain: layout paint; isolation: isolate; z-index: 1; }
-  #estudo-tcc { position: relative; z-index: 10; background: #F4F7FB; }
+  #estudo-caso { position: relative; z-index: 10; background: #F4F7FB; }
   .bottom-stage-bar { gap: 7px !important; }
   .bottom-stage-bar .geo-pill { padding: 6px 11px !important; font-size: 11px !important; }
   .bottom-stage-bar .scroll-tcc-btn { padding: 6px 11px !important; font-size: 11.5px !important; }
@@ -634,6 +634,61 @@
     .cam3d-dock::-webkit-scrollbar { display: none; }
     .cam3d-seg button, .cam3d-btn { padding: 6px 8.5px; font-size: 11px; }
   }
+
+
+  /* === AJUSTES DE LAYOUT 3D (ANTI-SOBREPOSIÇÃO HUD) + CARDS DE ENTREGÁVEIS 1:1 === */
+  .info-card { bottom: 42px !important; max-height: calc(100vh - 114px) !important; }
+  .sim-panel { bottom: 18px !important; max-height: calc(100vh - 94px) !important; }
+  .cam3d-dock { bottom: 82px !important; }
+  .bottom-stage-bar {
+    left: 50% !important; transform: translateX(-50%) !important;
+    max-width: calc(100% - 670px) !important; flex-wrap: nowrap !important;
+    justify-content: center !important; bottom: 38px !important; gap: 8px !important;
+  }
+  .bottom-stage-bar .geo-pill {
+    display: inline-flex !important; align-items: center; gap: 6px;
+    flex: 0 1 auto; min-width: 0; max-width: 300px; overflow: hidden;
+  }
+  .bottom-stage-bar .geo-tag { flex-shrink: 0; }
+  .bottom-stage-bar #live-geo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .bottom-stage-bar .scroll-tcc-btn, .bottom-stage-bar .help-btn { flex-shrink: 0; white-space: nowrap; }
+  @media (max-width: 1180px) {
+    .bottom-stage-bar { max-width: calc(100% - 28px) !important; bottom: 38px !important; }
+    .bottom-stage-bar .geo-pill { display: none !important; }
+  }
+  .deliverable-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }
+  @media (max-width: 600px) { .deliverable-grid { grid-template-columns: 1fr; } }
+  .deliverable-preview {
+    width: 100%; height: auto; display: block; border-radius: 14px;
+    border: 1px solid #CBD5E1; cursor: zoom-in; background: #0B1220;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .deliverable-preview:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15,23,42,.16); }
+  .deliverable-preview.light-bg { background: #FFFFFF; }
+  .tcc-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tcc-act-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px;
+    font: 600 12px/1 -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; text-decoration: none; cursor: pointer;
+    transition: all .16s ease;
+  }
+  .tcc-act-btn:hover { background: #F1F5F9; border-color: #94A3B8; }
+  .tcc-act-btn.primary { background: #0A84FF; border-color: #0A84FF; color: #FFFFFF; }
+  .tcc-act-btn.primary:hover { background: #0066CC; border-color: #0066CC; }
+  .tcc-act-btn.teal { background: #0F9A6B; border-color: #0F9A6B; color: #FFFFFF; }
+  .tcc-act-btn.teal:hover { background: #0B7A54; border-color: #0B7A54; }
+  .rtc-rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
+  .rtc-rule {
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 15px 16px;
+    border-top: 3px solid #0A84FF;
+  }
+  .rtc-rule.warn { border-top-color: #D97706; }
+  .rtc-rule.ok { border-top-color: #0F9A6B; }
+  .rtc-rule strong { display: block; font-size: 13.5px; color: #0F172A; margin-bottom: 5px; }
+  .rtc-rule p { margin: 0; font-size: 12.5px; color: #475569; line-height: 1.5; }
+  .tcc-jump { display: inline-flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(118,118,128,.12); margin-top: 16px; }
+  .tcc-jump a { white-space: nowrap; text-decoration: none; padding: 7px 14px; border-radius: 999px; font: 600 12.2px/1 -apple-system,BlinkMacSystemFont,"Inter",sans-serif; color: #1E293B; transition: all .15s ease; }
+  .tcc-jump a:hover { background: #FFFFFF; color: #0A84FF; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
 
 </style>
   <link rel="stylesheet" href="ios-buttons.css?v=4">
@@ -967,7 +1022,7 @@
 
   <span class="info-badge" id="info-tag">Hidrografia Oficial · SMARHS</span>
   <h2 id="info-title">Canal da Ary Parreiras (Rio Icaraí)</h2>
-  <p id="info-desc">Canal da Ary Parreiras e 5 setores críticos de Icaraí (773 trechos drenagem SECONSER + 197 esgoto Águas de Niterói/SIGeo). Ative o Plano de Infiltração no Solo (poços absorventes, trincheiras e Parque-Esponja) para simular a redução de alagamento.</p>
+  <p id="info-desc">Diagnóstico da Bacia do Rio Icaraí (773 trechos de drenagem SECONSER + 197 de esgoto Águas de Niterói/SIGeo). Role abaixo para explorar o Estudo de Caso focado na solução integrada Reservatório Caio Martins (102.659 m³) × Sensores IoT × Maré e baixar os arquivos reais (QGIS, CAD DXF e Excel).</p>
   <div class="geo-box" id="sector-geo">
     <strong>Geolocalização do setor (SIRGAS 2000 · UTM 23S):</strong><br>
     <span id="geo-latlon">Lat -22,9086° · Lon -43,1052°</span><br>
@@ -1005,880 +1060,82 @@
   <div class="bottom-stage-bar"><div class="geo-pill glass" aria-label="Coordenadas em tempo real">
   <span class="geo-tag">SIRGAS 2000 · UTM 23S</span>
   <span id="live-geo">Icaraí, Niterói/RJ · Lat -22,9086° · Lon -43,1052° · E 694.337 m · N 7.465.347 m</span>
-</div><a href="#estudo-tcc" class="scroll-tcc-btn" title="Rolar para Base de Estudo, Mapas Cartográficos e Pranchas CAD">↓ Estudo &amp; CAD</a><button type="button" id="btn-help-guide" class="help-btn" aria-expanded="false" aria-controls="help-popover">? Ajuda</button></div>
+</div><a href="#estudo-caso" class="scroll-tcc-btn" title="Rolar para Diagnóstico SIGeo, Solução Caio Martins × IoT e Entregáveis Reais">↓ Estudo de Caso</a><button type="button" id="btn-help-guide" class="help-btn" aria-expanded="false" aria-controls="help-popover">? Ajuda</button></div>
   <div id="help-popover" class="help-popover" role="dialog" aria-label="Explicação rápida do simulador">
     <div class="help-popover-head">
       <strong>O que é este mapa e como explorar?</strong>
       <button type="button" id="btn-help-close" class="help-close" aria-label="Fechar">×</button>
     </div>
-    <p style="margin:0;color:#334155;">Este simulador 3D mostra por que o <strong>Bairro de Icaraí</strong> alaga em chuvas fortes com maré alta e como devolver a água da chuva ao solo reduz o problema.</p>
+    <p style="margin:0;color:#334155;">Este mapa 3D apresenta o diagnóstico da <strong>Bacia do Rio Icaraí</strong> (redes oficiais SIGeo + chuva × maré) que fundamenta o <strong>Estudo de Caso Caio Martins (102.659 m³) × Sensores IoT × Maré</strong> logo abaixo.</p>
     <ul>
       <li><strong>Simule à esquerda:</strong> escolha <em>Seco</em>, <em>Chuva Forte</em> ou <em>Crítico</em> e ative/desative o <em>Plano de Infiltração no Solo (8 SBN)</em>.</li>
       <li><strong>Clique no mapa:</strong> toque nas tubulações oficiais (SIGeo), nos pontos críticos ou nas estruturas verdes para ver detalhes técnicos.</li>
-      <li><strong>Role para baixo:</strong> veja o estudo completo, os 3 mapas temáticos e as 3 pranchas CAD.</li>
+      <li><strong>Role para baixo:</strong> veja o diagnóstico SIGeo, o simulador Caio Martins × IoT × Maré e os entregáveis reais (QGIS, DXF ABNT e Excel).</li>
     </ul>
   </div>
 </section>
 
-<main id="estudo-tcc" class="tcc-wrap">
+<main id="estudo-caso" class="tcc-wrap">
   <div class="tcc-container">
 
-    <!-- CAPA DO ESTUDO TÉCNICO (PADRÃO TCC) -->
+    <!-- ABERTURA DO ESTUDO DE CASO -->
     <section class="tcc-hero">
-      <span class="tcc-kicker">Dossiê Técnico · Engenharia Ambiental e Sanitária · Niterói/RJ</span>
-      <h1>Drenagem Urbana, Risco Sanitário e Plano de Infiltração no Solo no Bairro de Icaraí</h1>
+      <span class="tcc-kicker">Estudo de Caso Técnico · Drenagem Urbana &amp; Saneamento · Niterói/RJ</span>
+      <h1>Bacia do Rio Icaraí: Diagnóstico SIGeo e Solução Integrada Caio Martins (102.659 m³) × Sensores IoT × Maré</h1>
       <p class="lead">
-        Estudo aplicado em WebGIS 3D integrando bases vetoriais oficiais do <strong>HUB SIGeo Niterói</strong> (drenagem SECONSER, hidrografia SMARHS, microbacia e limite oficial do Bairro de Icaraí — Plano Diretor 2019 — e cadastro de esgoto/ETE Icaraí operados pela <strong>Águas de Niterói</strong>) a uma triagem hidrológica de chuva intensa × maré na Baía de Guanabara e a um <strong>Plano Conceitual de Soluções Baseadas na Natureza (SBN/LID)</strong> para devolver a água pluvial ao solo.
+        Estudo de caso aplicado com dados públicos oficiais do <strong>HUB SIGeo Niterói</strong>, referência de macrodrenagem da <strong>ION Niterói</strong> e curva de maré da <strong>DHN/Marinha</strong>. O trabalho parte do diagnóstico espacial das redes de drenagem e esgoto e propõe, ao final, uma operação conceitual em tempo real (RTC) acoplando o <strong>Reservatório Subterrâneo do Estádio Caio Martins (102.659 m³)</strong> a <strong>8 nós de sensores IoT</strong> posicionados por <em>snap</em> exato (0,0 m) sobre o cadastro oficial.
       </p>
-            <div class="tcc-quick-intro">
-        <strong>Em resumo — como ler este projeto:</strong> este trabalho reúne em uma única página um <strong>simulador 3D interativo</strong> (acima) e um <strong>estudo técnico de drenagem urbana</strong> (abaixo). O objetivo é explicar, com dados públicos oficiais da Prefeitura de Niterói, por que a planície do Bairro de Icaraí acumula água em chuvas fortes combinadas com maré alta — e mostrar como <strong>8 intervenções de infiltração no solo</strong> (poços absorventes, trincheiras, jardins de chuva e comporta na foz) ajudam a devolver a água pluvial ao terreno e aliviar a rede de esgoto.
-      </div>
       <div class="tcc-stats">
-        <div class="tcc-stat"><b>2,41 km²</b><span>Área oficial do Bairro de Icaraí (240,9 ha · Perím. 7,76 km · SIGeo)</span></div>
-        <div class="tcc-stat"><b>7,50 km²</b><span>Macrobacia de contribuição do Rio Icaraí (Plano Diretor 2019)</span></div>
-        <div class="tcc-stat"><b>970 trechos</b><span>773 trechos oficiais de drenagem (SECONSER) + 197 de esgoto (Águas/SIGeo)</span></div>
-        <div class="tcc-stat"><b>5 setores · 8 SBN</b><span>Eixos documentados de alagamento × 8 intervenções de infiltração e controle de maré</span></div>
+        <div class="tcc-stat"><b>7,50 km²</b><span>Área da Bacia do Rio Icaraí em SIRGAS 2000 / UTM 23S (EPSG:31983)</span></div>
+        <div class="tcc-stat"><b>970 trechos SIGeo</b><span>773 drenagem SECONSER (772 válidos · 23,40 km) + 197 esgoto (47,15 km)</span></div>
+        <div class="tcc-stat"><b>102.659 m³</b><span>Volume útil do Reservatório Caio Martins (ref. ION Niterói · Edital jan/2026)</span></div>
+        <div class="tcc-stat"><b>8 nós IoT · 47 passos</b><span>Simulação conceitual de 11h30 (chuva 85 mm/h × maré +1,90 m NR)</span></div>
       </div>
-      <nav class="tcc-jump" aria-label="Navegação rápida do estudo">
-        <a href="#sec-base">1. Base &amp; Diagnóstico</a>
-        <a href="#sec-problema-solucao">2. Problema × Solução &amp; Gráfico</a>
-        <a href="#sec-mapas">3. Mapas QGIS/SIGeo</a>
-        <a href="#sec-cad">4. Pranchas CAD (ABNT)</a>
-        <a href="#sec-normas">5. Ferramentas &amp; Normas</a>
-        <a href="#sec-matriz">6. Planilha &amp; Arquivos</a>
-        <a href="#sec-iot-gemeo">7. Gêmeo Digital IoT</a>
-        <a href="#sec-refs">8. Referências</a>
+      <nav class="tcc-jump" aria-label="Seções do estudo de caso">
+        <a href="#sec-diagnostico">1. Diagnóstico SIGeo</a>
+        <a href="#sec-iot-gemeo">2. Solução: Caio Martins × IoT × Maré</a>
+        <a href="#sec-entregaveis">3. Entregáveis Reais (QGIS · CAD · Excel)</a>
+        <a href="#sec-refs">4. Fontes, Limites &amp; LGPD</a>
       </nav>
     </section>
 
-    <!-- SEÇÃO 1: BASE DE ESTUDO E METODOLOGIA -->
-    <section id="sec-base" class="tcc-sec">
+    <!-- 1. DIAGNÓSTICO ESPACIAL E HIDRÁULICO -->
+    <section id="sec-diagnostico" class="tcc-sec">
       <div class="tcc-sec-head">
-        <h2>1. Base de Estudo, Diagnóstico e Metodologia</h2>
-        <span>SIRGAS 2000 / UTM Zona 23S (EPSG:31983)</span>
+        <h2>1. Diagnóstico da Bacia — Por que Icaraí Alaga</h2>
+        <span>Auditoria espacial em EPSG:31983 · HUB SIGeo Niterói</span>
       </div>
       <div class="tcc-grid-2">
-        <div class="tcc-card">
-          <h3>Por que o Bairro de Icaraí alaga?</h3>
-          <p>Icaraí ocupa uma <strong>planície costeira flúvio-marinha</strong> densamente impermeabilizada cercada pelas encostas de Santa Rosa, Pé Pequeno e Morro do Cavalão. Em eventos de chuva convectiva intensa, quatro mecanismos atuam em conjunto:</p>
+        <article class="tcc-card" style="border-top:3px solid var(--ios-red);">
+          <h3>O Gargalo Hidráulico (Chuva Intensa × Maré Alta)</h3>
+          <p>A planície urbana de Icaraí concentra o escoamento de uma bacia de <strong>7,50 km²</strong> até a foz do Canal da Av. Alm. Ary Parreiras na Baía de Guanabara. Quando chuvas intensas (até <strong>85 mm/h</strong>) coincidem com preamar de sizígia/ressaca (até <strong>+1,90 m NR</strong>), a descarga por gravidade sofre remanso hidráulico e as galerias entram em carga.</p>
           <ul>
-            <li><strong>Convergência de macrobacia (7,50 km²):</strong> o escoamento rápido das encostas desce para o fundo de vale do Rio Icaraí e do Canal da Av. Almirante Ary Parreiras.</li>
-            <li><strong>Efeito de remanso na foz:</strong> na maré alta da Baía de Guanabara (+1,6 m a +2,2 m), o nível do mar reduz a capacidade de descarga livre das galerias costeiras.</li>
-            <li><strong>Impermeabilização da planície:</strong> baixa taxa de infiltração urbana gera bolsões d'água recorrentes nos 5 eixos mapeados (Ary Parreiras, Campo de São Bento/Mariz e Barros, Dr. Paulo César/João Pessoa, Pres. Backer/Cinco de Julho e Orla).</li>
-            <li><strong>Sobrecarga sanitária:</strong> contribuição parasitária de chuva na rede coletora eleva o risco de extravasamento em poços de visita (PVs) baixos.</li>
+            <li><strong>Drenagem oficial (SECONSER):</strong> 773 trechos brutos no WebGIS; <strong>772 trechos válidos (23,40 km)</strong> após descarte da feição degenerada #606 na auditoria UTM.</li>
+            <li><strong>Esgoto sanitário (Águas de Niterói / SIGeo):</strong> <strong>197 trechos (47,15 km)</strong> convergindo para a ETE Icaraí (1.350 l/s), em sistema separador absoluto.</li>
+            <li><strong>Proximidade em planta:</strong> <strong>282 pontos de interseção 2D</strong> (86 trechos de esgoto, 43,7%) com mediana de 2,13 m entre redes — indicador de atenção para monitoramento de água parasita (I&amp;I) e intrusão salina, sem afirmar conflito vertical (ausência de cota Z).</li>
           </ul>
-        </div>
-        <div class="tcc-card">
-          <h3>Bases Oficiais vs. Fronteira Metodológica</h3>
-          <p>Para rigor técnico de banca, o estudo separa explicitamente os <strong>dados vetoriais oficiais</strong> da camada de <strong>triagem conceitual</strong>:</p>
+        </article>
+        <article class="tcc-card" style="border-top:3px solid var(--ios-blue);">
+          <h3>Setorização Cadastral em UTM 23S e Fronteira de Análise</h3>
+          <p>Para evitar conclusões distorcidas sobre a malha pública, a bacia foi auditada em três faixas longitudinais (<code>02_faixas_longitudinais_utm23s.geojson</code>):</p>
           <ul>
-            <li><strong>Dados Oficiais (HUB SIGeo Niterói):</strong> Limite do Bairro de Icaraí (413 vértices), Microbacia do Rio Icaraí, 773 trechos de drenagem (SECONSER), 197 trechos de esgoto e ETE Icaraí 1.350 l/s (operação Águas de Niterói) e Hidrografia completa até a foz (SMARHS).</li>
-            <li><strong>Triagem Conceitual (Simulador):</strong> manchas nos 5 setores planos (morros 100% excluídos), 9 PVs indicativos e estimativa de redução com SBN (-38% lâmina / -30% carga).</li>
-            <li><strong>Próxima etapa (Projeto Executivo):</strong> processamento do <strong>MDT LiDAR 2019 (SIGeo)</strong> no QGIS, curva IDF de Niterói, modelagem hidrodinâmica <strong>EPA SWMM / HEC-RAS 2D</strong> acoplada à tábua de marés, <strong>sondagem SPT + ensaio de infiltração + cota do lençol freático (NA)</strong> e vídeo-inspeção/teste de fumaça para desconexão de ligações pluviais irregulares.</li>
+            <li><strong>Faixa Oeste (29,6% da área):</strong> concentra <strong>93,8%</strong> da drenagem e <strong>84,8%</strong> do esgoto cadastrados no SIGeo (planície de Icaraí e orla).</li>
+            <li><strong>Faixa Central (42,4% da área):</strong> reúne <strong>6,2%</strong> da drenagem e <strong>15,2%</strong> do esgoto cadastrados.</li>
+            <li><strong>Faixa Leste (28,1% da área):</strong> <strong>0,0% de registro na base pública SIGeo</strong> — representa <em>lacuna cadastral na base consultada</em>, não ausência física de rede.</li>
           </ul>
-        </div>
-      </div>
-    
-      <section class="cad00-card" id="prancha-cad-00">
-    <div class="cad00-head">
-      <span class="cad00-kicker">Prancha CAD-00 · Rev. 03 · Corte Esquemático Comparativo</span>
-      <h2>Eixo 01 — Av. Alm. Ary Parreiras / Foz (Antes × Depois)</h2>
-      <p>Foco no comportamento real do alagamento em Icaraí: quando a galeria enche sob maré alta (<strong>~1,4 m DHN</strong> / extr. +1,8–1,9 m c/ ressaca), o <strong>bueiro devolve água para o asfalto</strong>. A solução combina retenção a montante (<strong>SBN-07</strong>), bloqueio do refluxo na foz (<strong>SBN-08</strong>) e preservação do <strong>Sistema Separador Absoluto</strong>.</p>
-    </div>
-
-    <div class="cad00-controls">
-      <div class="cad00-seg" id="cad00-seg-pos" role="tablist">
-        <button type="button" data-pos="96">100% Antes</button>
-        <button type="button" class="is-active" data-pos="50">Comparar 50 / 50</button>
-        <button type="button" data-pos="4">100% Depois</button>
-      </div>
-      <div style="font:600 11px/1 ui-monospace,monospace;color:#475569;">
-        SIRGAS 2000 · UTM 23S · EPSG:31983 · S/ ESCALA (ESQ.)
-      </div>
-    </div>
-
-    <div class="cad-stage" id="cad-stage">
-      <!-- CAMADA BASE: ANTES (REV. 03) -->
-      <div class="cad-layer">
-        <svg viewBox="0 0 960 540" aria-label="Prancha CAD-00 Rev 03 Antes - Bueiro em retorno">
-          <defs>
-            <pattern id="gridB3" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path d="M24,0 L0,0 0,24" fill="none" stroke="#1E293B" stroke-width="0.6"/>
-            </pattern>
-            <pattern id="soilB3" width="12" height="12" patternUnits="userSpaceOnUse">
-              <path d="M0,12 L12,0 M-3,3 L3,-3 M9,15 L15,9" stroke="#475569" stroke-width="0.65" opacity="0.5"/>
-            </pattern>
-            <pattern id="concB3" width="8" height="8" patternUnits="userSpaceOnUse">
-              <path d="M0,8 L8,0" stroke="#64748B" stroke-width="0.5" opacity="0.4"/>
-              <circle cx="3" cy="3" r="0.6" fill="#94A3B8" opacity="0.45"/>
-            </pattern>
-            <pattern id="floodHatch3" width="10" height="6" patternUnits="userSpaceOnUse">
-              <line x1="0" y1="3" x2="10" y2="3" stroke="#EF4444" stroke-width="0.65" opacity="0.45"/>
-            </pattern>
-          </defs>
-          <rect width="960" height="540" fill="#0B1220"/>
-          <rect x="14" y="14" width="932" height="512" fill="url(#gridB3)" stroke="#334155" stroke-width="1.4"/>
-          <rect x="18" y="18" width="924" height="504" fill="none" stroke="#475569" stroke-width="0.7"/>
-
-          <rect x="24" y="24" width="318" height="22" fill="#450A0A" stroke="#EF4444" stroke-width="1"/>
-          <text x="34" y="39" font-size="9.8" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">● ANTES — GALERIA AFOGADA / BUEIRO EM RETORNO</text>
-
-          <!-- Subsolo -->
-          <polygon points="24,220 712,220 756,294 936,378 936,448 24,448" fill="url(#soilB3)"/>
-          <path d="M24,344 Q420,340 580,296 Q690,268 756,260" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="6,4" opacity="0.72"/>
-          <text x="582" y="283" font-size="7.2" fill="#7DD3FC" font-family="ui-monospace,monospace">NA RASO (&lt; 2,0 m)</text>
-
-          <!-- Pavimento / Greide -->
-          <rect x="172" y="206" width="540" height="14" fill="url(#concB3)" stroke="#94A3B8" stroke-width="1.2"/>
-          <line x1="24" y1="206" x2="712" y2="206" stroke="#E2E8F0" stroke-width="1.4"/>
-          <polygon points="700,192 716,192 722,262 700,262" fill="#334155" stroke="#94A3B8" stroke-width="1.1"/>
-          <text x="650" y="186" text-anchor="middle" font-size="7.3" fill="#CBD5E1" font-family="ui-monospace,monospace">ORLA / CALÇADÃO</text>
-
-          <!-- Edificação Multifamiliar -->
-          <g stroke="#94A3B8" stroke-width="1" fill="#0F172A">
-            <rect x="34" y="64" width="128" height="142"/>
-            <line x1="34" y1="98" x2="162" y2="98" stroke-width="2.2" stroke="#64748B"/>
-            <line x1="34" y1="134" x2="162" y2="134" stroke-width="2.2" stroke="#64748B"/>
-            <line x1="34" y1="170" x2="162" y2="170" stroke-width="2.2" stroke="#64748B"/>
-            <line x1="34" y1="206" x2="162" y2="206" stroke-width="2.6" stroke="#94A3B8"/>
-            <line x1="34" y1="64" x2="162" y2="64" stroke-width="2.4" stroke="#CBD5E1"/>
-            <rect x="52" y="74" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="96" y="74" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="52" y="108" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="96" y="108" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="52" y="144" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="96" y="144" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="44" y="206" width="8" height="190" fill="#1E293B" stroke="#475569"/>
-            <rect x="144" y="206" width="8" height="190" fill="#1E293B" stroke="#475569"/>
-          </g>
-          <text x="98" y="57" text-anchor="middle" font-size="7.8" fill="#CBD5E1" font-family="ui-monospace,monospace">EDIFICAÇÃO (AV. ARY PARREIRAS)</text>
-
-          <!-- Condutor AP (NBR 10844) descarregando na sarjeta (sem cruzar a galeria!) -->
-          <polyline points="154,66 154,202 178,202" fill="none" stroke="#38BDF8" stroke-width="2"/>
-          <circle cx="154" cy="118" r="2.6" fill="#38BDF8"/>
-          <line x1="154" y1="118" x2="194" y2="118" stroke="#38BDF8" stroke-width="0.9"/>
-          <rect x="194" y="106" width="204" height="25" fill="#0B1220" fill-opacity="0.92" stroke="#38BDF8" stroke-width="0.8"/>
-          <text x="202" y="117" font-size="7.6" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">CONDUTOR AP (NBR 10844)</text>
-          <text x="202" y="127" font-size="6.8" fill="#BAE6FD" font-family="ui-monospace,monospace">Descarrega na sarjeta (padrão legal)</text>
-
-          <!-- Baía de Guanabara -->
-          <polygon points="722,268 936,268 936,378 756,342 722,328" fill="#0A84FF" fill-opacity="0.30"/>
-          <line x1="722" y1="268" x2="936" y2="268" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6,3"/>
-          <text x="836" y="260" text-anchor="middle" font-size="6.9" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">MARÉ ALTA (~1,4 m) / EXTR. +1,9 m</text>
-          <line x1="744" y1="334" x2="936" y2="334" stroke="#64748B" stroke-width="1" stroke-dasharray="3,3"/>
-          <text x="842" y="346" text-anchor="middle" font-size="7.2" fill="#94A3B8" font-family="ui-monospace,monospace">MARÉ BAIXA (~0,3 m · NR)</text>
-          <text x="860" y="294" text-anchor="middle" font-size="8.6" font-weight="700" fill="#BAE6FD" font-family="ui-monospace,monospace">PRAIA DE ICARAÍ</text>
-          <text x="860" y="306" text-anchor="middle" font-size="7.2" fill="#7DD3FC" font-family="ui-monospace,monospace">BAÍA DE GUANABARA</text>
-
-          <!-- LÂMINA DE ALAGAMENTO ANTES (h ≈ 0,65 m — escala real vs. veículo 1,45 m) -->
-          <rect x="172" y="185" width="528" height="21" fill="url(#floodHatch3)" stroke="#EF4444" stroke-width="1"/>
-          <line x1="172" y1="185" x2="700" y2="185" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="6,3"/>
-          <line x1="432" y1="185" x2="432" y2="206" stroke="#F59E0B" stroke-width="1.3"/>
-          <line x1="426" y1="185" x2="438" y2="185" stroke="#F59E0B" stroke-width="1.3"/>
-          <line x1="426" y1="206" x2="438" y2="206" stroke="#F59E0B" stroke-width="1.3"/>
-          <rect x="444" y="176" width="126" height="17" fill="#0B1220" stroke="#EF4444" stroke-width="0.9"/>
-          <text x="507" y="188" text-anchor="middle" font-size="7.9" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">h ≈ 0,65 m (CRÍTICO)</text>
-
-          <!-- BOCA DE LOBO / BUEIRO EM RETORNO (JOGANDO ÁGUA PARA FORA!) -->
-          <rect x="330" y="206" width="22" height="88" fill="#1E293B" stroke="#EF4444" stroke-width="1.5"/>
-          <line x1="326" y1="206" x2="356" y2="206" stroke="#EF4444" stroke-width="3" stroke-dasharray="4,2"/>
-          <!-- Setas de retorno subindo pelo bueiro -->
-          <g stroke="#FCA5A5" stroke-width="2" fill="none" stroke-linecap="round">
-            <line x1="341" y1="286" x2="341" y2="212"/>
-            <polyline points="335,222 341,211 347,222"/>
-            <path d="M341,206 Q326,192 316,198"/>
-            <path d="M341,206 Q356,192 366,198"/>
-          </g>
-          <rect x="234" y="232" width="90" height="32" fill="#450A0A" stroke="#EF4444" stroke-width="0.9"/>
-          <text x="279" y="245" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">BUEIRO AFOGADO</text>
-          <text x="279" y="256" text-anchor="middle" font-size="6.4" fill="#F87171" font-family="ui-monospace,monospace">joga água p/ rua ↑</text>
-
-          <!-- Veículo em corte -->
-          <g transform="translate(196,160)" stroke="#E2E8F0" stroke-width="1.2" fill="none">
-            <path d="M4,36 L4,22 L20,18 L34,2 L70,2 L86,18 L104,22 L104,36 Z" fill="#1E293B"/>
-            <path d="M35,5 L52,5 L52,17 L24,17 Z" fill="#0B1220" stroke="#64748B" stroke-width="0.8"/>
-            <path d="M56,5 L69,5 L82,17 L56,17 Z" fill="#0B1220" stroke="#64748B" stroke-width="0.8"/>
-            <circle cx="24" cy="36" r="10" fill="#0B1220"/>
-            <circle cx="24" cy="36" r="4.5" fill="none" stroke="#64748B" stroke-width="0.9"/>
-            <circle cx="84" cy="36" r="10" fill="#0B1220"/>
-            <circle cx="84" cy="36" r="4.5" fill="none" stroke="#64748B" stroke-width="0.9"/>
-          </g>
-
-          <!-- GALERIA PLUVIAL / CANAL ARY PARREIRAS (100% SOBRECARGA + REFLUXO) -->
-          <rect x="24" y="294" width="698" height="34" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.6"/>
-          <rect x="26" y="296" width="694" height="30" fill="#0284C7" fill-opacity="0.45"/>
-          <rect x="196" y="301" width="320" height="20" fill="#0B1220" fill-opacity="0.82"/>
-          <text x="356" y="314" text-anchor="middle" font-size="8.2" font-weight="700" fill="#E0F2FE" font-family="ui-monospace,monospace">GALERIA / CANAL ARY PARREIRAS — 100% CARGA</text>
-          <g stroke="#FCA5A5" stroke-width="2" fill="none">
-            <line x1="712" y1="311" x2="622" y2="311"/>
-            <polyline points="632,306 620,311 632,316"/>
-          </g>
-          <text x="666" y="343" text-anchor="middle" font-size="7.4" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">REFLUXO MARÉ (+1,4–1,9 m)</text>
-          <text x="666" y="353" text-anchor="middle" font-size="6.9" fill="#F87171" font-family="ui-monospace,monospace">SEM VÁLVULA FLAP</text>
-
-          <!-- PV SANITÁRIO EM PROJEÇÃO DESLOCADA -->
-          <rect x="568" y="206" width="18" height="176" fill="#0F172A" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="4,3"/>
-          <line x1="564" y1="206" x2="590" y2="206" stroke="#EF4444" stroke-width="2.5"/>
-          <circle cx="577" cy="206" r="2.6" fill="#EF4444"/>
-          <polyline points="577,204 577,146 604,146" fill="none" stroke="#EF4444" stroke-width="0.9"/>
-          <rect x="604" y="132" width="166" height="27" fill="#0B1220" fill-opacity="0.92" stroke="#EF4444" stroke-width="0.8"/>
-          <text x="611" y="144" font-size="7.4" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">PV EM CARGA (PROJ. DESLOC.)</text>
-          <text x="611" y="154" font-size="6.6" fill="#F87171" font-family="ui-monospace,monospace">Afast. horiz. ≥ 1,0 m (NBR 9649)</text>
-
-          <!-- COLETOR ESGOTO -> ETE ICARAÍ -->
-          <rect x="24" y="382" width="590" height="24" fill="#431407" stroke="#F59E0B" stroke-width="1.4"/>
-          <rect x="60" y="386" width="490" height="16" fill="#0B1220" fill-opacity="0.72"/>
-          <text x="305" y="397" text-anchor="middle" font-size="7.6" font-weight="700" fill="#FDE68A" font-family="ui-monospace,monospace">COLETOR ESGOTO — RISCO DE INFILTRAÇÃO / LIGAÇÕES CRUZADAS</text>
-          <line x1="614" y1="394" x2="660" y2="394" stroke="#EF4444" stroke-width="2.2" stroke-dasharray="5,3"/>
-          <polyline points="650,389 661,394 650,399" fill="none" stroke="#EF4444" stroke-width="2"/>
-          <rect x="665" y="378" width="168" height="32" fill="#450A0A" stroke="#EF4444" stroke-width="1"/>
-          <text x="674" y="391" font-size="7.8" font-weight="700" fill="#FCA5A5" font-family="ui-monospace,monospace">→ ETE ICARAÍ (1.350 l/s)</text>
-          <text x="674" y="403" font-size="6.8" fill="#F87171" font-family="ui-monospace,monospace">Excesso de vazão parasitária</text>
-
-          <!-- Selo Técnico ABNT (CORRIGIDO: Estudante de Engenharia) -->
-          <g font-family="ui-monospace,monospace">
-            <rect x="18" y="454" width="924" height="68" fill="#0F172A" stroke="#475569" stroke-width="1.2"/>
-            <line x1="590" y1="454" x2="590" y2="522" stroke="#475569" stroke-width="1"/>
-            <line x1="770" y1="454" x2="770" y2="522" stroke="#475569" stroke-width="1"/>
-            <line x1="18" y1="486" x2="942" y2="486" stroke="#334155" stroke-width="0.9"/>
-            <text x="30" y="474" font-size="9.5" font-weight="700" fill="#F8FAFC">PRANCHA CAD-00 (REV. 03) — CORTE ESQUEMÁTICO COMPARATIVO</text>
-            <text x="30" y="502" font-size="7.7" fill="#CBD5E1">LOCAL: Eixo 01 · Av. Alm. Ary Parreiras / Foz — Drenagem (SECONSER) × Esgoto (Águas de Niterói)</text>
-            <text x="30" y="515" font-size="6.9" fill="#64748B">*Triagem conceitual. Projeto executivo requer MDT LiDAR 2019, EPA SWMM/HEC-RAS 2D e sondagem SPT.</text>
-            <text x="602" y="474" font-size="8" fill="#CBD5E1">SIST.: SIRGAS 2000 / UTM 23S</text>
-            <text x="602" y="502" font-size="7.8" fill="#94A3B8">ESCALA: S/ ESCALA (ESQ.)</text>
-            <text x="602" y="515" font-size="7.2" fill="#64748B">NORMAS: NBR 16752 · 9649 · 10844</text>
-            <text x="782" y="474" font-size="8" fill="#38BDF8" font-weight="700">AUTORIA TÉCNICA</text>
-            <text x="782" y="502" font-size="7.7" fill="#E2E8F0">Amanda M. P. Rodrigues</text>
-            <text x="782" y="515" font-size="6.9" fill="#94A3B8">Estudante de Engenharia</text>
-          </g>
-        </svg>
-      </div>
-
-      <!-- CAMADA RECORTADA: DEPOIS (REV. 03) -->
-      <div class="cad-layer cad-after-clip" id="cad-after-clip">
-        <svg viewBox="0 0 960 540" aria-label="Prancha CAD-00 Rev 03 Depois - Captação SBN-07 + Flap SBN-08">
-          <defs>
-            <pattern id="gridA3" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path d="M24,0 L0,0 0,24" fill="none" stroke="#1E293B" stroke-width="0.6"/>
-            </pattern>
-            <pattern id="soilA3" width="12" height="12" patternUnits="userSpaceOnUse">
-              <path d="M0,12 L12,0 M-3,3 L3,-3 M9,15 L15,9" stroke="#475569" stroke-width="0.65" opacity="0.5"/>
-            </pattern>
-            <pattern id="gravelA3" width="8" height="8" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1.2" fill="#34D399" opacity="0.6"/>
-              <circle cx="6" cy="6" r="1.3" fill="#38BDF8" opacity="0.5"/>
-            </pattern>
-            <pattern id="concA3" width="8" height="8" patternUnits="userSpaceOnUse">
-              <path d="M0,8 L8,0" stroke="#64748B" stroke-width="0.5" opacity="0.4"/>
-              <circle cx="3" cy="3" r="0.6" fill="#94A3B8" opacity="0.45"/>
-            </pattern>
-          </defs>
-          <rect width="960" height="540" fill="#0B1220"/>
-          <rect x="14" y="14" width="932" height="512" fill="url(#gridA3)" stroke="#334155" stroke-width="1.4"/>
-          <rect x="18" y="18" width="924" height="504" fill="none" stroke="#475569" stroke-width="0.7"/>
-
-          <rect x="614" y="24" width="322" height="22" fill="#052E16" stroke="#34D399" stroke-width="1"/>
-          <text x="926" y="39" text-anchor="end" font-size="9.8" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">● DEPOIS — BOCA DE LOBO → SBN-07 + FLAP SBN-08</text>
-
-          <!-- Subsolo -->
-          <polygon points="24,220 712,220 756,294 936,378 936,448 24,448" fill="url(#soilA3)"/>
-          <path d="M24,344 Q420,340 580,296 Q690,268 756,260" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="6,4" opacity="0.72"/>
-          <text x="582" y="283" font-size="7.2" fill="#7DD3FC" font-family="ui-monospace,monospace">NA RASO (&lt; 2,0 m)</text>
-
-          <!-- Pavimento / Greide -->
-          <rect x="172" y="206" width="540" height="14" fill="url(#concA3)" stroke="#94A3B8" stroke-width="1.2"/>
-          <line x1="24" y1="206" x2="712" y2="206" stroke="#E2E8F0" stroke-width="1.4"/>
-          <polygon points="700,192 716,192 722,262 700,262" fill="#334155" stroke="#94A3B8" stroke-width="1.1"/>
-          <text x="650" y="186" text-anchor="middle" font-size="7.3" fill="#CBD5E1" font-family="ui-monospace,monospace">ORLA / CALÇADÃO</text>
-
-          <!-- Edificação Multifamiliar -->
-          <g stroke="#94A3B8" stroke-width="1" fill="#0F172A">
-            <rect x="34" y="64" width="128" height="142"/>
-            <line x1="34" y1="98" x2="162" y2="98" stroke-width="2.2" stroke="#64748B"/>
-            <line x1="34" y1="134" x2="162" y2="134" stroke-width="2.2" stroke="#64748B"/>
-            <line x1="34" y1="170" x2="162" y2="170" stroke-width="2.2" stroke="#64748B"/>
-            <line x1="34" y1="206" x2="162" y2="206" stroke-width="2.6" stroke="#94A3B8"/>
-            <line x1="34" y1="64" x2="162" y2="64" stroke-width="2.4" stroke="#CBD5E1"/>
-            <rect x="52" y="74" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="96" y="74" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="52" y="108" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="96" y="108" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="52" y="144" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="96" y="144" width="28" height="18" fill="none" stroke="#475569"/>
-            <rect x="44" y="206" width="8" height="190" fill="#1E293B" stroke="#475569"/>
-            <rect x="144" y="206" width="8" height="190" fill="#1E293B" stroke="#475569"/>
-          </g>
-          <text x="98" y="57" text-anchor="middle" font-size="7.8" fill="#CBD5E1" font-family="ui-monospace,monospace">EDIFICAÇÃO (AV. ARY PARREIRAS)</text>
-
-          <!-- Condutor AP (NBR 10844) descarregando na sarjeta -->
-          <polyline points="154,66 154,202 178,202" fill="none" stroke="#38BDF8" stroke-width="2"/>
-          <circle cx="154" cy="118" r="2.6" fill="#38BDF8"/>
-          <line x1="154" y1="118" x2="194" y2="118" stroke="#38BDF8" stroke-width="0.9"/>
-          <rect x="194" y="106" width="204" height="25" fill="#0B1220" fill-opacity="0.92" stroke="#38BDF8" stroke-width="0.8"/>
-          <text x="202" y="117" font-size="7.6" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">CONDUTOR AP (NBR 10844)</text>
-          <text x="202" y="127" font-size="6.8" fill="#BAE6FD" font-family="ui-monospace,monospace">Descarrega na sarjeta (separado)</text>
-
-          <!-- BOCA DE LOBO / GRELHA DE SARJETA CAPTANDO ÁGUA DA RUA -> SBN-07 -->
-          <rect x="318" y="206" width="46" height="16" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
-          <line x1="318" y1="206" x2="364" y2="206" stroke="#34D399" stroke-width="3" stroke-dasharray="5,3"/>
-          <g stroke="#34D399" stroke-width="2" fill="none" stroke-linecap="round">
-            <line x1="341" y1="194" x2="341" y2="220"/>
-            <polyline points="335,213 341,221 347,213"/>
-          </g>
-
-          <!-- SBN-07: CAIXA DE DETENÇÃO + TRINCHEIRA RASA -->
-          <rect x="256" y="222" width="170" height="48" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
-          <rect x="260" y="226" width="162" height="22" fill="#0A84FF" fill-opacity="0.28"/>
-          <rect x="260" y="248" width="162" height="18" fill="url(#gravelA3)" stroke="#34D399" stroke-width="0.8" stroke-dasharray="3,2"/>
-          <text x="341" y="241" text-anchor="middle" font-size="7.7" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">SBN-07 · DETENÇÃO</text>
-          <text x="341" y="260" text-anchor="middle" font-size="6.4" fill="#A7F3D0" font-family="ui-monospace,monospace">BRITA + GEOTÊXTIL (TRINCHEIRA)</text>
-
-          <!-- EXTRAVASOR REGULADO Ø200 mm (SBN-07 -> GALERIA) -->
-          <rect x="412" y="270" width="8" height="24" fill="#0F172A" stroke="#38BDF8" stroke-width="1.3"/>
-          <polyline points="416,272 416,292" fill="none" stroke="#38BDF8" stroke-width="1.6"/>
-          <polyline points="412,286 416,293 420,286" fill="none" stroke="#38BDF8" stroke-width="1.3"/>
-          <text x="426" y="284" font-size="6.8" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">EXTRAVASOR Ø200 mm</text>
-
-          <!-- Baía de Guanabara -->
-          <polygon points="722,268 936,268 936,378 756,342 722,328" fill="#0A84FF" fill-opacity="0.30"/>
-          <line x1="722" y1="268" x2="936" y2="268" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6,3"/>
-          <text x="836" y="260" text-anchor="middle" font-size="6.9" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">MARÉ ALTA (~1,4 m) / EXTR. +1,9 m</text>
-          <line x1="744" y1="334" x2="936" y2="334" stroke="#64748B" stroke-width="1" stroke-dasharray="3,3"/>
-          <text x="842" y="346" text-anchor="middle" font-size="7.2" fill="#94A3B8" font-family="ui-monospace,monospace">MARÉ BAIXA (~0,3 m · NR)</text>
-          <text x="860" y="294" text-anchor="middle" font-size="8.6" font-weight="700" fill="#BAE6FD" font-family="ui-monospace,monospace">PRAIA DE ICARAÍ</text>
-          <text x="860" y="306" text-anchor="middle" font-size="7.2" fill="#7DD3FC" font-family="ui-monospace,monospace">BAÍA DE GUANABARA</text>
-
-          <!-- LÂMINA REDUZIDA DEPOIS (h ≈ 0,40 m — escala real vs. veículo 1,45 m) -->
-          <rect x="172" y="193" width="528" height="13" fill="#0A84FF" fill-opacity="0.24" stroke="#34D399" stroke-width="1"/>
-          <line x1="172" y1="193" x2="700" y2="193" stroke="#34D399" stroke-width="1.6" stroke-dasharray="6,3"/>
-          <line x1="432" y1="193" x2="432" y2="206" stroke="#34D399" stroke-width="1.3"/>
-          <line x1="426" y1="193" x2="438" y2="193" stroke="#34D399" stroke-width="1.3"/>
-          <line x1="426" y1="206" x2="438" y2="206" stroke="#34D399" stroke-width="1.3"/>
-          <rect x="444" y="176" width="138" height="17" fill="#0B1220" stroke="#34D399" stroke-width="0.9"/>
-          <text x="513" y="188" text-anchor="middle" font-size="7.9" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">h ≈ 0,40 m (-38% EST.)</text>
-
-          <!-- Veículo em corte -->
-          <g transform="translate(196,160)" stroke="#E2E8F0" stroke-width="1.2" fill="none">
-            <path d="M4,36 L4,22 L20,18 L34,2 L70,2 L86,18 L104,22 L104,36 Z" fill="#1E293B"/>
-            <path d="M35,5 L52,5 L52,17 L24,17 Z" fill="#0B1220" stroke="#64748B" stroke-width="0.8"/>
-            <path d="M56,5 L69,5 L82,17 L56,17 Z" fill="#0B1220" stroke="#64748B" stroke-width="0.8"/>
-            <circle cx="24" cy="36" r="10" fill="#0B1220"/>
-            <circle cx="24" cy="36" r="4.5" fill="none" stroke="#64748B" stroke-width="0.9"/>
-            <circle cx="84" cy="36" r="10" fill="#0B1220"/>
-            <circle cx="84" cy="36" r="4.5" fill="none" stroke="#64748B" stroke-width="0.9"/>
-          </g>
-
-          <!-- GALERIA ALIVIADA (70%) + SBN-08 VÁLVULA FLAP -->
-          <rect x="24" y="294" width="690" height="34" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.6"/>
-          <rect x="26" y="304" width="686" height="22" fill="#0284C7" fill-opacity="0.38"/>
-          <rect x="196" y="301" width="320" height="20" fill="#0B1220" fill-opacity="0.82"/>
-          <text x="356" y="314" text-anchor="middle" font-size="8.2" font-weight="700" fill="#BAE6FD" font-family="ui-monospace,monospace">GALERIA ALIVIADA — 70% CARGA (-30% PICO)</text>
-          <rect x="712" y="286" width="12" height="48" fill="#052E16" stroke="#34D399" stroke-width="2.2"/>
-          <circle cx="718" cy="292" r="3" fill="#34D399"/>
-          <text x="662" y="343" text-anchor="middle" font-size="7.4" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">SBN-08 · VÁLVULA FLAP</text>
-          <text x="662" y="353" text-anchor="middle" font-size="6.9" fill="#34D399" font-family="ui-monospace,monospace">REFLUXO CONTIDO*</text>
-
-          <!-- PV VEDADO EM PROJEÇÃO DESLOCADA -->
-          <rect x="568" y="206" width="18" height="176" fill="#0F172A" fill-opacity="0.35" stroke="#34D399" stroke-width="1.2" stroke-dasharray="4,3"/>
-          <rect x="564" y="202" width="26" height="6" fill="#34D399"/>
-          <circle cx="577" cy="204" r="2.6" fill="#34D399"/>
-          <polyline points="577,202 577,146 604,146" fill="none" stroke="#34D399" stroke-width="0.9"/>
-          <rect x="604" y="132" width="166" height="27" fill="#0B1220" fill-opacity="0.92" stroke="#34D399" stroke-width="0.8"/>
-          <text x="611" y="144" font-size="7.4" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">PV VEDADO (PROJ. DESLOC.)</text>
-          <text x="611" y="154" font-size="6.6" fill="#34D399" font-family="ui-monospace,monospace">Afast. horiz. ≥ 1,0 m (NBR 9649)</text>
-
-          <!-- COLETOR SEPARADOR ABSOLUTO -> ETE ICARAÍ -->
-          <rect x="24" y="382" width="590" height="24" fill="#052E16" stroke="#34D399" stroke-width="1.4"/>
-          <rect x="60" y="386" width="490" height="16" fill="#0B1220" fill-opacity="0.72"/>
-          <text x="305" y="397" text-anchor="middle" font-size="7.6" font-weight="700" fill="#A7F3D0" font-family="ui-monospace,monospace">SISTEMA SEPARADOR ABSOLUTO — SÓ ESGOTO SANITÁRIO →</text>
-          <line x1="614" y1="394" x2="660" y2="394" stroke="#34D399" stroke-width="2.2"/>
-          <polyline points="650,389 661,394 650,399" fill="none" stroke="#34D399" stroke-width="2"/>
-          <rect x="665" y="378" width="168" height="32" fill="#052E16" stroke="#34D399" stroke-width="1.2"/>
-          <text x="674" y="391" font-size="7.8" font-weight="700" fill="#6EE7B7" font-family="ui-monospace,monospace">→ ETE ICARAÍ (1.350 l/s)</text>
-          <text x="674" y="403" font-size="6.8" fill="#A7F3D0" font-family="ui-monospace,monospace">Vazão sanitária protegida</text>
-
-          <!-- Selo Técnico ABNT (CORRIGIDO: Estudante de Engenharia) -->
-          <g font-family="ui-monospace,monospace">
-            <rect x="18" y="454" width="924" height="68" fill="#0F172A" stroke="#475569" stroke-width="1.2"/>
-            <line x1="590" y1="454" x2="590" y2="522" stroke="#475569" stroke-width="1"/>
-            <line x1="770" y1="454" x2="770" y2="522" stroke="#475569" stroke-width="1"/>
-            <line x1="18" y1="486" x2="942" y2="486" stroke="#334155" stroke-width="0.9"/>
-            <text x="30" y="474" font-size="9.5" font-weight="700" fill="#F8FAFC">PRANCHA CAD-00 (REV. 03) — CORTE ESQUEMÁTICO COMPARATIVO</text>
-            <text x="30" y="502" font-size="7.7" fill="#CBD5E1">LOCAL: Eixo 01 · Av. Alm. Ary Parreiras / Foz — Drenagem (SECONSER) × Esgoto (Águas de Niterói)</text>
-            <text x="30" y="515" font-size="6.9" fill="#64748B">*Durante pico de maré, a flap exige retenção na SBN-07 (ou bombeio auxiliar em projeto executivo).</text>
-            <text x="602" y="474" font-size="8" fill="#CBD5E1">SIST.: SIRGAS 2000 / UTM 23S</text>
-            <text x="602" y="502" font-size="7.8" fill="#94A3B8">ESCALA: S/ ESCALA (ESQ.)</text>
-            <text x="602" y="515" font-size="7.2" fill="#64748B">NORMAS: NBR 16752 · 9649 · 10844</text>
-            <text x="782" y="474" font-size="8" fill="#38BDF8" font-weight="700">AUTORIA TÉCNICA</text>
-            <text x="782" y="502" font-size="7.7" fill="#E2E8F0">Amanda M. P. Rodrigues</text>
-            <text x="782" y="515" font-size="6.9" fill="#94A3B8">Estudante de Engenharia</text>
-          </g>
-        </svg>
-      </div>
-
-      <div class="cad-divider" id="cad-divider"></div>
-      <div class="cad-handle" id="cad-handle" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="cad00-kpi-row">
-      <div class="cad00-kpi"><div class="cad00-kpi-l">Lâmina no Eixo 01 (Matriz)</div><div class="cad00-kpi-v"><s>65 cm</s> → ~40 cm</div><span class="cad00-kpi-t">-38% est. (SBN-07+08)</span></div>
-      <div class="cad00-kpi"><div class="cad00-kpi-l">Carga na Galeria</div><div class="cad00-kpi-v"><s>100%</s> → 70%</div><span class="cad00-kpi-t">-30% de pico</span></div>
-      <div class="cad00-kpi"><div class="cad00-kpi-l">Remanso (DHN +1,4 / extr. +1,9 m)</div><div class="cad00-kpi-v"><s>Livre</s> → Contido*</div><span class="cad00-kpi-t warn">Flap + retenção/bombeio*</span></div>
-      <div class="cad00-kpi"><div class="cad00-kpi-l">Esgoto &amp; ETE Icaraí</div><div class="cad00-kpi-v"><s>Mistura</s> → Separador OK</div><span class="cad00-kpi-t">Desconexão + PV vedado</span></div>
-    </div>
-  </section>
-    </section>
-
-
-    <!-- SEÇÃO 2: PROBLEMA × SOLUÇÃO E GRÁFICO COMPARATIVO -->
-    <section id="sec-problema-solucao" class="tcc-sec">
-      <div class="tcc-sec-head">
-        <h2>2. Problema × Solução e Gráfico Comparativo</h2>
-        <span>Triagem Conceitual dos 5 Setores Críticos de Icaraí</span>
-      </div>
-      <div class="tcc-ps-grid">
-        <div class="tcc-ps-box prob">
-          <span class="tcc-ps-tag">Problema · Cenário Atual</span>
-          <h3>Alagamento recorrente na planície costeira</h3>
-          <ul>
-            <li><strong>Sobrecarga da macrobacia (7,50 km²):</strong> escoamento acelerado das encostas converge para o Rio Icaraí e o Canal da Av. Ary Parreiras.</li>
-            <li><strong>Remanso de maré (+1,6 m a +2,2 m):</strong> maré alta na Baía de Guanabara reduz a descarga livre na foz costeira.</li>
-            <li><strong>5 eixos críticos de acúmulo:</strong> bolsões d'água recorrentes em vias planas altamente impermeabilizadas e risco de sobrecarga em PVs de esgoto.</li>
-          </ul>
-        </div>
-        <div class="tcc-ps-box sol">
-          <span class="tcc-ps-tag">Solução · Plano 8 SBN + Maré</span>
-          <h3>Infiltração distribuída no solo + controle na foz</h3>
-          <ul>
-            <li><strong>Retenção na origem (SBN-01 a SBN-07):</strong> Parque-Esponja no Campo de São Bento (~3.200 m³), baterias de poços de infiltração, trincheiras e jardins de chuva.</li>
-            <li><strong>Bloqueio do remanso (SBN-08):</strong> válvula flap antirretorno na foz do Canal Ary Parreiras contra maré alta (+1,9 m).</li>
-            <li><strong>Impacto estimado na triagem:</strong> redução indicativa de <strong>-38% na lâmina d'água</strong> e <strong>-30% na carga de pico</strong> nas galerias principais.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tcc-chart-card">
-        <div class="tcc-chart-head">
-          <h3 id="chart-title">Comparativo por Setor — Lâmina d'Água de Triagem (Antes × Com 8 SBN)</h3>
-          <div class="tcc-seg" role="tablist" aria-label="Alternar métrica do gráfico">
-            <button type="button" class="is-active" data-chart-mode="lamina" aria-selected="true">Lâmina d'Água (cm)</button>
-            <button type="button" data-chart-mode="pico" aria-selected="false">Redução de Pico (%)</button>
-          </div>
-        </div>
-        <div class="tcc-chart-legend" id="chart-legend">
-          <span><i style="background:var(--ios-red)"></i>Cenário Atual (sem SBN)</span>
-          <span><i style="background:var(--ios-teal)"></i>Cenário com Plano 8 SBN + Válvula Flap (-38% est.)</span>
-        </div>
-        <div class="tcc-bars" id="tcc-chart-bars"></div>
-        <p class="tcc-chart-note">Nota metodológica: valores comparativos da camada de triagem conceitual do estudo (evento crítico chuva forte + maré alta), sujeitos a calibração hidrodinâmica em EPA SWMM / HEC-RAS 2D com MDT LiDAR 2019 na etapa de projeto executivo.</p>
+          <p style="margin-top:10px;font-size:12.5px;color:#475569;"><strong>Conclusão do diagnóstico:</strong> medidas isoladas não vencem o bloqueio da maré na foz. A solução precisa combinar <strong>armazenamento de grande porte (Caio Martins · 102.659 m³)</strong> com <strong>controle operacional guiado pela maré e por sensores (RTC)</strong>.</p>
+        </article>
       </div>
     </section>
 
-    <!-- SEÇÃO 3: PRANCHAS CARTOGRÁFICAS (MAPAS TEMÁTICOS) -->
-    <section id="sec-mapas" class="tcc-sec">
-      <div class="tcc-sec-head">
-        <h2>3. Mapas Cartográficos do Estudo (Bases Oficiais SIGeo · QGIS)</h2>
-        <span>Projeção SIRGAS 2000 · UTM 23S · Exportáveis em GeoJSON (QGIS)</span>
-      </div>
-      <div class="tcc-grid-3">
-        <div class="tcc-map-card" data-lb-title="Mapa 01 — Enquadramento Hidrográfico (Bacia × Bairro)" data-lb-norm="SIRGAS 2000 · UTM 23S (EPSG:31983) · Padrão Cartográfico IBGE/CONCAR · QGIS" data-lb-slug="mapa-01-enquadramento-icarai"><span class="tcc-zoom-pill">🔍 Clique para ampliar</span>
-          <svg viewBox="0 0 400 378" class="tcc-svg" role="img" aria-label="Mapa 01 - Macrobacia do Rio Icaraí e Bairro de Icaraí"><defs><clipPath id="mapClip1"><rect x="10" y="10" width="420" height="270" rx="4"/></clipPath></defs>
-  <rect x="10" y="10" width="380" height="284" fill="#EEF6FF"/>
-  <path d="M255.5,22.2L267.2,27.1L279.2,25.8L288.6,28.6L300.8,31.3L302.0,32.3L302.7,32.8L305.5,35.1L308.0,36.0L311.1,36.5L312.0,36.7L315.1,37.0L316.8,36.9L319.0,36.6L319.7,36.5L325.3,30.7L329.6,29.4L330.4,29.2L330.6,28.9L331.3,27.9L334.7,26.5L334.8,26.5L337.9,24.3L338.6,23.3L340.0,22.2L343.6,22.6L344.0,22.4L348.3,22.7L352.2,23.3L353.9,24.3L355.3,25.1L356.2,25.7L358.2,25.9L359.2,27.7L359.8,28.7L360.7,29.4L357.9,37.6L357.6,43.0L365.2,48.1L367.6,56.6L367.3,65.7L370.0,74.7L372.7,77.4L374.5,78.5L377.1,79.8L377.6,80.9L377.1,82.6L375.2,84.4L371.4,86.5L367.3,90.8L358.3,92.3L346.7,98.5L351.3,101.0L356.3,104.6L366.0,111.4L375.2,118.8L376.0,120.0L369.9,135.3L363.4,142.6L367.6,145.7L371.0,149.0L380.6,153.6L386.7,157.7L391.2,162.9L390.8,166.7L389.9,172.7L390.9,175.7L394.1,179.5L396.8,181.5L397.6,183.4L397.5,186.6L397.2,188.5L394.5,191.7L392.0,193.5L388.7,196.0L371.8,192.7L366.7,192.2L361.8,195.1L358.2,197.7L356.6,198.3L354.8,199.4L353.9,200.1L352.7,200.3L352.2,200.6L351.7,200.9L349.4,202.3L348.0,205.7L343.6,208.2L337.5,209.7L327.3,211.4L322.3,213.4L301.2,216.6L296.4,217.7L291.9,217.8L268.4,220.3L267.2,220.7L246.8,222.4L243.2,222.7L240.7,222.7L232.4,224.4L229.3,225.3L227.2,225.7L225.1,226.1L222.2,226.4L219.5,227.5L217.9,228.9L217.8,229.0L216.5,230.5L214.3,231.9L212.6,231.8L210.6,231.6L207.9,231.3L207.9,231.3L206.3,231.6L204.6,231.9L200.9,233.4L198.8,234.4L197.7,235.1L196.0,235.7L196.0,235.8L193.8,236.9L189.2,239.5L185.2,241.5L183.6,242.2L181.3,242.8L178.8,243.4L178.1,243.5L177.8,243.5L176.3,243.8L173.4,245.2L168.9,246.6L164.8,247.8L160.7,248.8L156.6,249.6L156.0,250.3L146.1,251.8L140.4,253.5L137.7,254.3L134.8,254.3L131.9,255.0L130.3,255.5L129.2,255.7L127.1,256.4L125.3,257.4L125.0,257.3L123.5,256.8L123.2,256.0L123.2,255.2L123.5,253.5L123.8,252.7L123.8,251.9L123.8,251.1L124.3,250.3L125.0,249.9L125.4,249.3L125.9,248.7L127.1,247.4L127.6,246.8L128.9,245.7L129.6,245.2L130.5,245.2L131.2,245.7L132.0,245.8L132.8,245.5L133.5,245.1L134.2,244.5L133.9,243.8L133.5,243.2L134.0,242.6L135.4,241.5L136.1,241.2L136.8,240.8L138.8,239.4L137.1,237.6L136.7,236.8L136.4,236.0L136.2,235.1L142.7,230.2L146.6,222.2L139.7,221.3L142.0,214.7L135.3,213.1L137.3,205.1L131.2,205.1L130.8,197.9L125.0,198.5L125.1,193.6L122.2,189.6L117.6,191.4L117.9,185.5L115.7,182.4L110.3,182.5L111.1,168.5L111.9,159.7L119.0,160.6L119.8,153.2L119.7,144.9L119.9,144.9L119.9,144.6L119.9,144.7L134.4,145.2L135.7,129.7L134.6,130.7L128.8,130.4L129.8,124.6L128.2,124.7L123.5,124.8L123.3,118.2L123.7,117.8L126.4,115.3L130.8,114.0L132.0,114.0L133.7,113.7L134.6,113.6L136.8,113.2L136.9,113.2L138.5,112.8L138.4,111.1L139.9,108.9L146.2,108.2L150.0,106.4L151.8,104.3L152.4,100.0L151.2,97.1L154.6,88.8L161.4,82.6L168.6,73.1L175.5,66.7L185.2,59.2L187.8,54.5L192.6,39.3L192.8,33.5L191.1,25.8L205.2,20.0L219.7,17.4L241.8,19.3L255.5,22.2Z" fill="#DCFCE7" fill-opacity="0.72" stroke="#0F9A6B" stroke-width="1.8" stroke-dasharray="5,3"/>
-  <path d="M156.1,103.8L158.8,103.7L159.1,106.9L159.7,113.4L160.5,120.9L158.9,121.5L157.3,123.1L155.5,124.8L157.4,126.6L162.6,131.9L171.4,123.4L178.2,131.8L185.2,125.1L191.4,132.7L192.1,133.4L196.8,139.4L202.2,146.4L208.3,153.8L215.6,162.0L216.0,162.7L220.5,172.3L224.5,181.3L226.2,184.9L227.6,186.9L230.7,191.3L230.8,191.9L230.8,192.6L230.2,194.0L229.1,196.2L229.3,196.5L231.1,196.5L232.7,196.6L233.2,196.9L234.5,198.4L234.8,199.0L234.8,199.5L233.9,200.1L232.8,200.7L231.5,203.1L230.1,206.3L229.3,207.7L229.3,209.4L228.7,210.8L228.8,211.9L229.5,213.7L230.6,215.0L231.5,217.6L233.7,219.2L235.9,220.2L238.4,221.8L239.7,222.6L241.1,224.1L240.0,224.3L239.0,224.8L236.4,225.7L234.6,226.8L232.4,228.0L229.9,228.4L226.8,228.2L224.1,228.2L222.3,228.9L220.2,229.9L217.5,228.1L216.8,228.8L216.6,229.5L214.4,231.3L213.3,231.4L211.2,231.6L209.8,231.5L208.8,231.3L206.2,231.3L204.8,231.4L199.0,233.9L197.3,234.8L187.4,239.8L185.3,241.0L183.2,241.7L181.1,242.2L179.7,242.4L175.7,244.1L173.0,245.1L169.0,246.2L164.7,247.5L161.2,248.6L158.6,249.0L156.0,249.5L155.2,246.8L153.5,246.7L150.8,248.1L136.6,237.0L136.3,233.5L135.5,230.4L133.5,225.4L131.9,222.5L128.6,217.4L124.9,212.2L117.3,202.7L116.1,201.3L113.0,197.3L111.0,194.5L109.6,192.5L106.6,188.9L103.7,185.5L100.9,182.2L98.1,179.4L95.4,176.4L90.7,172.9L88.0,170.8L86.1,169.6L82.7,168.2L78.7,167.2L76.0,166.9L74.8,167.2L74.6,168.2L74.3,168.5L74.1,168.8L73.8,168.8L73.5,168.7L73.3,168.2L72.6,168.2L72.0,168.5L71.8,169.3L71.0,169.6L70.1,169.6L67.1,169.5L64.6,168.2L63.0,167.2L62.7,166.2L62.4,164.6L61.4,163.1L60.7,161.6L60.8,160.6L61.2,159.3L61.9,157.9L62.2,157.0L62.8,156.1L63.3,155.1L64.1,151.9L64.6,150.7L65.7,149.0L69.5,146.2L70.3,145.7L71.7,145.2L73.6,144.7L76.4,144.3L77.5,144.3L79.0,144.2L80.5,143.5L82.3,141.8L83.4,140.7L84.6,139.6L84.9,139.1L85.3,138.7L85.6,138.5L85.6,137.5L85.1,131.1L85.0,130.3L85.2,130.1L86.1,129.4L86.8,129.0L87.0,128.6L86.9,128.3L86.4,128.4L81.8,130.0L79.0,122.7L81.8,121.6L85.8,120.5L88.9,119.8L89.0,119.8L92.2,108.7L111.6,114.3L115.0,114.4L122.7,113.8L121.8,109.6L125.5,108.8L125.6,108.7L128.9,107.9L130.9,113.5L131.1,113.8L131.6,113.9L132.5,114.1L133.5,113.8L135.1,113.2L137.2,112.4L137.3,112.4L137.3,112.5L137.4,112.5L137.5,112.4L137.7,112.4L137.7,112.3L137.8,112.3L137.9,112.3L138.0,112.3L138.1,112.3L138.2,112.2L138.3,112.2L138.4,112.2L138.4,112.3L138.5,112.3L138.5,112.2L138.6,112.2L138.8,112.1L138.9,112.0L138.9,111.9L139.0,111.9L139.1,111.9L139.1,111.9L139.2,111.9L139.3,111.8L139.3,111.8L139.4,111.8L139.5,111.7L139.6,111.6L139.7,111.6L139.8,111.5L139.9,111.5L140.0,111.5L140.0,111.3L140.1,111.3L140.2,111.3L140.3,111.3L140.4,111.3L140.5,111.3L140.6,111.3L140.8,111.2L140.8,111.2L140.9,111.1L141.1,111.0L141.2,111.0L141.2,111.0L141.3,111.0L141.5,110.9L141.6,110.9L141.6,110.9L141.6,110.8L141.7,110.8L141.9,110.7L142.0,110.7L142.0,110.7L142.1,110.7L142.2,110.7L142.4,110.7L142.4,110.7L142.7,110.5L142.7,110.5L142.8,110.4L142.9,110.4L143.0,110.4L143.0,110.3L143.1,110.3L143.1,110.3L143.2,110.2L143.5,110.1L143.6,110.1L143.7,110.0L143.8,109.9L143.8,109.8L143.8,109.7L143.9,109.6L143.9,109.5L143.9,109.4L143.9,109.3L144.0,109.2L144.1,109.2L144.2,109.1L144.3,109.1L144.7,109.1L144.7,109.1L145.0,109.2L145.2,109.3L145.2,109.4L145.3,109.4L145.4,109.4L145.5,109.4L145.7,109.4L146.1,109.2L146.2,109.1L146.2,109.0L146.3,108.8L146.5,108.8L146.6,108.8L146.7,108.7L146.8,108.7L146.9,108.7L146.9,108.6L147.0,108.6L147.0,108.6L147.1,108.6L147.3,108.6L147.4,108.6L147.5,108.5L147.6,108.5L147.7,108.5L147.7,108.4L147.8,108.4L147.8,108.4L147.9,108.4L147.9,108.3L148.1,108.3L148.3,108.3L148.4,108.3L148.5,108.3L148.5,108.3L148.6,108.3L148.7,108.3L148.8,108.3L148.9,108.4L149.0,108.6L149.1,108.6L149.2,108.7L149.3,108.8L149.3,108.8L149.3,108.9L149.3,108.9L149.3,108.9L149.3,108.9L149.3,109.1L149.3,109.2L149.3,109.3L149.3,109.4L149.3,109.5L149.3,109.6L149.4,109.6L149.4,110.2L149.4,110.5L149.4,110.7L149.4,110.8L149.3,111.0L149.3,111.1L149.3,111.2L149.4,111.3L149.7,111.6L149.9,111.8L150.0,111.8L150.0,111.7L150.1,111.7L150.2,111.8L150.4,111.8L150.5,111.7L150.6,111.6L150.8,111.5L150.8,111.5L151.3,111.5L151.4,111.4L151.6,111.4L151.7,111.3L151.8,111.3L152.3,111.3L152.4,111.3L152.5,111.3L152.8,111.3L152.9,111.4L153.3,111.8L153.5,111.9L153.5,111.9L153.7,111.9L153.8,111.9L153.8,111.9L153.7,111.8L153.6,111.8L153.7,111.5L153.8,111.4L153.8,111.3L153.9,111.2L154.1,110.9L154.2,110.7L154.3,110.5L154.4,110.4L154.4,110.2L154.5,110.1L154.5,109.9L154.5,109.7L154.5,109.6L154.5,109.5L154.5,109.4L154.5,109.3L154.6,109.2L154.6,109.1L154.7,109.0L154.7,108.9L154.7,108.8L154.7,108.8L154.8,108.4L154.8,108.2L154.8,108.1L154.8,108.0L154.8,107.9L154.8,107.8L154.8,107.7L154.8,107.6L154.7,107.6L154.7,107.5L154.7,107.3L154.7,107.2L154.7,106.9L154.7,106.8L154.8,106.4L154.8,106.3L155.1,105.5L155.1,105.5L155.3,105.1L155.4,105.0L155.5,104.7L155.5,104.7L155.7,104.4L155.7,104.3L155.8,104.3L155.8,104.2L155.8,104.2L156.0,103.9L156.0,103.8L156.1,103.8L156.1,103.8Z" fill="#DBEAFE" fill-opacity="0.82" stroke="#0A4FD6" stroke-width="2.2"/>
-  <path d="M180.0,116.9L173.9,126.3L148.0,153.2L155.9,165.5L160.1,171.9L164.8,177.0L164.6,179.7L164.5,183.2L164.7,183.7L178.2,197.7L179.2,199.9L179.5,200.4L179.6,201.3L179.5,202.5L179.0,205.9L178.7,208.6L179.0,210.1L179.8,212.2L179.9,213.8L179.5,215.3 M234.0,170.9L233.6,171.8L233.0,174.2L231.4,179.7L230.7,181.6L229.6,183.2L228.2,184.9L225.8,186.9L199.0,206.5L195.6,208.8L194.0,210.0L192.2,210.8L180.9,215.0L179.5,215.3 M308.7,171.8L303.7,171.2L299.1,171.1L291.2,169.5L290.0,169.5L287.1,169.9L285.8,170.1L285.0,170.5L284.0,173.0L282.7,175.5L282.6,175.6L280.5,176.2L279.6,176.5L278.3,176.6L277.3,176.5L276.8,176.3L275.0,175.7L273.2,174.9L272.4,174.7L272.0,174.6L271.7,174.6L271.3,174.7L271.1,174.7L270.7,174.6L269.4,173.4L268.0,172.6L267.0,171.8L265.3,171.3L254.7,170.1L244.2,168.8L240.5,168.5L239.9,168.4L239.3,168.4L238.8,168.5L238.2,168.6L237.6,168.8L237.1,168.9L236.6,169.2L236.1,169.5L235.7,169.9L235.2,170.3L234.0,170.9 M179.5,215.3L177.9,216.4L165.7,225.7L163.1,226.9L158.5,227.8L152.0,229.6L146.6,230.6L145.4,232.8L144.8,236.3L137.9,238.3" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="190.6" cy="206.7" r="4.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.4"/>
-  <text x="239.7" y="120.8" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">Bacia Rio Icaraí (7,50 km²)</text>
-  <text x="144.4" y="189.8" font-size="9.5" font-weight="700" fill="#0A4FD6" text-anchor="middle">Bairro Icaraí (2,41 km²)</text>
-  <text x="65.0" y="232.9" font-size="8.5" font-style="italic" fill="#0369A1">Baía de Guanabara</text>
-  
-    <!-- Neatline & UTM 23S coordinate labels -->
-    <rect x="10" y="10" width="380" height="284" fill="none" stroke="#94A3B8" stroke-width="1"/>
-    <text x="16" y="22" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">E 692.500 m</text>
-    <text x="384" y="22" text-anchor="end" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">N 7.468.000 m</text>
-    <text x="16" y="289" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">N 7.464.500 m</text>
-    <!-- North Arrow -->
-    <g transform="translate(366,38)">
-      <circle cx="0" cy="0" r="13" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1" stroke-width="1"/>
-      <polygon points="0,-9 4,5 0,2 -4,5" fill="#0F172A"/>
-      <text x="0" y="-15" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">N</text>
-    </g>
-    <!-- Graphic Scale Bar 0-250-500m -->
-    <g transform="translate(20,266)">
-      <rect x="-4" y="-12" width="74.7" height="24" rx="4" fill="#FFFFFF" fill-opacity="0.92" stroke="#E2E8F0"/>
-      <rect x="0" y="0" width="19.4" height="5" fill="#0F172A"/>
-      <rect x="19.4" y="0" width="19.4" height="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="0.8"/>
-      <text x="0" y="-3" font-size="7.5" fill="#0F172A" font-family="ui-monospace,monospace">0</text>
-      
-      <text x="38.7" y="-3" text-anchor="middle" font-size="7.5" fill="#0F172A" font-family="ui-monospace,monospace">500 m</text>
-    </g>
-    <!-- Legend & Title Block -->
-    <rect x="10" y="298" width="380" height="72" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
-    <line x1="16" y1="309" x2="30" y2="309" stroke="#0F9A6B" stroke-width="2.2" stroke-dasharray="4,2"/><text x="34" y="312" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">Bacia Rio Icaraí (7,50 km²)</text><rect x="201" y="304" width="12" height="8" rx="2" fill="#0A4FD6"/><text x="219" y="312" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">Bairro Icaraí (2,41 km²)</text><rect x="16" y="320" width="12" height="8" rx="2" fill="#F59E0B"/><text x="34" y="328" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">Rio Icaraí / Canal Ary Parreiras</text><rect x="201" y="320" width="12" height="8" rx="2" fill="#7C3AED"/><text x="219" y="328" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">ETE Icaraí (1.350 l/s)</text>
-    <line x1="10" y1="346" x2="390" y2="346" stroke="#E2E8F0"/>
-    <text x="16" y="361" font-size="9.5" font-weight="700" fill="#0F172A" font-family="-apple-system,sans-serif">MAPA 01 · Enquadramento: Bacia × Bairro</text>
-    <text x="384" y="361" text-anchor="end" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">SIRGAS 2000 · UTM 23S</text>
-    
-</svg>
-          <div class="tcc-caption"><strong>Mapa 01 — Enquadramento Hidrográfico:</strong> relação entre a área de contribuição da Bacia do Rio Icaraí (7,50 km²) e o recorte administrativo oficial do Bairro de Icaraí (2,41 km²).</div>
-        <div class="tcc-card-actions"><button type="button" class="tcc-act-btn primary" data-lb-open>🔍 Ampliar mapa</button><button type="button" class="tcc-act-btn" data-dl-png="mapa-01-enquadramento-icarai">⬇ Imagem PNG (QGIS)</button><button type="button" class="tcc-act-btn" data-dl-svg="mapa-01-enquadramento-icarai">⬇ SVG</button></div></div><div class="tcc-map-card" data-lb-title="Mapa 02 — Infraestrutura Oficial de Drenagem e Esgoto" data-lb-norm="SIRGAS 2000 · UTM 23S (EPSG:31983) · Bases HUB SIGeo (773 drenagem + 197 esgoto) · QGIS" data-lb-slug="mapa-02-drenagem-esgoto-icarai"><span class="tcc-zoom-pill">🔍 Clique para ampliar</span>
-          <svg viewBox="0 0 400 378" class="tcc-svg" role="img" aria-label="Mapa 02 - Infraestrutura Oficial de Drenagem e Esgoto em Icaraí"><defs><clipPath id="mapClip2"><rect x="10" y="10" width="420" height="270" rx="4"/></clipPath></defs>
-  <rect x="10" y="10" width="380" height="284" fill="#F8FAFC"/>
-  <path d="M214.9,-21.0L220.1,-21.1L220.7,-15.0L221.9,-2.3L223.3,12.2L220.2,13.3L217.2,16.3L213.8,19.7L217.3,23.2L227.4,33.3L244.5,17.0L257.7,33.1L271.1,20.2L283.1,35.0L284.5,36.3L293.5,48.0L304.0,61.4L315.6,75.8L329.7,91.6L330.6,92.9L339.2,111.4L347.0,128.7L350.3,135.7L353.0,139.7L358.9,148.2L359.2,149.3L359.2,150.7L357.9,153.3L355.9,157.5L356.2,158.2L359.8,158.2L362.8,158.3L363.8,158.8L366.4,161.8L366.8,163.0L366.8,164.0L365.1,165.1L363.0,166.3L360.5,170.8L357.8,177.0L356.2,179.8L356.2,183.0L355.2,185.8L355.3,188.0L356.7,191.3L358.7,193.8L360.5,198.8L364.7,201.9L369.0,203.9L373.9,206.9L376.3,208.6L379.1,211.4L376.9,211.8L375.0,212.8L370.0,214.6L366.5,216.6L362.2,218.9L357.3,219.7L351.3,219.4L346.3,219.4L342.8,220.7L338.6,222.6L333.4,219.1L332.0,220.4L331.7,221.9L327.4,225.2L325.4,225.6L321.3,225.9L318.5,225.7L316.7,225.2L311.6,225.2L308.9,225.6L297.7,230.4L294.5,232.1L275.3,241.7L271.3,244.1L267.2,245.4L263.2,246.4L260.4,246.7L252.7,250.0L247.5,251.9L239.7,254.0L231.4,256.5L224.7,258.7L219.8,259.5L214.7,260.5L213.2,255.2L209.8,255.0L204.6,257.7L177.2,236.4L176.7,229.6L175.2,223.6L171.2,213.9L168.3,208.3L161.8,198.4L154.6,188.5L139.9,170.1L137.6,167.3L131.8,159.7L127.8,154.3L125.2,150.3L119.3,143.5L113.7,136.9L108.3,130.5L102.9,125.0L97.7,119.4L88.7,112.5L83.5,108.6L79.8,106.2L73.2,103.4L65.5,101.6L60.2,101.1L57.9,101.6L57.6,103.6L56.9,104.1L56.5,104.7L56.0,104.6L55.4,104.4L54.9,103.6L53.7,103.4L52.5,104.1L52.0,105.6L50.5,106.2L48.8,106.2L43.0,106.1L38.2,103.4L35.2,101.6L34.6,99.6L33.9,96.6L31.9,93.6L30.7,90.7L30.9,88.7L31.6,86.2L33.0,83.6L33.5,81.9L34.7,80.1L35.6,78.1L37.3,71.9L38.2,69.6L40.4,66.4L47.7,60.9L49.3,59.9L51.9,59.1L55.6,58.1L61.1,57.3L63.1,57.3L66.0,57.1L68.9,55.8L72.4,52.5L74.4,50.5L76.9,48.3L77.5,47.3L78.3,46.5L78.7,46.1L78.7,44.1L77.8,31.8L77.6,30.3L77.9,29.8L79.8,28.6L81.0,27.8L81.5,27.0L81.3,26.5L80.2,26.7L71.4,29.6L66.0,15.7L71.5,13.5L79.2,11.3L85.2,10.0L85.3,10.0L91.4,-11.5L129.0,-0.6L135.4,-0.5L150.3,-1.5L148.6,-9.6L155.8,-11.3L156.0,-11.5L162.3,-13.0L166.3,-2.1L166.6,-1.6L167.6,-1.3L169.3,-1.0L171.3,-1.5L174.4,-2.6L178.4,-4.3L178.5,-4.3L178.7,-4.1L178.8,-4.1L179.0,-4.3L179.3,-4.3L179.5,-4.5L179.6,-4.5L179.8,-4.5L179.9,-4.5L180.1,-4.5L180.4,-4.6L180.5,-4.6L180.7,-4.6L180.7,-4.5L180.8,-4.5L181.0,-4.6L181.1,-4.6L181.4,-4.8L181.6,-5.0L181.8,-5.1L181.9,-5.1L182.1,-5.1L182.1,-5.3L182.2,-5.3L182.4,-5.5L182.5,-5.5L182.7,-5.5L182.8,-5.6L183.0,-5.8L183.3,-5.8L183.4,-6.0L183.6,-6.0L183.7,-6.0L183.9,-6.3L184.1,-6.3L184.2,-6.3L184.4,-6.3L184.7,-6.5L184.8,-6.5L185.0,-6.5L185.3,-6.6L185.4,-6.6L185.6,-6.8L185.9,-7.0L186.0,-7.0L186.2,-7.0L186.4,-7.0L186.7,-7.1L186.8,-7.1L187.0,-7.1L187.0,-7.3L187.1,-7.3L187.4,-7.5L187.6,-7.5L187.7,-7.5L187.9,-7.5L188.0,-7.6L188.3,-7.6L188.5,-7.6L189.0,-8.0L189.1,-8.0L189.3,-8.1L189.4,-8.1L189.6,-8.1L189.6,-8.3L189.7,-8.3L189.9,-8.3L190.0,-8.5L190.5,-8.8L190.8,-8.8L191.0,-9.0L191.1,-9.1L191.1,-9.3L191.1,-9.5L191.3,-9.6L191.3,-9.8L191.4,-10.1L191.4,-10.3L191.6,-10.5L191.7,-10.5L191.9,-10.6L192.0,-10.6L192.8,-10.6L192.9,-10.6L193.4,-10.5L193.9,-10.3L193.9,-10.1L194.0,-10.1L194.3,-10.1L194.5,-10.1L194.8,-10.1L195.6,-10.5L195.7,-10.6L195.9,-10.8L196.0,-11.1L196.3,-11.3L196.5,-11.3L196.8,-11.5L196.9,-11.5L197.1,-11.5L197.1,-11.6L197.2,-11.6L197.4,-11.6L197.5,-11.6L197.9,-11.6L198.0,-11.6L198.3,-11.8L198.5,-11.8L198.6,-11.8L198.6,-12.0L198.8,-12.0L198.9,-12.0L199.1,-12.0L199.1,-12.1L199.4,-12.1L199.8,-12.1L200.0,-12.1L200.2,-12.1L200.3,-12.1L200.5,-12.1L200.6,-12.1L200.8,-12.1L200.9,-12.0L201.2,-11.6L201.4,-11.6L201.5,-11.5L201.7,-11.3L201.7,-11.1L201.7,-11.0L201.8,-11.0L201.7,-11.0L201.8,-11.0L201.8,-10.6L201.8,-10.5L201.8,-10.3L201.8,-10.1L201.8,-9.8L201.8,-9.6L202.0,-9.6L202.0,-8.5L202.0,-8.0L202.0,-7.6L202.0,-7.3L201.8,-7.0L201.8,-6.8L201.8,-6.6L202.0,-6.5L202.6,-5.8L202.9,-5.5L203.1,-5.5L203.1,-5.6L203.2,-5.6L203.5,-5.5L203.8,-5.5L204.0,-5.6L204.3,-5.8L204.6,-6.0L204.8,-6.0L205.7,-6.0L205.8,-6.1L206.3,-6.1L206.4,-6.3L206.6,-6.3L207.5,-6.5L207.7,-6.5L208.0,-6.5L208.6,-6.3L208.7,-6.1L209.5,-5.5L209.8,-5.1L210.0,-5.1L210.3,-5.1L210.4,-5.1L210.4,-5.3L210.3,-5.5L210.1,-5.5L210.3,-6.0L210.4,-6.1L210.4,-6.3L210.7,-6.6L211.0,-7.1L211.2,-7.5L211.5,-8.0L211.7,-8.1L211.7,-8.5L211.8,-8.6L211.8,-9.1L211.8,-9.5L211.8,-9.6L211.8,-9.8L211.8,-10.1L211.8,-10.3L212.0,-10.5L212.0,-10.6L212.1,-10.8L212.1,-11.0L212.3,-11.1L212.3,-11.3L212.4,-12.0L212.4,-12.3L212.4,-12.6L212.4,-12.8L212.4,-13.0L212.4,-13.1L212.4,-13.3L212.4,-13.5L212.3,-13.6L212.3,-13.8L212.3,-14.1L212.3,-14.3L212.3,-14.8L212.3,-15.1L212.4,-15.8L212.4,-16.1L212.9,-17.6L213.0,-17.6L213.3,-18.3L213.5,-18.6L213.6,-19.1L213.8,-19.1L214.1,-19.8L214.1,-20.0L214.3,-20.0L214.3,-20.1L214.4,-20.1L214.7,-20.6L214.7,-20.8L214.9,-20.8L214.9,-21.0Z" fill="#FFFFFF" stroke="#0A4FD6" stroke-width="1.8" stroke-dasharray="4,2"/>
-  <path d="M346.4,128.7L348.1,132.4 M348.1,132.4L349.5,135.2 M187.7,236.2L186.8,227.4L179.1,205.1L170.6,188.5L162.7,174.6L142.7,152.7L114.7,124.5L100.2,108.9L78.3,96.7L72.6,103.1 M328.8,90.7L328.0,92.1 M231.0,58.3L227.8,54.6L222.1,55.4L219.8,53.1 M291.5,182.6L290.6,182.1 M292.8,183.5L291.5,182.6 M245.2,208.4L245.1,206.6L244.6,206.1 M215.2,47.1L219.0,54.0 M129.9,45.0L125.3,50.0 M125.3,50.0L123.6,51.3 M123.6,51.3L121.5,53.6 M121.5,53.6L119.3,55.8 M119.3,55.8L117.7,57.1 M117.7,57.1L115.4,59.4 M115.4,59.4L113.8,61.1 M113.8,61.1L100.8,73.4 M100.8,73.4L99.3,75.3 M128.9,43.6L126.7,45.5 M126.7,45.5L119.2,53.0 M119.2,53.0L117.8,54.3 M117.8,54.3L114.7,57.3 M114.7,57.3L113.7,58.6 M113.7,58.6L112.1,60.1 M112.1,60.1L107.2,64.9 M107.2,64.9L95.4,76.1 M117.5,62.4L116.9,61.8 M116.9,61.8L116.1,60.9 M116.1,60.9L114.9,59.8 M110.0,84.7L99.9,74.4 M109.7,85.1L110.0,84.7 M100.9,74.4L100.5,74.9 M101.3,76.4L101.6,76.1 M102.6,76.4L102.2,76.8 M103.1,78.4L103.4,78.1 M106.2,80.1L105.7,80.4 M106.2,81.6L106.5,81.3 M109.8,83.9L114.3,88.6 M154.0,51.1L153.1,52.0 M153.1,52.0L151.9,53.1 M151.9,53.1L150.9,54.3 M150.9,54.3L148.9,56.3 M148.9,56.3L147.6,57.6 M147.6,57.6L146.2,58.8 M146.2,58.8L131.8,73.1 M145.6,58.1L133.0,70.6 M148.0,55.8L145.6,58.1 M134.5,49.6L138.5,53.6 M138.5,53.6L143.4,58.8 M143.4,58.8L144.2,59.4 M145.1,60.6L147.1,62.6 M135.9,49.0L139.4,52.8 M139.4,52.8L144.3,57.9 M144.3,57.9L145.6,58.1 M150.8,66.3L151.7,67.3 M151.7,67.3L152.6,68.1 M152.6,68.1L154.3,69.9 M217.9,196.3L216.7,197.1 M216.7,197.1L205.7,207.8 M205.7,207.8L202.9,210.4 M202.9,210.4L186.0,225.2 M221.5,201.4L217.9,198.3 M217.9,198.3L211.3,204.8 M211.3,204.8L206.9,208.9 M206.9,208.9L195.1,219.6 M195.1,219.6L186.7,226.9 M226.8,207.4L231.6,211.8 M231.6,211.8L232.8,214.1 M232.8,214.1L233.3,214.6 M196.0,175.1L198.6,178.0 M198.6,178.0L204.8,184.0 M208.4,180.5L194.0,194.3 M194.0,194.4L189.1,199.3 M189.1,199.3L186.0,202.4 M186.0,202.4L180.1,207.8 M196.6,194.6L193.6,197.6 M193.6,197.6L190.2,200.8 M190.3,200.8L184.4,206.4 M184.4,206.4L180.8,209.9 M194.8,172.1L173.2,193.4 M194.0,173.5L193.7,173.1 M190.0,177.8L189.6,177.3 M186.5,181.6L185.7,181.1 M184.8,180.6L185.7,181.1 M182.8,185.0L182.2,184.6 M179.5,188.5L178.8,188.0 M175.8,191.8L175.3,191.3 M182.8,159.0L182.5,159.5 M182.5,159.5L181.6,160.5 M181.6,160.5L178.1,164.3 M178.1,164.3L172.7,169.6 M172.7,169.6L169.6,172.5 M169.6,172.5L164.4,177.5 M182.1,158.0L181.6,158.5 M181.6,158.5L181.0,159.0 M181.0,159.0L180.2,159.8 M180.2,159.8L176.8,163.0 M176.8,163.0L172.2,167.3 M172.2,167.3L163.7,176.1 M182.7,161.2L181.9,160.2 M179.1,157.5L180.8,159.3 M181.1,158.0L181.6,158.5 M133.0,70.6L131.2,72.3 M131.2,72.3L128.1,75.3 M128.1,75.3L125.6,77.8 M125.6,77.8L124.1,79.4 M124.1,79.4L121.3,82.1 M121.3,82.1L118.6,84.4 M118.6,84.4L116.9,86.2 M116.9,86.2L115.1,87.9 M115.1,87.9L113.2,89.9 M113.2,89.9L110.8,92.2 M110.8,92.2L108.3,94.7 M108.3,94.7L101.3,101.7 M101.3,101.7L96.0,106.6 M131.8,73.1L130.5,74.3 M130.5,74.3L128.9,75.8 M128.9,73.8L129.3,74.1 M127.8,74.6L128.2,74.9 M129.5,76.3L128.9,75.8 M128.9,75.8L124.9,80.1 M124.9,80.1L122.6,82.4 M122.6,82.4L119.8,85.1 M119.8,85.1L118.3,86.6 M118.3,86.6L117.4,85.7 M116.6,91.1L115.4,89.6 M115.4,89.6L114.4,90.1 M114.4,90.1L112.6,91.7 M112.6,91.7L111.5,92.7 M111.5,92.7L108.6,95.6 M108.6,95.6L106.5,97.7 M106.5,97.7L104.0,99.9 M104.0,99.9L101.7,102.2 M101.7,102.2L100.2,103.9 M97.6,98.7L100.6,102.2 M140.5,92.7L139.7,93.6 M139.7,93.6L138.2,95.1 M138.2,95.1L137.0,96.6 M137.0,96.6L135.8,97.6 M135.8,97.6L134.5,98.9 M134.5,98.9L133.0,100.2 M133.0,100.2L131.6,101.7 M131.6,101.7L130.1,103.4 M130.1,103.4L129.2,104.1 M129.2,104.1L128.2,104.9 M128.2,104.9L126.6,106.7 M126.6,106.7L122.3,110.9 M122.3,110.9L120.6,112.2 M120.6,112.2L119.0,113.7 M119.0,113.7L117.4,115.5 M117.4,115.5L115.2,117.5 M115.2,117.5L114.0,119.2 M114.0,119.2L111.8,121.2 M138.1,93.4L136.5,94.9 M136.5,94.9L135.4,96.1 M135.4,96.1L132.2,99.2 M132.2,99.2L130.8,100.4 M130.8,100.4L128.9,102.4 M128.9,102.4L128.1,103.1 M128.1,103.1L127.5,103.9 M127.5,103.9L126.4,104.9 M126.4,104.9L125.3,106.1 M125.3,106.1L123.3,107.9 M123.3,107.9L120.1,111.0 M120.1,111.0L118.3,112.9 M118.3,112.9L116.3,114.5 M116.3,114.5L114.1,116.5 M114.1,116.5L112.9,118.2 M112.9,118.2L110.8,120.2 M121.0,97.2L127.3,104.1 M123.2,97.7L127.9,103.2 M113.4,89.1L113.7,89.4 M136.8,83.6L140.2,87.1 M140.2,87.1L142.2,89.2 M142.2,89.2L138.1,93.4 M145.1,60.6L144.8,60.1 M167.6,53.5L168.4,54.3 M168.4,54.3L169.3,55.3 M169.3,55.3L172.4,58.4 M172.4,58.4L174.1,60.1 M174.1,60.1L176.1,62.3 M176.1,62.3L178.7,65.1 M178.7,65.1L181.0,67.4 M181.0,67.4L183.0,69.6 M183.0,69.6L184.5,71.1 M184.5,71.1L186.7,72.9 M186.7,72.9L200.5,87.4 M212.4,76.6L209.5,79.4 M209.5,79.4L208.6,80.3 M208.6,80.3L205.1,83.4 M205.1,83.4L202.8,85.6 M202.8,85.6L201.8,86.4 M200.5,87.4L200.6,87.6L201.8,86.4 M187.4,44.0L189.7,46.0 M189.7,46.0L193.4,49.6 M193.4,49.6L194.8,51.1 M194.8,51.1L197.2,53.6 M197.2,53.6L198.9,55.4 M198.9,55.4L201.5,57.8 M201.5,57.8L203.4,59.8 M203.4,59.8L206.7,63.4 M206.7,63.4L208.6,65.1 M208.6,65.1L210.1,66.6 M210.1,66.6L215.5,71.9 M215.5,71.9L217.3,73.6 M217.3,73.6L218.9,75.3 M218.9,75.3L220.5,76.9 M220.5,76.9L222.4,78.9 M222.4,78.9L225.9,83.1 M225.9,83.1L228.8,86.1 M228.8,86.1L230.4,87.6 M230.4,87.6L233.0,90.4 M233.0,90.4L235.9,93.1 M235.9,93.1L239.3,96.7 M239.3,96.7L242.6,100.2 M242.6,100.2L243.4,101.1 M243.4,101.1L245.1,102.9 M245.1,102.9L247.4,105.2 M247.4,105.2L249.5,107.6 M249.5,107.6L251.5,109.7 M251.5,109.7L253.2,111.5 M253.2,111.5L254.1,112.4 M254.1,112.4L254.9,113.2 M254.9,113.2L256.4,114.9 M256.4,114.9L258.9,117.0 M258.9,117.0L260.9,119.0 M260.9,119.0L262.4,120.9 M262.4,120.9L264.7,123.2 M264.7,123.2L265.3,123.9 M265.3,123.9L266.5,125.4 M266.5,125.4L267.3,126.2 M267.3,126.2L272.7,131.7 M272.7,131.7L273.6,132.9 M273.6,132.9L274.5,133.7 M274.5,133.7L281.0,139.8 M281.0,139.8L282.6,141.5 M282.6,141.5L285.4,144.5 M285.4,144.5L288.8,148.2 M288.8,148.2L290.8,150.3 M290.8,150.3L292.3,151.8 M292.3,151.8L294.5,154.2 M294.5,154.2L295.8,155.5 M295.8,155.5L297.1,156.8 M297.1,156.8L298.6,158.3 M298.6,158.3L304.3,164.8 M304.4,164.5L304.3,164.8 M304.3,164.8L305.2,166.1 M305.2,166.1L306.9,168.1 M306.9,168.1L307.6,169.1 M307.6,169.1L307.9,170.1 M190.6,44.5L192.2,46.0 M192.2,46.0L193.9,47.6 M193.9,47.6L200.2,54.1 M200.2,54.1L203.1,56.9 M203.1,56.9L204.4,58.4 M204.4,58.4L206.0,60.3 M206.0,60.3L208.7,62.9 M208.7,62.9L217.9,72.4 M217.9,72.4L218.7,73.3 M218.7,73.3L223.9,78.6 M223.9,78.6L225.1,79.9 M225.1,79.9L226.5,81.4 M226.5,81.4L232.0,87.1 M232.0,87.1L233.6,88.6 M233.6,88.6L235.4,90.6 M235.4,90.6L235.9,90.9 M235.7,91.1L235.9,90.9 M235.9,90.9L236.6,91.7 M236.6,91.7L239.1,94.2 M239.1,94.2L241.1,96.2 M241.1,96.2L241.7,96.7 M240.9,96.2L241.1,96.2 M241.7,96.7L242.3,97.4 M242.2,97.6L242.3,97.4 M242.3,97.4L244.2,99.2 M244.2,99.2L244.6,99.7 M244.6,99.7L245.5,100.7 M245.5,100.7L248.1,103.7 M248.0,103.9L248.1,103.7 M248.1,103.7L248.8,104.4 M248.8,104.4L251.2,107.2 M251.2,107.2L254.3,110.5 M254.3,110.5L255.5,111.5 M255.5,111.5L257.3,113.5 M257.3,113.5L259.6,116.0 M259.6,116.0L260.9,117.2 M260.9,117.2L262.9,119.4 M262.9,119.4L263.6,120.0 M263.6,120.0L265.3,121.9 M265.3,121.9L266.4,123.0 M266.4,123.0L267.8,124.4 M267.8,124.4L270.5,127.4 M270.5,127.4L275.9,132.5 M275.9,132.5L279.1,136.0 M279.1,136.0L281.3,138.2 M281.3,138.2L283.7,140.5 M283.7,140.5L285.1,142.2 M285.1,142.2L287.7,145.0 M287.7,145.0L291.4,148.7 M291.4,148.7L292.3,149.7 M292.3,149.7L294.3,151.8 M294.3,151.8L295.2,152.7 M295.2,152.7L296.1,153.8 M296.1,153.8L297.1,154.7 M297.1,154.7L298.1,155.7 M298.1,155.7L300.7,158.3 M300.9,158.2L300.7,158.3 M300.7,158.3L302.1,159.8 M302.1,159.8L304.6,162.5 M304.6,162.5L307.2,165.0 M307.2,165.0L308.6,166.1 M308.6,166.1L310.9,167.8 M153.4,66.9L158.9,72.4 M158.9,72.4L160.7,74.3 M160.7,74.3L168.4,81.6 M168.4,81.6L171.8,84.7 M171.8,84.7L173.0,86.1 M173.0,86.1L174.4,87.4 M168.1,83.7L170.4,86.1 M170.4,86.1L171.8,87.6 M171.8,87.6L170.9,88.6 M170.9,88.6L167.3,91.9 M167.3,91.9L163.2,95.9 M163.2,95.9L161.2,97.9 M161.2,97.9L157.7,101.4 M157.7,101.4L156.6,102.2 M156.6,102.2L155.8,103.1 M155.8,103.1L154.9,104.1 M154.9,104.1L148.3,110.5 M148.3,110.5L146.0,112.9 M146.0,112.9L142.7,116.4 M142.7,116.4L139.9,118.7 M139.9,118.7L133.0,125.4 M133.0,125.4L130.2,128.4 M130.2,128.4L124.3,134.0 M153.5,100.9L155.8,103.2 M351.0,137.2L352.0,137.5 M346.7,127.4L346.4,128.7 M344.4,124.4L346.4,128.7 M349.5,135.2L349.5,136.0 M349.5,136.0L349.8,137.7 M349.8,137.7L350.3,138.8 M351.6,140.0L350.1,139.3 M350.1,139.3L350.0,139.0 M335.4,131.4L335.1,132.9 M335.1,132.9L341.5,142.0 M341.5,142.0L341.5,144.2 M341.5,144.2L342.0,145.0 M330.0,124.7L330.5,125.2 M330.5,125.2L335.4,131.4 M200.0,116.4L199.1,117.0 M199.1,117.0L197.5,118.4 M197.5,118.4L196.3,119.5 M196.3,119.5L195.1,120.7 M195.1,120.7L191.9,123.7 M191.9,123.7L185.3,131.0 M185.3,131.0L183.6,132.5 M183.6,132.5L169.9,146.7 M169.9,146.7L167.5,149.2 M167.5,149.2L163.4,153.5 M163.4,153.5L162.0,154.8 M162.0,154.8L160.4,156.0 M160.4,156.0L156.9,159.7 M156.9,159.7L152.8,163.7 M201.5,117.9L200.8,118.5L197.9,121.0 M197.9,121.0L196.2,122.5 M196.2,122.5L194.0,124.7 M194.0,124.7L193.1,125.4 M193.1,125.4L191.0,127.5 M191.0,127.5L189.7,128.7 M189.7,128.7L183.0,135.5 M183.0,135.5L181.6,136.7 M181.6,136.7L169.6,148.7 M169.6,148.7L168.4,149.8 M168.4,149.8L166.1,152.3 M166.1,152.3L162.9,155.8 M162.9,155.8L153.7,164.7 M164.3,142.3L168.6,146.8 M168.6,146.8L169.2,147.5 M171.2,149.2L170.1,148.2 M171.9,148.7L170.7,147.5 M162.0,138.5L160.3,136.7 M160.3,136.7L158.8,135.0 M158.8,135.0L155.8,131.7 M164.6,110.0L163.4,108.7 M163.4,108.7L160.9,106.2 M160.9,106.2L159.2,104.7 M159.2,104.7L157.8,103.4 M173.0,88.6L171.9,89.4 M171.9,89.4L158.8,102.6 M158.8,102.6L157.8,103.4 M159.8,107.1L157.2,104.6 M145.6,90.9L143.9,89.2 M143.9,89.2L143.1,88.4 M143.1,88.4L141.6,86.9 M129.5,76.3L136.8,83.6 M141.6,86.9L141.3,87.1 M140.2,85.4L141.6,86.9 M140.2,85.4L129.6,74.9 M157.2,104.6L156.3,105.1 M156.3,105.1L141.4,120.0 M141.4,120.0L134.5,126.7 M134.5,126.7L131.8,129.7 M131.8,129.7L125.6,135.4 M155.8,131.7L155.1,132.4 M158.1,135.9L156.1,133.7 M154.0,133.4L156.1,133.7 M145.6,122.5L142.2,119.2 M155.1,132.4L154.0,133.4 M154.0,133.4L152.8,134.4 M152.8,134.4L151.5,135.5 M151.5,135.5L146.6,140.3 M146.6,140.3L138.2,148.0 M156.1,133.7L153.7,136.0 M153.7,136.0L147.7,141.3 M147.7,141.3L139.1,149.0 M154.3,69.9L158.9,74.6 M158.9,74.6L159.2,74.3 M145.1,92.2L143.3,90.2 M143.3,90.2L141.4,92.1 M141.4,92.1L140.5,92.7 M158.9,74.6L168.1,83.7 M173.0,88.6L175.0,90.9 M175.0,90.9L177.9,93.6 M177.9,93.6L179.1,94.7 M179.1,94.7L183.7,99.7 M174.4,87.4L175.3,88.6 M175.3,88.6L183.9,97.4 M183.9,97.4L185.7,99.2 M185.7,99.2L186.8,100.4 M217.3,73.6L214.6,76.3 M214.6,76.3L211.7,79.1 M211.7,79.1L211.5,78.9 M211.7,79.1L209.0,81.3 M208.9,81.1L209.0,81.3 M209.0,81.3L206.3,83.9 M188.2,101.7L188.7,101.2 M188.7,101.2L195.1,94.7 M195.1,94.7L200.6,89.2 M200.6,89.2L204.3,85.7 M204.3,85.7L206.3,83.9 M183.7,99.7L185.3,101.4 M185.3,101.4L187.1,103.1 M185.6,102.1L185.7,101.9 M186.7,103.1L186.8,102.7 M214.4,44.6L216.1,46.1 M210.7,43.0L213.5,45.8 M213.5,45.8L215.2,47.1 M185.4,74.1L186.7,72.9 M244.5,18.3L242.3,20.5L240.2,22.5L238.8,24.0L235.6,27.3L204.0,58.1 M248.1,41.6L242.3,47.1 M242.3,47.1L239.4,50.0 M239.4,50.0L236.3,53.1 M236.3,53.1L231.0,58.3 M217.2,71.6L219.2,69.8 M219.2,69.8L221.9,67.3 M221.9,67.3L223.5,65.8 M223.5,65.8L226.2,63.1 M226.2,63.1L228.2,61.3 M228.2,61.3L229.9,59.6 M229.9,59.6L231.0,58.3 M220.9,70.3L218.2,72.8 M220.9,70.3L222.7,68.6 M222.7,68.6L224.2,66.9 M224.2,66.9L225.6,65.6 M225.6,65.6L229.0,62.4 M229.0,62.4L230.1,61.3 M343.4,141.0L344.9,143.0 M344.1,143.8L344.0,143.5 M341.4,147.3L339.2,147.3L339.1,147.2 M334.9,147.2L336.0,148.3L336.3,149.2 M335.7,150.3L335.2,150.0 M329.6,151.2L330.6,152.0L331.3,152.8 M330.8,155.0L330.8,154.0L330.3,153.7 M329.7,156.0L328.5,155.7L327.9,155.3 M325.7,153.8L326.7,155.0L327.1,155.8 M325.0,159.5L323.3,159.7L322.7,159.3 M319.9,158.3L320.5,159.8L320.7,160.7 M318.2,164.5L317.0,163.3 M316.1,161.2L317.1,162.2L317.5,163.0 M313.2,163.3L314.4,164.5L314.4,165.3 M314.8,166.0L314.1,165.5 M310.7,165.1L311.9,166.3L312.1,167.0 M312.1,169.5L311.9,168.1L311.2,167.6 M309.6,171.0L308.6,170.6L307.6,170.3 M327.3,64.4L324.4,67.3L323.9,67.8L321.7,69.9L317.9,73.8L314.4,77.3L311.8,79.8L308.6,82.9 M314.7,74.8L313.9,74.9 M311.0,71.6L313.9,74.9L315.9,77.4L316.7,76.8 M321.7,84.1L324.0,86.7 M324.0,86.7L326.0,89.2 M326.0,89.2L328.0,92.1 M331.4,92.1L329.4,93.9 M333.4,88.2L328.2,93.4 M328.0,92.1L328.8,92.9 M328.2,93.4L319.9,101.7 M319.9,101.7L317.1,104.4 M317.1,104.4L316.1,105.7 M312.9,104.9L314.2,106.7L314.5,107.2 M314.2,104.6L315.3,106.1 M315.3,106.1L315.5,106.2 M316.1,105.7L314.1,107.7 M317.3,108.4L316.2,107.2 M316.7,106.7L316.2,107.2L315.3,108.2L314.8,108.7 M314.8,108.7L313.3,110.2 M313.3,110.2L311.0,112.5 M311.0,112.5L309.0,114.5 M309.0,114.5L307.5,116.2 M307.5,116.2L305.5,118.0 M305.5,118.0L302.1,121.5 M302.1,121.5L301.4,122.2 M301.4,122.2L299.4,124.2 M290.0,97.4L291.4,97.6 M291.4,97.6L299.5,105.6L301.7,107.9L302.7,108.9L307.0,113.2L307.8,114.0 M294.3,97.2L292.6,98.7 M306.0,113.5L307.0,113.2 M314.1,107.7L312.5,109.2 M312.5,109.2L309.9,111.9 M309.9,111.9L308.4,113.5 M308.4,113.5L306.4,115.5 M306.4,115.5L304.6,117.4 M304.6,117.4L303.3,118.5 M303.3,118.5L302.9,119.2 M302.9,119.2L298.9,123.4 M298.9,123.4L296.4,125.5 M296.4,125.5L294.8,127.4 M294.8,127.4L292.0,130.4 M292.0,130.4L289.4,132.9 M289.4,132.9L287.6,134.7 M287.6,134.7L286.2,136.0 M286.2,136.0L284.0,138.0 M284.0,138.0L282.5,139.3 M330.3,137.2L328.8,138.3L321.1,144.3 M321.1,144.3L319.4,145.5 M327.6,140.8L326.8,141.3L324.8,142.8L321.6,145.0L320.1,146.2 M307.2,154.7L304.6,156.7L301.8,158.7L301.4,159.2 M307.6,155.5L306.3,156.3L305.0,157.3L302.7,159.3L302.1,159.8 M227.6,130.2L226.7,129.2L225.5,128.0L223.6,126.2L222.7,125.2L220.2,122.7 M223.8,127.7L220.9,124.9L219.6,123.4 M232.4,110.7L230.8,112.4 M230.8,112.4L228.5,114.7 M228.5,114.7L228.1,115.2 M213.0,127.9L214.0,127.0L217.8,123.4L219.8,121.4 M231.6,110.0L228.8,112.7L227.1,114.4L224.4,117.2 M214.0,128.9L214.4,128.5L217.3,125.7L219.2,123.9L220.2,122.7L222.2,120.9L223.8,119.5L225.8,117.4L226.7,116.5L226.7,116.5L226.8,116.2 M226.8,116.2L227.8,117.0 M227.8,117.0L228.4,117.7 M227.9,116.9L227.8,117.0 M228.7,117.5L228.4,117.7 M228.4,117.7L230.5,119.9 M230.5,119.9L232.8,122.4 M232.8,122.4L234.5,124.2 M234.5,124.2L236.8,126.4 M229.4,136.9L228.7,137.5 M228.7,137.5L228.1,138.2L227.1,139.2 M227.1,139.2L226.4,140.0 M226.4,140.0L225.9,140.3 M224.4,117.2L224.4,114.9L225.1,113.4 M228.1,115.2L229.1,116.4L230.5,117.7 M230.5,117.7L234.0,121.0L235.9,123.0 M235.9,123.0L238.0,125.4 M238.0,125.4L246.0,133.4 M236.8,126.4L239.7,129.2 M239.7,129.2L242.2,131.7L243.4,133.0 M243.4,133.0L244.8,134.5 M246.6,136.2L244.8,134.5 M246.6,136.2L248.3,137.5 M248.3,137.5L249.7,138.8L251.4,140.7L256.0,145.3 M256.0,145.3L258.4,147.8L262.1,151.7L262.9,152.3 M262.9,152.3L265.5,154.8 M265.5,154.8L265.9,155.2L267.5,157.0 M267.5,157.0L268.2,157.7 M268.2,157.7L271.6,161.3 M269.2,159.0L269.3,158.8 M271.6,161.3L275.0,164.8L276.1,166.0L280.8,170.8 M277.3,167.5L277.4,167.3 M280.8,170.8L282.3,172.3L283.3,173.1L283.9,173.8L284.3,174.3 M284.3,174.3L284.9,175.0L286.2,176.0 M286.2,176.0L289.5,179.5 M289.5,179.5L289.9,181.3 M289.9,181.3L290.9,181.6L291.1,182.0 M302.9,170.8L303.7,172.1L303.7,173.1 M304.9,174.6L304.3,173.5L303.3,173.3 M299.1,173.8L299.8,175.0L300.1,175.8 M301.2,175.3L300.9,175.3 M300.6,177.8L298.4,177.0 M296.3,177.6L296.6,178.3 M293.8,181.0L292.9,180.6 M292.8,178.1L292.8,180.1L292.6,180.8 M289.2,182.6L289.4,183.1 M284.8,188.0L285.6,186.1L284.8,185.6 M277.3,190.8L277.0,189.5L276.1,189.0 M269.8,189.1L269.5,191.0L269.6,191.3 M271.0,193.1L270.2,191.1 M267.8,194.4L266.5,192.4 M267.0,190.0L267.3,191.5L267.3,192.1 M262.1,196.4L262.3,195.1L261.5,194.1 M257.2,199.4L257.8,197.6L256.7,196.9 M250.3,204.8L250.9,202.4L250.0,202.1 M246.0,133.4L247.7,135.2 M247.7,135.2L249.4,136.9 M249.4,136.9L250.8,138.3L252.1,139.7 M252.1,139.7L256.9,144.5 M256.9,144.5L258.7,146.3L260.0,147.5L260.4,148.0L263.0,150.7L266.5,154.3L268.1,155.8 M268.1,155.8L268.4,156.2 M268.4,156.2L269.0,156.8 M269.0,156.8L272.4,160.3 M270.2,158.0L270.2,158.0 M272.4,160.3L275.9,164.0 M275.9,164.0L276.8,164.8L278.2,166.3 M278.2,166.3L281.4,169.5 M281.4,169.5L282.2,170.3 M282.2,170.3L284.2,172.5L284.8,173.1 M284.8,173.1L286.5,174.6 M286.5,174.6L290.3,178.5 M290.3,178.5L292.6,180.8 M227.0,141.5L227.9,140.3L232.0,136.0 M232.0,136.0L233.9,134.2L238.3,129.7 M238.3,129.7L239.3,128.7 M229.4,136.9L230.5,135.5 M230.5,135.5L232.4,133.9 M232.4,133.9L238.2,127.7 M237.6,127.9L237.9,128.0 M231.0,134.7L231.3,134.9 M235.6,156.0L237.3,154.3 M237.3,154.3L238.8,152.8 M238.8,152.8L243.5,148.0L247.5,143.8 M247.5,143.8L250.6,140.7 M250.6,140.7L250.9,140.2 M235.0,154.3L236.3,152.8 M236.3,152.8L237.7,151.7 M237.7,151.7L240.2,149.0L242.6,146.3L245.4,143.7L246.6,142.5L249.4,139.8 M249.4,139.8L250.0,139.2 M253.4,168.5L258.4,163.5L265.5,156.5 M265.5,156.5L266.4,155.7 M253.2,170.0L252.6,169.3 M253.2,170.0L253.7,170.5L256.9,174.1 M263.0,180.5L261.3,179.1 M261.3,179.1L258.7,178.6 M260.4,177.8L258.9,177.5 M252.3,167.3L257.8,173.1L259.2,174.6 M274.2,167.1L270.1,171.3L268.1,173.1L267.0,174.1 M273.9,167.0L274.2,167.1 M268.1,173.0L268.1,173.1 M269.0,170.3L267.2,172.1L266.1,173.3L263.3,175.8L261.9,177.3 M266.4,173.5L266.1,173.3 M266.9,174.0L267.0,174.1 M267.0,174.1L263.0,178.1 M263.6,179.0L263.0,178.1L261.9,177.3L261.0,176.1 M261.0,176.1L260.7,175.8 M260.7,175.8L259.2,174.6 M256.9,174.1L257.8,175.0 M257.8,175.0L259.0,176.0 M266.5,157.3L267.2,156.7 M266.5,157.3L261.0,162.8L259.3,164.5 M264.7,159.7L264.4,159.5 M262.9,161.5L262.7,161.2 M254.7,168.8L254.1,169.3 M277.1,165.1L277.6,164.7L291.4,150.8 M288.3,153.2L288.8,153.5 M285.9,155.8L286.2,156.2 M280.5,161.2L280.8,161.5 M278.8,163.0L279.0,163.2 M277.3,164.3L277.6,164.7 M275.7,163.8L276.2,163.3L277.6,162.0 M277.6,162.0L290.0,149.5 M277.9,162.3L277.6,162.0 M279.9,160.3L279.6,160.0 M284.8,155.3L284.6,155.0 M287.7,152.5L287.4,152.2 M282.3,141.3L281.6,142.0L277.6,146.3 M281.3,140.0L280.5,140.7L275.9,145.2L272.7,148.7 M279.1,142.5L278.8,142.3 M279.7,143.2L280.2,143.7 M277.6,146.3L275.1,148.8L272.7,151.3L270.4,153.5L269.3,154.8L268.7,155.5L268.2,156.0 M272.7,148.7L270.4,151.0 M270.4,151.0L267.3,154.3 M267.3,154.3L267.0,154.7 M266.5,125.4L263.3,128.7L261.3,130.7 M261.3,130.7L256.1,135.9 M256.1,135.9L253.8,138.2 M253.8,138.2L252.1,139.7 M250.8,138.3L251.5,137.3L254.4,134.5 M254.4,134.5L258.0,130.9 M258.0,130.9L259.6,129.0 M259.6,129.0L262.4,126.5L265.3,123.9 M201.1,220.9L201.4,223.1 M204.8,224.1L204.4,222.6 M206.1,221.2L206.4,222.2 M208.1,222.6L207.7,221.9 M208.6,220.7L209.0,221.6 M211.0,222.6L210.4,221.2 M210.9,218.4L213.6,219.6L213.6,220.2 M216.7,221.4L216.3,219.4 M216.9,216.8L218.9,218.3L218.9,218.8 M223.8,218.6L223.2,217.9 M225.8,218.3L225.5,217.6 M225.5,216.8L225.5,217.4 M229.1,214.4L229.3,216.6 M233.3,217.1L230.7,215.9 M240.8,211.9L238.9,210.4 M238.0,210.3L238.2,210.9 M234.0,214.8L233.6,214.4 M236.3,215.1L235.6,213.9L234.8,213.4 M235.7,211.9L236.0,212.6 M239.1,126.5L239.6,126.0L241.7,124.0 M241.7,124.0L243.4,122.4L245.4,120.4 M245.4,120.4L248.3,117.2L251.4,113.7L253.5,111.7 M240.2,127.5L240.8,127.0 M240.8,127.0L242.9,125.0L244.9,122.7L247.7,119.9 M247.7,119.9L249.4,118.2L251.2,116.4 M251.2,116.4L254.6,112.9 M315.9,77.4L321.7,84.1 M284.0,138.0L284.8,139.0L283.4,140.3 M202.6,60.1L203.4,59.8 M194.6,65.1L201.1,58.4L201.5,57.8 M241.6,101.6L243.4,101.1 M277.0,113.0L275.3,114.5L270.5,119.0L269.6,119.9 M271.5,119.9L269.6,119.9 M269.6,119.9L267.8,121.7L266.4,123.0 M271.5,119.9L268.5,122.7 M268.5,122.7L267.3,124.0 M303.5,38.8L301.7,40.6L299.5,42.8L298.3,43.8L295.8,46.3L294.5,47.6L293.1,49.0 M294.5,50.5L291.8,47.3 M291.8,47.3L283.0,36.3L282.5,36.8 M282.5,36.8L278.2,41.0L274.7,44.5L270.8,48.3L268.4,50.8L266.5,52.5L263.5,55.3L262.9,56.1L257.0,61.9L255.4,63.4L245.4,73.3 M245.4,73.3L243.4,75.1L241.4,77.1L239.3,79.3L237.0,81.4L235.0,83.4L232.2,85.9L231.4,86.6 M243.2,74.9L243.4,75.1 M275.9,27.6L277.4,29.6L279.3,32.1L281.0,34.1L281.7,35.1L282.2,35.8L281.6,36.3L281.1,36.6L274.1,43.6L270.1,47.6L267.6,49.8L265.5,51.8L256.3,61.1L254.6,62.8L244.6,72.4L244.5,72.4L242.8,74.3L241.1,75.8L238.5,78.3L233.7,82.7L231.4,84.9L230.7,85.7 M294.8,69.4L290.6,73.6 M290.6,73.6L288.6,75.8L279.4,85.2L277.7,86.9L268.8,96.1L267.2,97.7L260.9,104.2 M260.9,104.2L257.3,107.7L255.7,109.6L254.4,110.7 M292.9,73.4L290.6,73.6 M292.9,73.4L291.2,75.1 M291.2,75.1L289.5,76.8L280.2,86.2 M280.2,86.2L278.7,87.7L269.8,96.9L268.1,98.7L262.1,105.1 M262.1,105.1L258.6,108.6 M258.6,108.6L256.9,110.4L255.7,111.7 M287.4,70.6L285.3,67.8L283.3,65.1L281.6,62.9 M279.3,62.1L279.9,60.4 M279.9,60.4L281.6,62.9 M280.2,63.8L279.3,62.1 M273.9,67.4L272.2,69.1L270.1,71.3L257.8,84.1L250.3,91.4L248.5,93.1 M248.5,93.1L246.2,95.2L243.9,97.7L243.2,98.2 M269.8,50.5L269.2,49.8 M270.7,49.6L270.1,49.0 M268.5,49.0L265.3,45.0 M279.3,62.1L273.9,67.4 M269.6,73.9L268.4,75.1 M268.4,75.1L266.9,76.4L258.1,85.9L256.9,87.1L250.1,93.4L247.4,96.2L245.4,98.2L244.2,99.2 M262.3,69.8L263.3,69.3 M265.9,73.9L266.7,73.1 M267.5,73.9L266.7,73.1 M266.7,73.1L263.6,69.6L263.3,69.3L262.7,68.8L261.5,67.4L261.0,66.8L256.9,62.4L256.6,62.3 M262.3,69.8L261.0,68.4L260.0,67.3L258.9,66.3L256.1,63.3L255.8,62.9 M266.9,97.1L267.3,97.6 M267.6,96.1L268.2,96.7 M277.7,105.4L280.8,108.1 M279.9,109.1L280.8,108.1 M280.8,108.1L282.6,109.9 M282.6,109.9L284.6,111.7L286.8,113.5L288.2,114.7L290.9,117.2L298.1,124.0 M295.8,123.5L297.4,124.9 M299.4,124.2L297.4,126.5L295.4,128.5L292.8,131.4L292.0,131.9L290.9,133.2L289.9,134.0L286.8,137.2L284.8,139.0 M298.1,125.5L298.7,126.0L301.8,128.9L302.9,130.0L320.7,146.7 M299.1,124.7L302.0,127.4 M302.0,127.4L301.0,128.4 M304.6,132.2L304.9,131.9 M306.3,134.0L306.7,133.5 M307.0,134.5L307.3,134.2 M314.4,141.5L314.8,141.2 M316.5,143.3L316.8,143.0 M317.9,144.8L318.4,144.5 M320.5,147.0L320.7,146.7 M320.5,147.0L320.2,147.2" fill="none" stroke="#0284C7" stroke-width="0.95" stroke-opacity="0.88"/>
-  <path d="M270.5,220.2L269.3,220.2L266.5,220.7L264.7,222.2L260.0,223.7L257.2,226.7L257.5,228.7 M354.6,164.2L352.3,169.5L354.4,175.6L353.8,173.5 M354.4,175.6L351.2,176.3L350.6,178.0L348.6,183.5L350.4,184.8L352.9,188.5L351.0,193.1 M346.3,191.6L344.7,192.9 M320.4,196.8L321.0,197.9L322.2,199.6L322.8,201.3L322.8,204.1L326.8,204.3L327.1,205.4L327.0,206.3L326.7,209.4L326.8,211.9L328.2,211.6L328.5,213.3L329.6,213.3L333.9,208.9L336.9,206.4L338.9,202.9 M328.5,213.3L327.6,214.1 M313.0,206.9L315.5,206.9L315.5,208.3L316.2,209.1L317.5,210.8L317.5,211.8L315.2,211.8L315.3,213.6L314.2,213.4 M338.3,213.9L341.2,214.1L342.1,214.6L342.8,215.1L344.0,215.9 M282.2,183.1L283.1,185.1L283.0,185.5L282.3,185.8L281.9,186.0L282.0,187.1 M277.0,185.6L280.2,184.5L281.4,184.1L281.6,184.6 M315.6,198.4L317.1,203.9L317.0,206.3L317.6,206.1 M296.9,224.4L296.1,223.9L295.7,222.7L295.2,221.1L295.1,219.6L295.1,218.1L294.5,216.9L296.0,216.1L298.7,215.3L300.3,214.8L301.7,215.9L304.6,216.8L306.4,217.1L308.6,217.4 M347.0,208.3L347.8,210.1L348.1,210.6L348.4,211.4L349.0,212.8L349.7,214.3L350.6,213.9L352.3,213.3L353.5,212.9L355.0,212.8L357.9,212.1 M323.3,215.1L324.0,214.9L324.0,214.6 M324.0,214.6L325.9,214.6L327.6,214.1 M278.2,188.6L278.4,188.8L280.3,188.1L280.0,187.1L280.8,187.0 M331.7,194.9L332.0,196.3L339.1,194.9 M311.6,207.6L313.0,206.9L315.2,204.9 M350.4,184.8L350.1,188.5L348.7,190.0 M342.8,190.5L344.7,192.9L342.6,195.9L341.1,197.1L339.8,197.1 M342.8,215.1L345.7,213.8L347.5,212.9 M311.9,230.1L314.1,225.9L316.5,223.6L317.3,222.4L318.5,219.6L320.1,217.9L321.9,217.9L323.6,217.3L325.4,217.8L327.4,217.9L333.9,217.4L338.0,214.4L339.5,212.3L342.3,210.4L344.4,209.3L347.0,208.3L348.4,207.6 M283.4,187.8L282.2,188.6L279.1,190.6L278.2,188.6L276.8,185.3L276.8,184.8 M288.8,180.5L289.1,181.3L288.2,181.8L288.6,182.8L290.3,182.5L290.6,183.1L288.5,184.5L286.9,185.5L285.9,186.3L283.7,187.6L283.6,187.8 M257.3,227.9L257.3,227.4 M267.8,220.4L268.2,220.4 M269.8,220.2L270.1,220.2 M265.2,231.7L267.3,239.1 M272.7,230.4L274.2,230.7L275.9,230.1 M120.0,80.1L106.6,66.4L105.9,65.8L91.7,79.6L105.7,93.6 M206.6,224.4L211.7,222.6L214.0,221.7L217.5,220.6L224.1,218.4 M218.6,220.9L223.3,219.3L224.1,218.4L233.9,214.9L244.9,211.1 M222.1,221.7L221.6,220.4 M285.7,176.6L287.2,179.8L276.2,184.0L274.4,184.6L266.7,187.8L265.6,188.3L242.0,205.9L239.3,207.9L235.7,209.3L208.3,215.4L192.8,218.4L-284.4,344.1 M217.5,221.7L218.6,220.9L210.3,223.7L199.2,227.4L199.8,229.1L201.2,228.6L202.3,228.9L202.9,230.2L203.5,232.7L203.4,233.2 M227.8,219.1L231.4,217.9L231.1,217.1 M213.6,81.4L210.6,80.8 M263.9,151.3L264.1,151.3L266.5,154.2L264.1,156.8L264.1,156.0L262.7,157.3L261.6,158.5L261.0,159.3 M210.9,80.3L213.0,77.9L220.7,73.3L221.6,70.4L221.8,69.4L223.5,67.6L223.0,63.9 M365.3,167.8L365.9,165.1L369.4,158.8L371.4,157.5L374.0,154.8L369.4,150.5L363.5,150.5L361.8,151.0L358.4,157.8L354.6,164.2L352.7,162.7L347.5,157.7L344.1,154.3L345.1,154.0L354.4,146.8 M232.8,240.4L226.1,219.9L225.8,219.3L227.3,218.8L228.2,218.1 M246.9,215.8L246.0,212.1L244.9,211.1L242.3,208.4L242.2,208.3L241.4,207.4L240.0,204.8L237.1,206.9L225.3,209.8L208.4,212.9 M297.7,172.1L299.7,174.0L308.1,167.6 M252.6,194.4L248.3,194.1L239.1,196.3L233.4,197.8L240.0,204.8L245.1,200.9 M257.5,131.4L258.4,129.5L263.6,124.4L269.3,118.7 M269.8,169.6L268.4,169.8L282.2,156.8L281.9,157.8 M334.0,145.0L341.7,139.3L349.7,133.5L357.0,128.0L362.8,122.9L367.7,108.2 M297.2,173.3L296.6,173.6L297.7,175.0L300.4,172.6L311.2,165.1L316.5,161.3L323.0,156.3L335.7,146.7 M242.8,204.4L245.2,204.4L241.4,207.4L233.0,210.4L227.1,211.8L216.4,214.3L203.4,217.1 M299.7,174.0L300.6,175.0L302.9,177.3L304.6,179.0L307.0,181.6 M230.5,194.9L224.5,188.8L217.5,195.8L212.9,200.3L202.5,210.3 M307.3,82.4L298.6,91.1L288.0,101.4L296.4,109.2L304.3,116.9L310.9,123.0L317.6,129.2L326.3,137.3L334.0,145.0L323.9,152.8L314.2,159.8 M344.3,108.9L336.8,117.4L343.1,125.5L334.5,131.5L327.4,123.5 M297.8,141.3L289.2,132.0L290.0,130.2L296.0,124.2L296.0,122.9L289.9,116.4 M266.5,154.2L273.3,147.2L265.6,139.3L265.2,139.5L259.0,133.4 M246.0,147.5L249.2,151.0L253.8,155.7L249.4,160.5L245.5,163.0L240.6,164.8L242.5,165.0L244.3,165.1L249.8,167.3 M225.5,164.3L231.0,158.7L232.8,156.8L234.3,155.3L235.7,153.7L237.1,152.5L239.1,150.3L242.9,146.3L243.5,145.2L245.1,146.2L254.4,155.8L258.4,160.0L260.4,160.3L264.1,156.8 M194.5,194.9L192.0,197.6L190.5,198.4L191.3,196.8L192.3,195.8L195.1,192.9L197.1,191.1L198.2,190.0 M181.8,183.3L191.4,173.5L200.9,163.5L203.8,160.3 M308.4,54.6L297.5,65.8L296.8,67.1L296.1,67.8L295.2,68.8L287.2,76.8L275.0,88.7L267.0,81.4L262.6,77.1L254.4,85.1L249.4,89.9L261.5,102.6L275.0,88.7L277.4,86.1L285.1,78.4 M266.1,109.1L268.8,112.0L269.8,111.2 M240.5,99.6L233.7,106.2L236.2,108.7L239.3,111.9L245.7,118.5L248.6,115.4 M262.4,54.3L276.1,41.1L286.6,54.3L296.0,66.3 M243.4,59.1L231.3,70.8L237.7,77.6L243.7,71.9L250.3,65.3L257.2,58.8L262.1,53.8L269.9,46.3L275.7,40.0L270.2,33.0L264.7,25.5 M176.4,173.0L182.2,167.6L183.3,166.6L184.5,165.3L188.7,161.5 M208.7,123.5L215.8,116.4L219.2,119.7L232.0,132.7 M183.9,87.9L186.4,86.2L193.6,93.4L200.2,100.2L207.7,107.9L212.9,113.2L215.8,116.4 M180.8,134.4L184.2,130.9L191.3,123.9L198.5,116.9L207.7,107.9 M242.0,57.6L236.3,52.0L245.8,43.3L255.0,34.6L264.7,25.5L271.0,19.3L277.0,13.5 M181.1,80.9L186.4,86.2L178.7,93.2L169.8,101.7L177.5,109.7L181.9,105.2L184.8,108.1L188.0,111.2L189.6,112.9L191.1,114.5 M261.0,103.2L249.8,92.1L235.4,77.3L223.0,63.9L222.5,62.1L210.4,49.6L215.3,44.6L221.8,38.3L228.1,32.1L229.6,30.6L234.7,25.7 M193.1,66.6L186.7,72.9L182.7,76.8 M171.6,87.4L179.6,79.3 M171.6,87.4L163.5,95.4L156.5,102.4L148.8,110.0L141.0,117.7L133.1,125.4L133.6,123.9L139.7,117.9L148.6,109.4 M206.0,25.8L196.2,35.3L195.6,35.8L191.6,40.0L188.0,43.5L180.7,51.0 M128.2,88.9L134.7,95.4L141.4,88.9L149.4,80.9L153.7,76.6L157.2,73.1 M119.7,111.2L114.6,105.9L121.8,98.4 M204.8,54.6L209.7,49.5L210.4,49.6L203.1,42.1L196.2,35.3L188.5,27.6L182.1,21.2L178.8,17.8L175.5,14.5 M135.8,66.9L143.7,58.9L151.9,51.0L158.8,44.1L165.8,37.5 M135.8,66.9L121.2,81.3L112.9,89.2L112.0,89.2L120.7,80.9L128.9,72.9L135.3,66.6L143.7,58.3L151.4,50.6 M64.1,88.2L74.6,86.2L84.8,84.9L94.8,91.1L104.6,97.2L114.6,105.9 M269.6,216.8L268.4,211.8L266.9,205.6L260.6,207.6L252.3,210.1L246.0,212.1L238.0,214.8L222.2,220.2L212.7,223.4L205.5,225.7L200.2,227.7L198.0,229.2L195.6,231.4L193.6,233.2L191.0,238.1 M266.9,188.1L262.6,191.3L257.0,195.4L250.3,200.4L245.2,204.4L243.1,206.1L243.2,206.3 M279.4,201.6L281.7,200.9L278.2,191.1L274.7,185.0L272.7,185.3L274.5,181.5L268.4,169.8 M297.7,172.1L292.8,167.0L285.6,160.0L283.9,158.2 M314.4,106.6L322.1,99.1L329.7,108.4L336.8,117.4 M332.8,104.1L338.9,109.1 M283.0,155.2L280.7,155.5L278.0,152.8 M274.1,148.8L275.6,150.3L277.3,152.0 M308.9,80.8L315.2,74.4L321.7,67.8L330.2,59.1L338.0,51.3 M341.1,93.7L336.5,84.2L322.1,99.1L321.3,98.1L315.3,90.4L308.9,82.3L308.9,80.8L312.1,70.6L318.1,64.9 M249.7,183.8L250.8,182.5L250.3,178.6L247.2,172.8L242.8,170.8L235.4,167.3L234.7,170.8L233.6,174.5L229.3,178.8L228.8,181.6 M254.9,187.1L250.6,189.1L244.0,189.3L236.5,189.3L233.7,188.5L235.3,184.0L239.1,176.6L242.3,176.3L246.2,179.8L249.7,183.8 M190.5,198.4L202.6,186.0L212.9,175.8L223.5,165.3L233.0,155.7L243.5,145.2L244.0,144.7L250.0,138.5 M233.0,134.7L242.8,144.8L241.6,146.0L240.5,147.0L239.9,147.7L238.6,149.0L237.9,149.7L236.2,151.3L235.1,152.5L233.7,153.8L233.0,154.7L231.7,155.8L229.0,158.5L224.8,162.7L222.4,165.1L221.0,166.6L218.1,169.5L210.4,161.5 M287.2,90.7L283.4,94.7L282.5,95.7L287.7,100.9L281.1,107.6L274.5,114.0L273.9,115.5L261.9,103.1L268.5,95.9L274.8,89.2L286.5,78.3L296.8,67.8L303.7,76.3 M261.9,103.1L261.5,102.6L262.9,100.6L270.1,93.1L273.9,89.2 M251.5,112.4L260.1,103.2L253.1,96.2 M245.7,118.5L245.7,118.9L250.9,113.7L260.3,103.7L261.0,103.2L261.5,102.6 M260.9,75.6L250.9,65.8L262.4,54.3L274.4,66.1L285.3,55.6 M237.7,77.6L238.2,78.3L250.9,65.8 M182.1,145.0L188.2,151.2L191.9,154.8L195.1,157.8L205.8,147.3 M150.3,112.0L156.0,118.0L162.3,124.5L169.9,117.0L177.5,109.7L184.2,116.7L179.9,121.0L175.9,124.9 M249.2,64.6L243.4,59.1L255.4,47.5L260.0,42.8L265.0,38.0 M210.4,49.6L210.9,48.1L221.3,37.8L214.9,31.6L207.4,24.5L197.9,15.5 M137.7,37.0L143.6,42.8L151.4,50.6L159.2,43.1L165.3,37.1L164.3,36.0 M20.8,113.9L31.0,109.6L42.7,107.2L52.8,98.7L61.1,90.1L74.4,88.1L80.4,87.4L90.7,92.1L106.8,102.1 M431.4,264.9L430.5,264.2L427.7,264.4L423.6,261.9L407.8,263.2L407.5,263.0L400.6,263.5L391.8,261.2L390.4,259.5L389.2,259.4L387.1,256.7L386.9,255.9L386.3,255.5L386.3,255.0L381.4,252.2L374.8,250.7L365.4,250.0L359.9,248.5L355.5,246.4L345.1,240.1L341.4,238.7L338.8,236.2L314.8,191.8L314.8,189.6L311.6,185.6L308.6,182.1L304.1,178.0L300.3,174.1L300.4,172.6 M222.4,64.1L223.2,63.4L224.4,64.6L223.6,65.4L222.4,64.1 M181.9,105.2L193.6,93.4L207.1,81.1L206.7,80.1L194.6,66.9 M243.7,206.1L244.5,205.4L244.5,204.6L251.1,199.6L265.9,188.5L266.7,187.8L272.8,185.3L273.9,185.0L273.6,183.1L274.5,180.1L272.2,175.0L269.8,169.5L273.4,166.0L281.6,158.2L281.6,157.7L282.2,156.8 M271.6,231.6L273.1,231.1L272.7,230.4L268.1,229.2L266.9,226.1 M191.0,238.1L188.3,243.4L186.5,246.2L181.9,250.2L174.5,250.5L171.9,251.4L167.5,255.5L166.4,258.9L166.0,262.0L167.2,264.9 M316.5,161.3L318.5,162.0L324.7,168.8L344.1,154.3L337.5,148.2L335.7,146.7L340.3,143.7L347.0,138.8L358.2,130.5L358.7,131.0L361.8,128.4L365.8,123.4L369.0,114.2 M297.7,172.1L306.6,165.5L314.2,159.8L306.7,151.8L298.1,158.0 M317.6,183.3L315.5,183.3L313.0,185.3L311.8,185.8L307.6,181.1L307.0,181.6L314.4,189.6L309.5,191.8L298.7,195.9L290.2,198.6L281.7,200.9 M297.8,141.3L296.9,142.2L289.9,149.2L282.5,156.5L273.3,147.2 M275.6,150.3L276.2,149.5L279.9,153.2L281.9,153.5L283.0,155.2L283.0,155.2L282.5,156.5L283.9,158.2L282.2,156.8L273.3,147.7L265.3,156.0L260.0,161.2L258.0,162.3L255.8,164.8L258.6,174.6L260.1,181.1L259.5,183.5L254.9,187.1L255.5,180.6L255.5,180.6L254.0,175.8L251.8,170.5L249.8,167.3 M324.7,138.7L316.7,144.3L306.7,151.8L296.9,142.2L288.3,132.9L289.2,132.0L296.3,124.9L304.3,116.9L310.6,110.4L314.4,106.6L305.5,97.7L306.9,91.1L314.5,97.9 M251.2,137.3L257.5,131.4L259.6,129.2L272.8,116.7L273.9,115.5 M265.6,139.3L264.7,138.0L262.3,135.5L260.7,134.0 M134.7,95.4L126.9,103.1L120.1,109.7L119.7,111.2L126.4,118.2L133.1,125.4L140.4,132.5L146.8,138.5L149.2,141.3L161.1,153.7L172.6,167.0L176.4,173.0L177.3,174.6L181.8,183.3L182.4,184.8L185.6,191.8L189.6,199.4L192.2,205.1L193.3,207.4 M309.0,55.1L298.3,66.3L296.8,67.1L310.6,53.0L311.3,51.8L324.4,38.6 M244.0,118.4L234.3,108.2 M232.0,132.7L245.4,119.0L245.7,118.9L257.5,131.4L256.4,130.7L249.2,123.2 M251.1,43.1L255.4,47.5L260.6,52.5 M199.1,140.5L190.6,148.7L188.2,151.2L180.1,159.0L175.2,163.8 M232.0,132.7L239.1,140.0L244.0,144.7L252.6,153.3L260.0,161.2L263.5,164.8L264.7,167.6L263.9,172.3L266.1,183.3L264.4,186.3L259.6,190.0L255.0,193.1L253.1,193.6 M231.3,70.8L224.1,63.4L236.3,52.0 M206.7,80.1L215.2,71.8L221.3,65.8L223.0,63.9L231.9,55.4L242.2,46.0L254.0,35.0L263.9,25.5L265.0,24.2L266.7,22.5L268.4,20.8 M146.8,138.5L149.1,137.8L152.9,134.2L154.0,134.2L153.8,132.9L162.3,124.5L169.5,131.9L176.1,139.0L168.7,146.3L161.1,153.7 M201.2,50.8L204.8,54.6L203.2,56.1 M188.8,60.9L181.1,53.1 M179.6,79.3L174.5,74.1L168.6,67.8 M118.0,112.9L119.7,111.2L127.2,103.6L135.4,95.4L142.8,87.9L149.9,81.1L158.0,73.1L166.0,65.1L172.7,58.3L179.5,51.5L167.0,38.8 M157.2,73.1L159.2,71.1L163.8,66.8L165.0,65.4L166.0,65.1 M112.0,89.2L104.6,96.4L104.6,97.2L112.9,89.2 M323.3,215.1L324.0,214.9L324.0,214.6 M324.0,214.6L325.9,214.6L327.6,214.1 M298.7,202.3L296.6,202.8L293.8,204.1 M294.5,216.9L292.5,218.8L291.5,220.6L292.6,222.1L293.5,222.7L294.1,223.9 M350.6,194.4L351.8,194.9L352.4,196.1L356.2,196.9 M349.3,200.4L350.9,200.4L350.7,198.1 M323.1,223.6L327.3,224.4L331.1,224.9L333.2,225.4L334.6,225.4L337.2,224.6L338.3,224.6L342.0,226.1L346.4,228.4L349.2,231.2L351.5,233.4L357.0,235.7L359.8,237.2L364.8,242.1 M371.3,213.4L372.7,216.6L370.7,218.3L367.0,220.9L367.0,222.7L361.0,222.9L359.2,221.2L357.8,221.7L356.2,221.7L355.9,224.4L351.5,233.4 M336.9,206.4L337.2,207.9 M300.3,214.8L301.7,213.1L304.3,211.6L305.2,210.9L305.5,209.9L302.1,208.9L302.4,208.1L306.7,208.8L308.7,208.4L311.6,207.6L307.5,205.4L304.1,203.1L303.2,202.6L301.5,202.8L299.8,202.9L298.7,202.3L300.1,201.3L301.4,200.8L302.9,200.4L304.6,200.1L305.5,199.9L308.3,199.8L312.2,199.1L315.6,198.4L317.0,197.6L317.0,196.9 M258.3,225.6L258.6,225.2 M265.5,221.7L265.8,221.4 M275.9,215.1L269.6,216.8L270.8,221.6L275.3,220.6L276.5,222.1L275.9,223.9L274.1,224.4L266.9,226.1L264.1,227.7L261.5,229.2L260.9,231.2L262.9,231.6L265.2,231.7L268.5,232.4L270.5,231.9 M216.1,223.1L215.8,222.2 M204.6,235.9L203.4,233.2L201.1,234.4 M223.9,71.4L223.0,70.4L223.3,69.9L222.5,69.3L223.8,68.1L225.0,69.6L224.1,70.4L224.5,70.9L223.9,71.4 M244.5,201.4L243.9,200.6L247.2,198.1 M308.3,83.7L306.9,91.1 M214.4,175.3L217.6,172.1L222.8,167.0L223.5,165.3 M199.2,188.8L201.2,186.6L206.0,182.1L211.0,177.1L212.0,176.1L213.0,177.0L217.5,181.6L219.9,184.0L224.5,188.8L228.8,181.6 M196.3,193.1L197.9,191.6L200.2,189.3L202.0,187.5L202.8,186.6L203.5,185.8L204.6,184.8L205.5,183.8L206.0,183.3L206.6,182.8L212.0,177.1L213.0,177.0 M200.9,163.5L210.4,173.0 M284.8,76.6L274.4,66.1L264.4,75.8 M206.9,109.6L200.9,115.2L192.9,123.0L191.3,123.9L195.4,130.7L201.1,129.0L208.9,126.7 M176.1,139.0L182.1,145.0 M181.3,77.3L185.3,73.3L192.5,66.1L193.1,66.6L194.6,66.9L193.1,65.8L188.8,60.9L193.6,56.3L196.3,53.6L198.5,51.5 M135.3,66.6L122.3,53.0 M257.0,195.4L257.8,196.4 M268.7,194.3L270.2,200.9 M272.7,185.3L266.9,188.1L268.7,194.3 M281.6,209.3L279.4,201.6L271.3,203.9L266.9,205.6 M326.3,137.3L333.4,132.4 M287.7,100.9L298.1,90.6L287.6,79.9 M289.2,132.0L273.9,115.5L280.7,108.7L286.9,102.4L288.0,101.4 M213.5,174.0L218.1,169.5 M273.1,131.9L265.6,139.3L257.5,131.4L256.7,130.2L246.0,119.0L250.1,114.7L255.4,109.4L256.0,108.7L256.7,107.9L257.5,107.2L258.7,105.9L260.0,104.6 M245.7,118.9L244.0,118.4 M184.1,116.7L191.3,123.9 M193.1,65.8L201.7,57.4 M158.4,90.2L151.9,83.2 M106.8,102.1L118.0,112.9L131.3,127.0L145.9,141.8L159.2,155.7L169.5,168.1L178.8,183.6L185.9,198.8L190.5,198.4L187.1,199.9L194.2,225.1L192.2,225.6 M250.3,200.4L251.1,201.4 M307.6,181.1L319.3,172.3 M285.1,161.0L285.6,160.0L286.2,161.0L288.6,163.3L290.6,165.8L293.4,169.6L296.6,173.6 M316.7,144.3L311.6,137.7 M343.1,125.5L349.7,133.5 M329.7,108.4L332.8,104.1 M280.8,139.8L283.3,137.3 M267.2,152.8L271.6,148.2L273.3,147.2L280.8,139.8 M282.5,95.7L277.0,90.1 M260.0,161.2L257.8,159.8L253.8,155.7 M287.2,76.8L288.2,75.4L290.2,73.3L293.8,69.6 M286.6,54.3L299.4,42.0 M238.2,78.3L249.4,89.9L248.3,91.1L240.6,98.6L232.7,106.6L225.3,113.5L232.8,121.2 M219.2,119.7L225.3,113.5 M169.8,101.7L165.5,97.2 M153.8,132.9L149.1,137.0 M194.5,67.6L201.4,74.9L207.1,81.1 M136.8,97.2L141.9,102.4L148.6,109.4L155.8,102.4L163.2,95.1L158.4,90.2L159.4,89.2L160.7,88.1L163.4,85.6L165.0,83.7 M165.0,65.4L156.0,56.1L152.2,52.1 M149.4,80.9L137.6,68.8 M105.9,65.8L108.5,63.3L112.6,58.9L119.7,51.6L127.8,43.6L135.9,35.8L140.2,31.0L142.2,28.8L145.6,25.7L149.4,21.5L146.8,21.7L143.9,21.2L139.1,20.5L132.7,19.7L123.9,18.7L113.7,17.3L107.7,16.7L102.9,16.2L100.2,16.0L90.8,18.2L87.3,20.3L84.4,22.3L84.8,29.0" fill="none" stroke="#9A3412" stroke-width="1.1" stroke-opacity="0.90"/>
-  <path d="M261.0,4.5L249.2,22.5L199.2,74.6L214.6,98.2L222.7,110.7L231.7,120.5L231.3,125.7L231.1,132.5L231.4,133.4L257.5,160.5L259.5,164.7L260.1,165.6L260.3,167.3L260.1,169.6L259.0,176.3L258.6,181.5L259.2,184.5L260.7,188.5L260.9,191.5L260.1,194.4 M365.3,108.7L364.5,110.4L363.3,115.0L360.2,125.7L358.9,129.4L356.9,132.4L354.1,135.7L349.5,139.5L297.8,177.5L291.2,181.8L288.0,184.1L284.6,185.8L262.7,193.8L260.1,194.4 M509.6,110.4L499.9,109.2L491.0,109.1L475.7,106.1L473.5,106.1L467.9,106.7L465.3,107.2L463.7,107.9L461.9,112.7L459.4,117.5L459.1,117.7L455.1,118.9L453.5,119.5L450.9,119.7L449.0,119.5L447.9,119.2L444.6,118.0L441.0,116.4L439.5,116.0L438.7,115.9L438.1,115.9L437.4,116.0L436.9,116.0L436.1,115.9L433.7,113.5L430.9,111.9L429.1,110.4L425.7,109.6L405.3,107.1L385.1,104.7L377.9,104.1L376.8,103.9L375.6,103.9L374.5,104.1L373.4,104.2L372.3,104.6L371.3,104.9L370.4,105.4L369.3,106.1L368.5,106.7L367.6,107.6L365.3,108.7 M260.1,194.4L257.0,196.6L233.4,214.6L228.4,216.9L219.5,218.6L207.1,222.1L196.6,223.9L194.2,228.2L193.1,234.9L179.8,238.9" fill="none" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
-  <circle cx="281.4" cy="177.8" r="5.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"/>
-  <text x="289.4" y="180.8" font-size="8.5" font-weight="700" fill="#5B21B6">ETE Icaraí</text>
-  
-    <!-- Neatline & UTM 23S coordinate labels -->
-    <rect x="10" y="10" width="380" height="284" fill="none" stroke="#94A3B8" stroke-width="1"/>
-    <text x="16" y="22" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">E 692.873 m</text>
-    <text x="384" y="22" text-anchor="end" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">N 7.466.633 m</text>
-    <text x="16" y="289" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">N 7.464.760 m</text>
-    <!-- North Arrow -->
-    <g transform="translate(366,38)">
-      <circle cx="0" cy="0" r="13" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1" stroke-width="1"/>
-      <polygon points="0,-9 4,5 0,2 -4,5" fill="#0F172A"/>
-      <text x="0" y="-15" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">N</text>
-    </g>
-    <!-- Graphic Scale Bar 0-250-500m -->
-    <g transform="translate(20,266)">
-      <rect x="-4" y="-12" width="110.8" height="24" rx="4" fill="#FFFFFF" fill-opacity="0.92" stroke="#E2E8F0"/>
-      <rect x="0" y="0" width="37.4" height="5" fill="#0F172A"/>
-      <rect x="37.4" y="0" width="37.4" height="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="0.8"/>
-      <text x="0" y="-3" font-size="7.5" fill="#0F172A" font-family="ui-monospace,monospace">0</text>
-      <text x="37.4" y="-3" text-anchor="middle" font-size="7.5" fill="#0F172A" font-family="ui-monospace,monospace">250</text>
-      <text x="74.8" y="-3" text-anchor="middle" font-size="7.5" fill="#0F172A" font-family="ui-monospace,monospace">500 m</text>
-    </g>
-    <!-- Legend & Title Block -->
-    <rect x="10" y="298" width="380" height="72" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
-    <rect x="16" y="304" width="12" height="8" rx="2" fill="#0284C7"/><text x="34" y="312" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">Drenagem (773 trechos SECONSER)</text><rect x="201" y="304" width="12" height="8" rx="2" fill="#9A3412"/><text x="219" y="312" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">Esgoto (197 trechos Águas/SIGeo)</text><rect x="16" y="320" width="12" height="8" rx="2" fill="#F59E0B"/><text x="34" y="328" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">Canal Ary Parreiras (SMARHS)</text><rect x="201" y="320" width="12" height="8" rx="2" fill="#7C3AED"/><text x="219" y="328" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">ETE Icaraí (1.350 l/s)</text>
-    <line x1="10" y1="346" x2="390" y2="346" stroke="#E2E8F0"/>
-    <text x="16" y="361" font-size="9.5" font-weight="700" fill="#0F172A" font-family="-apple-system,sans-serif">MAPA 02 · Redes Oficiais (SECONSER + Águas)</text>
-    <text x="384" y="361" text-anchor="end" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">SIRGAS 2000 · UTM 23S</text>
-    
-</svg>
-          <div class="tcc-caption"><strong>Mapa 02 — Infraestrutura Existente:</strong> distribuição espacial dos 773 trechos oficiais de drenagem (SECONSER), 197 trechos de esgoto (Águas de Niterói/SIGeo), Canal da Ary Parreiras e ETE Icaraí.</div>
-        <div class="tcc-card-actions"><button type="button" class="tcc-act-btn primary" data-lb-open>🔍 Ampliar mapa</button><button type="button" class="tcc-act-btn" data-dl-png="mapa-02-drenagem-esgoto-icarai">⬇ Imagem PNG (QGIS)</button><button type="button" class="tcc-act-btn" data-dl-svg="mapa-02-drenagem-esgoto-icarai">⬇ SVG</button></div></div><div class="tcc-map-card" data-lb-title="Mapa 03 — Zoneamento de Alagamento e Plano 8 SBN" data-lb-norm="SIRGAS 2000 · UTM 23S (EPSG:31983) · 5 Setores Críticos × 8 SBN · QGIS" data-lb-slug="mapa-03-alagamento-sbn-icarai"><span class="tcc-zoom-pill">🔍 Clique para ampliar</span>
-          <svg viewBox="0 0 400 378" class="tcc-svg" role="img" aria-label="Mapa 03 - Setores Críticos de Alagamento e Plano SBN em Icaraí"><defs><clipPath id="mapClip3"><rect x="10" y="10" width="420" height="270" rx="4"/></clipPath></defs>
-  <rect x="10" y="10" width="380" height="284" fill="#F8FAFC"/>
-  <path d="M214.9,-21.0L220.1,-21.1L220.7,-15.0L221.9,-2.3L223.3,12.2L220.2,13.3L217.2,16.3L213.8,19.7L217.3,23.2L227.4,33.3L244.5,17.0L257.7,33.1L271.1,20.2L283.1,35.0L284.5,36.3L293.5,48.0L304.0,61.4L315.6,75.8L329.7,91.6L330.6,92.9L339.2,111.4L347.0,128.7L350.3,135.7L353.0,139.7L358.9,148.2L359.2,149.3L359.2,150.7L357.9,153.3L355.9,157.5L356.2,158.2L359.8,158.2L362.8,158.3L363.8,158.8L366.4,161.8L366.8,163.0L366.8,164.0L365.1,165.1L363.0,166.3L360.5,170.8L357.8,177.0L356.2,179.8L356.2,183.0L355.2,185.8L355.3,188.0L356.7,191.3L358.7,193.8L360.5,198.8L364.7,201.9L369.0,203.9L373.9,206.9L376.3,208.6L379.1,211.4L376.9,211.8L375.0,212.8L370.0,214.6L366.5,216.6L362.2,218.9L357.3,219.7L351.3,219.4L346.3,219.4L342.8,220.7L338.6,222.6L333.4,219.1L332.0,220.4L331.7,221.9L327.4,225.2L325.4,225.6L321.3,225.9L318.5,225.7L316.7,225.2L311.6,225.2L308.9,225.6L297.7,230.4L294.5,232.1L275.3,241.7L271.3,244.1L267.2,245.4L263.2,246.4L260.4,246.7L252.7,250.0L247.5,251.9L239.7,254.0L231.4,256.5L224.7,258.7L219.8,259.5L214.7,260.5L213.2,255.2L209.8,255.0L204.6,257.7L177.2,236.4L176.7,229.6L175.2,223.6L171.2,213.9L168.3,208.3L161.8,198.4L154.6,188.5L139.9,170.1L137.6,167.3L131.8,159.7L127.8,154.3L125.2,150.3L119.3,143.5L113.7,136.9L108.3,130.5L102.9,125.0L97.7,119.4L88.7,112.5L83.5,108.6L79.8,106.2L73.2,103.4L65.5,101.6L60.2,101.1L57.9,101.6L57.6,103.6L56.9,104.1L56.5,104.7L56.0,104.6L55.4,104.4L54.9,103.6L53.7,103.4L52.5,104.1L52.0,105.6L50.5,106.2L48.8,106.2L43.0,106.1L38.2,103.4L35.2,101.6L34.6,99.6L33.9,96.6L31.9,93.6L30.7,90.7L30.9,88.7L31.6,86.2L33.0,83.6L33.5,81.9L34.7,80.1L35.6,78.1L37.3,71.9L38.2,69.6L40.4,66.4L47.7,60.9L49.3,59.9L51.9,59.1L55.6,58.1L61.1,57.3L63.1,57.3L66.0,57.1L68.9,55.8L72.4,52.5L74.4,50.5L76.9,48.3L77.5,47.3L78.3,46.5L78.7,46.1L78.7,44.1L77.8,31.8L77.6,30.3L77.9,29.8L79.8,28.6L81.0,27.8L81.5,27.0L81.3,26.5L80.2,26.7L71.4,29.6L66.0,15.7L71.5,13.5L79.2,11.3L85.2,10.0L85.3,10.0L91.4,-11.5L129.0,-0.6L135.4,-0.5L150.3,-1.5L148.6,-9.6L155.8,-11.3L156.0,-11.5L162.3,-13.0L166.3,-2.1L166.6,-1.6L167.6,-1.3L169.3,-1.0L171.3,-1.5L174.4,-2.6L178.4,-4.3L178.5,-4.3L178.7,-4.1L178.8,-4.1L179.0,-4.3L179.3,-4.3L179.5,-4.5L179.6,-4.5L179.8,-4.5L179.9,-4.5L180.1,-4.5L180.4,-4.6L180.5,-4.6L180.7,-4.6L180.7,-4.5L180.8,-4.5L181.0,-4.6L181.1,-4.6L181.4,-4.8L181.6,-5.0L181.8,-5.1L181.9,-5.1L182.1,-5.1L182.1,-5.3L182.2,-5.3L182.4,-5.5L182.5,-5.5L182.7,-5.5L182.8,-5.6L183.0,-5.8L183.3,-5.8L183.4,-6.0L183.6,-6.0L183.7,-6.0L183.9,-6.3L184.1,-6.3L184.2,-6.3L184.4,-6.3L184.7,-6.5L184.8,-6.5L185.0,-6.5L185.3,-6.6L185.4,-6.6L185.6,-6.8L185.9,-7.0L186.0,-7.0L186.2,-7.0L186.4,-7.0L186.7,-7.1L186.8,-7.1L187.0,-7.1L187.0,-7.3L187.1,-7.3L187.4,-7.5L187.6,-7.5L187.7,-7.5L187.9,-7.5L188.0,-7.6L188.3,-7.6L188.5,-7.6L189.0,-8.0L189.1,-8.0L189.3,-8.1L189.4,-8.1L189.6,-8.1L189.6,-8.3L189.7,-8.3L189.9,-8.3L190.0,-8.5L190.5,-8.8L190.8,-8.8L191.0,-9.0L191.1,-9.1L191.1,-9.3L191.1,-9.5L191.3,-9.6L191.3,-9.8L191.4,-10.1L191.4,-10.3L191.6,-10.5L191.7,-10.5L191.9,-10.6L192.0,-10.6L192.8,-10.6L192.9,-10.6L193.4,-10.5L193.9,-10.3L193.9,-10.1L194.0,-10.1L194.3,-10.1L194.5,-10.1L194.8,-10.1L195.6,-10.5L195.7,-10.6L195.9,-10.8L196.0,-11.1L196.3,-11.3L196.5,-11.3L196.8,-11.5L196.9,-11.5L197.1,-11.5L197.1,-11.6L197.2,-11.6L197.4,-11.6L197.5,-11.6L197.9,-11.6L198.0,-11.6L198.3,-11.8L198.5,-11.8L198.6,-11.8L198.6,-12.0L198.8,-12.0L198.9,-12.0L199.1,-12.0L199.1,-12.1L199.4,-12.1L199.8,-12.1L200.0,-12.1L200.2,-12.1L200.3,-12.1L200.5,-12.1L200.6,-12.1L200.8,-12.1L200.9,-12.0L201.2,-11.6L201.4,-11.6L201.5,-11.5L201.7,-11.3L201.7,-11.1L201.7,-11.0L201.8,-11.0L201.7,-11.0L201.8,-11.0L201.8,-10.6L201.8,-10.5L201.8,-10.3L201.8,-10.1L201.8,-9.8L201.8,-9.6L202.0,-9.6L202.0,-8.5L202.0,-8.0L202.0,-7.6L202.0,-7.3L201.8,-7.0L201.8,-6.8L201.8,-6.6L202.0,-6.5L202.6,-5.8L202.9,-5.5L203.1,-5.5L203.1,-5.6L203.2,-5.6L203.5,-5.5L203.8,-5.5L204.0,-5.6L204.3,-5.8L204.6,-6.0L204.8,-6.0L205.7,-6.0L205.8,-6.1L206.3,-6.1L206.4,-6.3L206.6,-6.3L207.5,-6.5L207.7,-6.5L208.0,-6.5L208.6,-6.3L208.7,-6.1L209.5,-5.5L209.8,-5.1L210.0,-5.1L210.3,-5.1L210.4,-5.1L210.4,-5.3L210.3,-5.5L210.1,-5.5L210.3,-6.0L210.4,-6.1L210.4,-6.3L210.7,-6.6L211.0,-7.1L211.2,-7.5L211.5,-8.0L211.7,-8.1L211.7,-8.5L211.8,-8.6L211.8,-9.1L211.8,-9.5L211.8,-9.6L211.8,-9.8L211.8,-10.1L211.8,-10.3L212.0,-10.5L212.0,-10.6L212.1,-10.8L212.1,-11.0L212.3,-11.1L212.3,-11.3L212.4,-12.0L212.4,-12.3L212.4,-12.6L212.4,-12.8L212.4,-13.0L212.4,-13.1L212.4,-13.3L212.4,-13.5L212.3,-13.6L212.3,-13.8L212.3,-14.1L212.3,-14.3L212.3,-14.8L212.3,-15.1L212.4,-15.8L212.4,-16.1L212.9,-17.6L213.0,-17.6L213.3,-18.3L213.5,-18.6L213.6,-19.1L213.8,-19.1L214.1,-19.8L214.1,-20.0L214.3,-20.0L214.3,-20.1L214.4,-20.1L214.7,-20.6L214.7,-20.8L214.9,-20.8L214.9,-21.0Z" fill="#FFFFFF" stroke="#0A4FD6" stroke-width="1.8" stroke-dasharray="4,2"/>
-  <path d="M219.9,105.2L250.6,90.2L281.3,106.9L305.8,133.5L293.5,166.8L265.9,186.8L256.7,181.8L256.7,163.5L235.3,138.5L224.5,125.2L219.9,105.2Z" fill="#0A84FF" fill-opacity="0.32" stroke="#0369A1" stroke-width="1.1"/><path d="M195.4,70.3L232.2,48.6L272.1,60.3L311.9,85.2L324.2,101.9L296.6,110.2L259.8,91.9L223.0,88.6L195.4,70.3Z" fill="#0A84FF" fill-opacity="0.32" stroke="#0369A1" stroke-width="1.1"/><path d="M97.3,91.9L127.9,75.3L164.7,71.9L184.7,86.9L173.9,110.2L149.4,128.5L121.8,118.5L97.3,91.9Z" fill="#0A84FF" fill-opacity="0.32" stroke="#0369A1" stroke-width="1.1"/><path d="M184.7,226.7L177.0,206.8L160.1,176.8L140.2,151.8L118.7,125.2L124.9,120.2L146.3,146.8L166.3,171.8L183.1,203.4L192.3,223.4L184.7,226.7Z" fill="#0A84FF" fill-opacity="0.32" stroke="#0369A1" stroke-width="1.1"/>
-  <path d="M261.0,4.5L249.2,22.5L199.2,74.6L214.6,98.2L222.7,110.7L231.7,120.5L231.3,125.7L231.1,132.5L231.4,133.4L257.5,160.5L259.5,164.7L260.1,165.6L260.3,167.3L260.1,169.6L259.0,176.3L258.6,181.5L259.2,184.5L260.7,188.5L260.9,191.5L260.1,194.4 M365.3,108.7L364.5,110.4L363.3,115.0L360.2,125.7L358.9,129.4L356.9,132.4L354.1,135.7L349.5,139.5L297.8,177.5L291.2,181.8L288.0,184.1L284.6,185.8L262.7,193.8L260.1,194.4 M509.6,110.4L499.9,109.2L491.0,109.1L475.7,106.1L473.5,106.1L467.9,106.7L465.3,107.2L463.7,107.9L461.9,112.7L459.4,117.5L459.1,117.7L455.1,118.9L453.5,119.5L450.9,119.7L449.0,119.5L447.9,119.2L444.6,118.0L441.0,116.4L439.5,116.0L438.7,115.9L438.1,115.9L437.4,116.0L436.9,116.0L436.1,115.9L433.7,113.5L430.9,111.9L429.1,110.4L425.7,109.6L405.3,107.1L385.1,104.7L377.9,104.1L376.8,103.9L375.6,103.9L374.5,104.1L373.4,104.2L372.3,104.6L371.3,104.9L370.4,105.4L369.3,106.1L368.5,106.7L367.6,107.6L365.3,108.7 M260.1,194.4L257.0,196.6L233.4,214.6L228.4,216.9L219.5,218.6L207.1,222.1L196.6,223.9L194.2,228.2L193.1,234.9L179.8,238.9" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="219.9" cy="115.2" r="6.5" fill="#10B981" fill-opacity="0.26"/><circle cx="219.9" cy="115.2" r="3.8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="246.0" cy="65.3" r="6.5" fill="#10B981" fill-opacity="0.26"/><circle cx="246.0" cy="65.3" r="3.8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="298.1" cy="83.6" r="6.5" fill="#10B981" fill-opacity="0.26"/><circle cx="298.1" cy="83.6" r="3.8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="134.1" cy="98.6" r="6.5" fill="#10B981" fill-opacity="0.26"/><circle cx="134.1" cy="98.6" r="3.8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="158.6" cy="115.2" r="6.5" fill="#10B981" fill-opacity="0.26"/><circle cx="158.6" cy="115.2" r="3.8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="264.4" cy="150.2" r="6.5" fill="#10B981" fill-opacity="0.26"/><circle cx="264.4" cy="150.2" r="3.8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="270.5" cy="183.5" r="6.5" fill="#10B981" fill-opacity="0.26"/><circle cx="270.5" cy="183.5" r="3.8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="190.8" cy="230.1" r="6.5" fill="#10B981" fill-opacity="0.26"/><circle cx="190.8" cy="230.1" r="3.8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.2"/>
-  <text x="219.9" y="165.1" font-size="8" font-weight="700" fill="#64748B" text-anchor="middle">Morro (seco)</text>
-  
-    <!-- Neatline & UTM 23S coordinate labels -->
-    <rect x="10" y="10" width="380" height="284" fill="none" stroke="#94A3B8" stroke-width="1"/>
-    <text x="16" y="22" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">E 692.873 m</text>
-    <text x="384" y="22" text-anchor="end" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">N 7.466.633 m</text>
-    <text x="16" y="289" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">N 7.464.760 m</text>
-    <!-- North Arrow -->
-    <g transform="translate(366,38)">
-      <circle cx="0" cy="0" r="13" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1" stroke-width="1"/>
-      <polygon points="0,-9 4,5 0,2 -4,5" fill="#0F172A"/>
-      <text x="0" y="-15" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">N</text>
-    </g>
-    <!-- Graphic Scale Bar 0-250-500m -->
-    <g transform="translate(20,266)">
-      <rect x="-4" y="-12" width="110.8" height="24" rx="4" fill="#FFFFFF" fill-opacity="0.92" stroke="#E2E8F0"/>
-      <rect x="0" y="0" width="37.4" height="5" fill="#0F172A"/>
-      <rect x="37.4" y="0" width="37.4" height="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="0.8"/>
-      <text x="0" y="-3" font-size="7.5" fill="#0F172A" font-family="ui-monospace,monospace">0</text>
-      <text x="37.4" y="-3" text-anchor="middle" font-size="7.5" fill="#0F172A" font-family="ui-monospace,monospace">250</text>
-      <text x="74.8" y="-3" text-anchor="middle" font-size="7.5" fill="#0F172A" font-family="ui-monospace,monospace">500 m</text>
-    </g>
-    <!-- Legend & Title Block -->
-    <rect x="10" y="298" width="380" height="72" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
-    <rect x="16" y="304" width="12" height="8" rx="2" fill="#0A84FF"/><text x="34" y="312" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">5 Setores críticos (triagem)</text><rect x="201" y="304" width="12" height="8" rx="2" fill="#10B981"/><text x="219" y="312" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">8 Estruturas SBN / Infiltração</text><rect x="16" y="320" width="12" height="8" rx="2" fill="#F59E0B"/><text x="34" y="328" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">Canal Ary Parreiras / Rio Icaraí</text><line x1="201" y1="325" x2="215" y2="325" stroke="#0A4FD6" stroke-width="2.2" stroke-dasharray="4,2"/><text x="219" y="328" font-size="9.5" fill="#334155" font-family="-apple-system,sans-serif">Limite Bairro Icaraí (2,41 km²)</text>
-    <line x1="10" y1="346" x2="390" y2="346" stroke="#E2E8F0"/>
-    <text x="16" y="361" font-size="9.5" font-weight="700" fill="#0F172A" font-family="-apple-system,sans-serif">MAPA 03 · Alagamento × Plano Infiltração SBN</text>
-    <text x="384" y="361" text-anchor="end" font-size="8" fill="#64748B" font-family="ui-monospace,monospace">SIRGAS 2000 · UTM 23S</text>
-    
-</svg>
-          <div class="tcc-caption"><strong>Mapa 03 — Alagamento × Plano SBN:</strong> sobreposição dos 5 setores críticos em planície baixa (morro interno e Cavalão secos) com as 8 estruturas de infiltração no solo e controle de maré.</div>
-        <div class="tcc-card-actions"><button type="button" class="tcc-act-btn primary" data-lb-open>🔍 Ampliar mapa</button><button type="button" class="tcc-act-btn" data-dl-png="mapa-03-alagamento-sbn-icarai">⬇ Imagem PNG (QGIS)</button><button type="button" class="tcc-act-btn" data-dl-svg="mapa-03-alagamento-sbn-icarai">⬇ SVG</button></div></div></div>
-    </section>
-
-    <!-- SEÇÃO 3: PRANCHAS CAD (DETALHAMENTO CONSTRUTIVO) -->
-    <section id="sec-cad" class="tcc-sec">
-      <div class="tcc-sec-head">
-        <h2>4. Pranchas Técnicas CAD — Detalhamento das Soluções (Normas ABNT)</h2>
-        <span>Desenhos esquemáticos tipo AutoCAD · Selo Técnico ABNT</span>
-      </div>
-      <div class="tcc-grid-3">
-        <div class="tcc-cad-card" data-lb-title="Prancha CAD 01 — Corte Típico de Poço de Infiltração" data-lb-norm="ABNT NBR 16752 / NBR 16861 / NBR 7229 (Anexo A) · Desenho Técnico AutoCAD" data-lb-slug="prancha-cad-01-poco-infiltracao"><span class="tcc-zoom-pill">🔍 Clique para ampliar</span>
-          <svg viewBox="0 0 460 340" class="cad-svg" role="img" aria-label="Prancha CAD-01 - Corte Esquemático de Poço de Infiltração">
-  <defs>
-    <pattern id="soil" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0,10 L10,0 M-2,2 L2,-2 M8,12 L12,8" stroke="#475569" stroke-width="0.6" opacity="0.45"/></pattern>
-    <pattern id="gravel" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#38BDF8" opacity="0.45"/><circle cx="6" cy="6" r="1.4" fill="#94A3B8" opacity="0.55"/></pattern>
-  </defs>
-  <rect x="0" y="0" width="460" height="340" fill="#0B1220"/>
-  <rect x="8" y="8" width="444" height="324" fill="none" stroke="#334155" stroke-width="1.2"/>
-  <!-- Soil background -->
-  <rect x="14" y="66" width="432" height="206" fill="url(#soil)"/>
-  <!-- Pavement / street level -->
-  <rect x="14" y="54" width="432" height="12" fill="#334155" stroke="#94A3B8" stroke-width="0.9"/>
-  <text x="24" y="48" font-size="9" fill="#E2E8F0" font-family="ui-monospace,monospace">GREIDE VIÁRIO (PAVIMENTO)</text>
-  <!-- Inlet catch basin (Caixa de Areia) -->
-  <rect x="52" y="54" width="58" height="58" fill="#1E293B" stroke="#38BDF8" stroke-width="1.3"/>
-  <line x1="52" y1="54" x2="110" y2="54" stroke="#F59E0B" stroke-width="3" stroke-dasharray="5,3"/>
-  <text x="81" y="82" text-anchor="middle" font-size="8" fill="#BAE6FD" font-family="ui-monospace,monospace">CAIXA DE</text>
-  <text x="81" y="92" text-anchor="middle" font-size="8" fill="#BAE6FD" font-family="ui-monospace,monospace">AREIA</text>
-  <!-- Inlet pipe DN 200 -->
-  <rect x="110" y="84" width="66" height="11" fill="#0284C7" stroke="#BAE6FD" stroke-width="0.9"/>
-  <text x="143" y="79" text-anchor="middle" font-size="8" fill="#7DD3FC" font-family="ui-monospace,monospace">DN 200mm</text>
-  <!-- Outer gravel + geotextile envelope -->
-  <rect x="164" y="66" width="132" height="186" fill="url(#gravel)" stroke="#10B981" stroke-width="1.8" stroke-dasharray="6,3"/>
-  <!-- Concrete perforated rings (Poço Ø 1,50m) -->
-  <rect x="180" y="66" width="100" height="172" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.6"/>
-  <!-- Perforation marks -->
-  <line x1="180" y1="108" x2="180" y2="232" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="3,6"/>
-  <line x1="280" y1="108" x2="280" y2="232" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="3,6"/>
-  <!-- Water inside well + infiltration arrows -->
-  <rect x="182" y="138" width="96" height="98" fill="#0A84FF" fill-opacity="0.34"/>
-  <line x1="182" y1="138" x2="278" y2="138" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="4,2"/>
-  <text x="230" y="176" text-anchor="middle" font-size="8.5" font-weight="700" fill="#E0F2FE" font-family="ui-monospace,monospace">POÇO ABSORVENTE</text>
-  <text x="230" y="188" text-anchor="middle" font-size="8" fill="#7DD3FC" font-family="ui-monospace,monospace">BRITA Nº 3 / CÉLULAS</text>
-  <!-- Infiltration arrows to soil -->
-  <path d="M162,165 L146,165 M298,165 L314,165 M230,254 L230,268" stroke="#34D399" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- Overflow pipe to storm gallery -->
-  <rect x="280" y="96" width="76" height="10" fill="#475569" stroke="#CBD5E1" stroke-width="0.9"/>
-  <text x="320" y="91" text-anchor="middle" font-size="7.8" fill="#CBD5E1" font-family="ui-monospace,monospace">EXTRAVASOR → GALERIA</text>
-  <!-- Dimension lines -->
-  <line x1="180" y1="40" x2="280" y2="40" stroke="#F59E0B" stroke-width="1"/>
-  <text x="230" y="36" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FCD34D" font-family="ui-monospace,monospace">Ø 1,50 m</text>
-  <line x1="368" y1="66" x2="368" y2="252" stroke="#F59E0B" stroke-width="1"/>
-  <text x="374" y="162" font-size="8.5" font-weight="700" fill="#FCD34D" font-family="ui-monospace,monospace">H = 4,00 m*</text>
-  <!-- Callouts -->
-  <text x="312" y="218" font-size="8" fill="#34D399" font-family="ui-monospace,monospace">MANTA GEOTÊXTIL</text>
-  <text x="312" y="229" font-size="8" fill="#34D399" font-family="ui-monospace,monospace">(BIDIM RT-14)</text>
-  <text x="24" y="266" font-size="7.5" fill="#FDE68A" font-family="ui-monospace,monospace">*VERIFICAR NA / SPT: SE NA &lt; 2,0m ADOTAR TRINCHEIRA RASA</text>
-  <!-- ABNT Title Block (Selo Técnico) -->
-  <rect x="8" y="278" width="444" height="54" fill="#0F172A" stroke="#475569" stroke-width="1"/>
-  <line x1="334" y1="278" x2="334" y2="332" stroke="#475569"/>
-  <line x1="315" y1="305" x2="452" y2="305" stroke="#475569"/>
-  <text x="16" y="295" font-size="9.5" font-weight="700" fill="#F8FAFC" font-family="ui-monospace,monospace">CAD-01 · POÇO DE INFILTRAÇÃO PROFUNDO (SBN-02/03)</text>
-  <text x="16" y="311" font-size="8" fill="#94A3B8" font-family="ui-monospace,monospace">CORTE ESQUEMÁTICO TÍPICO · RECARGA DO SOLO URBANO — ICARAÍ/RJ</text>
-  <text x="16" y="324" font-size="7.5" fill="#64748B" font-family="ui-monospace,monospace">GRADEAMENTO · CAIXA DE AREIA · ANEL PERFURADO · BRITA Nº 3 · BIDIM</text>
-  <text x="342" y="295" font-size="8" fill="#38BDF8" font-family="ui-monospace,monospace">ESCALA: 1:50 (ESQ.)</text>
-  <text x="342" y="322" font-size="8" fill="#CBD5E1" font-family="ui-monospace,monospace">FOLHA: 01/03 · COTAS: m</text>
-</svg>
-          <div class="tcc-caption"><strong>CAD-01 — Poço de Infiltração Profundo:</strong> capta água da sarjeta via caixa de areia (retenção de lixo/sedimento), filtra em brita nº 3 envolta por geotêxtil (Bidim) e devolve ao solo permeável. <em>Condicionado à cota do NA via SPT.</em></div>
-        <div class="tcc-card-actions"><button type="button" class="tcc-act-btn primary" data-lb-open>🔍 Ampliar prancha</button><button type="button" class="tcc-act-btn" data-dl-png="prancha-cad-01-poco-infiltracao">⬇ Imagem PNG (CAD)</button><button type="button" class="tcc-act-btn" data-dl-svg="prancha-cad-01-poco-infiltracao">⬇ SVG</button></div></div><div class="tcc-cad-card" data-lb-title="Prancha CAD 02 — Trincheira Filtrante e Jardim de Chuva" data-lb-norm="ABNT NBR 16752 / NBR 16861 / NBR 10844 · Desenho Técnico AutoCAD" data-lb-slug="prancha-cad-02-trincheira-jardim"><span class="tcc-zoom-pill">🔍 Clique para ampliar</span>
-          <svg viewBox="0 0 460 340" class="cad-svg" role="img" aria-label="Prancha CAD-02 - Corte Transversal de Trincheira e Jardim de Chuva">
-  <rect x="0" y="0" width="460" height="340" fill="#0B1220"/>
-  <rect x="8" y="8" width="444" height="324" fill="none" stroke="#334155" stroke-width="1.2"/>
-  <rect x="14" y="88" width="432" height="184" fill="url(#soil)"/>
-  <!-- Street roadway on left -->
-  <rect x="14" y="76" width="110" height="16" fill="#334155" stroke="#94A3B8" stroke-width="1"/>
-  <text x="68" y="70" text-anchor="middle" font-size="8.5" fill="#E2E8F0" font-family="ui-monospace,monospace">PISTA / SARJETA</text>
-  <!-- Curb opening (Guia rebaixada) -->
-  <path d="M108,76 L138,76 L154,104" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
-  <text x="145" y="64" text-anchor="middle" font-size="7.8" fill="#7DD3FC" font-family="ui-monospace,monospace">GUIA REBAIXADA</text>
-  <!-- Rain garden basin + vegetation -->
-  <path d="M138,88 L158,118 L312,118 L332,88 Z" fill="#0A84FF" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1.1"/>
-  <!-- Plants -->
-  <path d="M195,118 Q190,94 180,86 M195,118 Q198,92 208,84 M240,118 Q236,92 228,82 M240,118 Q245,92 254,84 M282,118 Q278,94 270,86" stroke="#34D399" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <text x="236" y="75" text-anchor="middle" font-size="8.5" font-weight="700" fill="#34D399" font-family="ui-monospace,monospace">JARDIM DE CHUVA (BIORRETENÇÃO)</text>
-  <!-- Filter substrate layer -->
-  <rect x="148" y="118" width="174" height="44" fill="#78350F" fill-opacity="0.45" stroke="#F59E0B" stroke-width="1"/>
-  <text x="235" y="144" text-anchor="middle" font-size="8" fill="#FDE68A" font-family="ui-monospace,monospace">SUBSTRATO DRENANTE (AREIA + SOLO · 0,40m)</text>
-  <!-- Gravel trench + Geotextile -->
-  <rect x="148" y="162" width="174" height="72" fill="url(#gravel)" stroke="#10B981" stroke-width="1.8" stroke-dasharray="6,3"/>
-  <text x="235" y="192" text-anchor="middle" font-size="8.2" font-weight="700" fill="#E0F2FE" font-family="ui-monospace,monospace">TRINCHEIRA DE BRITA GRADUADA (0,80m)</text>
-  <!-- Perforated underdrain DN 150 -->
-  <circle cx="235" cy="218" r="9" fill="#0284C7" stroke="#BAE6FD" stroke-width="1.4"/>
-  <text x="235" y="221" text-anchor="middle" font-size="6.5" fill="#FFFFFF" font-family="ui-monospace,monospace">150</text>
-  <text x="336" y="221" font-size="7.8" fill="#7DD3FC" font-family="ui-monospace,monospace">← TUBO DRENO DN 150mm</text>
-  <!-- Sidewalk on right -->
-  <rect x="332" y="76" width="114" height="16" fill="#475569" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="389" y="70" text-anchor="middle" font-size="8.5" fill="#E2E8F0" font-family="ui-monospace,monospace">PASSEIO PERMEÁVEL</text>
-  <!-- Dimensions -->
-  <line x1="148" y1="42" x2="322" y2="42" stroke="#F59E0B" stroke-width="1"/>
-  <text x="235" y="38" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FCD34D" font-family="ui-monospace,monospace">L = 1,80 m A 2,50 m</text>
-  <line x1="364" y1="118" x2="364" y2="234" stroke="#F59E0B" stroke-width="1"/>
-  <text x="370" y="178" font-size="8.5" font-weight="700" fill="#FCD34D" font-family="ui-monospace,monospace">H = 1,20 m</text>
-  <text x="24" y="264" font-size="7.5" fill="#34D399" font-family="ui-monospace,monospace">SOLUÇÃO RASA IDEAL PARA NA ELEVADO · RECARGA DIRETA DO SOLO</text>
-  <!-- ABNT Title Block -->
-  <rect x="8" y="278" width="444" height="54" fill="#0F172A" stroke="#475569" stroke-width="1"/>
-  <line x1="334" y1="278" x2="334" y2="332" stroke="#475569"/>
-  <line x1="315" y1="305" x2="452" y2="305" stroke="#475569"/>
-  <text x="16" y="295" font-size="9.5" font-weight="700" fill="#F8FAFC" font-family="ui-monospace,monospace">CAD-02 · TRINCHEIRA + JARDIM DE CHUVA (SBN-04/06)</text>
-  <text x="16" y="311" font-size="8" fill="#94A3B8" font-family="ui-monospace,monospace">CORTE TRANSVERSAL VIÁRIO · PRES. BACKER / MARIZ E BARROS</text>
-  <text x="16" y="324" font-size="7.5" fill="#64748B" font-family="ui-monospace,monospace">BIORRETENÇÃO + INFILTRAÇÃO RASA + GEOTÊXTIL + TUBO DRENO DN 150mm</text>
-  <text x="342" y="295" font-size="8" fill="#38BDF8" font-family="ui-monospace,monospace">ESCALA: 1:25 (ESQ.)</text>
-  <text x="342" y="322" font-size="8" fill="#CBD5E1" font-family="ui-monospace,monospace">FOLHA: 02/03 · COTAS: m</text>
-</svg>
-          <div class="tcc-caption"><strong>CAD-02 — Trincheira + Jardim de Chuva:</strong> solução rasa (H = 1,20 m) ideal para planícies urbanas com lençol freático elevado — combina biorretenção vegetal, substrato drenante, brita e tubo dreno DN 150 mm.</div>
-        <div class="tcc-card-actions"><button type="button" class="tcc-act-btn primary" data-lb-open>🔍 Ampliar prancha</button><button type="button" class="tcc-act-btn" data-dl-png="prancha-cad-02-trincheira-jardim">⬇ Imagem PNG (CAD)</button><button type="button" class="tcc-act-btn" data-dl-svg="prancha-cad-02-trincheira-jardim">⬇ SVG</button></div></div><div class="tcc-cad-card" data-lb-title="Prancha CAD 03 — Válvula Flap Antirretorno na Foz (Maré)" data-lb-norm="ABNT NBR 16752 / NBR 16861 / Controle de Remanso · Desenho Técnico AutoCAD" data-lb-slug="prancha-cad-03-valvula-flap"><span class="tcc-zoom-pill">🔍 Clique para ampliar</span>
-          <svg viewBox="0 0 460 340" class="cad-svg" role="img" aria-label="Prancha CAD-03 - Controle de Remanso de Maré na Foz com Válvula Flap">
-  <rect x="0" y="0" width="460" height="340" fill="#0B1220"/>
-  <rect x="8" y="8" width="444" height="324" fill="none" stroke="#334155" stroke-width="1.2"/>
-  <!-- Land / Beach profile -->
-  <polygon points="14,96 270,96 310,162 446,210 446,272 14,272" fill="url(#soil)"/>
-  <!-- Guanabara Bay high tide water -->
-  <polygon points="274,114 446,114 446,210 310,162" fill="#0A84FF" fill-opacity="0.38"/>
-  <line x1="272" y1="114" x2="446" y2="114" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6,3"/>
-  <text x="368" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7DD3FC" font-family="ui-monospace,monospace">MARÉ ALTA (+1,90 m)</text>
-  <!-- Low tide line -->
-  <line x1="312" y1="164" x2="446" y2="164" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="385" y="159" text-anchor="middle" font-size="7.5" fill="#94A3B8" font-family="ui-monospace,monospace">MARÉ BAIXA (+0,50 m)</text>
-  <!-- Street / Orla -->
-  <rect x="14" y="84" width="256" height="12" fill="#334155" stroke="#94A3B8" stroke-width="1"/>
-  <text x="140" y="76" text-anchor="middle" font-size="8.5" fill="#E2E8F0" font-family="ui-monospace,monospace">AV. ALMIRANTE ARY PARREIRAS / ORLA</text>
-  <!-- Concrete Stormwater Gallery -->
-  <rect x="18" y="128" width="254" height="44" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.8"/>
-  <rect x="20" y="142" width="250" height="28" fill="#0284C7" fill-opacity="0.35"/>
-  <text x="142" y="154" text-anchor="middle" font-size="8.5" font-weight="700" fill="#E0F2FE" font-family="ui-monospace,monospace">GALERIA CANAL ARY PARREIRAS</text>
-  <text x="142" y="165" text-anchor="middle" font-size="7.5" fill="#7DD3FC" font-family="ui-monospace,monospace">FLUXO PLUVIAL → BAÍA</text>
-  <!-- Flap Valve at Outfall Headwall -->
-  <rect x="268" y="114" width="12" height="72" fill="#64748B" stroke="#E2E8F0" stroke-width="1.2"/>
-  <line x1="280" y1="128" x2="292" y2="172" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="280" cy="128" r="3.5" fill="#FCD34D"/>
-  <text x="296" y="138" font-size="8.2" font-weight="700" fill="#FCD34D" font-family="ui-monospace,monospace">VÁLVULA FLAP</text>
-  <text x="296" y="149" font-size="7.5" fill="#FDE68A" font-family="ui-monospace,monospace">(ANTIRRETORNO)</text>
-  <!-- Shallow saline water table note -->
-  <line x1="18" y1="212" x2="270" y2="212" stroke="#34D399" stroke-width="1.2" stroke-dasharray="4,3"/>
-  <text x="142" y="226" text-anchor="middle" font-size="7.8" fill="#34D399" font-family="ui-monospace,monospace">LENÇOL FREÁTICO RASO/SALINO NA ORLA (IMPEDE POÇO PROFUNDO)</text>
-  <text x="24" y="264" font-size="7.5" fill="#BAE6FD" font-family="ui-monospace,monospace">OPERAÇÃO: ABRE NA MARÉ BAIXA · FECHA POR PRESSÃO NA MARÉ ALTA</text>
-  <!-- ABNT Title Block -->
-  <rect x="8" y="278" width="444" height="54" fill="#0F172A" stroke="#475569" stroke-width="1"/>
-  <line x1="334" y1="278" x2="334" y2="332" stroke="#475569"/>
-  <line x1="315" y1="305" x2="452" y2="305" stroke="#475569"/>
-  <text x="16" y="295" font-size="9.5" font-weight="700" fill="#F8FAFC" font-family="ui-monospace,monospace">CAD-03 · COMPORTA FLAP ANTIRRETORNO (SBN-08)</text>
-  <text x="16" y="311" font-size="8" fill="#94A3B8" font-family="ui-monospace,monospace">PERFIL LONGITUDINAL · CONTROLE DE REMANSO NA PRAIA DE ICARAÍ</text>
-  <text x="16" y="324" font-size="7.5" fill="#64748B" font-family="ui-monospace,monospace">GALERIA DE DESCARGA + VÁLVULA FLAP EM INOX/PEAD + PROTEÇÃO COSTEIRA</text>
-  <text x="342" y="295" font-size="8" fill="#38BDF8" font-family="ui-monospace,monospace">ESCALA: 1:100 (ESQ.)</text>
-  <text x="342" y="322" font-size="8" fill="#CBD5E1" font-family="ui-monospace,monospace">FOLHA: 03/03 · COTAS: m</text>
-</svg>
-          <div class="tcc-caption"><strong>CAD-03 — Válvula Flap na Foz:</strong> na Praia de Icaraí o lençol freático é raso e salino (inviabilizando poço profundo); a comporta Flap abre na maré baixa e bloqueia automaticamente o remanso na maré alta.</div>
-        <div class="tcc-card-actions"><button type="button" class="tcc-act-btn primary" data-lb-open>🔍 Ampliar prancha</button><button type="button" class="tcc-act-btn" data-dl-png="prancha-cad-03-valvula-flap">⬇ Imagem PNG (CAD)</button><button type="button" class="tcc-act-btn" data-dl-svg="prancha-cad-03-valvula-flap">⬇ SVG</button></div></div></div>
-    </section>
-
-
-    <!-- SEÇÃO 5: FERRAMENTAS UTILIZADAS E NORMAS TÉCNICAS (MAPAS E CAD) -->
-    <section id="sec-normas" class="tcc-sec">
-      <div class="tcc-sec-head">
-        <h2>5. Ferramentas Utilizadas e Normas Técnicas (Mapas e CAD)</h2>
-        <span>Conformidade Cartográfica (QGIS/SIGeo) e de Desenho Técnico (ABNT)</span>
-      </div>
-      <div class="tcc-normas-grid">
-        <div class="tcc-norma-card">
-          <h3>Ferramentas Utilizadas <span class="tcc-norma-badge">Stack</span></h3>
-          <ul>
-            <li><strong>QGIS &amp; GeoPandas (Python):</strong> tratamento vetorial, recorte na Bacia do Rio Icaraí, conferência topológica e layout cartográfico em GeoJSON/PNG.</li>
-            <li><strong>AutoCAD (DXF / Pranchas):</strong> desenho técnico em camadas, cortes, escalas gráficas e carimbos das soluções SBN.</li>
-            <li><strong>MapLibre GL JS (WebGL 3D):</strong> visualização interativa das 970 feições oficiais do HUB SIGeo Niterói.</li>
-            <li><strong>Excel / CSV:</strong> planilha auditável de quantitativos, matriz das 8 SBN e setores de alagamento.</li>
-          </ul>
-        </div>
-        <div class="tcc-norma-card">
-          <h3>Normas de Mapas <span class="tcc-norma-badge teal">Cartografia</span></h3>
-          <ul>
-            <li><strong>SIRGAS 2000 / UTM Zona 23S (EPSG:31983):</strong> referencial geodésico oficial do Brasil (IBGE) aplicado em todas as camadas e coordenadas.</li>
-            <li><strong>Padrão IBGE / CONCAR (ET-ADGV / ET-PCDG):</strong> todos os mapas trazem grade de coordenadas UTM, seta Norte, escala gráfica métrica, legenda temática, título e fonte oficial.</li>
-            <li><strong>ABNT NBR 13133:2021:</strong> diretrizes para execução de levantamento topográfico e referenciamento geodésico.</li>
-          </ul>
-        </div>
-        <div class="tcc-norma-card">
-          <h3>Normas de CAD &amp; Drenagem <span class="tcc-norma-badge">ABNT</span></h3>
-          <ul>
-            <li><strong>ABNT NBR 16752:2020:</strong> requisitos para apresentação em folha de desenho técnico (margens, carimbo, dobramento e escalas).</li>
-            <li><strong>ABNT NBR 16861:2020:</strong> tipos de linhas, espessuras e padronização de escrita técnica em plantas e cortes CAD.</li>
-            <li><strong>ABNT NBR 9649:1986:</strong> projeto de redes coletoras de esgoto sanitário.</li>
-            <li><strong>ABNT NBR 10844 &amp; NBR 7229 (Anexo A):</strong> águas pluviais e ensaio de infiltração no solo (referência de campo).</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 6: PLANILHA, MATRIZ E ARQUIVOS -->
-    <section id="sec-matriz" class="tcc-sec">
-      <div class="tcc-sec-head">
-        <h2>6. Planilha do Estudo, Matriz das 8 SBN e Arquivos para Download</h2>
-        <span>Soluções Baseadas na Natureza (SBN / LID) + Controle Costeiro</span>
-      </div>
-      <div class="tcc-files-bar">
-        <div>
-          <strong style="display:block;font-size:13.5px;color:#0F172A;">Arquivos do Estudo para Download</strong>
-          <span style="font-size:12px;color:#64748B;">Planilha auditável (Excel/CSV), camadas vetoriais para QGIS (GeoJSON) e imagens em alta resolução.</span>
-        </div>
-        <div class="tcc-files-btns">
-          <button type="button" class="tcc-act-btn teal" id="btn-dl-planilha">⬇ Planilha do Estudo (.csv / Excel)</button>
-          <button type="button" class="tcc-act-btn primary" id="btn-dl-qgis-geojson">⬇ Camadas QGIS (.geojson)</button>
-          <button type="button" class="tcc-act-btn" id="btn-open-map01">🖼 Ver Mapa 01 (QGIS)</button>
-        </div>
-      </div>
-      <div style="margin-bottom:12px;">
-        <div class="tcc-seg" role="tablist" aria-label="Alternar aba da planilha">
-          <button type="button" class="is-active" data-sheet-tab="sbn" aria-selected="true">Matriz das 8 SBN</button>
-          <button type="button" data-sheet-tab="setores" aria-selected="false">Planilha dos 5 Setores &amp; Redes SIGeo</button>
-        </div>
-      </div>
-      <div class="tcc-tab-panel" data-sheet-panel="sbn">
-      <div class="tcc-table-wrap">
-        <table class="tcc-table">
-          <thead>
-            <tr>
-              <th>Código</th>
-              <th>Localização (Icaraí)</th>
-              <th>Tipologia</th>
-              <th>Função Hidráulica</th>
-              <th>Pré-requisito de Campo</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>SBN-01</strong></td><td>Campo de São Bento</td><td>Parque-Esponja / Biorretenção</td><td>Amortecer pico do Rio Icaraí na maior área permeável (~3.200 m³)</td><td><span class="pill-ok">Topografia + paisagismo</span></td></tr>
-            <tr><td><strong>SBN-02</strong></td><td>Rua Dr. Paulo César × Av. Roberto Silveira</td><td>Bateria de Poços de Infiltração</td><td>Recarga direta do solo no ponto crítico do Plancon (-35 a 40% pico)</td><td><span class="pill-note">SPT + Ensaio NA</span></td></tr>
-            <tr><td><strong>SBN-03</strong></td><td>Rua João Pessoa × Av. Roberto Silveira</td><td>Poços + Vala Filtrante</td><td>Eliminar bolsão d'água recorrente e aliviar galeria principal</td><td><span class="pill-note">SPT + Ensaio NA</span></td></tr>
-            <tr><td><strong>SBN-04</strong></td><td>Rua Pres. Backer × Cinco de Julho</td><td>Trincheiras + Jardins de Chuva</td><td>Infiltração rasa no eixo noroeste histórico de alagamento</td><td><span class="pill-ok">Cadastro de interferências</span></td></tr>
-            <tr><td><strong>SBN-05</strong></td><td>Rua Miguel de Frias × Tavares de Macedo</td><td>Poços Modulares em Calçada</td><td>Interceptar enxurrada antes da faixa costeira</td><td><span class="pill-note">SPT + Cota NA</span></td></tr>
-            <tr><td><strong>SBN-06</strong></td><td>Rua Mariz e Barros × Gavião Peixoto</td><td>Jardins de Chuva + Piso Permeável</td><td>Reduzir escoamento superficial e alívio nos PVs de esgoto</td><td><span class="pill-ok">Vídeo-inspeção esgoto</span></td></tr>
-            <tr><td><strong>SBN-07</strong></td><td>Confluência Rio Icaraí × Av. Ary Parreiras</td><td>Caixa de Detenção + Trincheira</td><td>Amortecer chegada do Rio Icaraí junto à ETE Icaraí (-25 a 30%)</td><td><span class="pill-note">Sondagem + desarenador</span></td></tr>
-            <tr><td><strong>SBN-08</strong></td><td>Foz Canal Ary Parreiras × Praia de Icaraí</td><td>Válvula Flap Antirretorno</td><td>Bloquear entrada da maré alta (+1,9 m) e reduzir remanso</td><td><span class="pill-ok">Batimetria + manutenção</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      </div>
-      <div class="tcc-tab-panel is-hidden" data-sheet-panel="setores">
-        <div class="tcc-table-wrap">
-          <table class="tcc-table">
-            <thead>
-              <tr>
-                <th>Setor Crítico (Icaraí)</th>
-                <th>Problema Principal</th>
-                <th>Intervenções SBN Associadas</th>
-                <th>Lâmina Atual (Triagem)</th>
-                <th>Com 8 SBN (-38% est.)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Eixo 01 · Av. Alm. Ary Parreiras / Foz</strong></td><td>Convergência da macrobacia (7,50 km²) + remanso de maré (+1,9 m)</td><td>SBN-07 + SBN-08 (Detenção + Válvula Flap)</td><td>65 cm</td><td><span class="pill-ok">~40 cm (-38%)</span></td></tr>
-              <tr><td><strong>Eixo 02 · Campo de São Bento / Mariz e Barros</strong></td><td>Escoamento superficial intenso e sobrecarga em PVs de esgoto</td><td>SBN-01 + SBN-06 (Parque-Esponja + Jardins)</td><td>50 cm</td><td><span class="pill-ok">~31 cm (-38%)</span></td></tr>
-              <tr><td><strong>Eixo 03 · Dr. Paulo César × João Pessoa</strong></td><td>Bolsão d'água recorrente documentado no Plancon</td><td>SBN-02 + SBN-03 (Poços + Vala Filtrante)</td><td>55 cm</td><td><span class="pill-ok">~34 cm (-38%)</span></td></tr>
-              <tr><td><strong>Eixo 04 · Pres. Backer × Cinco de Julho</strong></td><td>Acúmulo na planície noroeste impermeabilizada</td><td>SBN-04 (Trincheiras + Jardins de Chuva)</td><td>45 cm</td><td><span class="pill-ok">~28 cm (-38%)</span></td></tr>
-              <tr><td><strong>Eixo 05 · Orla / Miguel de Frias × Tavares de Macedo</strong></td><td>Enxurrada antes da faixa costeira sob maré alta</td><td>SBN-05 + SBN-08 (Poços Modulares + Flap)</td><td>40 cm</td><td><span class="pill-ok">~25 cm (-38%)</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 5: REFERÊNCIAS BIBLIOGRÁFICAS (ABNT) -->
-    
-    <section id="sec-iot-gemeo" class="tcc-sec" aria-label="Gêmeo Digital IoT de Icaraí">
+    <!-- 2. SOLUÇÃO PROPOSTA: CAIO MARTINS (102.659 m³) × SENSORES IoT × MARÉ -->
+    <section id="sec-iot-gemeo" class="tcc-sec" aria-label="Solução Integrada Caio Martins e Gêmeo Digital IoT">
       <div class="iot-kicker-row">
-        <span class="iot-kicker">Gêmeo Digital IoT · PyQGIS + EPA SWMM 5.2 + CAD</span>
+        <span class="iot-kicker">Solução Proposta · Macrodrenagem + Controle RTC + Telemetria IoT</span>
         <span class="iot-sim-pill">Simulação Conceitual (Não é telemetria oficial ao vivo)</span>
       </div>
       <div class="tcc-sec-head">
-        <h2>7. Gêmeo Digital IoT — Caio Martins (102.659 m³) × Sensores × Maré</h2>
+        <h2>2. Solução Integrada — Caio Martins (102.659 m³) × Sensores IoT × Maré</h2>
         <span>8 Nós com Snap Exato (0,0 m) sobre as Redes Oficiais SIGeo · EPSG:31983</span>
       </div>
 
@@ -1893,7 +1150,7 @@
       </div>
 
       <div class="iot-stats">
-        <div class="iot-stat"><b id="iot-k-rain">0 mm/h</b><span>Chuva de projeto (CEMADEN / SWMM)</span></div>
+        <div class="iot-stat"><b id="iot-k-rain">3 mm/h</b><span>Chuva de projeto (CEMADEN / SWMM)</span></div>
         <div class="iot-stat"><b id="iot-k-mare">+0,59 m</b><span>Maré Baía de Guanabara (DHN NR)</span></div>
         <div class="iot-stat"><b id="iot-k-res">3.173 m³</b><span id="iot-k-res-sub">Caio Martins (3,1%) · Bombas: 0,0 m³/s</span></div>
         <div class="iot-stat"><b id="iot-k-foz">0,16 m</b><span id="iot-k-win">Foz Ary Parreiras · Janela: ABERTA</span></div>
@@ -1954,7 +1211,7 @@
 
       <div class="tcc-chart-card">
         <div class="tcc-chart-head">
-          <h3>Corte Técnico CAD Animado — Bueiro SECONSER × PV Esgoto × Maré</h3>
+          <h3>Corte Técnico Animado — Galeria SECONSER × PV Esgoto × Maré na Foz</h3>
           <span class="tcc-act-btn" id="iot-cad-status-pill" style="cursor:default;">ESCOAMENTO LIVRE NA GALERIA</span>
         </div>
         <div class="iot-stage-dark">
@@ -1996,38 +1253,151 @@
             <text id="iot-cad-bay-txt" x="806" y="145" fill="#7DD3FC" font-size="11.5" font-weight="800" font-family="ui-monospace, monospace">MARÉ: +0,59 m NR</text>
           </svg>
         </div>
+        <div class="rtc-rules-grid">
+          <div class="rtc-rule">
+            <strong>Fase 1 · Retenção Ativa na Preamar (02:45–03:15)</strong>
+            <p>Quando o sensor da foz (<code>IOT-DRN-01</code>) e a curva de maré atingem <strong>+1,50 m</strong>, a lógica RTC pausa o bombeamento (<code>0,0 m³/s</code>) e retém o pico de chuva dentro do Caio Martins para não agravar o remanso no canal.</p>
+          </div>
+          <div class="rtc-rule warn">
+            <strong>Fase 2 · Alívio Controlado de Emergência (03:30–06:00)</strong>
+            <p>Ao superar <strong>92% da capacidade</strong> (pico de <code>102.660 m³</code> / <code>100%</code> sob maré de <strong>+1,90 m</strong>), aciona-se descarga parcial controlada de <strong>3,5 m³/s</strong> enquanto os sensores <code>IOT-ESG-01/02</code> vigiam condutividade salina (até <code>4.220 µS/cm</code>).</p>
+          </div>
+          <div class="rtc-rule ok">
+            <strong>Fase 3 · Esvaziamento Seguro na Vazante (06:15–11:45)</strong>
+            <p>Com a maré recuando abaixo de <strong>+1,36 m</strong>, a janela reabre e as bombas operam até <strong>5,82 m³/s</strong>, recuperando o volume útil do reservatório para <strong>4,4%</strong> antes de uma nova chuva.</p>
+          </div>
+        </div>
         <p style="margin:12px 0 0; font-size:12px; color:#64748B; line-height:1.5;">
-          <strong>Nota técnica (Rev. 03):</strong> Nós IoT posicionados por <em>snap</em> exato (0,0 m) sobre as redes vetoriais oficiais do SIGeo Niterói (<code>EPSG:31983</code>). Hidrogramas simulados em EPA SWMM 5.2 (<code>pyswmm</code>) integrando o reservatório subterrâneo do Estádio Caio Martins (102.659 m³ · Edital ION jan/2026) à curva de maré DHN Ilha Fiscal. Autoria: <strong>Amanda M. P. Rodrigues · Estudante de Engenharia</strong>.
+          <strong>Nota metodológica (Rev. 04):</strong> Nós IoT posicionados por <em>snap</em> exato (0,0 m) sobre as redes vetoriais oficiais do SIGeo Niterói (<code>EPSG:31983</code>). Série temporal simulada em 47 intervalos de 15 min integrando o volume de referência do Estádio Caio Martins (102.659 m³ · Edital ION jan/2026) à curva de maré DHN Ilha Fiscal. Estudo de caso conceitual — não substitui projeto executivo ou telemetria oficial.
         </p>
       </div>
     </section>
 
-<section id="sec-refs" class="tcc-sec">
+    <!-- 3. CENTRAL DE ENTREGÁVEIS REAIS (1:1 COM AS IMAGENS) -->
+    <section id="sec-entregaveis" class="tcc-sec">
       <div class="tcc-sec-head">
-        <h2>8. Referências Técnicas e Bases de Dados</h2>
-        <span>Fontes públicas verificadas</span>
+        <h2>3. Entregáveis Técnicos Reais para Avaliação (QGIS · CAD DXF · Excel)</h2>
+        <span>100% de fidelidade: cada arquivo baixado corresponde exatamente à imagem e aos números exibidos</span>
       </div>
+
+      <div class="deliverable-grid">
+        <!-- Entregável 1: Mapa Cartográfico Real QGIS 3.44 (300 DPI · EPSG:31983) -->
+        <article class="tcc-map-card" data-lb-src="estudos/icarai-iot/mapa_cartografico_icarai_caio_martins_300dpi.png" data-lb-pdf="estudos/icarai-iot/mapa_cartografico_icarai_caio_martins_300dpi.pdf" data-lb-title="Mapa Cartográfico Real (QGIS 3.44 · 300 DPI) — Bacia do Rio Icaraí e Solução Caio Martins × IoT" data-lb-norm="SIRGAS 2000 / UTM 23S (EPSG:31983) · A4 300 DPI · Exportado diretamente do Layout QGIS 3.44 LTR" data-lb-slug="mapa-cartografico-icarai-caio-martins-300dpi">
+          <img class="deliverable-preview light-bg tcc-svg" src="estudos/icarai-iot/mapa_cartografico_icarai_caio_martins_300dpi.png" alt="Mapa Cartográfico 300 DPI exportado do QGIS 3.44 LTR com redes SIGeo, Caio Martins e 8 sensores IoT" loading="lazy" />
+          <div class="tcc-caption">
+            <strong>Mapa Cartográfico Real — QGIS 3.44 LTR (300 DPI · EPSG:31983):</strong> a imagem acima foi exportada diretamente do Layout de Impressão do QGIS. O <code>.pdf</code> e o projeto <code>.qgz</code> (com caminhos relativos + camadas GeoJSON UTM 23S) reproduzem <strong>exatamente este mesmo mapa</strong>.
+          </div>
+          <div class="tcc-card-actions">
+            <button type="button" class="tcc-act-btn primary" data-lb-open>🔍 Ampliar mapa</button>
+            <a class="tcc-act-btn teal" href="estudos/icarai-iot/mapa_cartografico_icarai_caio_martins_300dpi.pdf" download>⬇ Mapa 300 DPI (.pdf QGIS)</a>
+            <a class="tcc-act-btn" href="estudos/icarai-iot/icarai_caio_martins_qgis_epsg31983.zip" download>⬇ Projeto QGIS (.zip · .qgz + camadas UTM 23S)</a>
+          </div>
+        </article>
+
+        <!-- Entregável 2: Prancha CAD-01 Real AutoCAD 2027 (A3 ABNT · 9 Camadas) -->
+        <article class="tcc-cad-card" data-lb-src="estudos/icarai-iot/prancha_cad_caio_martins_iot_abnt.png" data-lb-pdf="estudos/icarai-iot/prancha_cad_caio_martins_iot_abnt.pdf" data-lb-title="Prancha CAD-01 Real (AutoCAD 2027 · A3 ABNT) — Planta SIGeo + Corte Caio Martins × Maré" data-lb-norm="ABNT NBR 16752 · A3 (420×297 mm) · 9 Camadas AutoCAD · Preview 1:1 da plotagem PDF real" data-lb-slug="prancha-cad-caio-martins-iot-abnt">
+          <img class="deliverable-preview light-bg tcc-svg" src="estudos/icarai-iot/prancha_cad_caio_martins_iot_abnt.png" alt="Prancha CAD-01 A3 plotada no AutoCAD 2027 em 9 camadas ABNT" loading="lazy" />
+          <div class="tcc-caption">
+            <strong>Prancha CAD-01 Real — AutoCAD 2027 (A3 ABNT · 9 Camadas):</strong> o preview acima é a renderização <strong>1:1 da própria plotagem PDF</strong> gerada no AutoCAD 2027 a partir do <code>.dwg</code>/<code>.dxf</code> (planta SIGeo recortada, corte hidráulico Caio Martins × Maré, tabela UTM 23S e carimbo NBR 16752).
+          </div>
+          <div class="tcc-card-actions">
+            <button type="button" class="tcc-act-btn primary" data-lb-open>🔍 Ampliar prancha</button>
+            <a class="tcc-act-btn teal" href="estudos/icarai-iot/prancha_cad_caio_martins_iot_abnt.pdf" download>⬇ Prancha A3 Plotada (.pdf AutoCAD)</a>
+            <a class="tcc-act-btn" href="estudos/icarai-iot/prancha_cad_caio_martins_iot_abnt.dwg" download>⬇ AutoCAD Nativo (.dwg)</a>
+            <a class="tcc-act-btn" href="estudos/icarai-iot/prancha_cad_caio_martins_iot_abnt.dxf" download>⬇ CAD 9 Camadas (.dxf)</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Entregável 3: Planilha Excel/CSV + Tabela Real dos 8 Sensores UTM 23S -->
+      <div class="tcc-card" style="margin-top:20px;">
+        <div class="tcc-chart-head" style="margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0 0 4px;">Planilha Auditável da Simulação &amp; Coordenadas Reais dos 8 Sensores IoT (EPSG:31983)</h3>
+            <p style="margin:0;font-size:12.5px;color:#475569;">A pasta de trabalho Excel traz <strong>3 abas</strong>: série temporal completa dos 47 intervalos RTC (chuva, maré, volume Caio Martins, bombas e condutividade), tabela georreferenciada dos 8 sensores e resumo auditado das bases oficiais.</p>
+          </div>
+          <div class="tcc-card-actions" style="margin-top:0;">
+            <a class="tcc-act-btn teal" href="estudos/icarai-iot/estudo_icarai_caio_martins_iot_simulacao.xlsx" download>⬇ Planilha Excel (.xlsx · 3 abas)</a>
+            <a class="tcc-act-btn" href="estudos/icarai-iot/estudo_icarai_caio_martins_iot_serie_temporal.csv" download>⬇ Série Temporal (.csv UTF-8)</a>
+          </div>
+        </div>
+        <div class="tcc-table-wrap">
+          <table class="tcc-table">
+            <thead>
+              <tr>
+                <th>Sensor</th>
+                <th>Rede</th>
+                <th>Localização (Snap 0,0 m SIGeo)</th>
+                <th>Este (UTM 23S)</th>
+                <th>Norte (UTM 23S)</th>
+                <th>Dist. Galeria</th>
+                <th>Risco I&amp;I / Papel</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>IOT-DRN-01</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#E0F2FE;color:#0369A1;">DRENAGEM</span></td><td>Foz Canal Av. Alm. Ary Parreiras</td><td style="font-family:ui-monospace,monospace;">693707.87 m</td><td style="font-family:ui-monospace,monospace;">7465381.90 m</td><td style="font-family:ui-monospace,monospace;">0.0 m</td><td>N/A (DRENAGEM)</td></tr>
+            <tr><td><strong>IOT-DRN-02</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#E0F2FE;color:#0369A1;">DRENAGEM</span></td><td>Rua Mariz e Barros x Campo de Sao Bento</td><td style="font-family:ui-monospace,monospace;">694166.77 m</td><td style="font-family:ui-monospace,monospace;">7465725.65 m</td><td style="font-family:ui-monospace,monospace;">0.0 m</td><td>N/A (DRENAGEM)</td></tr>
+            <tr><td><strong>IOT-DRN-03</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#E0F2FE;color:#0369A1;">DRENAGEM</span></td><td>Rua Pres. Backer x Estadio Caio Martins</td><td style="font-family:ui-monospace,monospace;">694448.03 m</td><td style="font-family:ui-monospace,monospace;">7465818.75 m</td><td style="font-family:ui-monospace,monospace;">0.0 m</td><td>N/A (DRENAGEM)</td></tr>
+            <tr><td><strong>IOT-DRN-04</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#E0F2FE;color:#0369A1;">DRENAGEM</span></td><td>Rua Miguel de Frias x Tavares de Macedo (Orla)</td><td style="font-family:ui-monospace,monospace;">693364.86 m</td><td style="font-family:ui-monospace,monospace;">7465747.20 m</td><td style="font-family:ui-monospace,monospace;">0.0 m</td><td>N/A (DRENAGEM)</td></tr>
+            <tr><td><strong>IOT-ESG-01</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#FFEDD5;color:#9A3412;">ESGOTO</span></td><td>PV Coletor-Tronco — Chegada ETE Icarai (1.350 l/s)</td><td style="font-family:ui-monospace,monospace;">693779.73 m</td><td style="font-family:ui-monospace,monospace;">7465397.20 m</td><td style="font-family:ui-monospace,monospace;">33.5 m</td><td>MODERADO (< 35 m)</td></tr>
+            <tr><td><strong>IOT-ESG-02</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#FFEDD5;color:#9A3412;">ESGOTO</span></td><td>PV Orla — Av. Alm. Ary Parreiras junto ao Canal</td><td style="font-family:ui-monospace,monospace;">693736.59 m</td><td style="font-family:ui-monospace,monospace;">7465450.71 m</td><td style="font-family:ui-monospace,monospace;">3.0 m</td><td>ALTO (< 15 m)</td></tr>
+            <tr><td><strong>IOT-ESG-03</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#FFEDD5;color:#9A3412;">ESGOTO</span></td><td>PV Rede Separadora — Mariz e Barros x Gaviao Peixoto</td><td style="font-family:ui-monospace,monospace;">694062.05 m</td><td style="font-family:ui-monospace,monospace;">7465650.62 m</td><td style="font-family:ui-monospace,monospace;">28.9 m</td><td>MODERADO (< 35 m)</td></tr>
+            <tr><td><strong>IOT-ESG-04</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#FFEDD5;color:#9A3412;">ESGOTO</span></td><td>PV Rede Separadora — Dr. Paulo Cesar x Av. Roberto Silveira</td><td style="font-family:ui-monospace,monospace;">694328.10 m</td><td style="font-family:ui-monospace,monospace;">7466069.10 m</td><td style="font-family:ui-monospace,monospace;">28.9 m</td><td>MODERADO (< 35 m)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COMO FOI FEITO (FERRAMENTAS + ANIMAÇÕES), FONTES & LGPD -->
+    <section id="sec-refs" class="tcc-sec">
+      <div class="tcc-sec-head">
+        <h2>4. Como Este Estudo e as Animações Foram Feitos · Fontes &amp; Limites</h2>
+        <span>Transparência total: ferramentas efetivamente utilizadas × programas para etapa de projeto executivo</span>
+      </div>
+
+      <div class="tcc-grid-2" style="margin-bottom:18px;">
+        <article class="tcc-card" style="border-top:3px solid var(--ios-teal);">
+          <h3>Programas Efetivamente Utilizados Neste Estudo</h3>
+          <ul>
+            <li><strong>QGIS 3.44 LTR (<code>EPSG:31983</code>):</strong> auditoria espacial das camadas oficiais HUB SIGeo (772 drenagem, 197 esgoto, 282 interseções 2D), posicionamento por <em>snap</em> 0,0 m dos 8 sensores, projeto <code>.qgz</code> e exportação cartográfica em 300 DPI (<code>.png</code> e <code>.pdf</code>).</li>
+            <li><strong>AutoCAD 2027 (<code>.dwg</code> / <code>.dxf</code> / <code>.pdf</code>):</strong> organização da Prancha CAD-01 em 9 camadas ABNT NBR 16752 e plotagem A3 1:1 (420 × 297 mm) diretamente pelo motor nativo do AutoCAD.</li>
+            <li><strong>Python:</strong> tratamento vetorial dos GeoJSONs oficiais, cálculo das coordenadas UTM 23S e geração automatizada da planilha Excel (<code>.xlsx</code> em 3 abas) e <code>.csv</code> UTF-8.</li>
+            <li><strong>Animações e WebGIS 3D (MapLibre GL JS + HTML5/CSS3/JS + SVG/DOM):</strong> o mapa 3D com prédios OpenStreetMap e toda a animação interativa dos 47 intervalos (nível da galeria, maré DHN, anel do Caio Martins, pulso de alerta dos 8 nós e velocidade 1×/2×/4×) são renderizados ao vivo no navegador em JavaScript + SVG/DOM.</li>
+            <li><strong>Excel / Power BI:</strong> base auditável pronta para inspeção tabular ou conexão direta em dashboards gerenciais.</li>
+          </ul>
+        </article>
+        <article class="tcc-card" style="border-top:3px solid var(--ios-blue);">
+          <h3>Programas para Continuidade (Etapa de Projeto Executivo)</h3>
+          <p>Como este trabalho é um <strong>estudo de caso com solução conceitual</strong> (baseado exclusivamente em dados públicos abertos 2D), a evolução para obra/projeto executivo pode incorporar:</p>
+          <ul>
+            <li><strong>EPA SWMM 5.2 / HEC-RAS:</strong> modelagem hidrodinâmica 1D/2D calibrada com chuvas medidas, MDT LiDAR e batimetria da foz.</li>
+            <li><strong>Autodesk Civil 3D:</strong> perfis longitudinais com cotas de geratriz (Z), interferências subterrâneas e quantitativos executivos.</li>
+            <li><strong>SCADA / LoRaWAN / MQTT:</strong> integração de sensores físicos reais em campo (nível radar IP68, sondas de condutividade ATEX e acionamento das bombas do reservatório).</li>
+          </ul>
+        </article>
+      </div>
+
       <div class="tcc-refs">
-        <p>ABNT — ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 7229</strong>: Projeto, construção e operação de sistemas de tanques sépticos (Anexo A — Ensaio de infiltração no solo). Rio de Janeiro: ABNT, 1993.</p>
+        <p>ABNT — ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 16752:2020</strong> (Desenho técnico — Requisitos para apresentação em folhas de desenho) e <strong>NBR 13133:2021</strong> (Execução de levantamento topográfico).</p>
         <p>DEFESA CIVIL DE NITERÓI. <strong>Plano de Contingência para Chuvas Intensas (Plancon 2025–2026)</strong>. Prefeitura Municipal de Niterói, Secretaria Municipal de Defesa Civil e Geotecnia, 2025.</p>
-        <p>IBGE — INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. <strong>Banco de Dados Geodésicos (BDG)</strong>: Relatório de Estação Geodésica 2994S (Igreja São Judas Tadeu, Icaraí — SIRGAS 2000 / UTM 23S). Rio de Janeiro: IBGE.</p>
-        <p>NITERÓI. Prefeitura Municipal. <strong>HUB SIGeo Niterói</strong>: Camadas oficiais de Rede de Drenagem (SECONSER), Rede de Esgoto e ETE Icaraí (operação Águas de Niterói), Hidrografia (SMARHS), Microbacia do Rio Icaraí e Limite de Bairros (Plano Diretor 2019). Disponível em: sigeo.niteroi.rj.gov.br.</p>
-        <p>NITERÓI. Secretaria Municipal de Conservação e Serviços Públicos (SECONSER). <strong>Plano Municipal de Saneamento Básico (PMSB) — Produto 4: Diagnóstico de Drenagem e Manejo das Águas Pluviais Urbanas</strong>. Niterói: PMN.</p>
-        <p>ION — EMPRESA DE INFRAESTRUTURA E OBRAS DE NITERÓI. <strong>Macrodrenagem da Bacia do Rio Icaraí — Reservatório Subterrâneo do Estádio Caio Martins</strong> (Edital jan/2026: 102.659 m³; contrato R$ 381.801.003,66; início das obras nov/2026). Disponível em: <a href="https://ion.niteroi.rj.gov.br/noticias/ion-publica-edital-para-as-obras-de-macrodrenagem-da-bacia-do-rio-icarai/" target="_blank" rel="noopener noreferrer">ion.niteroi.rj.gov.br</a>.</p>
-        <p>MARINHA DO BRASIL — DIRETORIA DE HIDROGRAFIA E NAVEGAÇÃO (DHN). <strong>Tábuas das Marés — Porto do Rio de Janeiro (Ilha Fiscal)</strong>: referência altimétrica de maré astronômica e sobreelevação meteorológica (NR). Rio de Janeiro: DHN/CHM.</p>
-        <p>U.S. EPA — ENVIRONMENTAL PROTECTION AGENCY. <strong>Storm Water Management Model (EPA SWMM 5.2)</strong> e interface Python <code>pyswmm</code>: modelagem hidráulica em onda dinâmica (Dynamic Wave) com regras de Controle em Tempo Real (RTC).</p>
+        <p>IBGE — INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. <strong>Banco de Dados Geodésicos (BDG)</strong>: Estação Geodésica 2994S (Icaraí — SIRGAS 2000 / UTM 23S).</p>
+        <p>ION — EMPRESA DE INFRAESTRUTURA E OBRAS DE NITERÓI. <strong>Macrodrenagem da Bacia do Rio Icaraí — Reservatório Subterrâneo do Estádio Caio Martins</strong> (Edital jan/2026: volume útil de referência 102.659 m³). Disponível em: <a href="https://ion.niteroi.rj.gov.br/noticias/ion-publica-edital-para-as-obras-de-macrodrenagem-da-bacia-do-rio-icarai/" target="_blank" rel="noopener noreferrer">ion.niteroi.rj.gov.br</a>.</p>
+        <p>MARINHA DO BRASIL — DIRETORIA DE HIDROGRAFIA E NAVEGAÇÃO (DHN). <strong>Tábuas das Marés — Porto do Rio de Janeiro (Ilha Fiscal)</strong>: referência altimétrica de maré astronômica e sobreelevação meteorológica (NR).</p>
+        <p>NITERÓI. Prefeitura Municipal. <strong>HUB SIGeo Niterói</strong>: Rede de Drenagem (SECONSER), Rede de Esgoto e ETE Icaraí 1.350 l/s (operação Águas de Niterói), Hidrografia (SMARHS), Microbacia do Rio Icaraí e Limite de Bairros (Plano Diretor 2019). Disponível em: <a href="https://www.sigeo.niteroi.rj.gov.br/" target="_blank" rel="noopener noreferrer">sigeo.niteroi.rj.gov.br</a>.</p>
+        <p>U.S. EPA — ENVIRONMENTAL PROTECTION AGENCY. <strong>Storm Water Management Model (EPA SWMM 5.2)</strong>: referência metodológica para modelagem hidráulica urbana e regras de Controle em Tempo Real (RTC) aplicáveis à etapa executiva.</p>
       </div>
-            <div class="tcc-card" style="margin-top:14px;border-left:3px solid #0F9A6B;background:#F8FAFC;">
-        <h3 style="margin:0 0 6px;font-size:14px;color:#0F172A;">Segurança da Informação, Infraestrutura &amp; Governança (LGPD)</h3>
-        <p style="margin:0;font-size:12.5px;line-height:1.55;color:#334155;">
-          <strong>Dados 100% Públicos:</strong> todas as camadas vetoriais provêm do <em>HUB SIGeo Niterói</em> (acesso público aberto), sem dados pessoais (LGPD), credenciais, telemetria privada ou exposição de vulnerabilidades operacionais sensíveis.
-          <strong>Hardening Web &amp; Infraestrutura:</strong> arquitetura estática client-side sob HTTPS (GitHub Pages), <em>Content Security Policy (CSP)</em> restritiva aos domínios cartográficos oficiais, <em>Subresource Integrity (SRI SHA-384)</em> na biblioteca WebGL, sanitização anti-XSS nos popups e pranchas SVG 100% resilientes offline.
+      <div class="tcc-card" style="margin-top:14px;border-left:3px solid #0F9A6B;background:#F8FAFC;">
+        <h3 style="margin:0 0 6px;font-size:14px;color:#0F172A;">Limites de Inferência, Segurança da Informação &amp; LGPD</h3>
+        <p style="margin:0;font-size:12.5px;line-height:1.58;color:#334155;">
+          <strong>Triagem conceitual ≠ Projeto executivo:</strong> este estudo de caso integra camadas públicas 2D (SIGeo) a uma simulação hidráulica conceitual. Projeto executivo exige levantamento topobatimétrico/MDT LiDAR, sondagens SPT/NA, cadastro com cota de geratriz (Z) e calibração hidrométrica de campo.
+          <strong>Dados 100% Públicos (LGPD):</strong> nenhuma informação pessoal, corporativa interna ou credencial é utilizada; site estático HTTPS com CSP restritiva, SRI SHA-384 e entregáveis auditáveis offline.
         </p>
       </div>
-      <div class="tcc-footer-bar">
-        <span>Amanda Marceli Perez Rodrigues · Engenharia Ambiental e Sanitária · Niterói/RJ</span>
+      <footer class="tcc-footer-bar">
+        <span><strong>Amanda M. P. Rodrigues — Estudante de Engenharia</strong> · Niterói, RJ · <a href="index.html" style="color:#0A84FF;text-decoration:none;font-weight:600;">Voltar ao Portfólio</a></span>
         <a href="#webgis-stage">↑ Voltar ao WebGIS 3D Interativo</a>
-      </div>
+      </footer>
     </section>
 
   </div>
@@ -2044,7 +1414,7 @@
     if (m) {
       const box = document.createElement("div");
       box.style.cssText = "position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#EEF4FB;color:#0F172A;font:600 14px/1.5 -apple-system,sans-serif;text-align:center;";
-      box.textContent = "Motor WebGL 3D indisponível offline ou bloqueado pela rede. Role abaixo para acessar o Dossiê Técnico, os 3 Mapas Cartográficos e as 3 Pranchas CAD (100% vetoriais offline).";
+      box.textContent = "Motor WebGL 3D indisponível offline ou bloqueado pela rede. Role abaixo para acessar o Estudo de Caso (Caio Martins × IoT × Maré), o Mapa Cartográfico EPSG:31983, a Prancha CAD DXF e a Planilha Excel.";
       m.appendChild(box);
     }
     return;
@@ -2948,7 +2318,7 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
       type: "FeatureCollection",
       name: "icarai_sigeo_drenagem_esgoto",
       metadata: {
-        autora: "Amanda Marceli Perez Rodrigues",
+        autora: "Amanda M. P. Rodrigues — Estudante de Engenharia",
         fontes_oficiais: "HUB SIGeo Niteroi (SECONSER Rede de Drenagem, Rede de Esgoto, ETE Icarai, SMARHS Hidrografia, Microbacia Rio Icarai)",
         chuva_mm_h: rain, mare_baia_m: tide, lamina_est_cm: lastMetrics.depthCm, risco_esgoto: lastMetrics.sewerRisk
       },
@@ -2984,7 +2354,7 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
       ctx.fillRect(0, out.height - barH, out.width, barH);
       ctx.fillStyle = "#FFFFFF";
       ctx.font = `600 ${Math.round(barH * 0.33)}px -apple-system, BlinkMacSystemFont, Inter, sans-serif`;
-      ctx.fillText(`Icaraí WebGIS 3D (SIGeo Niterói) · Chuva ${rain} mm/h · Maré ${tide.toFixed(1).replace(".", ",")} m · Lâmina ${lastMetrics.depthCm} cm · Amanda Marceli`, 18, out.height - Math.round(barH * 0.35));
+      ctx.fillText(`Icaraí WebGIS 3D (SIGeo Niterói) · Chuva ${rain} mm/h · Maré ${tide.toFixed(1).replace(".", ",")} m · Lâmina ${lastMetrics.depthCm} cm · Amanda M. P. Rodrigues — Estudante de Engenharia`, 18, out.height - Math.round(barH * 0.35));
       const a = document.createElement("a");
       a.href = out.toDataURL("image/png"); a.download = `icarai-webgis-3d-sigeo-${rain}mm.png`; a.click();
     } catch (err) {
@@ -3114,7 +2484,7 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
 })();
 </script>
 
-<!-- LIGHTBOX: VISUALIZAÇÃO AMPLIADA AO CLIQUE (MAPAS QGIS E PRANCHAS CAD) -->
+<!-- LIGHTBOX iOS: VISUALIZAÇÃO AMPLIADA (MAPA CARTOGRÁFICO EPSG:31983 E PRANCHA CAD DXF 1:1) -->
 <div class="tcc-lb" id="tcc-lightbox" role="dialog" aria-modal="true" aria-labelledby="tcc-lb-title">
   <div class="tcc-lb-box">
     <div class="tcc-lb-head">
@@ -3126,8 +2496,8 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
         <button type="button" class="tcc-act-btn" id="lb-zoom-out" aria-label="Diminuir zoom">−</button>
         <button type="button" class="tcc-act-btn" id="lb-zoom-reset">100%</button>
         <button type="button" class="tcc-act-btn" id="lb-zoom-in" aria-label="Aumentar zoom">+</button>
-        <button type="button" class="tcc-act-btn primary" id="lb-dl-png">⬇ Baixar PNG</button>
-        <button type="button" class="tcc-act-btn" id="lb-dl-svg">⬇ SVG</button>
+        <a class="tcc-act-btn primary" id="lb-dl-pdf" href="#" download>⬇ Baixar PDF</a>
+        <a class="tcc-act-btn" id="lb-dl-png" href="#" download>⬇ PNG 300 DPI</a>
         <button type="button" class="tcc-act-btn" id="lb-close" aria-label="Fechar visualização">✕ Fechar</button>
       </div>
     </div>
@@ -3140,157 +2510,47 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
 
 <script>
 (function(){
-  // 1. Gráfico Comparativo Problema × Solução (Lâmina d'Água vs Redução de Pico)
-  const CHART_DATA = {
-    lamina: {
-      title: "Comparativo por Setor — Lâmina d'Água de Triagem (Antes × Com 8 SBN)",
-      legend: '<span><i style="background:var(--ios-red)"></i>Cenário Atual (sem SBN)</span><span><i style="background:var(--ios-teal)"></i>Cenário com Plano 8 SBN + Válvula Flap (-38% est.)</span>',
-      rows: [
-        { label: "Ary Parreiras / Foz", sub: "SBN-07 + SBN-08", before: 65, after: 40, unit: "cm", max: 70 },
-        { label: "Dr. Paulo César / João Pessoa", sub: "SBN-02 + SBN-03", before: 55, after: 34, unit: "cm", max: 70 },
-        { label: "Campo de São Bento / Mariz", sub: "SBN-01 + SBN-06", before: 50, after: 31, unit: "cm", max: 70 },
-        { label: "Pres. Backer / Cinco de Julho", sub: "SBN-04", before: 45, after: 28, unit: "cm", max: 70 },
-        { label: "Orla / Miguel de Frias", sub: "SBN-05 + SBN-08", before: 40, after: 25, unit: "cm", max: 70 }
-      ]
-    },
-    pico: {
-      title: "Eficiência Hidráulica Indicativa — Redução de Pico / Volume Retido (%)",
-      legend: '<span><i style="background:var(--ios-blue)"></i>Redução estimada no escoamento de pico (triagem conceitual)</span>',
-      rows: [
-        { label: "SBN-02/03 · Poços + Vala Filtrante", sub: "Dr. Paulo César / João Pessoa", val: 38, unit: "%", max: 50 },
-        { label: "SBN-01 · Parque-Esponja (~3.200 m³)", sub: "Campo de São Bento", val: 35, unit: "%", max: 50 },
-        { label: "SBN-08 · Válvula Flap Antirretorno", sub: "Foz Ary Parreiras (maré +1,9 m)", val: 32, unit: "%", max: 50 },
-        { label: "SBN-07 · Caixa de Detenção", sub: "Confluência Rio Icaraí / ETE", val: 28, unit: "%", max: 50 },
-        { label: "SBN-04/05/06 · Trincheiras e Jardins", sub: "Planície urbana de Icaraí", val: 30, unit: "%", max: 50 }
-      ]
-    }
-  };
-
-  const barsEl = document.getElementById('tcc-chart-bars');
-  const titleEl = document.getElementById('chart-title');
-  const legendEl = document.getElementById('chart-legend');
-
-  function renderChart(mode){
-    const cfg = CHART_DATA[mode];
-    if(!cfg || !barsEl) return;
-    titleEl.textContent = cfg.title;
-    legendEl.innerHTML = cfg.legend;
-    if(mode === 'lamina'){
-      barsEl.innerHTML = cfg.rows.map(r => {
-        const w1 = Math.round((r.before / r.max) * 100);
-        const w2 = Math.round((r.after / r.max) * 100);
-        return '<div class="tcc-bar-row">' +
-          '<div class="tcc-bar-label">' + r.label + '<small>' + r.sub + '</small></div>' +
-          '<div class="tcc-bar-tracks">' +
-            '<div class="tcc-track"><div class="tcc-fill before" style="width:' + w1 + '%"></div><span class="tcc-val">' + r.before + ' ' + r.unit + '</span></div>' +
-            '<div class="tcc-track"><div class="tcc-fill after" style="width:' + w2 + '%"></div><span class="tcc-val">' + r.after + ' ' + r.unit + '</span></div>' +
-          '</div></div>';
-      }).join('');
-    } else {
-      barsEl.innerHTML = cfg.rows.map(r => {
-        const w = Math.round((r.val / r.max) * 100);
-        return '<div class="tcc-bar-row">' +
-          '<div class="tcc-bar-label">' + r.label + '<small>' + r.sub + '</small></div>' +
-          '<div class="tcc-bar-tracks">' +
-            '<div class="tcc-track"><div class="tcc-fill blue" style="width:' + w + '%"></div><span class="tcc-val">-' + r.val + r.unit + '</span></div>' +
-          '</div></div>';
-      }).join('');
-    }
-  }
-  document.querySelectorAll('[data-chart-mode]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-chart-mode]').forEach(b => {
-        const a = b === btn;
-        b.classList.toggle('is-active', a);
-        b.setAttribute('aria-selected', a ? 'true' : 'false');
-      });
-      renderChart(btn.getAttribute('data-chart-mode'));
-    });
-  });
-  renderChart('lamina');
-
-  // 2. Abas da Planilha (Matriz 8 SBN vs Planilha 5 Setores)
-  document.querySelectorAll('[data-sheet-tab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-sheet-tab');
-      document.querySelectorAll('[data-sheet-tab]').forEach(b => {
-        const a = b === btn;
-        b.classList.toggle('is-active', a);
-        b.setAttribute('aria-selected', a ? 'true' : 'false');
-      });
-      document.querySelectorAll('[data-sheet-panel]').forEach(p => {
-        p.classList.toggle('is-hidden', p.getAttribute('data-sheet-panel') !== target);
-      });
-    });
-  });
-
-  // 3. Exportação de SVG para PNG em alta resolução ou SVG vetorial
-  function downloadSvgFile(svgEl, filename){
-    const xml = new XMLSerializer().serializeToString(svgEl);
-    const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = filename + '.svg';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-  function downloadPngFromSvg(svgEl, filename){
-    const clone = svgEl.cloneNode(true);
-    const vb = (svgEl.getAttribute('viewBox') || '0 0 800 600').split(/\s+/).map(Number);
-    const w = (vb[2] || 800) * 3;
-    const h = (vb[3] || 600) * 3;
-    clone.setAttribute('width', w);
-    clone.setAttribute('height', h);
-    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    const xml = new XMLSerializer().serializeToString(clone);
-    const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const img = new Image();
-    img.onload = function(){
-      const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
-      URL.revokeObjectURL(url);
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = filename + '.png';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    };
-    img.src = url;
-  }
-
-  // 4. Lightbox Ampliado ao Clique (Mapas QGIS e Pranchas CAD)
   const lb = document.getElementById('tcc-lightbox');
   const lbTitle = document.getElementById('tcc-lb-title');
   const lbNorm = document.getElementById('tcc-lb-norm');
   const lbCanvas = document.getElementById('tcc-lb-canvas');
   const lbCaption = document.getElementById('tcc-lb-caption');
   const lbZoomReset = document.getElementById('lb-zoom-reset');
-  let currentSvg = null, currentSlug = 'mapa', zoomLevel = 1;
+  const lbDlPdf = document.getElementById('lb-dl-pdf');
+  const lbDlPng = document.getElementById('lb-dl-png');
+  let zoomLevel = 1;
 
   function applyZoom(){
     if(lbCanvas) lbCanvas.style.transform = 'scale(' + zoomLevel + ')';
     if(lbZoomReset) lbZoomReset.textContent = Math.round(zoomLevel * 100) + '%';
   }
+
   function openLightboxFromCard(card){
-    const svg = card.querySelector('svg.tcc-svg');
-    if(!svg || !lb) return;
-    currentSvg = svg;
-    currentSlug = card.getAttribute('data-lb-slug') || 'prancha';
+    const src = card.getAttribute('data-lb-src');
+    const pdf = card.getAttribute('data-lb-pdf') || '';
+    if(!src || !lb) return;
+    const slug = card.getAttribute('data-lb-slug') || 'prancha';
     lbTitle.textContent = card.getAttribute('data-lb-title') || 'Visualização ampliada';
     lbNorm.textContent = card.getAttribute('data-lb-norm') || '';
     const cap = card.querySelector('.tcc-caption');
     lbCaption.innerHTML = cap ? cap.innerHTML : '';
+    if(lbDlPdf){
+      if(pdf){ lbDlPdf.style.display = ''; lbDlPdf.href = pdf; lbDlPdf.setAttribute('download', slug + '.pdf'); }
+      else { lbDlPdf.style.display = 'none'; }
+    }
+    if(lbDlPng){ lbDlPng.href = src; lbDlPng.setAttribute('download', slug + '.png'); }
     lbCanvas.innerHTML = '';
-    lbCanvas.appendChild(svg.cloneNode(true));
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = lbTitle.textContent;
+    img.style.cssText = 'max-width:100%;height:auto;display:block;border-radius:10px;background:#FFFFFF;';
+    lbCanvas.appendChild(img);
     zoomLevel = 1;
     applyZoom();
     lb.classList.add('is-open');
     document.body.style.overflow = 'hidden';
   }
+
   function closeLightbox(){
     if(!lb) return;
     lb.classList.remove('is-open');
@@ -3298,91 +2558,21 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
   }
 
   document.querySelectorAll('.tcc-map-card, .tcc-cad-card').forEach(card => {
-    const svg = card.querySelector('svg.tcc-svg');
-    const slug = card.getAttribute('data-lb-slug') || 'arquivo';
-    if(svg) svg.addEventListener('click', () => openLightboxFromCard(card));
+    const preview = card.querySelector('.deliverable-preview');
+    if(preview) preview.addEventListener('click', () => openLightboxFromCard(card));
     const openBtn = card.querySelector('[data-lb-open]');
     if(openBtn) openBtn.addEventListener('click', () => openLightboxFromCard(card));
-    const pngBtn = card.querySelector('[data-dl-png]');
-    if(pngBtn && svg) pngBtn.addEventListener('click', () => downloadPngFromSvg(svg, slug));
-    const svgBtn = card.querySelector('[data-dl-svg]');
-    if(svgBtn && svg) svgBtn.addEventListener('click', () => downloadSvgFile(svg, slug));
   });
 
-  document.getElementById('lb-zoom-in')?.addEventListener('click', () => { zoomLevel = Math.min(2.2, +(zoomLevel + 0.25).toFixed(2)); applyZoom(); });
+  document.getElementById('lb-zoom-in')?.addEventListener('click', () => { zoomLevel = Math.min(2.4, +(zoomLevel + 0.25).toFixed(2)); applyZoom(); });
   document.getElementById('lb-zoom-out')?.addEventListener('click', () => { zoomLevel = Math.max(0.75, +(zoomLevel - 0.25).toFixed(2)); applyZoom(); });
   document.getElementById('lb-zoom-reset')?.addEventListener('click', () => { zoomLevel = 1; applyZoom(); });
-  document.getElementById('lb-dl-png')?.addEventListener('click', () => { if(currentSvg) downloadPngFromSvg(currentSvg, currentSlug); });
-  document.getElementById('lb-dl-svg')?.addEventListener('click', () => { if(currentSvg) downloadSvgFile(currentSvg, currentSlug); });
   document.getElementById('lb-close')?.addEventListener('click', closeLightbox);
   lb?.addEventListener('click', e => { if(e.target === lb) closeLightbox(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
-
-  // 5. Downloads da Central de Arquivos (Planilha CSV Excel + GeoJSON QGIS + Atalho Mapa 01)
-  document.getElementById('btn-dl-planilha')?.addEventListener('click', () => {
-    const rows = [
-      ['SECAO','CODIGO','LOCALIZACAO','TIPOLOGIA_OU_PROBLEMA','FUNCAO_OU_SOLUCAO','INDICADOR_TRIAGEM','PRE_REQUISITO_CAMPO'],
-      ['RESUMO_SIGEO','AREA_BAIRRO','Bairro de Icarai (Niteroi/RJ)','Limite oficial HUB SIGeo (413 vertices)','2,41 km2 (240,9 ha | Perim. 7,76 km)','SIRGAS 2000 / UTM 23S','Base oficial Plano Diretor 2019'],
-      ['RESUMO_SIGEO','MACROBACIA','Bacia do Rio Icarai','Area de contribuicao hidrografica','7,50 km2 (SECONSER + SMARHS)','970 trechos (773 drenagem + 197 esgoto)','ETE Icarai 1.350 l/s'],
-      ['MATRIZ_SBN','SBN-01','Campo de Sao Bento','Parque-Esponja / Biorretencao','Amortecer pico do Rio Icarai (~3.200 m3)','-35% pico est.','Topografia + paisagismo'],
-      ['MATRIZ_SBN','SBN-02','Rua Dr. Paulo Cesar x Av. Roberto Silveira','Bateria de Pocos de Infiltracao','Recarga direta no ponto critico do Plancon','-35 a 40% pico','SPT + Ensaio NA'],
-      ['MATRIZ_SBN','SBN-03','Rua Joao Pessoa x Av. Roberto Silveira','Pocos + Vala Filtrante','Eliminar bolsao recorrente e aliviar galeria','-38% lamina est.','SPT + Ensaio NA'],
-      ['MATRIZ_SBN','SBN-04','Rua Pres. Backer x Cinco de Julho','Trincheiras + Jardins de Chuva','Infiltracao rasa no eixo noroeste','-38% lamina est.','Cadastro de interferencias'],
-      ['MATRIZ_SBN','SBN-05','Rua Miguel de Frias x Tavares de Macedo','Pocos Modulares em Calcada','Interceptar enxurrada antes da orla','-38% lamina est.','SPT + Cota NA'],
-      ['MATRIZ_SBN','SBN-06','Rua Mariz e Barros x Gaviao Peixoto','Jardins de Chuva + Piso Permeavel','Reduzir escoamento e aliviar PVs de esgoto','-30% carga est.','Video-inspecao esgoto'],
-      ['MATRIZ_SBN','SBN-07','Confluencia Rio Icarai x Av. Ary Parreiras','Caixa de Detencao + Trincheira','Amortecer chegada do Rio Icarai junto a ETE','-25 a 30% pico','Sondagem + desarenador'],
-      ['MATRIZ_SBN','SBN-08','Foz Canal Ary Parreiras x Praia de Icarai','Valvula Flap Antirretorno','Bloquear mare alta (+1,9 m) e reduzir remanso','-38% lamina foz','Batimetria + manutencao']
-    ];
-    const csv = '﻿' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(';')).join('\r\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'estudo-icarai-planilha-sbn-setores.csv';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
-
-  document.getElementById('btn-dl-qgis-geojson')?.addEventListener('click', () => {
-    const geoBtn = document.getElementById('btn-geojson');
-    if(geoBtn) geoBtn.click();
-  });
-
-  document.getElementById('btn-open-map01')?.addEventListener('click', () => {
-    const firstMap = document.querySelector('#sec-mapas .tcc-map-card');
-    if(firstMap) openLightboxFromCard(firstMap);
-  });
 })();
 </script>
-
-  <script src="ios-seg.js?v=3" defer></script>
-
-<script id="ba-compare-script">
-(function () {
-  var stage = document.getElementById('cad-stage');
-  var clip = document.getElementById('cad-after-clip');
-  var div = document.getElementById('cad-divider');
-  var hdl = document.getElementById('cad-handle');
-  var dragging = false;
-  function setPos(pct) {
-    var p = Math.max(2, Math.min(98, pct));
-    clip.style.clipPath = 'inset(0 0 0 ' + p + '%)';
-    div.style.left = p + '%';
-    hdl.style.left = p + '%';
-  }
-  setPos(50);
-  function fromX(x) { var r = stage.getBoundingClientRect(); setPos(((x - r.left) / r.width) * 100); }
-  stage.addEventListener('pointerdown', function (e) { dragging = true; fromX(e.clientX); });
-  window.addEventListener('pointermove', function (e) { if (dragging) fromX(e.clientX); });
-  window.addEventListener('pointerup', function () { dragging = false; });
-  document.querySelectorAll('#cad00-seg-pos button').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('#cad00-seg-pos button').forEach(function (b) { b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
-      setPos(Number(btn.getAttribute('data-pos')));
-    });
-  });
-})();
-</script>
+<script src="ios-seg.js?v=3" defer></script>
 
 <script>
 (function() {
@@ -3497,8 +2687,20 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
         r.setAttribute("fill", col); r.setAttribute("stroke", "#fff"); r.setAttribute("stroke-width", "1.8");
         g.appendChild(r);
       }
+      const lblOffsets = {
+        "IOT-DRN-01": [-12, 16, "end"],
+        "IOT-ESG-01": [12, 14, "start"],
+        "IOT-ESG-02": [-12, -10, "end"],
+        "IOT-DRN-02": [11, -6, "start"],
+        "IOT-DRN-03": [12, 14, "start"],
+        "IOT-DRN-04": [-12, -8, "end"],
+        "IOT-ESG-03": [-12, 14, "end"],
+        "IOT-ESG-04": [11, -6, "start"]
+      };
+      const [odx, ody, oanc] = lblOffsets[s.id] || [11, 4, "start"];
       const txt = document.createElementNS(ns, "text");
-      txt.setAttribute("x", s.x + 11); txt.setAttribute("y", s.y + 4);
+      txt.setAttribute("x", s.x + odx); txt.setAttribute("y", s.y + ody);
+      txt.setAttribute("text-anchor", oanc);
       txt.setAttribute("fill", "#F8FAFC"); txt.setAttribute("font-size", "9.5"); txt.setAttribute("font-weight", "750");
       txt.setAttribute("font-family", "ui-monospace, monospace");
       txt.setAttribute("paint-order", "stroke"); txt.setAttribute("stroke", "#0B1220"); txt.setAttribute("stroke-width", "3");
@@ -3590,32 +2792,3 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
 
 </body>
 </html>
-
-
-<!-- Opções de exportação QGIS/CAD e remoção da dica duplicada de ampliação -->
-<script id="qgis-cad-download-options">
-(() => {
-  document.querySelectorAll('.tcc-zoom-pill').forEach(el => el.remove());
-  const downloadDxf = (svg, slug) => {
-    const vb=(svg.getAttribute('viewBox')||'0 0 460 340').split(/[ ,]+/).map(Number), vx=vb[0]||0, vy=vb[1]||0, w=vb[2]||460, h=vb[3]||340, out=[];
-    const pt=(x,y)=>[+(x-vx).toFixed(3),+(vy+h-y).toFixed(3)];
-    const poly=(pts,closed=false)=>{if(pts.length<2)return;let s='0\nLWPOLYLINE\n8\n0\n90\n'+pts.length+'\n70\n'+(closed?1:0)+'\n';pts.forEach(p=>{let q=pt(p[0],p[1]);s+='10\n'+q[0]+'\n20\n'+q[1]+'\n'});out.push(s)};
-    const n=(e,a)=>parseFloat(e.getAttribute(a))||0;
-    svg.querySelectorAll('path,line,rect,polyline,polygon,circle,ellipse,text').forEach(e=>{
-      if(e.closest('defs'))return; const t=e.tagName.toLowerCase();
-      if(t==='path'){try{let len=e.getTotalLength(),steps=Math.max(2,Math.min(1000,Math.ceil(len/2))),p=[];for(let i=0;i<=steps;i++){let q=e.getPointAtLength(len*i/steps);p.push([q.x,q.y])}poly(p,/[zZ]/.test(e.getAttribute('d')||''))}catch(_){}}
-      else if(t==='line'){let a=pt(n(e,'x1'),n(e,'y1')),b=pt(n(e,'x2'),n(e,'y2'));out.push('0\nLINE\n8\n0\n10\n'+a[0]+'\n20\n'+a[1]+'\n30\n0\n11\n'+b[0]+'\n21\n'+b[1]+'\n31\n0\n')}
-      else if(t==='rect'){let x=n(e,'x'),y=n(e,'y'),a=n(e,'width'),b=n(e,'height');if(a&&b)poly([[x,y],[x+a,y],[x+a,y+b],[x,y+b]],true)}
-      else if(t==='circle'||t==='ellipse'){let cx=n(e,'cx'),cy=n(e,'cy'),rx=n(e,t==='circle'?'r':'rx'),ry=n(e,t==='circle'?'r':'ry'),p=[];for(let i=0;i<=48;i++){let a=2*Math.PI*i/48;p.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}if(rx&&ry)poly(p,true)}
-      else if(t==='polyline'||t==='polygon'){let a=(e.getAttribute('points')||'').match(/-?\d*\.?\d+(?:[eE][+-]?\d+)?/g)||[],p=[];for(let i=0;i+1<a.length;i+=2)p.push([+a[i],+a[i+1]]);poly(p,t==='polygon')}
-      else if(t==='text'){let value=(e.textContent||'').replace(/\s+/g,' ').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,'');if(!value)return;let p=pt(n(e,'x'),n(e,'y'));out.push('0\nTEXT\n8\n0\n10\n'+p[0]+'\n20\n'+p[1]+'\n30\n0\n40\n'+Math.max(1,n(e,'font-size')||10)+'\n1\n'+value+'\n')}
-    });
-    const d='0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n'+out.join('')+'0\nENDSEC\n0\nEOF\n', url=URL.createObjectURL(new Blob([d],{type:'application/dxf'})), a=document.createElement('a');a.href=url;a.download=slug+'.dxf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  };
-  document.querySelectorAll('.tcc-map-card, .tcc-cad-card').forEach(card => {
-    const actions=card.querySelector('.tcc-card-actions'), slug=card.dataset.lbSlug||'arquivo'; if(!actions)return;
-    if(card.matches('.tcc-map-card')&&!actions.querySelector('[data-codex-qgis]')){const b=document.createElement('button');b.type='button';b.className='tcc-act-btn';b.dataset.codexQgis='';b.textContent='⬇ Camadas para QGIS (.geojson)';b.title='Baixar camadas vetoriais para abrir no QGIS';b.onclick=()=>document.getElementById('btn-geojson')?.click();actions.appendChild(b)}
-    if((card.matches('.tcc-cad-card')||card.matches('.tcc-map-card'))&&!actions.querySelector('[data-codex-dxf]')){const b=document.createElement('button');b.type='button';b.className='tcc-act-btn';b.dataset.codexDxf='';b.textContent='⬇ Arquivo DXF para CAD';b.title='Baixar desenho esquemático editável em CAD';b.onclick=()=>{const svg=card.querySelector('svg');if(svg)downloadDxf(svg,slug)};actions.appendChild(b)}
-  });
-})();
-</script>
