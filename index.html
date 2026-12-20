@@ -35,6 +35,9 @@
 .dz-sec .dz-card.is-hidden{display:none}
 .dz-sec .dz-tx{flex:1}
 @media(max-width:900px){.dz-sec .dz{grid-template-columns:minmax(0,1fr)}}
+
+#fz-t7:checked~.fz-seg label[for=fz-t7]{background:#fff;color:#0a84ff;box-shadow:0 2px 8px rgba(0,0,0,.09),0 .5px 1px rgba(0,0,0,.06)}
+#fz-t7:checked~.fz-panels .fz-panel[data-p="7"]{display:flex!important;flex-direction:column;gap:14px}
 </style>
   <link rel="stylesheet" href="ios-buttons.css?v=4">
 </head>
@@ -104,6 +107,7 @@
     <div class="mp-topbar-actions">
       <button type="button" class="mp-icon-btn" id="btn-reload-map">Reiniciar</button>
       <button type="button" class="mp-icon-btn" id="btn-fullscreen-map">Tela cheia</button>
+      <a class="mp-icon-btn" href="painel-monitoramento-icarai.html">Painel CCO ↗</a>
       <a class="mp-icon-btn" href="mapa-3d-icarai.html">Abrir página ↗</a>
     </div>
   </div>
@@ -126,8 +130,8 @@
 <p>WebGIS 3D georreferenciado da Bacia do Rio Icaraí (7,50 km², Niterói/RJ) integrando redes oficiais do HUB SIGeo Niterói (drenagem SECONSER, esgoto sanitário, Canal da Ary Parreiras e ETE Icaraí) com triagem conceitual 3D de chuva intensa × maré na Baía de Guanabara, máscara de foco na bacia, coordenadas em SIRGAS 2000 / UTM 23S e exportação em GeoJSON para QGIS.</p>
 <ul class="pj-kpis"><li><b>970 trechos oficiais</b><small>773 trechos de drenagem (SECONSER) e 197 de rede coletora de esgoto (SIGeo) recortados na Bacia do Rio Icaraí</small></li><li><b>Triagem Chuva × Maré</b><small>simulação indicativa de remanso na foz, sobrecarga no Canal Ary Parreiras, PVs críticos e maré costeira na enseada</small></li><li><b>SIRGAS 2000 · UTM 23S</b><small>geolocalização em tempo real (EPSG:31983), escala métrica, popups técnicos e exportação direta em GeoJSON e PNG</small></li></ul>
 <p class="mp-meta"><strong>Bases oficiais e ferramentas:</strong> HUB SIGeo Niterói (SECONSER Drenagem e Esgoto, SMARHS Hidrografia, Microbacia Plano Diretor 2019 e ETE Icaraí 1.350 l/s), MapLibre GL JS (WebGL), prédios 3D OpenStreetMap, relevo DEM, Esri Street/Imagery e interface interativa em HTML, CSS e JavaScript.</p>
-<div class="used"><span>HUB SIGeo Niterói</span><span>SIRGAS 2000 · UTM 23S</span><span>MapLibre GL 3D</span><span>QGIS GeoJSON</span><span>Drenagem &amp; Esgoto</span></div>
-  <div class="actions"><a class="btn" href="mapa-3d-icarai.html">Abrir WebGIS 3D completo →</a><button type="button" class="btn btn-ghost" id="btn-fullscreen-secondary">Expandir mapa aqui</button></div>
+<div class="used"><span>HUB SIGeo Niterói</span><span>SIRGAS 2000 · UTM 23S</span><span>MapLibre GL 3D</span><span>Gêmeo IoT (8 nós)</span><span>Painel CCO SCADA</span><span>Caio Martins (102.659 m³)</span></div>
+  <div class="actions"><a class="btn" href="mapa-3d-icarai.html">Abrir WebGIS 3D completo →</a><a class="btn btn-ghost" href="painel-monitoramento-icarai.html">Abrir Painel CCO IoT →</a><button type="button" class="btn btn-ghost" id="btn-fullscreen-secondary">Expandir mapa aqui</button></div>
 </div>
 </div>
 </section>
@@ -139,13 +143,15 @@
     <h2>O que eu já <em>fiz com dados</em></h2>
   </div>
   <div class="dz-seg" role="tablist" aria-label="Filtrar projetos por área">
-    <button type="button" class="is-active" data-dz-filter="all" aria-selected="true">Todos (6)</button>
-    <button type="button" data-dz-filter="saneamento" aria-selected="false">Saneamento &amp; Dados (2)</button>
+    <button type="button" class="is-active" data-dz-filter="all" aria-selected="true">Todos (8)</button>
+    <button type="button" data-dz-filter="saneamento" aria-selected="false">Saneamento &amp; Dados (4)</button>
     <button type="button" data-dz-filter="cad" aria-selected="false">CAD &amp; Engenharia (2)</button>
     <button type="button" data-dz-filter="geo" aria-selected="false">Geoprocessamento (2)</button>
   </div>
 </div>
 <div class="dz">
+<a class="dz-card" data-cat="saneamento" href="mapa-3d-icarai.html"><span class="dz-img dz-kpi"><b>102.659 m³</b><small>reservatório Caio Martins · 970 trechos SIGeo + WebGIS 3D</small></span><span class="dz-tx"><small>WebGIS 3D · Drenagem · IoT</small><b>Drenagem, Caio Martins e Gêmeo IoT em Icaraí</b><span>Mapa 3D da Bacia do Rio Icaraí (7,50 km²) com redes oficiais SIGeo, obra Caio Martins, 8 sensores IoT, equipamentos em campo e planilha de custos.</span></span></a>
+<a class="dz-card" data-cat="saneamento" href="painel-monitoramento-icarai.html"><span class="dz-img dz-kpi"><b>8 nós IoT</b><small>SCADA em tempo real · Pluviometria + RTC Caio Martins</small></span><span class="dz-tx"><small>Painel CCO · SCADA · Pluviometria</small><b>Painel de Monitoramento de Chuva e Drenagem</b><span>Painel operacional com 4 estações pluviométricas, mapa satélite/ruas, nível do reservatório, hidrograma, modo fail-safe e exportação CSV.</span></span></a>
 <a class="dz-card" data-cat="cad" href="estudo-coletor.html"><span class="dz-img"><img src="img/prancha-coletor.jpg" alt="Prancha do estudo de alternativa locacional do coletor-tronco" width="1400" height="990" loading="lazy" decoding="async"></span><span class="dz-tx"><small>Estudo técnico · Python · CAD</small><b>Alternativa locacional de um coletor-tronco</b><span>Rotas comparadas com dados reais, análise multicritério com pesos testados e pré-dimensionamento da rede inicial na bacia da lagoa.</span></span></a>
 <a class="dz-card" data-cat="cad" href="estudo-parcelamento.html"><span class="dz-img"><img src="img/parcelamento-prancha.jpg" alt="Prancha do pré-dimensionamento de parcelamento e drenagem de uma gleba" width="1400" height="990" loading="lazy" decoding="async"></span><span class="dz-tx"><small>Pré-projeto · CAD · Agrimensura</small><b>Parcelamento e drenagem de uma gleba</b><span>Poligonal com azimutes, lotes, faixa de proteção e drenagem pluvial pelo método racional, com desenho em CAD.</span></span></a>
 <a class="dz-card" data-cat="saneamento" href="estudo-saneamento-snis.html"><span class="dz-img dz-kpi"><b>19,9%</b><small>perdas de água em Niterói · meta Portaria 490 ≤ 25%</small></span><span class="dz-tx"><small>Dashboard · Excel · Power BI (DAX/M)</small><b>Indicadores de Saneamento e Perdas de Água</b><span>Painel interativo da RMRJ (SINISA 2023–2024) com planilha Excel, tema Power BI e medidas DAX prontas.</span></span></a>
@@ -159,13 +165,15 @@
 <p class="kicker">Em cada projeto</p>
 <h2>O que eu <em>fiz</em> e com o que</h2>
 <div class="fz-tabs">
-  <input type="radio" name="fz-tab" id="fz-t1" checked>
+  <input type="radio" name="fz-tab" id="fz-t7" checked>
+  <input type="radio" name="fz-tab" id="fz-t1">
   <input type="radio" name="fz-tab" id="fz-t2">
   <input type="radio" name="fz-tab" id="fz-t3">
   <input type="radio" name="fz-tab" id="fz-t4">
   <input type="radio" name="fz-tab" id="fz-t5">
   <input type="radio" name="fz-tab" id="fz-t6">
   <div class="fz-seg" role="tablist" aria-label="Selecionar projeto">
+    <label for="fz-t7">Drenagem Icaraí &amp; IoT</label>
     <label for="fz-t1">Coletor-tronco</label>
     <label for="fz-t2">Parcelamento</label>
     <label for="fz-t3">Saneamento SNIS</label>
@@ -174,6 +182,16 @@
     <label for="fz-t6">Lote em encosta</label>
   </div>
   <div class="fz-panels">
+    <article class="fz fz-panel" data-p="7">
+      <div class="fz-h"><p class="kicker">Drenagem, WebGIS 3D &amp; IoT · Estudo completo</p><h3>Drenagem, Caio Martins, Gêmeo IoT e Painel CCO em Icaraí</h3></div>
+      <div class="fz-parts">
+        <div><b>1 · WebGIS 3D &amp; Diagnóstico SIGeo</b><ul><li>970 trechos oficiais recortados na Bacia do Rio Icaraí (7,50 km²): 773 de drenagem (SECONSER) e 197 de esgoto sanitário, em SIRGAS 2000 / UTM 23S.</li><li>Simulação interativa de chuva intensa × maré na Baía de Guanabara, remanso na foz e exportação em GeoJSON para QGIS.</li></ul></div>
+        <div><b>2 · Caio Martins &amp; Painel CCO de Chuva</b><ul><li>Integração do reservatório de detenção Caio Martins (Contrato ION 82/2026 · 102.659 m³ · R$ 381,8 mi) com controle em tempo real (RTC).</li><li>Painel SCADA-IoT com 4 estações pluviométricas, 8 nós georreferenciados, hidrograma, modo fail-safe CLP e exportação CSV.</li></ul></div>
+        <div><b>3 · Campo &amp; Planilha de Custos</b><ul><li>Especificação de hardware real (Radar 80 GHz, sonda CE Ex, tampão compósito D400 antifurto e gateways LoRaWAN AU915).</li><li>Planilha de engenharia integrada: piloto IoT de R$ 236,4 mil (0,06% da obra civil) com TCO em 5 anos 67,7% menor que turnkey.</li></ul></div>
+      </div>
+      <div class="used"><span>WebGIS 3D (MapLibre)</span><span>HUB SIGeo Niterói</span><span>Painel CCO (Leaflet/Chart.js)</span><span>LoRaWAN AU915 · IoT</span><span>Caio Martins (102.659 m³)</span><span>Planilha &amp; CSV</span></div>
+      <div class="actions"><a class="btn" href="mapa-3d-icarai.html">Abrir WebGIS 3D e dossiê →</a><a class="btn btn-ghost" href="painel-monitoramento-icarai.html">Abrir Painel CCO IoT →</a></div>
+    </article>
     <article class="fz fz-panel" data-p="1">
       <div class="fz-h"><p class="kicker">CAD &amp; Engenharia · Estudo técnico</p><h3>Alternativa locacional de um coletor-tronco</h3></div>
       <div class="fz-parts">
