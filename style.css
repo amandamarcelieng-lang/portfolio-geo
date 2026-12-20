@@ -774,7 +774,7 @@ footer a{color:#0a84ff;font-weight:600}
 .fz-grid > .fz { grid-column: 1 / -1; }
 .fz.fz-main { padding: 26px 30px; }
 .fz-parts { align-items: start; gap: 20px; }
-.pj-txt.mp-home { max-width: 100%; }
+.pj-txt.mp-home { max-width: 100%; } .mp-home .pj-kpis li { flex-direction: column; align-items: flex-start; gap: 6px; } .mp-home .pj-kpis b { line-height: 1.2; min-width: 0; } .mp-home .pj-kpis small { line-height: 1.45; }
 @media (min-width: 768px) {
   .mp-home .pj-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 }
