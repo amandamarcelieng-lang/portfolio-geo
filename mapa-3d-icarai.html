@@ -529,12 +529,13 @@
   .tcc-lb-head small{display:block;font-size:11.5px;color:#64748B}
   .tcc-lb-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
   .tcc-lb-stage{
-    flex:1;overflow:auto;padding:20px;background:#EEF3F8;
-    display:flex;align-items:center;justify-content:center;min-height:360px;
+    flex:1;overflow:auto;padding:16px;background:#EEF3F8;
+    display:flex;align-items:flex-start;justify-content:center;min-height:320px;
   }
   .tcc-lb-canvas{
-    background:#FFFFFF;border-radius:12px;padding:12px;box-shadow:0 8px 28px rgba(15,23,42,.12);
-    transform-origin:center top;transition:transform .18s ease;width:min(860px,100%);
+    background:#FFFFFF;border-radius:12px;padding:10px;box-shadow:0 8px 28px rgba(15,23,42,.12);
+    transform-origin:center top;transition:transform .18s ease;width:auto;max-width:100%;
+    display:flex;align-items:center;justify-content:center;
   }
   .tcc-lb-canvas svg{width:100%;height:auto;display:block}
   .tcc-lb-foot{
@@ -4235,7 +4236,7 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
     const img = document.createElement('img');
     img.src = src;
     img.alt = lbTitle.textContent;
-    img.style.cssText = 'max-width:100%;height:auto;display:block;border-radius:10px;background:#FFFFFF;';
+    img.style.cssText = 'max-height:calc(74vh - 24px);max-width:100%;width:auto;height:auto;display:block;border-radius:8px;background:#FFFFFF;object-fit:contain;';
     lbCanvas.appendChild(img);
     zoomLevel = 1;
     applyZoom();
