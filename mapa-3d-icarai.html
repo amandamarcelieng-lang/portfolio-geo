@@ -29,7 +29,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
     background: #eceff3; color: var(--ios-label); -webkit-font-smoothing: antialiased;
   }
-    #rain-canvas {
+    #rain-canvas { display: none !important;
     position: absolute; inset: 0; width: 100%; height: 100%;
     pointer-events: none; z-index: 2;
   }
@@ -900,7 +900,7 @@
 <body><header class="site-nav"><a class="logo" href="index.html"><span class="dot"></span>Amanda M. Rodrigues</a><nav class="menu"><a href="#webgis-stage" class="on">Mapa 3D</a><a href="#sec-diagnostico">Diagnóstico</a><a href="#sec-iot-gemeo">Gêmeo IoT</a><a href="#sec-entregaveis">Arquivos</a><a href="#sec-refs">Fontes</a></nav><a class="btn btn-sm btn-ghost" href="index.html">← Início</a></header>
 <section id="webgis-stage">
 <div id="map"></div>
-<canvas id="rain-canvas"></canvas>
+
 <div id="status-pill" class="glass">Carregando WebGIS 3D + dados oficiais SIGeo Niterói...</div>
 
 <div class="top-bar"><button type="button" class="ui-toggle-btn glass" id="btn-toggle-sim" title="Abrir/fechar controles de camadas e simulação">Camadas &amp; Simulação</button>
@@ -922,28 +922,6 @@
 </div>
 
 <aside class="sim-panel glass" aria-label="Controles de simulação e camadas">
-  <div class="panel-head">
-    <span class="panel-kicker">Triagem Chuva × Maré</span>
-    <span class="mini-pill" id="scenario-tag">Chuva Forte</span>
-  </div>
-
-  <div class="preset-seg" role="tablist" aria-label="Cenários rápidos">
-    <button type="button" data-preset="seco">Seco</button>
-    <button type="button" class="active" data-preset="forte">Chuva Forte</button>
-    <button type="button" data-preset="critico">Crítico</button>
-  </div>
-
-  <div class="hydro-box">
-    <div class="slider-row">
-      <div class="slider-head"><span>Chuva intensa</span><span class="slider-val" id="rain-val">45 mm/h</span></div>
-      <input type="range" id="rng-rain" min="0" max="100" step="5" value="45">
-    </div>
-    <div class="slider-row">
-      <div class="slider-head"><span>Maré na Baía de Guanabara</span><span class="slider-val" id="tide-val">1,2 m</span></div>
-      <input type="range" id="rng-tide" min="0" max="2.2" step="0.1" value="1.2">
-    </div>
-  </div>
-
   <div class="mode-seg" role="tablist" aria-label="Mapa base">
     <button type="button" class="active" data-base="vector">Mapa Ruas</button>
     <button type="button" data-base="sat">Satélite 3D</button>
@@ -975,11 +953,7 @@
     <span class="ios-sw blue"><input type="checkbox" id="chk-mask" checked><span></span></span>
   </label>
 
-  <div class="layer-group">Triagem Conceitual &amp; 3D</div>
-  <label class="toggle-row">
-    <span class="row-label"><span class="swatch" style="background:#007AFF"></span>Mancha Urbana (triagem)</span>
-    <span class="ios-sw blue"><input type="checkbox" id="chk-flood" checked><span></span></span>
-  </label>
+  <div class="layer-group">Relevo &amp; 3D</div>
   <label class="toggle-row">
     <span class="row-label"><span class="swatch" style="background:#94A3B8"></span>Prédios 3D (OSM) + Relevo</span>
     <span class="ios-sw"><input type="checkbox" id="chk-3d" checked><span></span></span>
@@ -1889,8 +1863,8 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
   }
 
   function updateSimulation() {
-    document.getElementById("rain-val").textContent = `${rain} mm/h`;
-    document.getElementById("tide-val").textContent = `${tide.toFixed(1).replace(".", ",")} m`;
+    const _rv = document.getElementById("rain-val"); if (_rv) _rv.textContent = `${rain} mm/h`;
+    const _tv = document.getElementById("tide-val"); if (_tv) _tv.textContent = `${tide.toFixed(1).replace(".", ",")} m`;
 
     const rainNorm = rain / 100;
     const tideNorm = Math.max(0, (tide - 0.5) / 1.7);
@@ -1931,13 +1905,13 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
     let canalColor = "#0EA5E9", floodColor = "#007AFF";
     if (loadPct >= 75) {
       badge.classList.add("crit"); badgeTxt.textContent = "Crítico — alagamento c/ risco sanitário";
-      scenTag.textContent = "Alerta Crítico"; canalColor = "#EF4444"; floodColor = "#1E40AF";
+      if (scenTag) scenTag.textContent = "Alerta Crítico"; canalColor = "#EF4444"; floodColor = "#1E40AF";
     } else if (loadPct >= 40) {
       badge.classList.add("warn"); badgeTxt.textContent = "Atenção — redes em sobrecarga";
-      scenTag.textContent = "Chuva Forte"; canalColor = "#F59E0B"; floodColor = "#007AFF";
+      if (scenTag) scenTag.textContent = "Chuva Forte"; canalColor = "#F59E0B"; floodColor = "#007AFF";
     } else {
       badgeTxt.textContent = "Normal — escoamento livre";
-      scenTag.textContent = "Tempo Seco"; canalColor = "#0EA5E9"; floodColor = "#38BDF8";
+      if (scenTag) scenTag.textContent = "Tempo Seco"; canalColor = "#0EA5E9"; floodColor = "#38BDF8";
     }
 
     const op1 = combined < 0.15 ? 0 : +(0.26 + combined * 0.36).toFixed(2);
@@ -1946,10 +1920,10 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
 
     if (map.getLayer("flood-zones-3d")) {
       map.setPaintProperty("flood-zones-3d", "fill-color", floodColor);
-      map.setPaintProperty("flood-zones-3d", "fill-opacity", ["match", ["get", "tier"], 1, op1, 2, op2, 3, op3, 0]);
+      map.setLayoutProperty("flood-zones-3d", "visibility", "none"); map.setPaintProperty("flood-zones-3d", "fill-opacity", 0);
     }
     if (map.getLayer("flood-zones-outline")) {
-      map.setPaintProperty("flood-zones-outline", "line-opacity", combined < 0.15 && tide < 1.10 ? 0 : 0.60);
+      map.setLayoutProperty("flood-zones-outline", "visibility", "none"); map.setPaintProperty("flood-zones-outline", "line-opacity", 0);
     }
     // Dynamic Tide Bay & Beach Surge visual response to Maré slider (0.0m to 2.2m)
     const bayOp = +(0.12 + (tide / 2.2) * 0.44).toFixed(2);
@@ -1999,11 +1973,11 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
     // 3. Conceptual flood zones draped smoothly on 3D terrain (zero terrain-bump holes!)
     map.addSource("flood-zones", { type: "geojson", data: FLOOD_ZONES });
     map.addLayer({
-      id: "flood-zones-3d", type: "fill", source: "flood-zones",
+      id: "flood-zones-3d", type: "fill", source: "flood-zones", layout: { visibility: "none" },
       paint: { "fill-color": "#007AFF", "fill-opacity": 0.36 }
     });
     map.addLayer({
-      id: "flood-zones-outline", type: "line", source: "flood-zones",
+      id: "flood-zones-outline", type: "line", source: "flood-zones", layout: { visibility: "none" },
       paint: { "line-color": "#0284C7", "line-width": 1.5, "line-opacity": 0.55 }
     });
     map.on("click", "flood-zones-3d", (e) => {
@@ -2251,18 +2225,18 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
       btn.classList.add("active");
       const p = PRESETS[btn.dataset.preset];
       rain = p.rain; tide = p.tide;
-      document.getElementById("rng-rain").value = rain;
-      document.getElementById("rng-tide").value = tide;
+      const _rr = document.getElementById("rng-rain"); if (_rr) _rr.value = rain;
+      const _rt = document.getElementById("rng-tide"); if (_rt) _rt.value = tide;
       updateSimulation();
     });
   });
 
-  document.getElementById("rng-rain").addEventListener("input", e => {
+  document.getElementById("rng-rain")?.addEventListener("input", e => {
     rain = parseInt(e.target.value, 10);
     document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
     updateSimulation();
   });
-  document.getElementById("rng-tide").addEventListener("input", e => {
+  document.getElementById("rng-tide")?.addEventListener("input", e => {
     tide = parseFloat(e.target.value);
     document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
     updateSimulation();
@@ -2284,7 +2258,7 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
   document.getElementById("chk-study").addEventListener("change", e => { setLayerVis("study-area-halo", e.target.checked); setLayerVis("study-area-line", e.target.checked); });
   document.getElementById("chk-infil")?.addEventListener("change", e => { setLayerVis("infil-halo", e.target.checked); setLayerVis("infil-core", e.target.checked); updateSimulation(); });
   document.getElementById("chk-mask").addEventListener("change", e => setLayerVis("mask-outside-bacia", e.target.checked));
-  document.getElementById("chk-flood").addEventListener("change", e => { setLayerVis("flood-zones-3d", e.target.checked); setLayerVis("flood-zones-outline", e.target.checked); });
+  document.getElementById("chk-flood")?.addEventListener("change", e => { setLayerVis("flood-zones-3d", e.target.checked); setLayerVis("flood-zones-outline", e.target.checked); });
   document.getElementById("chk-pvs")?.addEventListener("change", e => { setLayerVis("sewer-pv-plume", e.target.checked); setLayerVis("sewer-pv-core", e.target.checked); });
   document.getElementById("chk-emiss")?.addEventListener("change", e => setLayerVis("emissario-line", e.target.checked));
   document.getElementById("chk-caio")?.addEventListener("change", e => { const show = e.target.checked; setLayerVis("caio-martins-3d", show); setLayerVis("caio-martins-outline", show); setLayerVis("caio-martins-galeria", show); const mk = document.getElementById("marker-caio-obra"); if (mk) mk.style.display = show ? "" : "none"; }); document.getElementById("chk-iot")?.addEventListener("change", e => { const show = e.target.checked; setLayerVis("iot-sensores-halo", show); setLayerVis("iot-sensores-core", show); }); document.getElementById("chk-3d").addEventListener("change", e => {
@@ -2351,11 +2325,11 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
 
   // ===== CHUVA ANIMADA RESTRITA À ÁREA DE ESTUDO DELIMITADA =====
   const rainCanvas = document.getElementById("rain-canvas");
-  const rainCtx = rainCanvas.getContext("2d");
+  const rainCtx = rainCanvas ? rainCanvas.getContext("2d") : null;
   const STUDY_RING = STUDY_AREA.features[0].geometry.coordinates[0];
   let rainDrops = [];
 
-  function resizeRainCanvas() {
+  function resizeRainCanvas() { if (!rainCanvas || !rainCtx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const st = document.getElementById("webgis-stage");
     const rw = st ? st.clientWidth : window.innerWidth;
@@ -2380,7 +2354,7 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
     if (rainDrops.length > targetCount) rainDrops.length = targetCount;
   }
 
-  function animateRain() {
+  function animateRain() { return;
     const w = window.innerWidth, h = window.innerHeight;
     rainCtx.clearRect(0, 0, w, h);
 
