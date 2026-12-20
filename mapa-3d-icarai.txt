@@ -1015,6 +1015,44 @@ body, .tcc-wrap {
   padding-right: .08em;
 }
 
+
+/* Unified Home Section Headers (matching "Custos, benchmarks e arquitetura") */
+.tcc-sec-head {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 24px !important;
+}
+.tcc-sec-kicker {
+  display: inline-block;
+  color: #0f9a6b;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.tcc-sec-head h2 {
+  font-size: clamp(30px, 4.2vw, 44px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.06 !important;
+  color: #14202b !important;
+  margin: 0 !important;
+}
+.tcc-sec-sub {
+  font-size: 15.5px !important;
+  color: #566574 !important;
+  max-width: 660px !important;
+  line-height: 1.55 !important;
+  margin: 4px 0 0 !important;
+  font-weight: 400 !important;
+}
+
 /* Home 30px Glassmorphism Cards */
 .tcc-hero, .tcc-card, .tcc-stat, .tcc-map-card, .tcc-cad-card, .rtc-rule, .cad00-card, .tcc-ps-box, .tcc-refs {
   background: rgba(255,255,255,.72) !important;
@@ -1973,8 +2011,9 @@ html:not(.in-iframe) #webgis-stage .top-bar .back-btn { display: none !important
     <!-- 1. DIAGNÓSTICO ESPACIAL E HIDRÁULICO -->
     <section id="sec-diagnostico" class="tcc-sec">
       <div class="tcc-sec-head">
-        <h2>1. Diagnóstico da Bacia — Por que <em>Icaraí alaga</em></h2>
-        <span>Auditoria espacial em EPSG:31983 · HUB SIGeo Niterói</span>
+        <span class="tcc-sec-kicker">Diagnóstico da Bacia · HUB SIGeo Niterói</span>
+        <h2>Por que Icaraí <em>alaga</em></h2>
+        <p class="tcc-sec-sub">Auditoria espacial em SIRGAS 2000 / UTM 23S (EPSG:31983) cruzando redes oficiais de drenagem, esgoto e curva de maré.</p>
       </div>
       <div class="tcc-grid-2">
         <article class="tcc-card" style="border-top:3px solid var(--ios-red);">
@@ -2006,8 +2045,9 @@ html:not(.in-iframe) #webgis-stage .top-bar .back-btn { display: none !important
         <span class="iot-sim-pill">Simulação Conceitual (Não é telemetria oficial ao vivo)</span>
       </div>
       <div class="tcc-sec-head">
-        <h2>2. Solução Integrada — Caio Martins (102.659 m³) × Sensores IoT × Maré</h2>
-        <span>8 Nós com Snap Exato (0,0 m) sobre as Redes Oficiais SIGeo · EPSG:31983</span>
+        <span class="tcc-sec-kicker">Gêmeo Digital · Operação em Tempo Real (RTC)</span>
+        <h2>Caio Martins, IoT e <em>maré</em></h2>
+        <p class="tcc-sec-sub">8 nós com snap exato (0,0 m) sobre as redes oficiais do SIGeo acoplados ao reservatório subterrâneo de 102.659 m³.</p>
       </div>
 
       <div class="iot-phase-bar">
@@ -2834,8 +2874,9 @@ html:not(.in-iframe) #webgis-stage .top-bar .back-btn { display: none !important
     <!-- 5. CENTRAL DE ENTREGÁVEIS REAIS (1:1 COM AS IMAGENS) -->
     <section id="sec-entregaveis" class="tcc-sec">
       <div class="tcc-sec-head">
-        <h2>5. Entregáveis Técnicos <em>Reais</em> para Avaliação (QGIS · CAD DXF · Excel)</h2>
-        <span>100% de fidelidade: cada arquivo baixado corresponde exatamente à imagem e aos números exibidos</span>
+        <span class="tcc-sec-kicker">Entregáveis Reais · QGIS · CAD DXF · Excel</span>
+        <h2>Arquivos técnicos para <em>avaliação</em></h2>
+        <p class="tcc-sec-sub">100% de fidelidade: cada arquivo baixado corresponde exatamente à imagem, às pranchas e aos números exibidos na página.</p>
       </div>
 
       <div class="deliverable-grid">
@@ -2910,8 +2951,9 @@ html:not(.in-iframe) #webgis-stage .top-bar .back-btn { display: none !important
     <!-- 4. COMO FOI FEITO (FERRAMENTAS + ANIMAÇÕES), FONTES & LGPD -->
     <section id="sec-refs" class="tcc-sec">
       <div class="tcc-sec-head">
-        <h2>6. Metodologia, <em>Fontes</em> &amp; Limites</h2>
-        <span>Transparência total: ferramentas efetivamente utilizadas × programas para etapa de projeto executivo</span>
+        <span class="tcc-sec-kicker">Transparência Metodológica · Fontes &amp; LGPD</span>
+        <h2>Ferramentas, referências e <em>limites</em></h2>
+        <p class="tcc-sec-sub">Separação clara entre os softwares utilizados neste estudo de caso e os programas previstos para etapa de projeto executivo.</p>
       </div>
 
       <div class="tcc-grid-2" style="margin-bottom:18px;">
