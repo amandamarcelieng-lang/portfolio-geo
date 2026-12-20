@@ -915,7 +915,6 @@
   <div class="seg" role="tablist" aria-label="Pontos de análise em 3D">
     <button type="button" class="active" data-view="valao">Canal Ary Parreiras</button>
     <button type="button" data-view="ete">ETE Icaraí</button>
-    <button type="button" data-view="esgoto">Rede Esgoto &amp; PVs</button>
     <button type="button" data-view="foz">Foz &amp; Remanso</button>
     <button type="button" data-view="bacia">Bacia Rio Icaraí</button>
   </div>
@@ -982,18 +981,6 @@
     <span class="ios-sw blue"><input type="checkbox" id="chk-flood" checked><span></span></span>
   </label>
   <label class="toggle-row">
-    <span class="row-label"><span class="swatch" style="background:#B91C1C"></span>PVs · Risco Extravasamento</span>
-    <span class="ios-sw sewer"><input type="checkbox" id="chk-pvs" checked><span></span></span>
-  </label>
-  <label class="toggle-row">
-    <span class="row-label"><span class="swatch" style="background:#10B981"></span>Plano Infiltração Solo (8 SBN)</span>
-    <span class="ios-sw"><input type="checkbox" id="chk-infil" checked><span></span></span>
-  </label>
-  <label class="toggle-row">
-    <span class="row-label"><span class="swatch-dash"></span>Emissário (eixo esquemático)</span>
-    <span class="ios-sw purple"><input type="checkbox" id="chk-emiss" checked><span></span></span>
-  </label>
-  <label class="toggle-row">
     <span class="row-label"><span class="swatch" style="background:#94A3B8"></span>Prédios 3D (OSM) + Relevo</span>
     <span class="ios-sw"><input type="checkbox" id="chk-3d" checked><span></span></span>
   </label>
@@ -1016,7 +1003,7 @@
     <div class="kpi-tile"><span>Carga canal</span><strong id="kpi-load">52%</strong></div>
     <div class="kpi-tile sewer-warn" id="kpi-sewer-tile"><span>Risco esgoto</span><strong id="kpi-sewer">Infiltração</strong></div>
   </div>
-  <div class="scale-hint">* Clique nas redes (drenagem/esgoto), PVs ou Canal para ver detalhes técnicos.</div>
+  <div class="scale-hint">* Clique nas redes (drenagem/esgoto) ou Canal para ver detalhes técnicos.</div>
 
   <div class="info-divider"></div>
 
@@ -1032,14 +1019,12 @@
   <div class="legend-row">
     <span class="legend-item"><span class="legend-box" style="background:#0284C7"></span>Drenagem oficial</span>
     <span class="legend-item"><span class="legend-box" style="background:#9A3412"></span>Esgoto oficial</span>
-    <span class="legend-item"><span class="legend-dot" style="background:#B91C1C"></span>PVs sobrecarga</span>
     <span class="legend-item"><span class="legend-box" style="background:#0F9A6B"></span>Bacia 7,5 km²</span>
       <span class="legend-item"><span class="legend-box" style="background:#0A4FD6"></span>Bairro Icaraí 2,41 km²</span>
-    <span class="legend-item"><span class="legend-box" style="background:#10B981"></span>Infiltração Solo (SBN)</span>
   </div>
 
   <div class="method-note">
-    <strong>Bases Oficiais (HUB SIGeo Niterói):</strong> Drenagem (SECONSER), Hidrografia (SMARHS), Limite do Bairro de Icaraí e Microbacia (Plano Diretor 2019), Rede de Esgoto e ETE Icaraí 1.350 l/s (operação Águas de Niterói). <strong>Triagem conceitual:</strong> manchas, PVs e emissário são indicativos — curvas reais exigem MDT/LiDAR em QGIS/SWMM.</div>
+    <strong>Bases Oficiais (HUB SIGeo Niterói):</strong> Drenagem (SECONSER), Hidrografia (SMARHS), Limite do Bairro de Icaraí e Microbacia (Plano Diretor 2019), Rede de Esgoto e ETE Icaraí 1.350 l/s (operação Águas de Niterói). <strong>Triagem conceitual:</strong> manchas são indicativas — curvas reais exigem MDT/LiDAR em QGIS/SWMM.</div>
 </aside>
 
 
@@ -1913,7 +1898,7 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
 
     const loadPct = Math.round(Math.min(100, combined * 108));
     const depthCm = combined < 0.14 ? 0 : Math.round(Math.pow(combined, 1.35) * 92);
-    const infilOn = document.getElementById("chk-infil") ? document.getElementById("chk-infil").checked : false;
+    const infilOn = false;
     const effDepth = infilOn ? Math.round(depthCm * 0.62) : depthCm;
     const effLoad = infilOn && loadPct > 0 ? Math.round(loadPct * 0.70) : loadPct;
     const remansoTxt = tide >= 1.6 ? "Alto" : tide >= 1.1 ? "Moderado" : "Baixo";
@@ -1933,9 +1918,9 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
     }
 
     lastMetrics = { depthCm: effDepth, remansoTxt, loadPct: effLoad, sewerRisk };
-    document.getElementById("kpi-depth").textContent = infilOn && depthCm > 0 ? `${effDepth} cm (-38%)` : `${depthCm} cm`;
+    document.getElementById("kpi-depth").textContent = `${depthCm} cm`;
     document.getElementById("kpi-remanso").textContent = remansoTxt;
-    document.getElementById("kpi-load").textContent = infilOn && loadPct > 0 ? `${effLoad}% (-30%)` : `${loadPct}%`;
+    document.getElementById("kpi-load").textContent = `${loadPct}%`;
     document.getElementById("kpi-sewer").textContent = sewerRisk;
 
     const badge = document.getElementById("alert-badge");
@@ -2126,18 +2111,18 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
     map.addSource("emissario-axis", { type: "geojson", data: EMISSARIO_LINE });
     map.addLayer({
       id: "emissario-line", type: "line", source: "emissario-axis",
-      layout: { "line-cap": "round", "line-join": "round" },
+      layout: { "visibility": "none", "line-cap": "round", "line-join": "round" },
       paint: { "line-color": "#7C3AED", "line-width": 3.8, "line-dasharray": [2.2, 1.5], "line-opacity": 0.95 }
     });
 
     // 8. Critical PVs (triagem) + Official ETE Icaraí dot
     map.addSource("sewer-pvs", { type: "geojson", data: SEWER_PVS });
     map.addLayer({
-      id: "sewer-pv-plume", type: "circle", source: "sewer-pvs",
+      id: "sewer-pv-plume", type: "circle", source: "sewer-pvs", layout: { "visibility": "none" },
       paint: { "circle-radius": 15, "circle-color": "#B91C1C", "circle-opacity": 0.26, "circle-blur": 0.55 }
     });
     map.addLayer({
-      id: "sewer-pv-core", type: "circle", source: "sewer-pvs",
+      id: "sewer-pv-core", type: "circle", source: "sewer-pvs", layout: { "visibility": "none" },
       paint: { "circle-radius": 5, "circle-color": "#C2410C", "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 1.6 }
     });
 
@@ -2146,7 +2131,7 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
     map.addLayer({
       id: "infil-halo",
       type: "circle",
-      source: "infil-plan",
+      source: "infil-plan", layout: { "visibility": "none" },
       paint: {
         "circle-radius": 13,
         "circle-color": "#10B981",
@@ -2159,7 +2144,7 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
     map.addLayer({
       id: "infil-core",
       type: "circle",
-      source: "infil-plan",
+      source: "infil-plan", layout: { "visibility": "none" },
       paint: {
         "circle-radius": 6.2,
         "circle-color": "#10B981",
@@ -2234,7 +2219,7 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
     });
 
     // Interactive 3D Engineering Pins
-    POIS.forEach(p => {
+    POIS.filter(p => p.id !== "esgoto" && !/PVs|SBN|Emiss/i.test(p.label || "")).forEach(p => {
       const el = document.createElement("button");
       el.type = "button";
       el.className = "ios-pin" + (p.id === "valao" ? " active" : "");
@@ -2297,11 +2282,11 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "
   document.getElementById("chk-canal").addEventListener("change", e => { setLayerVis("canal-glow", e.target.checked); setLayerVis("canal-line", e.target.checked); });
   document.getElementById("chk-bacia").addEventListener("change", e => setLayerVis("bacia-outline", e.target.checked));
   document.getElementById("chk-study").addEventListener("change", e => { setLayerVis("study-area-halo", e.target.checked); setLayerVis("study-area-line", e.target.checked); });
-  document.getElementById("chk-infil").addEventListener("change", e => { setLayerVis("infil-halo", e.target.checked); setLayerVis("infil-core", e.target.checked); updateSimulation(); });
+  document.getElementById("chk-infil")?.addEventListener("change", e => { setLayerVis("infil-halo", e.target.checked); setLayerVis("infil-core", e.target.checked); updateSimulation(); });
   document.getElementById("chk-mask").addEventListener("change", e => setLayerVis("mask-outside-bacia", e.target.checked));
   document.getElementById("chk-flood").addEventListener("change", e => { setLayerVis("flood-zones-3d", e.target.checked); setLayerVis("flood-zones-outline", e.target.checked); });
-  document.getElementById("chk-pvs").addEventListener("change", e => { setLayerVis("sewer-pv-plume", e.target.checked); setLayerVis("sewer-pv-core", e.target.checked); });
-  document.getElementById("chk-emiss").addEventListener("change", e => setLayerVis("emissario-line", e.target.checked));
+  document.getElementById("chk-pvs")?.addEventListener("change", e => { setLayerVis("sewer-pv-plume", e.target.checked); setLayerVis("sewer-pv-core", e.target.checked); });
+  document.getElementById("chk-emiss")?.addEventListener("change", e => setLayerVis("emissario-line", e.target.checked));
   document.getElementById("chk-3d").addEventListener("change", e => {
     setLayerVis("osm-3d-buildings", e.target.checked);
     try { map.setTerrain(e.target.checked ? { source: "aws-dem", exaggeration: 1.5 } : null); } catch (err) {}
