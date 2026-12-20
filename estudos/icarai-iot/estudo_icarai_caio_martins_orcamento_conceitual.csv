@@ -1,0 +1,13 @@
+﻿Codigo;Bloco;Item_Descricao;Unidade;Qtd;Unit_Base_BRL;Total_Min_BRL;Total_Base_BRL;Total_Max_BRL;Premissa_Fonte
+CAPEX-01;CAPEX_Implantacao;Sensores de nível radar 80 GHz IP68 + datalogger LoRaWAN/4G (IOT-DRN-01 a 04);un;4;14500.00;40600.00;58000.00;75400.00;Referência paramétrica de mercado (instrumentação hidrológica IP68)
+CAPEX-02;CAPEX_Implantacao;Sensores de nível + condutividade/salinidade certificados ATEX (IOT-ESG-01 a 04);un;4;22000.00;61600.00;88000.00;114400.00;Referência paramétrica de mercado (sondas ATEX p/ esgoto sanitário)
+CAPEX-03;CAPEX_Implantacao;Gateways LoRaWAN outdoor industriais + antena + nobreak/energia;un;2;18000.00;25200.00;36000.00;46800.00;Cobertura redundante da Bacia do Rio Icaraí (7,50 km²)
+CAPEX-04;CAPEX_Implantacao;Instalação civil/elétrica em campo, suportes inox, proteção e sinalização;cj;8;6500.00;36400.00;52000.00;67600.00;Estimativa paramétrica de montagem em galerias/PVs (não substitui SINAPI/EMOP)
+CAPEX-05;CAPEX_Implantacao;Integração SCADA / lógica RTC (Caio Martins × Maré DHN) + painel operacional;vb;1;85000.00;59500.00;85000.00;110500.00;Desenvolvimento/integração de regras RTC e alarmes de salinidade/I&I
+CAPEX-06;CAPEX_Implantacao;Projeto executivo de instrumentação, comissionamento, calibração e treinamento;vb;1;46000.00;32200.00;46000.00;59800.00;Engenharia de detalhamento, testes de campo e entrega técnica
+SUB-CAPEX;CAPEX_Implantacao;SUBTOTAL CAPEX — Implantação Camada IoT + RTC;vb;1;;255500.00;365000.00;474500.00;Equivale a 0.096% da obra de macrodrenagem ION
+OPEX-01;OPEX_Anual;Conectividade 4G/LoRaWAN, servidor em nuvem e armazenamento de telemetria;mes;12;2200.00;18480.00;26400.00;34320.00;Operação contínua 24/7 dos 8 nós + 2 gateways
+OPEX-02;OPEX_Anual;Calibração semestral, limpeza de sondas ATEX e manutenção preventiva;camp;2;12000.00;16800.00;24000.00;31200.00;2 campanhas/ano com equipe de campo e padrões de condutividade
+OPEX-03;OPEX_Anual;Reserva técnica para peças sobressalentes e suporte operacional;ano;1;14600.00;10220.00;14600.00;18980.00;Provisão anual (~4% do CAPEX de equipamentos)
+SUB-OPEX;OPEX_Anual;SUBTOTAL OPEX — Operação e Manutenção (12 meses);ano;1;;45500.00;65000.00;84500.00;Custo recorrente anual estimado (±30% AACE Classe 4/5)
+REF-ION;Referencia_Publica;Macrodrenagem Bacia do Rio Icaraí — Reservatório Caio Martins (102.659 m³);vb;1;381801003.66;;381801003.66;;Edital público ION Niterói jan/2026 (apenas referência institucional)

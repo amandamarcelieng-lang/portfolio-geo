@@ -1870,6 +1870,34 @@ html:not(.in-iframe) #webgis-stage .top-bar .back-btn { display: none !important
 </div>
 
 <aside class="sim-panel glass" aria-label="Controles de simulação e camadas">
+  <div class="preset-seg" role="group" aria-label="Cenários rápidos de chuva e maré">
+    <button type="button" data-preset="seco">Seco</button>
+    <button type="button" class="active" data-preset="forte">Chuva Forte</button>
+    <button type="button" data-preset="critico">Crítico</button>
+  </div>
+
+  <div class="hydro-box">
+    <div class="slider-row">
+      <div class="slider-head">
+        <span>Chuva (mm/h)</span>
+        <strong id="rain-val">45 mm/h</strong>
+      </div>
+      <input type="range" id="rng-rain" min="0" max="100" step="5" value="45" aria-label="Intensidade da chuva em mm/h">
+    </div>
+    <div class="slider-row">
+      <div class="slider-head">
+        <span>Maré Baía (m)</span>
+        <strong id="tide-val">1,2 m</strong>
+      </div>
+      <input type="range" id="rng-tide" min="0" max="2.2" step="0.1" value="1.2" aria-label="Altura da maré na Baía de Guanabara em metros">
+    </div>
+  </div>
+
+  <label class="toggle-row" style="margin-bottom:4px;">
+    <span class="row-label"><span class="swatch" style="background:#007AFF"></span>Lâmina de Alagamento (Água)</span>
+    <span class="ios-sw blue"><input type="checkbox" id="chk-flood" checked><span></span></span>
+  </label>
+
   <div class="mode-seg" role="tablist" aria-label="Mapa base">
     <button type="button" class="active" data-base="vector">Mapa Ruas</button>
     <button type="button" data-base="sat">Satélite 3D</button>
@@ -2913,11 +2941,12 @@ html:not(.in-iframe) #webgis-stage .top-bar .back-btn { display: none !important
         <div class="tcc-chart-head" style="margin-bottom:12px;">
           <div>
             <h3 style="margin:0 0 4px;">Planilha Auditável da Simulação &amp; Coordenadas Reais dos 8 Sensores IoT (EPSG:31983)</h3>
-            <p style="margin:0;font-size:12.5px;color:#475569;">A pasta de trabalho Excel traz <strong>3 abas</strong>: série temporal completa dos 47 intervalos RTC (chuva, maré, volume Caio Martins, bombas e condutividade), tabela georreferenciada dos 8 sensores e resumo auditado das bases oficiais.</p>
+            <p style="margin:0;font-size:12.5px;color:#475569;">A pasta de trabalho Excel traz <strong>4 abas com fórmulas reais</strong>: série temporal completa dos 47 intervalos RTC, tabela georreferenciada dos 8 sensores, resumo auditado das bases oficiais e <strong>orçamento conceitual CAPEX/OPEX da solução IoT</strong>.</p>
           </div>
           <div class="tcc-card-actions" style="margin-top:0;">
-            <a class="tcc-act-btn teal" href="estudos/icarai-iot/estudo_icarai_caio_martins_iot_simulacao.xlsx" download><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Planilha Excel (.xlsx · 3 abas)</a>
+            <a class="tcc-act-btn teal" href="estudos/icarai-iot/estudo_icarai_caio_martins_iot_simulacao.xlsx" download><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Planilha Excel (.xlsx · 4 abas)</a>
             <a class="tcc-act-btn" href="estudos/icarai-iot/estudo_icarai_caio_martins_iot_serie_temporal.csv" download><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Série Temporal (.csv UTF-8)</a>
+            <a class="tcc-act-btn" href="estudos/icarai-iot/estudo_icarai_caio_martins_orcamento_conceitual.csv" download><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Orçamento Conceitual (.csv)</a>
           </div>
         </div>
         <div class="tcc-table-wrap">
@@ -2945,6 +2974,65 @@ html:not(.in-iframe) #webgis-stage .top-bar .back-btn { display: none !important
             </tbody>
           </table>
         </div>
+      </div>
+
+      <!-- Entregável 4: Orçamento Conceitual 1:1 com a aba 04_Orcamento_Conceitual_IoT do Excel -->
+      <div class="tcc-card" id="sec-custos" style="margin-top:20px;border-top:3px solid var(--ios-teal);">
+        <div class="tcc-chart-head" style="margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0 0 4px;">Planilha de Custos Conceituais — Implantação IoT + Controle RTC (1:1 com o Excel)</h3>
+            <p style="margin:0;font-size:12.5px;color:#475569;">Estimativa paramétrica de triagem (<strong>Classe 4/5 AACE · faixa ±30%</strong>) separada da obra estrutural já licitada pela ION Niterói. Todos os valores batem exatamente com a aba <code>04_Orcamento_Conceitual_IoT</code> do arquivo <code>.xlsx</code>.</p>
+          </div>
+          <div class="tcc-card-actions" style="margin-top:0;">
+            <a class="tcc-act-btn teal" href="estudos/icarai-iot/estudo_icarai_caio_martins_iot_simulacao.xlsx" download>⬇ Excel com Fórmulas (.xlsx)</a>
+            <a class="tcc-act-btn" href="estudos/icarai-iot/estudo_icarai_caio_martins_orcamento_conceitual.csv" download>⬇ Tabela de Custos (.csv)</a>
+          </div>
+        </div>
+        <div class="rtc-rules-grid" style="margin-top:0;margin-bottom:14px;">
+          <div class="rtc-rule">
+            <strong>CAPEX Base · Implantação IoT + RTC</strong>
+            <p><span style="font-size:17px;font-weight:800;color:#0F172A;">R$ 365.000</span><br>Faixa ±30%: R$ 255.500 a R$ 474.500 (8 nós + gateways + SCADA/RTC)</p>
+          </div>
+          <div class="rtc-rule warn">
+            <strong>OPEX Base · Operação e Manutenção</strong>
+            <p><span style="font-size:17px;font-weight:800;color:#0F172A;">R$ 65.000 / ano</span><br>Faixa ±30%: R$ 45.500 a R$ 84.500/ano (conectividade + calibração semestral)</p>
+          </div>
+          <div class="rtc-rule ok">
+            <strong>Relação vs. Obra Estrutural ION</strong>
+            <p><span style="font-size:17px;font-weight:800;color:#047857;">0,096% (~0,10%)</span><br>Sobre a referência pública do Caio Martins (R$ 381.801.003,66 · Edital jan/2026)</p>
+          </div>
+        </div>
+        <div class="tcc-table-wrap">
+          <table class="tcc-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Item / Escopo</th>
+                <th>Qtd</th>
+                <th>Unit. Base (R$)</th>
+                <th>Mín (-30%)</th>
+                <th>Base (R$)</th>
+                <th>Máx (+30%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>CAPEX-01</strong></td><td>Sensores de nível radar 80 GHz IP68 + datalogger (IOT-DRN-01 a 04)</td><td>4 un</td><td style="font-family:ui-monospace,monospace;">14.500</td><td style="font-family:ui-monospace,monospace;">40.600</td><td style="font-family:ui-monospace,monospace;"><strong>58.000</strong></td><td style="font-family:ui-monospace,monospace;">75.400</td></tr>
+              <tr><td><strong>CAPEX-02</strong></td><td>Sensores de nível + condutividade/salinidade ATEX (IOT-ESG-01 a 04)</td><td>4 un</td><td style="font-family:ui-monospace,monospace;">22.000</td><td style="font-family:ui-monospace,monospace;">61.600</td><td style="font-family:ui-monospace,monospace;"><strong>88.000</strong></td><td style="font-family:ui-monospace,monospace;">114.400</td></tr>
+              <tr><td><strong>CAPEX-03</strong></td><td>Gateways LoRaWAN outdoor industriais + antena + nobreak/energia</td><td>2 un</td><td style="font-family:ui-monospace,monospace;">18.000</td><td style="font-family:ui-monospace,monospace;">25.200</td><td style="font-family:ui-monospace,monospace;"><strong>36.000</strong></td><td style="font-family:ui-monospace,monospace;">46.800</td></tr>
+              <tr><td><strong>CAPEX-04</strong></td><td>Instalação civil/elétrica em campo, suportes inox e proteção mecânica</td><td>8 cj</td><td style="font-family:ui-monospace,monospace;">6.500</td><td style="font-family:ui-monospace,monospace;">36.400</td><td style="font-family:ui-monospace,monospace;"><strong>52.000</strong></td><td style="font-family:ui-monospace,monospace;">67.600</td></tr>
+              <tr><td><strong>CAPEX-05</strong></td><td>Integração SCADA / lógica RTC (Caio Martins × Maré DHN) + painel</td><td>1 vb</td><td style="font-family:ui-monospace,monospace;">85.000</td><td style="font-family:ui-monospace,monospace;">59.500</td><td style="font-family:ui-monospace,monospace;"><strong>85.000</strong></td><td style="font-family:ui-monospace,monospace;">110.500</td></tr>
+              <tr><td><strong>CAPEX-06</strong></td><td>Projeto executivo de instrumentação, comissionamento e calibração</td><td>1 vb</td><td style="font-family:ui-monospace,monospace;">46.000</td><td style="font-family:ui-monospace,monospace;">32.200</td><td style="font-family:ui-monospace,monospace;"><strong>46.000</strong></td><td style="font-family:ui-monospace,monospace;">59.800</td></tr>
+              <tr style="background:#F1F5F9;"><td><strong>SUB-CAPEX</strong></td><td><strong>Subtotal CAPEX — Implantação Camada IoT + RTC</strong></td><td><strong>1 vb</strong></td><td>—</td><td style="font-family:ui-monospace,monospace;"><strong>255.500</strong></td><td style="font-family:ui-monospace,monospace;"><strong>365.000</strong></td><td style="font-family:ui-monospace,monospace;"><strong>474.500</strong></td></tr>
+              <tr><td><strong>OPEX-01</strong></td><td>Conectividade 4G/LoRaWAN, servidor em nuvem e telemetria 24/7</td><td>12 m</td><td style="font-family:ui-monospace,monospace;">2.200</td><td style="font-family:ui-monospace,monospace;">18.480</td><td style="font-family:ui-monospace,monospace;"><strong>26.400</strong></td><td style="font-family:ui-monospace,monospace;">34.320</td></tr>
+              <tr><td><strong>OPEX-02</strong></td><td>Calibração semestral, limpeza de sondas ATEX e manutenção preventiva</td><td>2 cp</td><td style="font-family:ui-monospace,monospace;">12.000</td><td style="font-family:ui-monospace,monospace;">16.800</td><td style="font-family:ui-monospace,monospace;"><strong>24.000</strong></td><td style="font-family:ui-monospace,monospace;">31.200</td></tr>
+              <tr><td><strong>OPEX-03</strong></td><td>Reserva técnica para peças sobressalentes e suporte operacional</td><td>1 ano</td><td style="font-family:ui-monospace,monospace;">14.600</td><td style="font-family:ui-monospace,monospace;">10.220</td><td style="font-family:ui-monospace,monospace;"><strong>14.600</strong></td><td style="font-family:ui-monospace,monospace;">18.980</td></tr>
+              <tr style="background:#F1F5F9;"><td><strong>SUB-OPEX</strong></td><td><strong>Subtotal OPEX — Operação e Manutenção (12 meses)</strong></td><td><strong>1 ano</strong></td><td>—</td><td style="font-family:ui-monospace,monospace;"><strong>45.500</strong></td><td style="font-family:ui-monospace,monospace;"><strong>65.000</strong></td><td style="font-family:ui-monospace,monospace;"><strong>84.500</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:10px 0 0;font-size:12px;color:#64748B;line-height:1.5;">
+          <strong>Fronteira orçamentária:</strong> estimativa paramétrica conceitual (Classe 4/5 AACE, ±30%) para avaliação de ordem de grandeza. Não substitui orçamento executivo com composições oficiais SINAPI/EMOP, BDI e cotações licitatórias. A obra de macrodrenagem do Caio Martins (R$ 381.801.003,66 — Edital ION jan/2026) é citada apenas como referência pública de contexto.
+        </p>
       </div>
     </section>
 
