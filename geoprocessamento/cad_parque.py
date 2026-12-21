@@ -19,15 +19,27 @@ def partes(g):
     if hasattr(g, "geoms"):
         for p in g.geoms: yield from partes(p)
     else: yield g
-quadro = box(*gpd.GeoSeries(list(rotas.values())).total_bounds).buffer(400, join_style=2)
+# mesmo enquadramento da prancha (1:18.000): mm do papel para UTM
+x0, y0, x1, y1 = gpd.GeoSeries(list(rotas.values())).total_bounds; cx, cy, K = (x0 + x1) / 2, (y0 + y1) / 2, 18.0
+def W(x, y): return (cx + (x - 106) * K, cy - (y - 113) * K)
+quadro = box(*W(10, 200), *W(202, 26))
 for p in partes(parque.boundary.intersection(quadro)):
     ms.add_lwpolyline(list(p.coords), dxfattribs={"layer": "PARQUE_PESET"})
 for r, l in rotas.items():
     x = l.intersection(parque)
     for p in partes(x):
-        ms.add_lwpolyline(list(p.coords), dxfattribs={"layer": "DENTRO_PARQUE", "const_width": 8})
+        ms.add_lwpolyline(list(p.coords), dxfattribs={"layer": "DENTRO_PARQUE", "const_width": 45})
     print(r, round(x.length, 1), "m dentro")
     c = x.centroid
-ms.add_circle((c.x, c.y), 60, dxfattribs={"layer": "DENTRO_PARQUE"})
-ms.add_text("Contato com o parque (limite de Maricá, conferir no INEA)", height=45, dxfattribs={"layer": "DENTRO_PARQUE"}).set_placement((c.x + 90, c.y))
+ms.add_circle((c.x, c.y), 90, dxfattribs={"layer": "DENTRO_PARQUE"})
+def txt(s, xy, h, camada="TEXTO"):
+    ms.add_text(s, height=h * K, dxfattribs={"layer": camada, "style": "ARIAL"}).set_placement(xy)
+txt("Contato com o parque", (c.x + 130, c.y), 2.4, "DENTRO_PARQUE")
+# título e quadro de legenda do parque
+for t in list(ms.query("TEXT")):
+    if t.dxf.text.startswith("Três alternativas"): t.dxf.text = "As três rotas e o Parque da Serra da Tiririca"
+    if t.dxf.text.startswith(("Há rede existente", "o traçado precisa", "Onde as rotas")): ms.delete_entity(t)
+for y, camada, nome in ((171.5, "PARQUE_PESET", "Limite do parque (Maricá; conferir no INEA)"), (177, "DENTRO_PARQUE", "Trecho dentro do parque")):
+    ms.add_lwpolyline([W(212, y), W(220, y)], dxfattribs={"layer": camada, "const_width": 0 if camada == "PARQUE_PESET" else 45})
+    txt(nome, W(222, y + .8), 2.1)
 doc.saveas(EST / "rotas-parque-padrao-qgis.dxf")
