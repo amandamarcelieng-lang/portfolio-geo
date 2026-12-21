@@ -82,7 +82,7 @@
 <main class="es-wrap es-wide">
   <p class="kicker">Estudo de caso · Saneamento · Geoprocessamento</p>
   <h1 class="dh">Alternativa locacional de um <em>coletor-tronco</em></h1>
-  <p class="lead">Em Itaipu (Niterói/RJ), o traçado mais curto até a ETE cruza repetidamente cursos d'água e entra 1.967 m em APP; entre as rotas testadas, a <b>Alternativa C (4,84 km)</b> resultou na escolha mais equilibrada: reduz em 34% o trecho em APP e em 45% as travessias frente ao menor caminho, evita a concentração da Rota B em zona baixa e junto a edificações, vence em 77,4% de 1.000 sorteios Monte Carlo e mantém empate técnico no CAPEX paramétrico. Exercício de estudo de alternativa locacional, com demanda demonstrativa. Não parte de um problema identificado no sistema existente.</p>
+  <p class="lead">Em Itaipu (Niterói/RJ), o traçado mais curto até a ETE entra 1.967 m em APP e cruza cursos d'água repetidamente. Entre as rotas testadas, a <b>Alternativa C (4,84 km)</b> foi a mais equilibrada. Este é um exercício de alternativa locacional, com demanda demonstrativa.</p>
   <div class="es-kpis" aria-label="Indicadores principais do estudo">
     <div class="es-kpi"><span>Rota recomendada (Alt. C)</span><b>4,84 km</b><small>−34% em APP e −45% em travessias frente ao menor caminho (Alt. A)</small></div>
     <div class="es-kpi"><span>Robustez decisória</span><b>77,4%</b><small>Vencedora em 1.000 sorteios Monte Carlo · AHP com CR = 0,003</small></div>
