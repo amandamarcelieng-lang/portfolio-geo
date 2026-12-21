@@ -24,7 +24,7 @@ plt.rcParams.update({"text.color": "#14202b", "axes.labelcolor": "#6b7a88", "xti
 fig, ax = plt.subplots(figsize=(9, 4.2), dpi=160)
 ax.plot(X, Z, color="#0f9a6b", lw=2, label="Terreno")
 ax.fill_between([2600, 2640], [fundo(2600)[0] - .2, fundo(2640)[0] - .2], [fundo(2600)[0] + fundo(2600)[1] + .2, fundo(2640)[0] + fundo(2640)[1] + .2], color="#b9c3cc", label="Envelope de concreto")
-ax.fill_between(X, F, C, color="#0a84ff", label=f"Tubo (DN {dn} a partir do km 2,56; ferro fundido no envelope)")
+ax.fill_between(X, F, C, color="#0a84ff", label=f"Tubo DN {dn} (ferro fundido no trecho envelopado)")
 ax.annotate(f"curso d'água\ncobertura {cob:.2f} m".replace(".", ","), (2620, .67), (2640, -.9), arrowprops=dict(arrowstyle="->", color="#6b7a88"))
 ax.set_ylim(-1.4, 3.6); ax.set_xlabel("Distância a partir do PV-01 (m)"); ax.set_ylabel("Cota (m)")
 ax.set_title("Km 2,62: proposta de travessia", loc="left", fontweight="bold"); ax.spines[:].set_visible(False); ax.tick_params(length=0)

@@ -24,7 +24,7 @@ EST = REPO / "estudos" / "coletor-itaipu"
 ap = argparse.ArgumentParser()
 ap.add_argument("--cnefe", required=True); ap.add_argument("--faces", required=True)
 ap.add_argument("--mdt", required=True); ap.add_argument("--saida", default="saida")
-ap.add_argument("--prof-max", type=float, default=5.0, help="profundidade máxima da vala (m)")
+ap.add_argument("--prof-max", type=float, default=5.5, help="profundidade máxima da vala (m)")
 ap.add_argument("--peso-subida", type=float, default=100.0, help="metros de desvio por metro de subida evitado")
 ap.add_argument("--rota", default="C", choices=["A", "B", "C"])
 ap.add_argument("--q", type=float, default=183.95, help="consumo per capita (L/hab.dia), PMSB Niterói")
@@ -121,8 +121,16 @@ def lamina(Q, D_, i):
         m = (lo + hi)/2
         lo, hi = (m, hi) if vazao(m, D_, i) < Q else (lo, m)
     return m
-pv = list(np.arange(0, L, 80)) + [L]
-if pv[-1] - pv[-2] < 20: del pv[-2]
+# poços de visita: em toda curva acima de 15° e, entre elas, a no máximo 80 m
+c_ = np.array(rota.simplify(3).coords); v_ = np.diff(c_, axis=0); ang = np.degrees(np.arctan2(v_[:, 1], v_[:, 0]))
+curvas = sorted(rota.project(Point(p)) for p in c_[1:-1][np.abs((np.diff(ang) + 180) % 360 - 180) > 15])
+fixos = [0.0]
+for s_ in curvas:
+    if s_ - fixos[-1] >= 10 and L - s_ >= 10: fixos.append(s_)
+fixos.append(L)
+pv = [0.0]
+for a_, b_ in zip(fixos, fixos[1:]):
+    pv += list(np.linspace(a_, b_, math.ceil((b_ - a_) / 80 - 1e-9) + 1))[1:]
 inv = None; dn = 150; trechos = []; eee = []
 for x0, x1 in zip(pv, pv[1:]):
     l = x1 - x0; pop = P*hab[ch <= x0 + 40].sum()/hab.sum()
@@ -143,6 +151,13 @@ for x0, x1 in zip(pv, pv[1:]):
     ir, jus = greide(mont); bomba = False
     if terreno(x1) - jus > arg.prof_max:
         bomba = True; eee.append(x0); mont = topo(terreno(x0)); ir, jus = greide(mont)
+    if trechos and not bomba and dn > trechos[-1]["dn"]:   # nível d'água não sobe na troca de diâmetro
+        u = trechos[-1]; nivel = u["jus"] + u["yD"]*u["dn"]/1000
+        for _ in range(4):
+            sobe = mont + lamina(Qf, Dm, ir)*Dm - nivel
+            if sobe > 0.001: mont -= sobe; ir, jus = greide(mont)
+        if terreno(x1) - jus > arg.prof_max:
+            bomba = True; eee.append(x0); mont = topo(terreno(x0)); ir, jus = greide(mont)
     y = lamina(Qf, Dm, ir); A, R = geom(y, Dm); _, Ri = geom(lamina(Qi, Dm, ir), Dm)
     trechos.append(dict(a=x0, b=x1, pop=pop, Qf=Qf*1000, Qi=Qi*1000, dn=dn, i=ir, yD=y, v=Qf/A,
                         tau=9810*Ri*ir, z=terreno(x1), mont=mont, jus=jus, H=terreno(x1) - jus, eee=bomba))
