@@ -26,18 +26,24 @@ ap.add_argument("--cnefe", required=True); ap.add_argument("--faces", required=T
 ap.add_argument("--mdt", required=True); ap.add_argument("--saida", default="saida")
 ap.add_argument("--prof-max", type=float, default=5.0, help="profundidade máxima da vala (m)")
 ap.add_argument("--peso-subida", type=float, default=100.0, help="metros de desvio por metro de subida evitado")
+ap.add_argument("--rota", default="C", choices=["A", "B", "C"])
+ap.add_argument("--q", type=float, default=183.95, help="consumo per capita (L/hab.dia), PMSB Niterói")
+ap.add_argument("--taxa", type=float, default=0.0162, help="crescimento anual 2010-2022 da Região Oceânica")
+ap.add_argument("--ano-ini", type=int, default=2027); ap.add_argument("--ano-fim", type=int, default=2046)
+ap.add_argument("--rede-km", type=float, default=154.0, help="extensão da rede a montante, para a infiltração")
 arg = ap.parse_args()
 OUT = Path(arg.saida); OUT.mkdir(exist_ok=True)
+Q_HAB = arg.q * 0.8 / 86400   # L/s por habitante
 CRS = 31983
-Q_HAB = 150 * 0.8 / 86400   # L/s por habitante
 N_MANNING = 0.013
 DNS = [150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800]
+TAXA_INF = 0.1      # L/s por km (PMSB Niterói)
 
 # 1. rota, cotas e setores
-rota = gpd.read_file(REPO / "geoprocessamento/dados/alternativa_C.geojson").geometry.iloc[0]
+rota = gpd.read_file(REPO / f"geoprocessamento/dados/alternativa_{arg.rota}.geojson").geometry.iloc[0]
 num = lambda v: float(str(v).replace(",", "."))
 with open(EST / "cotas_rotas_ABC_20m.csv", encoding="utf-8-sig") as f:
-    cot = [r for r in csv.DictReader(f, delimiter=";") if r["rota"] == "C"]
+    cot = [r for r in csv.DictReader(f, delimiter=";") if r["rota"] == arg.rota]
 X = [num(r["dist_pv01_m"]) for r in cot]; Z = [num(r["cota_terreno_m"]) for r in cot]; L = X[-1]
 terreno = lambda x: float(np.interp(x, X, Z))
 with open(EST / "setores_area_contribuicao.csv", encoding="utf-8-sig") as f:
@@ -120,14 +126,16 @@ if pv[-1] - pv[-2] < 20: del pv[-2]
 inv = None; dn = 150; trechos = []; eee = []
 for x0, x1 in zip(pv, pv[1:]):
     l = x1 - x0; pop = P*hab[ch <= x0 + 40].sum()/hab.sum()
-    Qf = max(1.8*pop*Q_HAB/1000 + 0.1*x1/1e6, 0.0015)   # m3/s
-    Qi = max(1.5*pop*Q_HAB/1000, 0.0015)
+    pop_ini = pop*(1+arg.taxa)**(arg.ano_ini-2022); pop_fim = pop*(1+arg.taxa)**(arg.ano_fim-2022)
+    inf = TAXA_INF*(arg.rede_km*pop/P + x1/1000)/1000   # m3/s
+    Qf = max(1.8*pop_fim*Q_HAB/1000 + inf, 0.0015)   # m3/s
+    Qi = max(1.5*pop_ini*Q_HAB/1000 + inf, 0.0015)
     imin = 0.0055*(Qi*1000)**-0.47
     for k in DNS:
         if k < dn: continue
         A, R = geom(.75, k/1000); nec = (Qf*N_MANNING/(A*R**(2/3)))**2
         if nec <= max(imin, 0.001): break
-    dn = k; Dm = k/1000; i0 = max(imin, nec)
+    dn = k; Dm = k/1000; i0 = max(imin, nec, 0.001)
     topo = lambda t: t - 1.20 - Dm
     mont = topo(terreno(x0)) if inv is None else min(inv, topo(terreno(x0)))
     def greide(m):
@@ -142,7 +150,7 @@ for x0, x1 in zip(pv, pv[1:]):
 
 # 6. saídas: CSV
 br = lambda v, c=2: f"{v:.{c}f}".replace(".", ",")
-with open(OUT/"dimensionamento_rota_C.csv", "w", encoding="utf-8-sig") as f:
+with open(OUT/f"dimensionamento_rota_{arg.rota}.csv", "w", encoding="utf-8-sig") as f:
     f.write("de_m;ate_m;pop_acumulada;Q_fim_Ls;Q_ini_Ls;DN;decliv_m_por_m;y_D;veloc_ms;tensao_Pa;cota_terreno_jus_m;cota_fundo_jus_m;prof_jus_m;EEE_no_inicio\n")
     for t in trechos:
         f.write(";".join([br(t["a"], 0), br(t["b"], 0), br(t["pop"], 0), br(t["Qf"]), br(t["Qi"]), str(t["dn"]), br(t["i"], 5),
@@ -152,8 +160,8 @@ with open(OUT/"dimensionamento_rota_C.csv", "w", encoding="utf-8-sig") as f:
 linhas = [dict(dn=t["dn"], de_m=round(t["a"]), ate_m=round(t["b"]), pop=round(t["pop"]), q_fim=round(t["Qf"], 2),
                decliv=round(t["i"], 5), prof_m=round(t["H"], 2),
                geometry=LineString([rota.interpolate(s) for s in np.arange(t["a"], t["b"], 5).tolist() + [t["b"]]])) for t in trechos]
-gpkg = OUT/"coletor_C.gpkg"; gpkg.unlink(missing_ok=True)
-gpd.GeoDataFrame(linhas, crs=CRS).to_file(gpkg, layer="trechos_rota_C", driver="GPKG")
+gpkg = OUT/f"coletor_{arg.rota}.gpkg"; gpkg.unlink(missing_ok=True)
+gpd.GeoDataFrame(linhas, crs=CRS).to_file(gpkg, layer=f"trechos_rota_{arg.rota}", driver="GPKG")
 pvs = [dict(pv=f"PV-{k+1:02d}", dist_m=round(s), terreno=round(terreno(s), 2), geometry=rota.interpolate(s)) for k, s in enumerate(pv)]
 gpd.GeoDataFrame(pvs, crs=CRS).to_file(gpkg, layer="pocos_de_visita", driver="GPKG")
 if eee:
@@ -187,25 +195,25 @@ for c in range(-4, 11, 2):
     ms.add_line((ox, oy+c*ex), (ox+L, oy+c*ex), dxfattribs=camada("PERFIL_GRADE", 9)); texto(f"{c} m", (ox-70, oy+c*ex-6), 12, "PERFIL_TEXTO")
 for x in range(0, int(L), 500):
     texto(f"{x} m", (ox+x, oy-140), 12, "PERFIL_TEXTO")
-texto("PERFIL DA ROTA C - escala vertical exagerada 20x", (ox, oy+260), 25, "PERFIL_TEXTO")
-doc.saveas(OUT/"coletor_C.dxf")
+texto(f"PERFIL DA ROTA {arg.rota} - escala vertical exagerada 20x", (ox, oy+260), 25, "PERFIL_TEXTO")
+doc.saveas(OUT/f"coletor_{arg.rota}.dxf")
 
 # 9. planilha de conferência com fórmulas
 wb = openpyxl.Workbook(); w = wb.active; w.title = "Conferencia"
-w.append(["de (m)", "até (m)", "população", "DN (mm)", "declividade (m/m)", "infiltração Q (L/s)", "Q fim (L/s)", "Q ini (L/s)",
+w.append(["de (m)", "até (m)", "população 2022", "DN (mm)", "declividade (m/m)", "infiltração Q (L/s)", "Q fim (L/s)", "Q ini (L/s)",
           "decliv. mínima", "capacidade y/D=0,75 (L/s)", "confere?", "terreno jus. (m)", "fundo mont. (m)", "fundo jus. (m)", "profundidade (m)"])
 th = "(2*ACOS(1-2*0.75))"
 for k, t in enumerate(trechos, start=2):
     A_ = f"((D{k}/1000)^2/8*({th}-SIN({th})))"; R_ = f"({A_}/((D{k}/1000)*{th}/2))"
-    w.append([round(t["a"]), round(t["b"]), round(t["pop"]), t["dn"], round(t["i"], 6), f"=0.1*B{k}/1000",
-              f"=MAX(1.8*C{k}*150*0.8/86400+F{k},1.5)", f"=MAX(1.5*C{k}*150*0.8/86400,1.5)", f"=0.0055*H{k}^-0.47",
+    w.append([round(t["a"]), round(t["b"]), round(t["pop"]), t["dn"], round(t["i"], 6), f"={TAXA_INF}*({arg.rede_km}*C{k}/{P}+B{k}/1000)",
+              f"=MAX(1.8*C{k}*(1+{arg.taxa})^{arg.ano_fim-2022}*{arg.q}*0.8/86400+F{k},1.5)", f"=MAX(1.5*C{k}*(1+{arg.taxa})^{arg.ano_ini-2022}*{arg.q}*0.8/86400+F{k},1.5)", f"=MAX(0.0055*H{k}^-0.47,0.001)",
               f"={A_}*{R_}^(2/3)*SQRT(E{k})/{N_MANNING}*1000",
               f'=IF(AND(E{k}>=I{k}-0.000002,G{k}<=J{k}*1.001),"OK","REVER")',
               round(t["z"], 2), round(t["mont"], 3), f"=M{k}-E{k}*(B{k}-A{k})", f"=L{k}-N{k}"])
     for col, fmt in zip("EFGHIJLMNO", ["0.00000", "0.00", "0.00", "0.00", "0.00000", "0.00", "0.00", "0.00", "0.00", "0.00"]):
         w[f"{col}{k}"].number_format = fmt
 for c in "ABCDEFGHIJKLMNO": w.column_dimensions[c].width = 16
-w.freeze_panes = "A2"; wb.save(OUT/"conferencia_rota_C.xlsx")
+w.freeze_panes = "A2"; wb.save(OUT/f"conferencia_rota_{arg.rota}.xlsx")
 
 # 10. gráfico
 # cores do site: azul, verde e cinza claro, sem moldura
@@ -216,18 +224,34 @@ for k, t in enumerate(trechos):
     ax.plot([t["a"], t["b"]], [t["mont"], t["jus"]], color="#0a84ff", lw=2.5, label="Fundo do tubo" if k == 0 else None)
 for s in eee:
     ax.axvline(s, color="#c0392b", ls="--", label="Elevatória (EEE)" if s == eee[0] else None)
+ymin = min(t["jus"] for t in trechos) - 1.6
 ant = None
 for t in trechos:
-    if t["dn"] != ant: ax.text(t["a"], -3.4, f"DN {t['dn']}", fontsize=8, rotation=90, va="bottom"); ant = t["dn"]
-ax.axhline(0, color="grey", lw=.8, label="Cota zero do MDT"); ax.set_ylim(-3.6, 9.2); ax.grid(alpha=.25); ax.legend(loc="upper right")
+    if t["dn"] != ant: ax.text(t["a"], ymin + 0.2, f"DN {t['dn']}", fontsize=8, rotation=90, va="bottom"); ant = t["dn"]
+ax.axhline(0, color="grey", lw=.8, label="Cota zero do MDT"); ax.set_ylim(ymin, max(Z) + 1); ax.grid(alpha=.25); ax.legend(loc="upper right")
 ax.set_xlabel("Distância a partir do PV-01 (m)"); ax.set_ylabel("Cota (m)")
-ax.set_title("Rota C: perfil preliminar do coletor-tronco", loc="left", fontweight="bold")
+ax.set_title(f"Rota {arg.rota}: perfil preliminar do coletor-tronco (horizonte {arg.ano_fim})", loc="left", fontweight="bold")
 ax.spines[:].set_visible(False); ax.tick_params(length=0); ax.get_legend().get_frame().set_linewidth(0)
 ax.text(0, -0.17, "DN: diâmetro (mm) a partir do ponto marcado", transform=ax.transAxes, fontsize=9, color="#6b7a88")
-plt.tight_layout(); plt.savefig(OUT/"perfil_dimensionado_rota_C.png")
+plt.tight_layout(); plt.savefig(OUT/f"perfil_dimensionado_rota_{arg.rota}.png")
 
 print("habitantes", round(P), "| EEE em", [round(s) for s in eee], "| Q fim", round(trechos[-1]["Qf"]), "L/s | H max", round(max(t["H"] for t in trechos), 2),
       "| H final", round(trechos[-1]["H"], 2), "| fundo final", round(trechos[-1]["jus"], 2))
 m = {}
 for t in trechos: m.setdefault(t["dn"], round(t["a"]))
 print("DN a partir de (m):", m)
+# 11. quantitativos para o orçamento
+import json
+larg = lambda dn: max(0.8, dn/1000 + 0.6)
+q_ = dict(rota=arg.rota, ext=L, pop_fim=P*(1+arg.taxa)**(arg.ano_fim-2022), q_fim=trechos[-1]["Qf"], eee=[round(x) for x in eee],
+          prof_max=max(t["H"] for t in trechos), prof_fim=trechos[-1]["H"], fundo_fim=trechos[-1]["jus"], dn={}, esc=0, escora=0, lastro=0, reat=0, pav=0, pv=[], eee_q=[], eee_h=[])
+ant_ = None
+for t in trechos:
+    l = t["b"] - t["a"]; H = max(1.2, (terreno(t["a"]) - t["mont"] + t["H"])/2); w_ = larg(t["dn"]); de = t["dn"]/1000
+    q_["dn"][t["dn"]] = q_["dn"].get(t["dn"], 0) + l
+    q_["esc"] += w_*H*l; q_["escora"] += 2*H*l if H > 1.25 else 0; q_["lastro"] += 0.15*w_*l
+    q_["reat"] += max(0, w_*H - 0.15*w_ - np.pi*de*de/4)*l; q_["pav"] += (w_ + 0.2)*l; q_["pv"].append(H)
+    if t["eee"]:
+        q_["eee_q"].append(ant_["Qf"] if ant_ else t["Qf"]); q_["eee_h"].append(t["mont"] - ant_["jus"] if ant_ else 2.0)
+    ant_ = t
+(OUT/"quantitativos.json").write_text(json.dumps(q_))
