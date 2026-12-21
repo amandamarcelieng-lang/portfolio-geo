@@ -186,7 +186,7 @@ gpd.GeoDataFrame([dict(pop=round(h*P/hab.sum(), 1), geometry=LineString([pts[v],
 
 # 8. DXF: planta (coordenadas UTM) e perfil (x = distância, y = cota x 20)
 doc = ezdxf.new("R2010", setup=True); doc.units = ezdxf.units.M; ms = doc.modelspace()
-cores = {150: 3, 200: 4, 250: 5, 300: 6, 350: 30, 400: 40, 450: 1, 500: 10}
+cores = {150: 3, 200: 4, 250: 5, 300: 6, 350: 30, 400: 40, 450: 1, 500: 10, 600: 10, 700: 7}
 def camada(n, cor):
     if n not in doc.layers: doc.layers.add(n, color=cor)
     return {"layer": n}
