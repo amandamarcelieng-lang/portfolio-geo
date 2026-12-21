@@ -159,13 +159,17 @@
     <p>O subtítulo da prancha ainda cita a demanda fictícia da versão anterior. A demanda atual é a do Censo 2022, descrita nas premissas.</p>
     <div class="actions"><a class="btn btn-ghost" href="estudos/coletor-itaipu/projeto-qgis-rotas.zip" download>Projeto QGIS (.zip)</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/rotas-ABC-padrao-qgis.dxf" download>Base CAD (.DXF)</a><a class="btn btn-ghost" href="geoprocessamento/cad_prancha_rotas.py" download>Script Python do CAD</a></div>
   </section>
-<section class="es-sec" id="tronco"><h2>Como é o coletor-tronco</h2>
+<section class="es-sec" id="tronco"><details class="es-acc">
+<summary>Como é o coletor-tronco</summary>
+<div class="es-acc-body">
 <p>É o tubo principal, enterrado sob a rua, que recebe o esgoto das redes menores e leva até a estação de tratamento. A cada trecho há um poço de visita, por onde se faz inspeção e limpeza. Arraste para percorrer a rota C.</p>
 <style>.tr-box{background:#fff;border-radius:20px;padding:16px;text-align:center}.tr-box svg{width:100%;max-width:520px;height:auto}.tr-box input{width:100%;accent-color:#0a84ff}</style>
 <div class="tr-box"><svg id="tr-svg" role="img" aria-label="Corte da vala com o tubo"></svg><p id="tr-info" aria-live="polite"></p>
 <input id="tr-km" type="range" min="0" max="4837" step="10" value="0" aria-label="Distância na rota C"><p><button type="button" id="tr-play" class="btn">Percorrer a rota</button></p></div>
 <ul class="es-read"><li><b>No desenho:</b> asfalto e base em cima, reaterro, escoramento nas laterais, tubo e lastro de areia no fundo. O verde é o esgoto na vazão de 2046. Desenho esquemático, com larguras e espessuras assumidas.</li></ul>
-<div class="actions"><a class="btn btn-ghost" href="estudos/coletor-itaipu/revisao-rota-C/secao_tipo_vala.dxf" download>Seção tipo (.DXF)</a></div></section>
+<div class="actions"><a class="btn btn-ghost" href="estudos/coletor-itaipu/revisao-rota-C/secao_tipo_vala.dxf" download>Seção tipo (.DXF)</a></div></div>
+</details>
+</section>
 <section class="es-sec" id="premissas"><h2>Premissas</h2>
 <div class="es-tab" role="table" aria-label="Premissas do estudo"><div class="es-r es-h rv3" role="row"><span role=columnheader>Dado</span><span role=columnheader>Valor</span><span role=columnheader>Fonte</span><span role=columnheader></span></div><div class="es-r rv3" role="row"><span>População atendida em 2022</span><span>40 mil</span><span>IBGE, Censo 2022</span><span></span></div><div class="es-r rv3" role="row"><span>Crescimento</span><span>1,62% ao ano até 2046</span><span>Região Oceânica, 2010–2022</span><span></span></div><div class="es-r rv3" role="row"><span>Consumo de água</span><span>184 L/hab·dia</span><span>Plano Municipal de Saneamento</span><span></span></div><div class="es-r rv3" role="row"><span>Retorno ao esgoto</span><span>80%</span><span>NBR 9649</span><span></span></div><div class="es-r rv3" role="row"><span>Infiltração</span><span>0,1 L/s·km</span><span>Plano Municipal de Saneamento</span><span></span></div><div class="es-r rv3" role="row"><span>Terreno</span><span>Modelo a laser de 2 m (2019)</span><span>Prefeitura de Niterói</span><span></span></div><div class="es-r rv3" role="row"><span>Preços</span><span>Maio/2026, média nacional</span><span>SINAPI</span><span></span></div></div>
 <ul class="es-read"><li><b>Sem crescimento</b>, a vazão da rota C cai de 196 para 139 L/s e o maior diâmetro, de 700 para 600 mm.</li></ul></section>
