@@ -1,4 +1,4 @@
-RESTRIÇÕES AMBIENTAIS DO LOTE - passo a passo no QGIS
+O QUE DÁ PARA CONSTRUIR NESTE LOTE - passo a passo no QGIS
 Exercício acadêmico. Lote fictício, dados públicos, sem responsabilidade técnica.
 
 PARA SÓ VER PRONTO
@@ -6,49 +6,34 @@ PARA SÓ VER PRONTO
 2. Abra restricoes-lote.qgz.
 3. Prancha: menu Projeto > Layouts > Prancha A3.
 
-PARA REFAZER DO ZERO (treino)
-Comece um projeto novo, em SIRGAS 2000 / UTM 23S (EPSG:31983).
-Arraste para a tela: dados/lote.gpkg, dados/app_declividade.gpkg e dados/relevo_srtm_original.tif.
-Os nomes dos menus podem mudar um pouco conforme a versão.
+PARA REFAZER (treino)
+Projeto novo em SIRGAS 2000 / UTM 23S (EPSG:31983). Os nomes dos menus podem mudar conforme a versão.
+Arraste: dados/lote.gpkg, app_declividade.gpkg, zoneamento.gpkg e relevo_srtm_original.tif.
 
-1. Relevo de 1 m
-   Raster > Projeções > Reprojetar (warp)
-   SRC de destino: EPSG:31983 | Reamostragem: Cúbica | Resolução: 1
-   Extensão: 696380, 696700, 7465040, 7465350 [EPSG:31983]
-   Tipo de saída: Float32
-2. Declividade em %
-   Raster > Análise > Declividade
-   Marque "expressa como porcentagem" e "computar bordas".
-3. Curvas de nível
-   Raster > Extrair > Contorno | intervalo: 5 | atributo: cota
-4. Área com declividade abaixo de 30%
-   Raster > Calculadora raster: "declividade@1" < 30
-   Raster > Converter > Poligonizar
-   Selecione DN = 1 e use Vetor > Geoprocessamento > Dissolver (só selecionadas).
-5. Quadro de áreas (Vetor > Geoprocessamento)
-   a) Recortar: lote pela APP ..................... "em APP"
-   b) Diferença: lote menos APP ................... "fora da APP"
-   c) Recortar: "fora da APP" pela área < 30% ..... "fora da APP, < 30%"
-   d) Diferença: "fora da APP" menos a área < 30% . "fora da APP, >= 30%"
-   Na Calculadora de campo use: round(area($geometry))
-6. Estilo
-   Declividade: Simbologia > Banda simples falsa-cor > interpolação Discreta,
-   com limites 30, 46.63, 100 e 10000.
-7. Prancha
-   Projeto > Novo layout de impressão | A3 paisagem | mapa em escala 1000.
+1. Que zona é? Use Identificar no lote, na camada zoneamento (resposta: ZCA+2).
+2. Relevo de 1 m: Raster > Projeções > Reprojetar (warp)
+   EPSG:31983 | Cúbica | resolução 1 | extensão 696170, 696380, 7466660, 7466820 | Float32
+3. Declividade: Raster > Análise > Declividade ("porcentagem" e "computar bordas" marcados)
+4. Área abaixo de 30%: Calculadora raster "declividade@1" < 30 > Poligonizar > selecionar DN = 1 > Dissolver
+5. Recuos: Vetor > Geometria > Explodir linhas no lote.
+   Buffer de 3 m nos 2 lados da rua e de 1,5 m nos outros 3; depois Diferença: lote menos os buffers.
+6. Quadro (Vetor > Geoprocessamento)
+   a) Recortar: lote pela APP ........................ APP
+   b) Diferença: lote menos APP, menos área dos recuos ... RECUOS
+   c) Diferença: área dos recuos menos APP .......... edificável
+   d) Recortar e Diferença com a área < 30% ......... < 30% e >= 30%
+7. Layout A3 paisagem, mapa em escala 500.
 
-RESULTADO ESPERADO (lote = 16.402 m²)
-   Em APP de declividade ........ 4.299 m²  26,2%
-   Fora da APP, >= 30% .......... 8.473 m²  51,7%
-   Fora da APP, < 30% ........... 3.630 m²  22,1%
+RESULTADO ESPERADO (lote = 1.740 m²)
+   Edificável, declividade < 30%: 617 m² (35,5%)
+   Edificável, declividade >= 30%: 681 m² (39,2%)
+   Recuos obrigatórios: 288 m² (16,5%)
+   APP de declividade: 154 m² (8,8%)
+   Projeção máxima: 30% do lote = 522 m² | coeficiente 0,3 | 2 pavimentos
 Diferenças de poucos m² são normais.
 
 O QUE SABER EXPLICAR
-- 30%: limite da Lei 6.766/1979, art. 3º, para parcelar sem exigências específicas.
-- 25° a 45° (47% a 100%): área de uso restrito, Lei 12.651/2012, art. 11.
-- Acima de 45° (100%): APP, Lei 12.651/2012, art. 4º, V.
-- O relevo tem cerca de 30 m: interpolar para 1 m não aumenta a precisão.
-
-FONTES
-APP, ruas e edificações: SIGeo Niterói. Relevo: AWS Terrain Tiles (base SRTM).
-Planta de localização: grupo "Planta de localização" nas camadas.
+- Zona ZCA+2: Lei Municipal 3.905/2024.
+- APP acima de 45 graus: Lei 12.651/2012, art. 4º, V.
+- 30%: Lei 6.766/1979, art. 3º.
+- O relevo tem cerca de 30 m: a escala 1:500 é só de representação.

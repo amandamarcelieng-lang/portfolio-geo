@@ -5,10 +5,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Restrições ambientais de um lote em encosta · Amanda M. Rodrigues</title>
-<meta name="description" content="Estudo de caso: diagnóstico de restrições ambientais de um lote fictício em encosta de Niterói, com prancha A3 e memorial descritivo.">
-<meta property="og:title" content="Restrições ambientais de um lote em encosta">
-<meta property="og:description" content="Prancha A3 e memorial: APP, declividade e quadro de áreas.">
+<title>O que dá para construir num lote em encosta? · Amanda M. Rodrigues</title>
+<meta name="description" content="Estudo de viabilidade de um lote fictício em encosta de Niterói: onde construir, quanto a lei permite, prancha A3 e memorial.">
+<meta property="og:title" content="O que dá para construir num lote em encosta?">
+<meta property="og:description" content="Estudo de viabilidade de um lote fictício em encosta de Niterói: onde construir, quanto a lei permite, prancha A3 e memorial.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-restricoes.html">
 <meta property="og:locale" content="pt_BR">
@@ -29,79 +29,87 @@
   <a class="btn btn-sm btn-ghost" href="index.html#destaques">← Voltar</a>
 </header>
 <main class="es-wrap">
-  <p class="kicker">Estudo de caso · Meio ambiente · Geoprocessamento</p>
-  <h1 class="dh">O que dá para aproveitar de um <em>lote em encosta</em>?</h1>
-  <p class="lead">Cruzei um terreno fictício de 1,6 hectare, numa encosta real de Niterói, com as áreas protegidas e o relevo. O resultado é uma prancha A3 em 1:1.000 e um memorial descritivo de duas páginas.</p>
+  <p class="kicker">Estudo de caso · Viabilidade · Geoprocessamento</p>
+  <h1 class="dh">O que dá para construir num <em>lote em encosta</em>?</h1>
+  <p class="lead">Antes de desenhar uma casa num morro, é preciso saber <b>onde</b> construir e <b>quanto</b> a lei permite. Respondi isso para um lote fictício de 1.740 m² em Viçoso Jardim, Niterói, cruzando proteção ambiental, declividade e zoneamento.</p>
   <p class="es-flag">Exercício de portfólio: lote fictício, dados públicos. Sem responsabilidade técnica.</p>
 
   <section class="es-sec">
-    <h2>Onde fica</h2>
-    <div class="mp-box"><a href="estudos/restricoes-lote/localizacao.png" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/localizacao.png" alt="Planta de localização: o lote em Niterói e as ruas do entorno" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
-    <p class="es-src">Encosta entre Cachoeira e São Francisco, Niterói/RJ. <a href="https://www.google.com/maps?q=-22.9097,-43.0837" target="_blank" rel="noopener">Abrir no mapa</a></p>
+    <h2>A implantação</h2>
+    <div class="mp-box"><a href="estudos/restricoes-lote/implantacao-lote.pdf" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/implantacao.png?v=1" alt="Prancha de implantação e corte: sobrado de dois pavimentos no lote, recuos, APP, cotas e perfil do terreno" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
+    <p class="es-src">Implantação e corte, desenho em CAD. Toque para abrir o PDF e ampliar.</p>
   </section>
 
   <section class="es-sec">
-    <h2>A prancha</h2>
-    <div class="mp-box"><a href="estudos/restricoes-lote/prancha-restricoes-ambientais.pdf" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/prancha.png" title="Toque para ampliar" alt="Prancha A3 com o limite do lote, APP de declividade, classes de declividade, curvas de nível e quadro de áreas" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
-    <p class="es-src">Toque na prancha para abrir o PDF e ampliar.</p>
-  </section>
-
-  <section class="es-sec">
-    <h2>O problema</h2>
-    <ul class="es-read"><li>Antes de projetar qualquer coisa num terreno em morro, é preciso saber quanto dele está em <b>Área de Preservação Permanente</b>, quanto é íngreme demais e se ele cai dentro de unidade de conservação.</li></ul>
-  </section>
-
-  <section class="es-sec">
-    <h2>Resultado</h2>
+    <h2>A resposta</h2>
     <ol class="mp-rank">
-      <li><span>Em APP de declividade</span><b>26,2%</b><small>4.299 m²</small></li>
-      <li><span>Fora da APP, 30% ou mais</span><b>51,7%</b><small>8.473 m²</small></li>
-      <li><span>Sem restrição mapeada</span><b>22,1%</b><small>3.630 m²</small></li>
+      <li><span>Melhor área para construir</span><b>617 m²</b><small>uma mancha contínua, com declividade abaixo de 30%, junto à rua</small></li>
+      <li><span>Projeção máxima da construção</span><b>522 m²</b><small>30% do lote; a área construída total também é 522 m² (coeficiente 0,3)</small></li>
+      <li><span>Altura máxima</span><b>2 pav.</b><small>zona ZCA+2 da Lei Municipal 3.905/2024</small></li>
     </ol>
+    <ul class="es-read">
+      <li><b>Cabe na parte boa.</b> Os 522 m² permitidos cabem dentro dos 617 m² de menor declividade, sem precisar ocupar a parte mais íngreme.</li>
+      <li><b>Na prática, um sobrado</b> com cerca de 261 m² por pavimento usaria todo o potencial básico.</li>
+    </ul>
   </section>
 
   <section class="es-sec">
-    <h2>O que isso quer dizer</h2>
-    <ul class="es-read">
-      <li><b>Menos de um quarto do terreno merece estudo de aproveitamento.</b> É principalmente a porção norte, e ainda depende de um acesso que não atravesse a APP.</li>
-      <li><b>Não há unidade de conservação no lote,</b> nem sobreposição com o PARNIT ou com a Zona de Conservação da Vida Silvestre. O curso d'água mapeado mais próximo está a cerca de 106 m.</li>
-      <li><b>Boa parte está entre 25° e 45°.</b> O Código Florestal (art. 11) trata essa faixa como área de uso restrito. Como se aplica a um lote urbano precisa ser confirmado com o órgão ambiental.</li>
-      <li><b>Há uma divergência para checar em campo.</b> A Prefeitura marca APP de declividade (acima de 45°), mas o relevo público de 30 m não passa de 99% (pouco menos de 45°) dentro do lote. Até haver levantamento, prevalece a camada oficial.</li>
-    </ul>
+    <h2>A análise no QGIS</h2>
+    <div class="mp-box"><a href="estudos/restricoes-lote/prancha-restricoes-ambientais.pdf" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/prancha.png?v=3" title="Toque para ampliar" alt="Prancha A3 mostrando no lote a área edificável, os recuos e a APP, com quadro de áreas e parâmetros da zona" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
+    <p class="es-src">Verde: melhor área. Amarelo: edificável, mas íngreme. Cinza: recuos. Vermelho: APP. Toque para ampliar.</p>
+  </section>
+
+  <section class="es-sec">
+    <h2>Onde fica</h2>
+    <div class="mp-box"><a href="estudos/restricoes-lote/localizacao.png?v=3" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/localizacao.png?v=3" alt="Planta de localização: o lote em Niterói e as ruas do entorno" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
+    <p class="es-src">Viçoso Jardim, Niterói/RJ. <a href="https://www.google.com/maps?q=-22.8958,-43.0865" target="_blank" rel="noopener">Abrir no mapa</a></p>
+  </section>
+
+  <section class="es-sec">
+    <h2>Como o lote se divide</h2>
+    <ol class="mp-rank">
+      <li><span>Edificável, abaixo de 30%</span><b>35,5%</b><small>617 m²</small></li>
+      <li><span>Edificável, 30% ou mais</span><b>39,2%</b><small>681 m²: exige solução de contenção e atendimento a exigências específicas</small></li>
+      <li><span>Recuos obrigatórios</span><b>16,5%</b><small>288 m²: frente 3 m, laterais e fundo 1,5 m</small></li>
+      <li><span>APP de declividade</span><b>8,8%</b><small>154 m²: não edificar</small></li>
+    </ol>
   </section>
 
   <section class="es-sec">
     <h2>Como foi feito</h2>
     <ol class="es-steps">
-      <li><b>Dados.</b> APPs, unidades de conservação e edificações do SIGeo Niterói; hidrografia do Mapa 6 do Plano Diretor (2019).</li>
-      <li><b>Relevo.</b> Modelo de superfície público de cerca de 30 m (AWS Terrain Tiles / SRTM), reamostrado por interpolação cúbica, com cálculo de declividade em malha de 1 m.</li>
-      <li><b>Cruzamento.</b> Interseção do lote com a APP e divisão do restante pelo limiar de 30% da Lei 6.766/1979 (art. 3º), que só admite parcelar acima disso se atendidas exigências específicas das autoridades competentes.</li>
-      <li><b>Entrega.</b> Prancha A3 em SIRGAS 2000 / UTM 23S, com quadro de áreas e vértices, mais memorial descritivo.</li>
+      <li><b>Escolha do terreno.</b> Procurei um lote com rua na frente, sem edificação mapeada, com parte aproveitável e alguma restrição para analisar.</li>
+      <li><b>Restrições.</b> Sobrepus o lote às camadas do SIGeo Niterói: APPs, APP municipal, zona de restrição à ocupação, unidades de conservação, PARNIT e vida silvestre. Só a APP de declividade atinge o lote.</li>
+      <li><b>Zoneamento.</b> Identifiquei a zona e apliquei os parâmetros dos quadros da Lei 3.905/2024.</li>
+      <li><b>Relevo.</b> Modelo público de cerca de 30 m (SRTM), com declividade calculada em malha de 1 m.</li>
+      <li><b>Entrega.</b> Análise no QGIS, implantação e corte em CAD (DXF), memorial de duas páginas.</li>
     </ol>
   </section>
 
   <section class="es-sec">
     <h2>Ferramentas utilizadas</h2>
-    <div class="used"><span>QGIS</span><span>GDAL</span><span>Python (PyQGIS)</span><span>SIGeo Niterói</span><span>SRTM</span></div>
+    <div class="used"><span>QGIS</span><span>CAD (DXF)</span><span>Python</span><span>SIGeo Niterói</span><span>SRTM</span></div>
   </section>
 
   <section class="es-sec es-lim">
-    <h2>O que este estudo ainda não faz</h2>
+    <h2>Antes de projetar de verdade</h2>
     <ul>
-      <li><b>Não serve para licenciar.</b> Falta levantamento planialtimétrico, vistoria e ART ou TRT.</li>
-      <li><b>O relevo é aproximado.</b> Um modelo de 30 m suaviza encostas. Resolução de 1 m na malha não aumenta a precisão do dado, e a área livre varia de cerca de 19% a 23% conforme a interpolação.</li>
-      <li><b>Não avalia tudo.</b> Ficaram de fora risco geológico, vegetação, nascentes, zoneamento por certidão e infraestrutura.</li>
+      <li><b>Levantamento planialtimétrico.</b> O relevo usado é aproximado: conforme o cálculo, a área boa varia de cerca de 600 a 1.200 m². Em todos os testes ela comporta os 522 m².</li>
+      <li><b>Consulta à Prefeitura</b> para confirmar zona, recuos, classificação da rua, taxa de preservação de vegetação e demais exigências.</li>
+      <li><b>Vistoria e laudos.</b> Risco geológico, vegetação, nascentes e redes de água e esgoto não foram avaliados.</li>
     </ul>
   </section>
 
   <section class="es-sec">
     <h2>Arquivos</h2>
     <div class="es-dl mp-dl">
-      <a href="estudos/restricoes-lote/prancha-restricoes-ambientais.pdf" target="_blank" rel="noopener"><b>Prancha A3</b><span>PDF, escala 1:1.000</span></a>
+      <a href="estudos/restricoes-lote/implantacao-lote.pdf" target="_blank" rel="noopener"><b>Implantação e corte</b><span>PDF, A3</span></a>
+      <a href="estudos/restricoes-lote/implantacao-lote.dxf" download><b>Desenho CAD</b><span>DXF, abre no AutoCAD</span></a>
+      <a href="estudos/restricoes-lote/prancha-restricoes-ambientais.pdf" target="_blank" rel="noopener"><b>Mapa de análise</b><span>PDF, escala 1:500</span></a>
       <a href="estudos/restricoes-lote/memorial-restricoes-ambientais.pdf" target="_blank" rel="noopener"><b>Memorial descritivo</b><span>PDF, 2 páginas</span></a>
       <a href="estudos/restricoes-lote/pacote-qgis-lote.zip" download><b>Projeto QGIS</b><span>Camadas, prancha e passo a passo (.zip)</span></a>
     </div>
-    <p class="es-src">Fontes: Prefeitura de Niterói, SIGeo e Mapa 6 do Plano Diretor; AWS Terrain Tiles / SRTM.</p>
+    <p class="es-src">Fontes: Prefeitura de Niterói, SIGeo; Lei Municipal 3.905/2024; AWS Terrain Tiles / SRTM.</p>
   </section>
 </main>
   <script src="ios-seg.js?v=2" defer></script>
