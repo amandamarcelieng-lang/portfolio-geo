@@ -29,6 +29,7 @@ RESULTADO ESPERADO (lote = 1.740 m²)
    Edificável, declividade >= 30%: 681 m² (39,2%)
    Recuos obrigatórios: 288 m² (16,5%)
    APP de declividade: 154 m² (8,8%)
+   Preservar 50% (870 m²); até 3 unidades; retardo de chuva e reúso obrigatórios
    Projeção máxima: 30% do lote = 522 m² | coeficiente 0,3 | 2 pavimentos
 Diferenças de poucos m² são normais.
 
