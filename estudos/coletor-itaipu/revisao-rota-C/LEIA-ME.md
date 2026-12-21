@@ -14,6 +14,7 @@ Arquivos por rota: troque X por A, B ou C.
 3. Perfil: comando PLINE com X = distância e Y = cota x 20.
 
 4. Seção da vala: abra secao_tipo_vala.dxf. Para redesenhar: RECTANG para vala (largura = DN + 0,60 m, mínimo 0,80 m), lastro de 0,15 m e pavimento (5 + 15 cm); CIRCLE para o tubo; uma camada para cada item.
+5. Desenho do coletor: abra coletor_tronco_desenho.dxf (metros). Para refazer: CIRCLE para as paredes do tubo, ARC e PLINE para o esgoto, COPY ao longo de uma linha para a perspectiva, uma camada para cada item.
 
 ## Excel
 1. conferencia_rota_X.xlsx: recalcula vazões, declividade mínima e capacidade com y/D = 0,75. Mude um dado e veja a coluna "confere?".

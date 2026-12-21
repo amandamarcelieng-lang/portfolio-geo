@@ -149,7 +149,7 @@ da, db, dc = next(a.getFeatures()), next(b.getFeatures()), next(c.getFeatures())
 n = lambda v: f"{v:,.0f}".replace(",", ".")
 
 texto("Três alternativas de traçado do coletor-tronco", 8, 6, 281, 10, 18, neg=True)
-texto("Itaipu, Niterói (RJ) · A: menor caminho · B: reduz o trecho em APP · C: multicritério (AHP) · demanda fictícia, dados reais", 8, 17, 250, 5, 8.5, SUAVE)
+texto("Itaipu, Niterói (RJ) · A: menor caminho · B: reduz o trecho em APP · C: multicritério (AHP) · triagem com dados públicos", 8, 17, 250, 5, 8.5, SUAVE)
 texto("A × B × C · A4", 265, 9, 25, 5, 7, SUAVE)
 
 cartao(8, 24, 196, 178)

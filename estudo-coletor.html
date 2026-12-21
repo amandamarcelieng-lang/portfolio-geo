@@ -155,19 +155,18 @@
 
   <section class="es-sec" id="rotas">
     <h2>As três alternativas de traçado</h2>
-    <a class="es-fig lb-trigger" href="estudos/coletor-itaipu/prancha-rotas-abc.pdf" data-lb-img="img/prancha-rotas-abc.jpg" data-lb-pdf="estudos/coletor-itaipu/prancha-rotas-abc.pdf" data-lb-title="Três alternativas de traçado (QGIS · A4)" data-lb-sub="SIRGAS 2000 / UTM 23S · Rotas A, B e C e faixa de APP de 30 m" data-lb-cap="Prancha A4 gerada no QGIS com as rotas A, B e C." aria-label="Ampliar a prancha das três rotas"><img src="img/prancha-rotas-abc.jpg" width="2480" height="1754" alt="Mapa com as rotas A, B e C do coletor-tronco, faixa de APP, rede existente e quadro comparativo" loading="lazy" decoding="async"><span>Ampliar prancha (A4 · QGIS) · Abrir PDF</span></a>
-    <p>O subtítulo da prancha ainda cita a demanda fictícia da versão anterior. A demanda atual é a do Censo 2022, descrita nas premissas.</p>
-    <div class="actions"><a class="btn btn-ghost" href="estudos/coletor-itaipu/projeto-qgis-rotas.zip" download>Projeto QGIS (.zip)</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/rotas-ABC-padrao-qgis.dxf" download>Base CAD (.DXF)</a><a class="btn btn-ghost" href="geoprocessamento/cad_prancha_rotas.py" download>Script Python do CAD</a></div>
+    <a class="es-fig lb-trigger" href="estudos/coletor-itaipu/prancha-rotas-abc.pdf?v=2" data-lb-img="img/prancha-rotas-abc.jpg?v=2" data-lb-pdf="estudos/coletor-itaipu/prancha-rotas-abc.pdf?v=2" data-lb-title="Três alternativas de traçado (QGIS · A4)" data-lb-sub="SIRGAS 2000 / UTM 23S · Rotas A, B e C e faixa de APP de 30 m" data-lb-cap="Prancha A4 gerada no QGIS com as rotas A, B e C." aria-label="Ampliar a prancha das três rotas"><img src="img/prancha-rotas-abc.jpg?v=2" width="2480" height="1754" alt="Mapa com as rotas A, B e C do coletor-tronco, faixa de APP, rede existente e quadro comparativo" loading="lazy" decoding="async"><span>Ampliar prancha (A4 · QGIS) · Abrir PDF</span></a>
+<div class="actions"><a class="btn btn-ghost" href="estudos/coletor-itaipu/projeto-qgis-rotas.zip" download>Projeto QGIS (.zip)</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/rotas-ABC-padrao-qgis.dxf" download>Base CAD (.DXF)</a><a class="btn btn-ghost" href="geoprocessamento/cad_prancha_rotas.py" download>Script Python do CAD</a></div>
   </section>
 <section class="es-sec" id="tronco"><details class="es-acc">
 <summary>Como é o coletor-tronco</summary>
 <div class="es-acc-body">
 <p>É o tubo principal, enterrado sob a rua, que recebe o esgoto das redes menores e leva até a estação de tratamento. A cada trecho há um poço de visita, por onde se faz inspeção e limpeza. Arraste para percorrer a rota C.</p>
 <style>.tr-box{background:#fff;border-radius:20px;padding:16px;text-align:center}.tr-box svg{width:100%;max-width:520px;height:auto}.tr-box input{width:100%;accent-color:#0a84ff}</style>
-<div class="tr-box"><svg id="tr-svg" role="img" aria-label="Corte da vala com o tubo"></svg><p id="tr-info" aria-live="polite"></p>
+<div class="tr-box"><svg id="tr-svg" role="img" aria-label="Tubo do coletor com o esgoto e a profundidade abaixo da rua"></svg><p id="tr-info" aria-live="polite"></p>
 <input id="tr-km" type="range" min="0" max="4837" step="10" value="0" aria-label="Distância na rota C"><p><button type="button" id="tr-play" class="btn">Percorrer a rota</button></p></div>
-<ul class="es-read"><li><b>No desenho:</b> asfalto e base em cima, reaterro, escoramento nas laterais, tubo e lastro de areia no fundo. O verde é o esgoto na vazão de 2046. Desenho esquemático, com larguras e espessuras assumidas.</li></ul>
-<div class="actions"><a class="btn btn-ghost" href="estudos/coletor-itaipu/revisao-rota-C/secao_tipo_vala.dxf" download>Seção tipo (.DXF)</a></div></div>
+<ul class="es-read"><li><b>No desenho:</b> o tubo com o esgoto na vazão de 2046 e, ao lado, a profundidade abaixo da rua, com o poço de visita. O tamanho do tubo muda com o diâmetro. Desenho esquemático, fora de escala.</li></ul>
+<div class="actions"><a class="btn btn-ghost" href="estudos/coletor-itaipu/revisao-rota-C/secao_tipo_vala.dxf" download>Seção tipo (.DXF)</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/revisao-rota-C/coletor_tronco_desenho.dxf" download>Desenho do coletor (.DXF)</a></div></div>
 </details>
 </section>
 <section class="es-sec" id="premissas"><h2>Premissas</h2>
@@ -191,7 +190,7 @@
 <li><b>Campo.</b> Topografia, sondagem, lençol freático e interferências.</li></ul></section>
 <section class="es-sec" id="arquivos"><h2>Arquivos</h2>
 <div class="actions"><a class="btn" href="estudos/coletor-itaipu/revisao-rota-C/arquivos-rota-C.zip" download>Baixar tudo (.zip)</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/revisao-rota-C/orcamento_rotas_ABC_2046.xlsx" download>Orçamento A, B e C (.xlsx)</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/revisao-rota-C/coletor_C.gpkg" download>Rota C · QGIS</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/revisao-rota-C/coletor_C.dxf" download>Rota C · AutoCAD</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/revisao-rota-C/conferencia_rota_C.xlsx" download>Rota C · conferência</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/cotas_rotas_ABC_20m.csv" download>Cotas das rotas (CSV)</a></div>
-<details class="es-acc"><summary>Versões anteriores (relevo de 30 m e demanda fictícia)</summary><div class="es-acc-body"><p>Superadas pelos números desta página.</p><div class="actions"><a class="btn btn-ghost" href="estudos/coletor-itaipu/prancha-multicriterio-qgis.pdf" target="_blank" rel="noopener">Prancha multicritério</a><a class="btn btn-ghost" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05_autocad.pdf" target="_blank" rel="noopener">Rede PV-01 a PV-05 (CAD)</a></div></div></details></section>
+</section>
 <style id="respiro">.es-read+.actions,.es-next+.actions,.rd-media+.actions{margin-top:18px}.actions+*{margin-top:14px}</style>
 </main>
 <div class="lb-overlay" id="lb-modal" role="dialog" aria-modal="true" aria-labelledby="lb-title">
@@ -282,6 +281,6 @@
 <script src="site.js?v=lp7"></script>
 <script src="rede.js?v=7"></script>
   <script src="ios-seg.js?v=2" defer></script>
-<script src="tronco.js" defer></script>
+<script src="tronco.js?v=3" defer></script>
 </body>
 </html>

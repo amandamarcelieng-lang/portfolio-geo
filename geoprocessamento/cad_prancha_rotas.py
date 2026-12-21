@@ -79,7 +79,7 @@ b=routes['B'];sm=[b.interpolate(v) for v in range(0,int(b.length),20)];far=max(s
 at('Desvio da rota B',far.x-560,far.y)
 card(0,0,297,210);card(10,26,192,174);card(8,24,196,178)
 txt('Três alternativas de traçado do coletor-tronco',8,6,6)
-txt('Itaipu, Niterói (RJ) · A: menor caminho · B: reduz o trecho em APP · C: multicritério (AHP) · demanda fictícia, dados reais',8,17,2.6)
+txt('Itaipu, Niterói (RJ) · A: menor caminho · B: reduz o trecho em APP · C: multicritério (AHP) · triagem com dados públicos',8,17,2.6)
 txt('A × B × C · A4',289,9,2.2,TA.TOP_RIGHT)
 # norte e escala
 m.add_lwpolyline([W(193.5,33),W(197,45),W(193.5,42),W(190,45)],close=True,dxfattribs={'layer':'TEXTO'});txt('N',193.5,28,3.2,TA.TOP_CENTER)
