@@ -117,10 +117,7 @@ traco(rede, "#c9b3ee", .22)
 fmp.renderer().setSymbol(QgsFillSymbol.createSimple({"color": "0,150,160,16", "outline_color": "#0096a0", "outline_width": "0.45", "outline_style": "dash"}))
 ete.renderer().setSymbol(QgsMarkerSymbol.createSimple({"name": "square", "color": "#14202b", "outline_color": "#ffffff", "outline_width": "0.5", "size": "3.6"}))
 
-URL = ("https://sinfor.marica.rj.gov.br/server/rest/services/Hosted/Parque_Estadual_Serra_da_Tiririca/"
-       "FeatureServer/0/query?where=1%3D1&outFields=name&outSR=4326&f=geojson")
-urllib.request.urlretrieve(URL, QG / "peset.geojson")
-parque = QgsVectorLayer(str(QG / "peset.geojson"), "Parque Serra da Tiririca (base de Maricá)", "ogr")
+parque = QgsVectorLayer(str(DADOS / "peset_inea.geojson"), "Parque Serra da Tiririca (limite do INEA)", "ogr")
 assert parque.isValid()
 parque.renderer().setSymbol(QgsFillSymbol.createSimple({"color": "120,150,40,60", "outline_color": "#5f7a12", "outline_width": "0.5"}))
 tp = QgsCoordinateTransform(parque.crs(), crs, P)
@@ -128,15 +125,15 @@ poli = []
 for f in parque.getFeatures():
     g_ = QgsGeometry(f.geometry()); g_.transform(tp); poli.append(g_.makeValid())
 poli = QgsGeometry.unaryUnion(poli)
-linha_c = uniao(c).mergeLines()
-cortes = [(nome, uniao(l).intersection(poli)) for nome, l in (("A", a), ("B", b), ("C", c))]
-metros = {nome: g_.length() for nome, g_ in cortes}
-for _, g_ in cortes:
-    g_.convertToMultiType()
-dentro = nova("dentro", "Trecho dentro do parque", "MultiLineString", [(g_, "") for _, g_ in cortes if not g_.isEmpty()])
+# distância de cada rota ao limite; em vermelho, o que passa a até 10 m
+linhas = {nome: uniao(l) for nome, l in (("A", a), ("B", b), ("C", c))}
+metros = {nome: g_.distance(poli) for nome, g_ in linhas.items()}
+perto = linhas["B"].intersection(poli.buffer(10, 8))
+perto.convertToMultiType()
+dentro = nova("perto", "Trecho a até 10 m do parque", "MultiLineString", [(perto, "")])
 traco(dentro, "#ff3b30", 2.6)
-contato = dict(cortes)["C"].centroid()
-alvo = nova("contato", "Onde toca o parque", "Point", [(contato, "")])
+contato = linhas["B"].nearestPoint(poli)
+alvo = nova("contato", "Onde mais se aproxima", "Point", [(contato, "")])
 alvo.renderer().setSymbol(QgsMarkerSymbol.createSimple({"name": "circle", "color": "0,0,0,0", "outline_color": "#ff3b30", "outline_width": "0.9", "size": "8"}))
 
 ordem = [textos, ete, pontos, alvo, dentro, a, c, b, parque, rede, rios, fmp, faixa, ruas, lagoa]
@@ -170,7 +167,7 @@ def texto(t, x, y, w, h, tam, cor=TINTA, neg=False):
 X = 208
 m1 = lambda v: f"{v:.1f}".replace(".", ",")
 texto("As três rotas e o Parque da Serra da Tiririca", 8, 6, 281, 10, 18, neg=True)
-texto("Itaipu, Niterói (RJ) · em vermelho, o traçado que cai dentro do limite usado · triagem com dados públicos", 8, 17, 250, 5, 8.5, SUAVE)
+texto("Itaipu, Niterói (RJ) · em vermelho, o trecho a até 10 m do limite do INEA · triagem com dados públicos", 8, 17, 250, 5, 8.5, SUAVE)
 texto("A × B × C × PESET · A4", 250, 9, 40, 5, 7, SUAVE)
 
 cartao(8, 24, 196, 178)
@@ -198,7 +195,7 @@ e.setUnitLabel("m"); e.setNumberOfSegments(2); e.setNumberOfSegmentsLeft(0); e.s
 e.setTextFormat(formato(7)); por(e, 13, 187)
 
 cartao(X, 24, 81, 80)
-texto("Detalhe do contato", X + 4, 26.5, 60, 4, 8.5, neg=True)
+texto("Ponto mais próximo (rota B)", X + 4, 26.5, 60, 4, 8.5, neg=True)
 caixa = contato.boundingBox(); caixa.grow(60)
 det = QgsLayoutItemMap(L); por(det, X + 3, 33, 75, 68); det.setCrs(crs); det.zoomToExtent(caixa); det.setScale(1750)
 det.setLayers([dentro, a, c, b, parque, rios, faixa, ruas]); det.setKeepLayerSet(True); det.setBackgroundColor(QColor("#f7f9fb"))
@@ -206,7 +203,7 @@ det.setFrameEnabled(True); det.setFrameStrokeColor(QColor("#e3e9f0"))
 texto(f"Escala 1:{det.scale():,.0f}".replace(",", "."), X + 5, 95, 40, 4, 7, TINTA, True)
 
 cartao(X, 107, 81, 27)
-texto("Dentro do limite", X + 4, 109.5, 40, 4, 8.5, neg=True)
+texto("Distância até o limite", X + 4, 109.5, 40, 4, 8.5, neg=True)
 for i, (nome, cor) in enumerate((("A", ROSA), ("B", VERDE), ("C", AZUL))):
     texto(f"Rota {nome}", X + 4 + i * 25, 117, 20, 4, 8, cor, True)
     texto(f"{m1(metros[nome])} m", X + 4 + i * 25, 123.5, 22, 6, 12, cor, True)
@@ -223,7 +220,7 @@ leg.setBackgroundEnabled(False); por(leg, X + 2, 143)
 
 cartao(X, 183, 81, 19)
 texto("Amanda M. Rodrigues", X + 4, 184.5, 40, 4, 8, "#0a84ff", True)
-texto("SIRGAS 2000 / UTM 23S · dez/2026 · feito no QGIS\nLimite do parque: servidor de Maricá (não é o oficial do INEA)\n"
+texto("SIRGAS 2000 / UTM 23S · dez/2026 · feito no QGIS\nLimite do parque: INEA (UCs estaduais, escala 1:10.000)\n"
       "Exercício de portfólio, sem responsabilidade técnica", X + 4, 189.5, 75, 12, 5.5, SUAVE)
 
 P.layoutManager().addLayout(L)

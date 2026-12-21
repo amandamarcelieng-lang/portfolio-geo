@@ -4,12 +4,10 @@ import tempfile, urllib.request, os
 from qgis.core import (QgsProject, QgsVectorLayer, QgsFeature, QgsGeometry, QgsCoordinateReferenceSystem,
                        QgsCoordinateTransform, QgsLineSymbol, QgsFillSymbol, QgsSingleSymbolRenderer)
 
-# Para usar o limite oficial do INEA, coloque aqui o caminho do arquivo (.shp, .gpkg, .geojson ou .kml).
-PARQUE_INEA = r""
+# Limite oficial do INEA (UCs estaduais, 1:10.000), guardado no repositório. Para usar outro, coloque o caminho aqui.
+PARQUE_ARQUIVO = r""
 
 RAIZ = "https://raw.githubusercontent.com/amandamarcelieng-lang/portfolio-geo/main/geoprocessamento/dados/"
-MARICA = ("https://sinfor.marica.rj.gov.br/server/rest/services/Hosted/Parque_Estadual_Serra_da_Tiririca/"
-          "FeatureServer/0/query?where=1%3D1&outFields=name&outSR=4326&f=geojson")
 utm = QgsCoordinateReferenceSystem("EPSG:31983")
 
 def baixar(url, nome):
@@ -35,12 +33,12 @@ def adicionar(camada, simbolo):
     camada.setRenderer(QgsSingleSymbolRenderer(simbolo))
     QgsProject.instance().addMapLayer(camada)
 
-parque = abrir(PARQUE_INEA or baixar(MARICA, "peset.geojson"), "Parque Serra da Tiririca")
+parque = abrir(PARQUE_ARQUIVO or baixar(RAIZ + "peset_inea.geojson", "peset_inea.geojson"), "Parque Serra da Tiririca")
 area = geometria(parque)
 adicionar(parque, QgsFillSymbol.createSimple({"color": "15,154,107,50", "outline_color": "15,154,107", "outline_width": "0.6"}))
 
 dentro = QgsVectorLayer("MultiLineString?crs=EPSG:31983&field=rota:string&field=metros:double", "Trechos dentro do parque", "memory")
-print("Limite usado:", "INEA (arquivo seu)" if PARQUE_INEA else "servidor de Maricá (não é o oficial do INEA)")
+print("Limite usado:", PARQUE_ARQUIVO or "INEA (UCs estaduais)")
 print("Área do parque: %.0f ha" % (area.area() / 10000))
 
 for rota, cor in (("A", "255,149,0"), ("B", "175,82,222"), ("C", "10,132,255")):

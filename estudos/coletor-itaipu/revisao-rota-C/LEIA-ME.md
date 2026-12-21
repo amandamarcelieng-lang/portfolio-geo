@@ -50,11 +50,9 @@ Arquivos por rota: troque X por A, B ou C.
 ## Rotas x Parque da Serra da Tiririca (QGIS)
 1. Abra um projeto novo no QGIS (precisa de internet).
 2. Complementos > Terminal Python > Mostrar editor > abra `qgis_parque_tiririca.py` > Executar.
-3. Os trechos dentro do parque ficam em vermelho e os metros aparecem no terminal.
-4. Para usar o limite do INEA, coloque o caminho do arquivo em `PARQUE_INEA` e execute em um projeto novo.
-
-O limite padrão vem do servidor de Maricá, que não é a base oficial do INEA.
+3. A distância de cada rota até o parque aparece no terminal. Se algum trecho entrar, fica em vermelho.
+4. O limite é o oficial do INEA (UCs estaduais, 1:10.000), em `geoprocessamento/dados/peset_inea.geojson`.
 
 ### Mapa do parque
-- **QGIS:** a prancha é gerada por `geoprocessamento/qgis_prancha_parque.py`, dentro do repositório completo. Para montar à mão: na prancha das rotas, adicione o limite do parque (contorno verde-oliva), o trecho recortado (Vetor > Recortar) em vermelho e um segundo mapa 1:1.750 sobre o contato.
-- **AutoCAD:** abra `rotas-parque-padrao-qgis.dxf`; as camadas novas são PARQUE_PESET e DENTRO_PARQUE.
+- **QGIS:** a prancha é gerada por `geoprocessamento/qgis_prancha_parque.py`, dentro do repositório completo. Para montar à mão: na prancha das rotas, adicione o limite do parque (contorno verde-oliva), o trecho a até 10 m dele (Buffer de 10 m e Recortar) em vermelho e um segundo mapa 1:1.750 no ponto mais próximo.
+- **AutoCAD:** abra `rotas-parque-padrao-qgis.dxf`; as camadas novas são PARQUE_PESET e PERTO_PARQUE.
