@@ -43,7 +43,7 @@
     </ol>
     <ul class="es-read">
       <li><b>O limite é a área construída.</b> São 522 m² somando os pavimentos. Em dois andares, cada um ocupa 261 m², que cabem na parte menos íngreme.</li>
-      <li><b>Metade do lote fica verde.</b> A zona exige preservar 50% da vegetação, 870 m². APP e parte íngreme somam 835 m²; o restante sai dos recuos.</li>
+      <li><b>Metade do lote fica verde.</b> A zona exige manter vegetação nativa em 50% da área do lote, 870 m² (Lei 3.905/2024, arts. 82 e 84). Reservei a APP e a parte íngreme, que somam 835 m², e o restante sai dos recuos. Só a vistoria mostra se a vegetação que existe ali é nativa.</li>
       <li><b>Água.</b> Com mais de 1.000 m², o lote precisa reter a água da chuva e reusar a água cinza.</li>
     </ul>
   </section>
@@ -85,7 +85,8 @@
       <li><b>Fórmula.</b> V = K × Ai × h</li>
       <li><b>Valores.</b> K = 0,15 (coeficiente de abatimento); Ai = 261 m² (área impermeável: o telhado); h = 0,07 m (altura de chuva).</li>
       <li><b>Conta.</b> V = 0,15 × 261 × 0,07 = 2,74 m³.</li>
-      <li><b>Adotado.</b> Reservatório de 3.000 litros. O pátio e a rampa devem ter piso drenante; se forem impermeáveis, entram em Ai e o volume sobe.</li>
+      <li><b>Mínimo da lei atual.</b> A Lei 3.905/2024 (art. 86, §2º) pede pelo menos 9 litros por m² impermeável: 9 × 261 = 2.349 litros.</li>
+      <li><b>Adotado.</b> Reservatório de 3.000 litros, que atende às duas contas. O pátio e a rampa devem ter piso drenante; se forem impermeáveis, entram em Ai e o volume sobe.</li>
     </ol>
     <p class="es-src">Não dimensionados: orifício de saída, extravasor e sistema de reúso de água cinza.</p>
   </section>
@@ -97,6 +98,7 @@
       <li><b>Restrições.</b> Sobrepus o lote às camadas do SIGeo Niterói: APPs, APP municipal, zona de restrição à ocupação, unidades de conservação, PARNIT e vida silvestre. Só a APP de declividade atinge o lote.</li>
       <li><b>Zoneamento.</b> Identifiquei a zona e apliquei os parâmetros dos quadros da Lei 3.905/2024.</li>
       <li><b>Relevo.</b> Modelo público de superfície de cerca de 30 m (SRTM, que pode incluir copas e telhados), com declividade calculada em malha de 1 m. Essa malha serve só ao cálculo e ao recorte das áreas; não aumenta a precisão do relevo.</li>
+      <li><b>Limite de 30%.</b> É uma referência de cuidado, tirada da lei de parcelamento do solo (Lei 6.766/1979, art. 3º). Não proíbe construir acima disso num lote já existente.</li>
       <li><b>Acesso.</b> Posicionei a rampa e as vagas onde o terreno pede pouco corte e aterro.</li>
       <li><b>Entrega.</b> Análise no QGIS em duas etapas (o terreno e o que construir), implantação e corte em CAD (DXF), memorial.</li>
     </ol>
@@ -125,7 +127,7 @@
       <a href="estudos/restricoes-lote/memorial-restricoes-ambientais.pdf" target="_blank" rel="noopener"><b>Memorial descritivo</b><span>PDF</span></a>
       <a href="estudos/restricoes-lote/pacote-qgis-lote.zip" download><b>Projeto QGIS</b><span>Feito no QGIS 3.34: camadas, prancha e passo a passo (.zip)</span></a>
     </div>
-    <p class="es-src">Fontes: Prefeitura de Niterói, SIGeo; Lei Municipal 3.905/2024; Lei Municipal 2.630/2009; AWS Terrain Tiles / SRTM.</p>
+    <p class="es-src">Fontes: Prefeitura de Niterói, SIGeo; Lei Municipal 3.905/2024; Lei Municipal 2.630/2009; Lei Federal 6.766/1979; AWS Terrain Tiles / SRTM.</p>
   </section>
 </main>
   <script src="ios-seg.js?v=2" defer></script>
