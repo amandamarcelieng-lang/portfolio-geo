@@ -54,7 +54,7 @@
 <main class="es-wrap es-wide">
   <p class="kicker">Estudo de caso · Saneamento · Geoprocessamento</p>
   <h1 class="dh">Alternativa locacional de um <em>coletor-tronco</em></h1>
-  <p class="lead">Comparei rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói. O estudo tem três partes: a comparação das rotas (primeiro por distância e faixa de proteção, depois com uma análise multicritério), um pré-dimensionamento dos primeiros 320 m e o contexto da bacia que drena para a lagoa.</p><div class="actions es-top"><a class="btn" href="estudos/coletor-itaipu/mapa_coletor_itaipu_qgis_300dpi.pdf" target="_blank" rel="noopener">Abrir Mapa QGIS (PDF 300 DPI)</a><a class="btn btn-ghost" href="#rede">Ver Pranchas AutoCAD ABNT</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/projeto-qgis-coletor.zip" download>Pacote QGIS (.ZIP)</a></div><nav class="es-idx" aria-label="Neste estudo"><a href="#rotas">1 · As rotas</a><a href="#multicriterio">Multicritério</a><a href="#orcamento">Custos (CAPEX)</a><a href="#coletor3d">2 · Vista 3D</a><a href="#rede">3 · Rede PV-01 a PV-05</a><a href="#bacias">4 · Bacia (contexto)</a><a href="#arquivos">Arquivos</a></nav>
+  <p class="lead">Comparei rotas para levar o esgoto da Estrada Francisco da Cruz Nunes até a ETE Itaipu, em Niterói. O estudo tem três partes: a comparação das rotas (primeiro por distância e faixa de proteção, depois com uma análise multicritério), um pré-dimensionamento dos primeiros 320 m e o contexto da bacia que drena para a lagoa.</p><div class="actions es-top"><a class="btn" href="estudos/coletor-itaipu/mapa_coletor_itaipu_qgis_300dpi.pdf" target="_blank" rel="noopener">Abrir Mapa QGIS (PDF 300 DPI)</a><a class="btn btn-ghost" href="#rede">Ver Pranchas AutoCAD ABNT</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/projeto-qgis-coletor.zip" download>Pacote QGIS (.ZIP)</a></div><nav class="es-idx" aria-label="Neste estudo"><a href="#rotas">1 · As rotas</a><a href="#multicriterio">Multicritério</a><a href="#orcamento">Custos (CAPEX)</a><a href="#rede">2 · Rede PV-01 a PV-05</a><a href="#bacias">3 · Bacia (contexto)</a><a href="#arquivos">Arquivos</a></nav>
   <p class="es-flag">Exercício de portfólio: demanda fictícia, dados reais. Sem responsabilidade técnica.</p>
   <section class="es-sec" id="resposta"><h2>Resposta curta</h2><ul class="es-read">
     <li><b>Entre as duas rotas de partida, a B.</b> São 264 m a mais que a A, com 779 m a menos dentro da APP e 6 pontos de travessia a menos.</li>
@@ -200,15 +200,6 @@
     </ol>
   </section>
 
-<div class="rd rd-full" id="coletor3d">
-<div class="rd-head"><p class="kicker">Vista 3D</p><h3>As duas rotas no <em>relevo</em></h3><p>A rota inteira do coletor, do PV-01 até a ETE Itaipu, sobre o relevo e com os nomes das ruas. A rosa tracejada é a Alternativa A e a verde, a B.</p></div>
-<button type="button" class="btn" id="c3d-abrir">Abrir a vista 3D</button>
-<div class="rd3d" id="c3d-box" hidden><div class="rd3d-view rd3d-big" id="c3d-view" role="img" aria-label="Vista 3D do relevo com as Alternativas A e B do coletor-tronco"></div>
-<div class="rd3d-ctl"><label>Exagero vertical <input type="range" id="c3d-ex" min="1" max="5" step=".5" value="2"><b>2×</b></label><button type="button" class="btn btn-ghost" id="c3d-reset">Reiniciar</button></div>
-<p class="rd-cap">Arraste para girar e use a pinça ou a rolagem para aproximar. Relevo do SRTM (30 m), com erro de alguns metros e sem prédios. A lagoa e o mar aparecem em azul. A rota B segue a Estrada Francisco da Cruz Nunes por cerca de 2,6 km e a A, por cerca de 4 km.</p></div>
-</div>
-
-
 <div class="rd rd-pg" id="rede">
 <div class="rd-head"><p class="kicker">Pré-dimensionamento (nível de triagem)</p><h3>Rede inicial <em>PV-01 a PV-05</em></h3><p>Os primeiros 320 m, trecho comum às rotas B e C, viraram planta, perfil e quantitativos (prancha 02/03 da série), com desenho editável em CAD. Toque em um poço de visita para ver as cotas.</p></div>
 <div class="rd-body">
@@ -216,11 +207,9 @@
 <div class="rd-side"><ul class="pj-kpis"><li><b>320 m</b><small>de rede em 4 trechos de 80 m</small></li><li><b>467 m³</b><small>de escavação, mais 38 m³ de lastro</small></li><li><b>2,90 m</b><small>de profundidade máxima, no PV-05</small></li></ul>
 </div>
 </div>
-<div class="rd-media"><div class="rd-tabs" role="tablist" aria-label="Escolher imagem"><button type="button" role="tab" aria-selected="true" data-t="a3">AutoCAD · Rede PV</button><button type="button" role="tab" aria-selected="false" data-t="cad">AutoCAD · Rotas</button><button type="button" role="tab" aria-selected="false" data-t="3d">Vista 3D</button></div>
+<div class="rd-media"><div class="rd-tabs" role="tablist" aria-label="Escolher imagem"><button type="button" role="tab" aria-selected="true" data-t="a3">AutoCAD · Rede PV</button><button type="button" role="tab" aria-selected="false" data-t="cad">AutoCAD · Rotas</button></div>
 <a class="pj-img rd-img lb-trigger" data-p="a3" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05_autocad.pdf" data-lb-img="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05_autocad.png?v=2" data-lb-pdf="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05_autocad.pdf" data-lb-title="Plotagem AutoCAD 2027 (A3 · 1:1) — Rede PV-01 a PV-05" data-lb-sub="SIRGAS 2000 / UTM 23S · Planta + Perfil Longitudinal DN 200 PVC · Plotado diretamente do .DWG no AutoCAD 2027" data-lb-cap="Fidelidade 1:1: renderização direta do PDF plotado pelo AutoCAD 2027 a partir do arquivo nativo rede-esgoto-pv01-pv05.dwg / .dxf." aria-label="Ampliar plotagem AutoCAD 2027 da rede PV-01 a PV-05"><img src="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05_autocad.png?v=2" alt="Plotagem AutoCAD 2027 em A3 com planta SIRGAS 2000/UTM 23S e perfil longitudinal da rede coletora DN 200 entre PV-01 e PV-05" width="3639" height="2573" loading="lazy" decoding="async"><small class="rd-cap">Plotagem real do AutoCAD 2027 (A3): idêntica ao PDF, ao .DWG nativo e ao .DXF disponíveis para download.</small></a>
-<a class="pj-img rd-img lb-trigger" data-p="cad" href="estudos/coletor-itaipu/rotas-coletor-itaipu_autocad.pdf" data-lb-img="estudos/coletor-itaipu/rotas-coletor-itaipu_autocad.png?v=3" data-lb-pdf="estudos/coletor-itaipu/rotas-coletor-itaipu_autocad.pdf" data-lb-title="Plotagem AutoCAD 2027 (A3 · 1:1) — Rotas do Coletor e Faixa de APP" data-lb-sub="SIRGAS 2000 / UTM 23S · Traçados A, B e C + APP 30 m · Plotado diretamente do .DWG no AutoCAD 2027" data-lb-cap="Fidelidade 1:1: renderização direta do PDF plotado pelo AutoCAD 2027 a partir de rotas-coletor-itaipu.dwg / .dxf." hidden><img src="estudos/coletor-itaipu/rotas-coletor-itaipu_autocad.png?v=3" alt="Plotagem AutoCAD 2027 das rotas A, B e C do coletor-tronco e faixa de APP 30 m" width="3639" height="2573" loading="lazy" decoding="async"><small class="rd-cap">Como o arquivo rotas-coletor-itaipu.dwg / .dxf abre e plota no AutoCAD 2027, com camadas separadas por alternativa e APP.</small></a><div class="rd3d" data-p="3d" hidden><div class="rd3d-view" id="rd3d-view" role="img" aria-label="Vista 3D do relevo com a rede enterrada e os poços de visita"></div>
-<div class="rd3d-ctl"><label>Exagero vertical <input type="range" id="rd3d-ex" min="1" max="5" step=".5" value="2"><b>2×</b></label><button type="button" class="btn btn-ghost" id="rd3d-reset">Reiniciar</button></div>
-<p class="rd-cap">Arraste para girar e use a pinça ou a rolagem para aproximar. O terreno é translúcido para mostrar a rede por baixo. O tubo e os poços estão engrossados para dar para ver; as cotas são as da prancha.</p></div></div>
+<a class="pj-img rd-img lb-trigger" data-p="cad" href="estudos/coletor-itaipu/rotas-coletor-itaipu_autocad.pdf" data-lb-img="estudos/coletor-itaipu/rotas-coletor-itaipu_autocad.png?v=3" data-lb-pdf="estudos/coletor-itaipu/rotas-coletor-itaipu_autocad.pdf" data-lb-title="Plotagem AutoCAD 2027 (A3 · 1:1) — Rotas do Coletor e Faixa de APP" data-lb-sub="SIRGAS 2000 / UTM 23S · Traçados A, B e C + APP 30 m · Plotado diretamente do .DWG no AutoCAD 2027" data-lb-cap="Fidelidade 1:1: renderização direta do PDF plotado pelo AutoCAD 2027 a partir de rotas-coletor-itaipu.dwg / .dxf." hidden><img src="estudos/coletor-itaipu/rotas-coletor-itaipu_autocad.png?v=3" alt="Plotagem AutoCAD 2027 das rotas A, B e C do coletor-tronco e faixa de APP 30 m" width="3639" height="2573" loading="lazy" decoding="async"><small class="rd-cap">Como o arquivo rotas-coletor-itaipu.dwg / .dxf abre e plota no AutoCAD 2027, com camadas separadas por alternativa e APP.</small></a></div>
 <div class="actions"><a class="btn" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05_autocad.pdf" target="_blank" rel="noopener">Plotagem AutoCAD (PDF)</a><a class="btn btn-ghost" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dwg" download>AutoCAD Nativo (.DWG)</a><a class="btn btn-ghost" href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dxf" download>CAD Editável (.DXF)</a></div>
 <p class="rd-ruas"><b>Por onde passa:</b> Rua do Acadêmico (25 m) e Estrada Francisco da Cruz Nunes (295 m), as mesmas ruas dos primeiros 320 m da Alternativa B do estudo.</p>
 <p class="rd-note">Pré-dimensionamento demonstrativo (não é projeto executivo): a vazão vem de uma população fictícia e o relevo é do SRTM, com erro de alguns metros. A verificação hidráulica (lâmina, velocidade e tensão trativa) passa nos 4 trechos.</p>
@@ -257,7 +246,7 @@
       <li><b>QGIS 3.44 LTR (entregue em .qgz + .gpkg):</b> organização das camadas em SIRGAS 2000 / UTM 23S (EPSG:31983), simbologia cartográfica e exportação direta em 300 DPI (PNG e PDF 1:1).</li>
       <li><b>AutoCAD 2027 (entregue em .dwg, .dxf e PDF plotado):</b> auditoria vetorial, salvamento nativo em .DWG e plotagem A3 1:1 da rede PV-01 a PV-05 e das rotas do coletor.</li>
       <li><b>Python (NetworkX, Shapely, NumPy):</b> modelagem de menor caminho em grafo viário, análise multicritério AHP com 1.000 sorteios Monte Carlo e verificação hidráulica de Manning nos 320 m iniciais.</li>
-      <li><b>Three.js / WebGL e SVG:</b> utilizados exclusivamente nas vistas 3D interativas e no gráfico de perfil desta página web.</li>
+      <li><b>Excel / CSV e SVG interativo:</b> planilha paramétrica de CAPEX com fórmulas reais (`.xlsx`) e gráfico SVG interativo do perfil longitudinal nesta página.</li>
       <li><b>ArcGIS Pro:</b> conferência independente das extensões e interseções de APP em UTM 23S.</li>
       <li><b>Para evolução a projeto executivo (não executado nesta triagem):</b> levantamento topográfico cadastral (RTK), sondagem geotécnica (SPT), modelagem hidráulica integral em <b>SWMM / SewerGEMS</b> e greide executivo em <b>AutoCAD Civil 3D</b> (NBR 9649).</li>
     </ul>
@@ -344,7 +333,6 @@
 </script>
 <script src="site.js?v=lp7"></script>
 <script src="rede.js?v=7"></script>
-<script>(function(){var b=document.getElementById('c3d-abrir');if(b)b.click();})();</script>
   <script src="ios-seg.js?v=2" defer></script>
 </body>
 </html>
