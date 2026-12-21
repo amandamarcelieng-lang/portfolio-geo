@@ -34,7 +34,7 @@ for r, l in rotas.items():
 ms.add_circle((c.x, c.y), 90, dxfattribs={"layer": "DENTRO_PARQUE"})
 def txt(s, xy, h, camada="TEXTO"):
     ms.add_text(s, height=h * K, dxfattribs={"layer": camada, "style": "ARIAL"}).set_placement(xy)
-txt("Contato com o parque", (c.x + 130, c.y), 2.4, "DENTRO_PARQUE")
+txt("Contato com o parque", (c.x - 900, c.y - 25), 2.4, "DENTRO_PARQUE")
 # título e quadro de legenda do parque
 for t in list(ms.query("TEXT")):
     if t.dxf.text.startswith("Três alternativas"): t.dxf.text = "As três rotas e o Parque da Serra da Tiririca"
