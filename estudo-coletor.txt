@@ -74,13 +74,13 @@
 <main class="es-wrap es-wide">
   <p class="kicker">Estudo de caso · Saneamento · Geoprocessamento</p>
   <h1 class="dh">Alternativa locacional de um <em>coletor-tronco</em></h1>
-  <p class="lead">Estudo técnico de engenharia sanitária e geoprocessamento para definição do traçado de um coletor-tronco entre a Estrada Francisco da Cruz Nunes e a ETE Itaipu (Niterói/RJ), estruturado em quatro etapas: triagem ambiental em APP (30 m, 15 m e 1,5 m), decisão multicritério (AHP + 1.000 simulações Monte Carlo), estimativa paramétrica de CAPEX (AACE Classe 4/5) e pré-dimensionamento hidráulico (NBR 9649) com pranchas CAD dos 320 m iniciais.</p>
+  <p class="lead">Estudo técnico de engenharia sanitária e geoprocessamento para estudo de alternativa locacional — em cenário conceitual de reforço, duplicação ou remanejamento de coletor-tronco — sobre o corredor já atendido pela ETE Itaipu (Estrada Francisco da Cruz Nunes → ETE Itaipu, Niterói/RJ), estruturado em quatro etapas: triagem ambiental em APP (30 m, 15 m e 1,5 m), decisão multicritério (AHP + 1.000 simulações Monte Carlo), estimativa paramétrica de CAPEX (AACE Classe 4/5) e pré-dimensionamento hidráulico (NBR 9649) com pranchas CAD dos 320 m iniciais.</p>
   <div class="es-kpis" aria-label="Indicadores principais do estudo">
     <div class="es-kpi"><span>Rota recomendada (Alt. C)</span><b>4,84 km</b><small>−34% em APP e −45% em travessias frente ao menor caminho (Alt. A)</small></div>
     <div class="es-kpi"><span>Robustez decisória</span><b>77,4%</b><small>Vencedora em 1.000 sorteios Monte Carlo · AHP com CR = 0,003</small></div>
     <div class="es-kpi"><span>CAPEX paramétrico</span><b>R$ 8,61 mi</b><small>Empate técnico AACE 4/5 (±30%) — ganho ambiental sem onerar a obra</small></div>
     <div class="es-kpi"><span>Hidráulica &amp; CAD</span><b>320 m · DN 200</b><small>4 trechos (PV-01 a PV-05) 100% conformes à ABNT NBR 9649</small></div>
-  </div><div class="actions es-top"><a class="btn" href="estudos/coletor-itaipu/mapa_coletor_itaipu_qgis_300dpi.pdf" target="_blank" rel="noopener">Abrir Mapa QGIS (PDF 300 DPI)</a><a class="btn btn-ghost" href="#rede">Ver Pranchas AutoCAD ABNT</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/orcamento_conceitual_coletor_itaipu.xlsx" download>Planilha CAPEX (.XLSX)</a></div><nav class="es-idx" aria-label="Neste estudo"><a href="#rotas">1 · As rotas</a><a href="#multicriterio">Multicritério</a><a href="#orcamento">2 · Custos (CAPEX)</a><a href="#rede">3 · Rede PV-01 a PV-05</a><a href="#arquivos">Arquivos</a></nav>
+  </div><div class="actions es-top"><a class="btn" href="estudos/coletor-itaipu/mapa_coletor_itaipu_qgis_300dpi.pdf" target="_blank" rel="noopener">Abrir Mapa QGIS (PDF 300 DPI)</a><a class="btn btn-ghost" href="#rede">Ver Pranchas AutoCAD ABNT</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/orcamento_conceitual_coletor_itaipu.xlsx" download>Planilha CAPEX (.XLSX)</a></div><nav class="es-idx" aria-label="Neste estudo"><a href="#rotas">1 · Contexto &amp; Rotas</a><a href="#licenciamento">Licenciamento</a><a href="#multicriterio">2 · Multicritério</a><a href="#orcamento">2 · Custos (CAPEX)</a><a href="#rede">3 · Rede PV-01 a PV-05</a><a href="#arquivos">Arquivos</a></nav>
   <p class="es-flag">Escopo: estudo conceitual em nível de triagem com bases públicas oficiais de Niterói (SIRGAS 2000 / UTM 23S) e demanda demonstrativa, sem responsabilidade técnica (ART).</p>
   <section class="es-sec" id="resposta">
     <h2>Síntese executiva</h2>
@@ -101,6 +101,73 @@
     <h2>1 · Contexto técnico e enquadramento legal</h2>
     <p>Coletores-tronco concentram a contribuição de múltiplas sub-bacias e conduzem o efluente até a estação de tratamento acompanhando o sistema viário. Em Itaipu (Região Oceânica de Niterói), a malha urbana intercepta repetidamente cursos d'água tributários da Lagoa de Itaipu, acionando as restrições de <b>Área de Preservação Permanente (APP)</b> previstas no Código Florestal (<b>Lei 12.651/2012</b>).</p>
     <p>Embora obras de saneamento sejam enquadradas como de utilidade pública, a intervenção em APP exige comprovação técnica de <b>inexistência de alternativa locacional</b> menos impactante. Por isso, o estudo parte do confronto entre dois extremos de referência — mapeados na Prancha 01 acima em <b>SIRGAS 2000 / UTM 23S</b> — antes de evoluir para a modelagem multicritério com 7 variáveis (que origina a Alternativa C na etapa seguinte).</p>
+
+    <div class="hm-wrap" role="region" aria-label="Comparativo entre infraestrutura existente e escopo do estudo">
+      <table class="hm-tbl">
+        <thead>
+          <tr>
+            <th>Dimensão</th>
+            <th>O que já existe no corredor (bases públicas)</th>
+            <th>O que este estudo modela (triagem metodológica)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Sistema operacional</b></td>
+            <td>A <b>ETE Itaipu</b> já opera na região (concessionária Águas de Niterói) atendendo a bacia da Região Oceânica.</td>
+            <td>Simula um cenário conceitual de <b>reforço/duplicação de capacidade</b> ou <b>remanejamento de trecho fora de APP</b> até a mesma ETE.</td>
+          </tr>
+          <tr>
+            <td><b>Rede coletora cadastrada</b></td>
+            <td>Cerca de <b>50% dos traçados</b> passam a <b>≤ 15 m</b> de rede cadastrada no HUB SIGeo Niterói (geometria pública sem DN ou cota de fundo).</td>
+            <td>Usa exclusivamente bases públicas abertas (sem acesso ao cadastro operacional privado), indicando a compatibilização como etapa obrigatória de projeto executivo.</td>
+          </tr>
+          <tr>
+            <td><b>Licenciamento &amp; APP</b></td>
+            <td>Corredor urbano consolidado com múltiplos tributários da Lagoa de Itaipu e exigência de rito ambiental (SMARHS / INEA).</td>
+            <td>Quantifica interferências em APP (30 m, 15 m e 1,5 m), travessias e área de obra (ha) para fundamentar a escolha locacional perante o órgão licenciador.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="es-sec" id="licenciamento">
+    <h2>Enquadramento no licenciamento ambiental (Niterói / RJ)</h2>
+    <p>Em obras lineares de esgotamento sanitário que tangenciam ou cruzam cursos d'água, a demonstração técnica da alternativa locacional menos impactante é peça central da instrução processual ambiental. O enquadramento regulatório aplicável ao corredor estudado articula três esferas:</p>
+    <div class="hm-wrap" role="region" aria-label="Quadro normativo do licenciamento ambiental">
+      <table class="hm-tbl">
+        <thead>
+          <tr>
+            <th>Esfera</th>
+            <th>Norma de referência</th>
+            <th>Aplicação direta ao coletor-tronco</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Federal</b></td>
+            <td><b>Lei 12.651/2012</b> (Código Florestal, arts. 3º VIII-b e 8º) · <b>Lei 14.285/2021</b> · <b>LC 140/2011</b></td>
+            <td>Enquadra obras de saneamento como <b>utilidade pública</b> e condiciona a intervenção em APP à comprovação de <b>inexistência de alternativa técnica e locacional</b>; delega ao município faixas em área urbana consolidada e define competências federativas.</td>
+          </tr>
+          <tr>
+            <td><b>Estadual (RJ)</b></td>
+            <td><b>Decreto 46.890/2019 (SELCA)</b> · <b>Res. CONEMA 92/2021</b> · <b>Decreto 42.356/2010</b></td>
+            <td>Estrutura o Sistema Estadual de Licenciamento (INEA), define critérios de porte/impacto para competência municipal e estabelece faixas marginais em área urbana consolidada (15 m médio porte; 1,5–10 m pequeno porte/canalizado).</td>
+          </tr>
+          <tr>
+            <td><b>Municipal (Niterói)</b></td>
+            <td><b>Lei Municipal 2.602/2008</b> · <b>SMARHS</b> (LAM-P / LAM-I / LAM-O)</td>
+            <td>Conduz o licenciamento ambiental municipal (Licença Prévia, de Instalação e de Operação) conforme enquadramento de impacto local, vistorias técnicas e condicionantes de obra.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="es-read">
+      <li><b>Peças técnicas exigíveis na fase prévia (LP / LAM-P):</b> estudo de alternativa locacional georreferenciado (como a comparação A × B × C deste portfólio), caracterização da hidrografia/FMP em campo e verificação da existência de vegetação nativa ou área urbana consolidada.</li>
+      <li><b>Condicionantes típicas de instalação (LI / LAM-I):</b> plano de controle de erosão e carreamento de sedimentos para os tributários da Lagoa de Itaipu, destinação de solo escavado e resíduos de construção com empresas licenciadas, controle de ruído/material particulado em área residencial e proibição de supressão vegetal sem autorização específica.</li>
+      <li><b>Compensação e monitoramento:</b> na estimativa paramétrica de CAPEX deste estudo, a parcela de condicionantes/compensação ambiental em APP (<b>0,78 ha</b> na Alternativa C contra <b>1,18 ha</b> na Alternativa A) reflete diretamente a redução de passivo regulatório obtida pela escolha multicritério.</li>
+    </ul>
   </section>
 
   <section class="es-sec">
