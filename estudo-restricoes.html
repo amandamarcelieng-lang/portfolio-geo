@@ -35,8 +35,15 @@
   <p class="es-flag">Exercício de portfólio: lote fictício, dados públicos. Sem responsabilidade técnica.</p>
 
   <section class="es-sec">
+    <h2>Onde fica</h2>
+    <div class="mp-box"><a href="estudos/restricoes-lote/localizacao.png" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/localizacao.png" alt="Planta de localização: o lote em Niterói e as ruas do entorno" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
+    <p class="es-src">Encosta entre Cachoeira e São Francisco, Niterói/RJ. <a href="https://www.google.com/maps?q=-22.9097,-43.0837" target="_blank" rel="noopener">Abrir no mapa</a></p>
+  </section>
+
+  <section class="es-sec">
     <h2>A prancha</h2>
-    <div class="mp-box"><a href="estudos/restricoes-lote/prancha-restricoes-ambientais.pdf" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/prancha.png" alt="Prancha A3 com o limite do lote, APP de declividade, classes de declividade, curvas de nível e quadro de áreas" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
+    <div class="mp-box"><a href="estudos/restricoes-lote/prancha-restricoes-ambientais.pdf" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/prancha.png" title="Toque para ampliar" alt="Prancha A3 com o limite do lote, APP de declividade, classes de declividade, curvas de nível e quadro de áreas" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
+    <p class="es-src">Toque na prancha para abrir o PDF e ampliar.</p>
   </section>
 
   <section class="es-sec">
@@ -47,18 +54,19 @@
   <section class="es-sec">
     <h2>Resultado</h2>
     <ol class="mp-rank">
-      <li><span>Em APP de declividade</span><b>28,5%</b><small>4.673 m²</small></li>
-      <li><span>Fora da APP, 30% ou mais</span><b>51,7%</b><small>8.479 m²</small></li>
-      <li><span>Sem restrição mapeada</span><b>19,8%</b><small>3.250 m²</small></li>
+      <li><span>Em APP de declividade</span><b>26,2%</b><small>4.299 m²</small></li>
+      <li><span>Fora da APP, 30% ou mais</span><b>51,7%</b><small>8.473 m²</small></li>
+      <li><span>Sem restrição mapeada</span><b>22,1%</b><small>3.630 m²</small></li>
     </ol>
   </section>
 
   <section class="es-sec">
     <h2>O que isso quer dizer</h2>
     <ul class="es-read">
-      <li><b>Só um quinto do terreno merece estudo de aproveitamento.</b> É a porção norte, e ainda depende de um acesso que não atravesse a APP.</li>
+      <li><b>Menos de um quarto do terreno merece estudo de aproveitamento.</b> É principalmente a porção norte, e ainda depende de um acesso que não atravesse a APP.</li>
       <li><b>Não há unidade de conservação no lote,</b> nem sobreposição com o PARNIT ou com a Zona de Conservação da Vida Silvestre. O curso d'água mapeado mais próximo está a cerca de 106 m.</li>
-      <li><b>Há uma divergência para checar em campo.</b> A Prefeitura marca APP de declividade (acima de 45°), mas o relevo público de 30 m não chega a essa inclinação no lote. Até haver levantamento, prevalece a camada oficial.</li>
+      <li><b>Boa parte está entre 25° e 45°.</b> O Código Florestal (art. 11) trata essa faixa como área de uso restrito. Como se aplica a um lote urbano precisa ser confirmado com o órgão ambiental.</li>
+      <li><b>Há uma divergência para checar em campo.</b> A Prefeitura marca APP de declividade (acima de 45°), mas o relevo público de 30 m não passa de 99% (pouco menos de 45°) dentro do lote. Até haver levantamento, prevalece a camada oficial.</li>
     </ul>
   </section>
 
@@ -66,17 +74,22 @@
     <h2>Como foi feito</h2>
     <ol class="es-steps">
       <li><b>Dados.</b> APPs, unidades de conservação e edificações do SIGeo Niterói; hidrografia do Mapa 6 do Plano Diretor (2019).</li>
-      <li><b>Relevo.</b> Modelo de superfície público de cerca de 30 m (AWS Terrain Tiles / SRTM), interpolado, com cálculo de declividade em malha de 1 m.</li>
+      <li><b>Relevo.</b> Modelo de superfície público de cerca de 30 m (AWS Terrain Tiles / SRTM), reamostrado por interpolação cúbica, com cálculo de declividade em malha de 1 m.</li>
       <li><b>Cruzamento.</b> Interseção do lote com a APP e divisão do restante pelo limiar de 30% da Lei 6.766/1979 (art. 3º), que só admite parcelar acima disso se atendidas exigências específicas das autoridades competentes.</li>
       <li><b>Entrega.</b> Prancha A3 em SIRGAS 2000 / UTM 23S, com quadro de áreas e vértices, mais memorial descritivo.</li>
     </ol>
+  </section>
+
+  <section class="es-sec">
+    <h2>Ferramentas utilizadas</h2>
+    <div class="used"><span>QGIS</span><span>GDAL</span><span>Python (PyQGIS)</span><span>SIGeo Niterói</span><span>SRTM</span></div>
   </section>
 
   <section class="es-sec es-lim">
     <h2>O que este estudo ainda não faz</h2>
     <ul>
       <li><b>Não serve para licenciar.</b> Falta levantamento planialtimétrico, vistoria e ART ou TRT.</li>
-      <li><b>O relevo é aproximado.</b> Um modelo de 30 m suaviza encostas. Resolução de 1 m na malha não aumenta a precisão do dado.</li>
+      <li><b>O relevo é aproximado.</b> Um modelo de 30 m suaviza encostas. Resolução de 1 m na malha não aumenta a precisão do dado, e a área livre varia de cerca de 19% a 23% conforme a interpolação.</li>
       <li><b>Não avalia tudo.</b> Ficaram de fora risco geológico, vegetação, nascentes, zoneamento por certidão e infraestrutura.</li>
     </ul>
   </section>
@@ -86,6 +99,7 @@
     <div class="es-dl mp-dl">
       <a href="estudos/restricoes-lote/prancha-restricoes-ambientais.pdf" target="_blank" rel="noopener"><b>Prancha A3</b><span>PDF, escala 1:1.000</span></a>
       <a href="estudos/restricoes-lote/memorial-restricoes-ambientais.pdf" target="_blank" rel="noopener"><b>Memorial descritivo</b><span>PDF, 2 páginas</span></a>
+      <a href="estudos/restricoes-lote/pacote-qgis-lote.zip" download><b>Projeto QGIS</b><span>Camadas, prancha e passo a passo (.zip)</span></a>
     </div>
     <p class="es-src">Fontes: Prefeitura de Niterói, SIGeo e Mapa 6 do Plano Diretor; AWS Terrain Tiles / SRTM.</p>
   </section>
