@@ -27,7 +27,7 @@ Arraste: dados/lote.gpkg, app_declividade.gpkg, zoneamento.gpkg e relevo_srtm_or
 RESULTADO ESPERADO (lote = 1.740 m²)
    Edificável, declividade < 30%: 617 m² (35,5%)
    Edificável, declividade >= 30%: 681 m² (39,1%)
-   Recuos obrigatórios: 288 m² (16,6%)
+   Recuos adotados: 288 m² (16,6%)
    APP de declividade: 154 m² (8,8%)
    Preservar 50% (870 m²); até 3 unidades; retardo de chuva e reúso obrigatórios
    Projeção máxima: 30% do lote = 522 m² | coeficiente 0,3 | 2 pavimentos
