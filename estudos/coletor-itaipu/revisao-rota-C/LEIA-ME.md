@@ -49,3 +49,7 @@ Arquivos por rota: troque X por A, B ou C.
 4. Para usar o limite do INEA, coloque o caminho do arquivo em `PARQUE_INEA` e execute em um projeto novo.
 
 O limite padrão vem do servidor de Maricá, que não é a base oficial do INEA.
+
+### Mapa do parque
+- **QGIS:** a prancha é gerada por `geoprocessamento/qgis_prancha_parque.py`, dentro do repositório completo. Para montar à mão: na prancha das rotas, adicione o limite do parque (contorno verde-oliva), o trecho recortado (Vetor > Recortar) em vermelho e um segundo mapa 1:1.750 sobre o contato.
+- **AutoCAD:** abra `rotas-parque-padrao-qgis.dxf`; as camadas novas são PARQUE_PESET e DENTRO_PARQUE.
