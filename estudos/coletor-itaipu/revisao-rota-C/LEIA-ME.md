@@ -41,3 +41,11 @@ Arquivos por rota: troque X por A, B ou C.
 **Python:** `python geoprocessamento/travessia_e_chegada.py` gera a figura, o DXF e a planilha.
 
 É proposta de triagem: a travessia precisa de vistoria e a elevatória depende da cota de entrada da ETE.
+
+## Rotas x Parque da Serra da Tiririca (QGIS)
+1. Abra um projeto novo no QGIS (precisa de internet).
+2. Complementos > Terminal Python > Mostrar editor > abra `qgis_parque_tiririca.py` > Executar.
+3. Os trechos dentro do parque ficam em vermelho e os metros aparecem no terminal.
+4. Para usar o limite do INEA, coloque o caminho do arquivo em `PARQUE_INEA` e execute em um projeto novo.
+
+O limite padrão vem do servidor de Maricá, que não é a base oficial do INEA.
