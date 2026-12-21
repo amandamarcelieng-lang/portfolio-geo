@@ -83,6 +83,7 @@
   <p class="kicker">Estudo de caso · Saneamento · Geoprocessamento</p>
   <h1 class="dh">Alternativa locacional de um <em>coletor-tronco</em></h1>
   <p class="lead">Em Itaipu (Niterói/RJ), o traçado mais curto até a ETE entra 1.967 m em APP e cruza cursos d'água repetidamente. Entre as rotas testadas, a <b>Alternativa C (4,84 km)</b> foi a mais equilibrada. Este é um exercício de alternativa locacional, com demanda demonstrativa.</p>
+  <p class="es-flag" style="display:block;border-radius:12px"><b>Em revisão:</b> os valores de rota, custo e hidráulica usam relevo de 30 m e demanda fictícia. O relevo a laser e o Censo 2022 indicam terreno mais baixo e população bem maior. <a href="#revisao">Ver a revisão preliminar</a>.</p>
   <div class="es-kpis" aria-label="Indicadores principais do estudo">
     <div class="es-kpi"><span>Rota recomendada (Alt. C)</span><b>4,84 km</b><small>−34% em APP e −45% em travessias frente ao menor caminho (Alt. A)</small></div>
     <div class="es-kpi"><span>Robustez decisória</span><b>77,4%</b><small>Vencedora em 1.000 sorteios Monte Carlo · AHP com CR = 0,003</small></div>
@@ -97,7 +98,7 @@
   <section class="es-sec">
     <h2>1 · Contexto técnico e enquadramento legal</h2>
     <p>Coletores-tronco concentram a contribuição de múltiplas sub-bacias e conduzem o efluente até a estação de tratamento acompanhando o sistema viário. Em Itaipu (Região Oceânica de Niterói), a malha urbana intercepta repetidamente cursos d'água tributários da Lagoa de Itaipu, acionando as restrições de <b>Área de Preservação Permanente (APP)</b> previstas no Código Florestal (<b>Lei 12.651/2012</b>).</p>
-    <p>Embora obras de saneamento sejam enquadradas como de utilidade pública, a intervenção em APP exige comprovação técnica de <b>inexistência de alternativa locacional</b> menos impactante. Por isso, o estudo parte do confronto entre dois extremos de referência — mapeados na Prancha 01 acima em <b>SIRGAS 2000 / UTM 23S</b> — antes de evoluir para a modelagem multicritério com 7 variáveis (que origina a Alternativa C na etapa seguinte).</p>
+    <p>Embora obras de saneamento sejam enquadradas como de utilidade pública, a intervenção em APP exige comprovação técnica de <b>inexistência de alternativa locacional</b> menos impactante. Por isso, o estudo parte do confronto entre dois extremos de referência — mapeados na Prancha 01, mais abaixo, em <b>SIRGAS 2000 / UTM 23S</b> — antes de evoluir para a modelagem multicritério com 7 variáveis (que origina a Alternativa C na etapa seguinte).</p>
 
     <div class="hm-wrap" role="region" aria-label="Comparativo entre infraestrutura existente e escopo do estudo">
       <table class="hm-tbl">
@@ -263,7 +264,7 @@
       <div class="es-r c4" role="row"><span>Faixa AACE Classe 4/5 (−30% / +30%)</span><span>R$ 6,06–11,26 mi</span><span>R$ 6,25–11,62 mi</span><span class="ok">R$ 6,03–11,20 mi</span></div>
     </div>
     <ul class="es-read">
-      <li><b>Empate técnico financeiro (sem incluir elevatória).</b> Embora a Alternativa C tenha o menor valor base (<b>R$ 8,61 milhões</b>, ficando <b>R$ 321 mil abaixo da B</b> e <b>R$ 46 mil abaixo da A</b>), a diferença entre as três rotas varia de 0,5% a 3,7% — dentro da margem ±30% da Classe AACE 4/5. <b>Ressalva importante:</b> A estimativa não inclui estação elevatória. Se o perfil exigir bombeamento, o custo e a comparação entre as rotas podem mudar. (O terreno desce apenas 11 a 12 m em quase 5 km e apresenta trechos em aclive.)</li>
+      <li><b>Empate técnico financeiro (sem incluir elevatória).</b> Embora a Alternativa C tenha o menor valor base (<b>R$ 8,61 milhões</b>, ficando <b>R$ 321 mil abaixo da B</b> e <b>R$ 46 mil abaixo da A</b>), a diferença entre as três rotas varia de 0,5% a 3,7% — dentro da margem ±30% da Classe AACE 4/5. <b>Ressalva importante:</b> A estimativa não inclui estação elevatória. Se o perfil exigir bombeamento, o custo e a comparação entre as rotas podem mudar. (No modelo de 30 m, o terreno desce 11 a 12 m em quase 5 km; o relevo a laser indica só 4,4 m na rota C.)</li>
       <li><b>Limites de orçamento preliminar.</b> Valores paramétricos comparativos sem BDI contratual, desapropriações ou eventual estação elevatória (EEE), que dependem do levantamento topográfico e sondagem SPT em campo.</li>
     </ul>
     <div class="actions"><a class="btn" href="estudos/coletor-itaipu/orcamento_conceitual_coletor_itaipu.xlsx" download>Baixar Planilha Excel (.XLSX com fórmulas)</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/orcamento_conceitual_coletor_itaipu.csv" download>Tabela de Custos (.CSV UTF-8)</a></div>
@@ -368,8 +369,8 @@
     <ul>
       <li><b>O relevo é aproximado.</b> O modelo de 30 m pode errar alguns metros, e casas e árvores entram na medida. Serve para ver a tendência, não para definir cota de fundo. Um projeto real precisa de levantamento topográfico.</li>
       <li><b>PV-01 e ETE são pontos assumidos.</b> Não são coordenadas de projeto.</li>
-      <li><b>A APP é uma triagem conservadora.</b> O mapa de hidrografia tem trechos canalizados e talvegues sem água permanente, que inflam a faixa. Os valores servem para comparar A e B, não para licenciar. O teste de sensibilidade acima mostra que a conclusão se mantém com faixas de 15 m e 1,5 m.</li>
-      <li><b>Custo, desapropriação e interferências são só aproximados.</b> A estimativa de CAPEX é paramétrica de triagem (Classe AACE 4/5 ±30%) e a análise multicritério usa edificações próximas ao eixo, zona baixa e classe da via como proxies. Não há orçamento executivo com BDI, desapropriações, cadastro de interferências (gás, drenagem), sondagem de solo, medição do lençol freático nem consulta à lei municipal.</li><li><b>Já existe rede no local.</b> Cerca de metade das duas rotas passa a até 15 m de rede de esgoto cadastrada no SIGeo Niterói, sem informação de diâmetro ou profundidade. Um estudo real precisa comparar o traçado com o sistema atual.</li><li><b>Dimensiona só 320 m.</b> O trecho todo (cerca de 4,8 km) pediria vazões, diâmetros, perfil de fundo e verificação de elevatória.</li>
+      <li><b>A APP é uma triagem conservadora.</b> O mapa de hidrografia tem trechos canalizados e talvegues sem água permanente, que inflam a faixa. Os valores servem para comparar as rotas, não para licenciar. O teste de sensibilidade, feito só com A e B, mostra que a B continua melhor que a A com faixas de 15 m e 1,5 m; a C não entrou nesse teste.</li>
+      <li><b>Custo, desapropriação e interferências são só aproximados.</b> A estimativa de CAPEX é paramétrica de triagem (Classe AACE 4/5 ±30%) e a análise multicritério usa edificações próximas ao eixo, zona baixa e classe da via como proxies. Não há orçamento executivo com BDI, desapropriações, cadastro de interferências (gás, drenagem), sondagem de solo, medição do lençol freático nem análise detalhada da legislação municipal.</li><li><b>Já existe rede no local.</b> Cerca de metade das duas rotas passa a até 15 m de rede de esgoto cadastrada no SIGeo Niterói, sem informação de diâmetro ou profundidade. Um estudo real precisa comparar o traçado com o sistema atual.</li><li><b>Dimensiona só 320 m.</b> O trecho todo (cerca de 4,8 km) pediria vazões, diâmetros, perfil de fundo e verificação de elevatória.</li>
     </ul>
   </section>
 
@@ -408,8 +409,8 @@
       <a href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05_autocad.pdf" target="_blank" rel="noopener"><b>Rede PV-01 a PV-05 — AutoCAD (PDF)</b><span>Plotagem A3 nativa do AutoCAD 2027</span></a>
       <a href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dwg" download><b>Rede PV-01 a PV-05 (.DWG)</b><span>Arquivo nativo AutoCAD 2027</span></a>
       <a href="estudos/rede-esgoto-pv01-pv05/rede-esgoto-pv01-pv05.dxf" download><b>Rede PV-01 a PV-05 (.DXF)</b><span>Intercâmbio CAD com camadas separadas</span></a>
-      <a href="estudos/coletor-itaipu/rotas-coletor-itaipu_autocad.pdf" target="_blank" rel="noopener"><b>Rotas A/B/C + APP — AutoCAD (PDF)</b><span>Plotagem A3 nativa do AutoCAD 2027</span></a>
-      <a href="estudos/coletor-itaipu/rotas-coletor-itaipu.dwg" download><b>Rotas A/B/C + APP (.DWG)</b><span>Arquivo nativo AutoCAD 2027</span></a>
+      <a href="estudos/coletor-itaipu/rotas-coletor-itaipu_autocad.pdf" target="_blank" rel="noopener"><b>Rotas A/B/C — AutoCAD (PDF)</b><span>Plotagem A3 nativa do AutoCAD 2027</span></a>
+      <a href="estudos/coletor-itaipu/rotas-coletor-itaipu.dwg" download><b>Rotas A/B/C (.DWG)</b><span>Arquivo nativo AutoCAD 2027</span></a>
       <a href="estudos/coletor-itaipu/prancha-multicriterio-qgis.pdf" target="_blank" rel="noopener"><b>Prancha Multicritério AHP (PDF A3)</b><span>Comparação A × B × C no QGIS</span></a>
       <a href="estudos/coletor-itaipu/orcamento_conceitual_coletor_itaipu.xlsx" download><b>Planilha de CAPEX Conceitual (.XLSX)</b><span>3 abas com fórmulas reais (A × B × C)</span></a>
       <a href="estudos/coletor-itaipu/orcamento_conceitual_coletor_itaipu.csv" download><b>Orçamento Conceitual (.CSV)</b><span>Tabela UTF-8 idêntica ao Excel</span></a>
