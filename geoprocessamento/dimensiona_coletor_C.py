@@ -208,10 +208,12 @@ for c in "ABCDEFGHIJKLMNO": w.column_dimensions[c].width = 16
 w.freeze_panes = "A2"; wb.save(OUT/"conferencia_rota_C.xlsx")
 
 # 10. gráfico
+# cores do site: azul, verde e cinza claro, sem moldura
+plt.rcParams.update({"text.color": "#14202b", "axes.labelcolor": "#6b7a88", "xtick.color": "#6b7a88", "ytick.color": "#6b7a88", "font.size": 11})
 fig, ax = plt.subplots(figsize=(11, 4.2), dpi=160)
-ax.plot(X, Z, color="#8b6b3d", label="Terreno (MDT a laser 2019)")
+ax.plot(X, Z, color="#0f9a6b", lw=2, label="Terreno (MDT a laser 2019)")
 for k, t in enumerate(trechos):
-    ax.plot([t["a"], t["b"]], [t["mont"], t["jus"]], color="#0a66c2", lw=2, label="Fundo do tubo" if k == 0 else None)
+    ax.plot([t["a"], t["b"]], [t["mont"], t["jus"]], color="#0a84ff", lw=2.5, label="Fundo do tubo" if k == 0 else None)
 for s in eee:
     ax.axvline(s, color="#c0392b", ls="--"); ax.text(s+40, 8.3, "Elevatória (EEE)", color="#c0392b")
 ant = None
@@ -220,6 +222,8 @@ for t in trechos:
 ax.axhline(0, color="grey", lw=.6); ax.set_ylim(-3.6, 9.2); ax.grid(alpha=.25); ax.legend(loc="upper right")
 ax.set_xlabel("Distância a partir do PV-01 (m)"); ax.set_ylabel("Cota (m)")
 ax.set_title(f"Rota C: perfil preliminar com população distribuída pelas ruas (profundidade máxima {arg.prof_max:g} m)")
+ax.spines[:].set_visible(False); ax.tick_params(length=0); ax.get_legend().get_frame().set_linewidth(0)
+ax.set_title("")
 plt.tight_layout(); plt.savefig(OUT/"perfil_dimensionado_rota_C.png")
 
 print("habitantes", round(P), "| EEE em", [round(s) for s in eee], "| Q fim", round(trechos[-1]["Qf"]), "L/s | H max", round(max(t["H"] for t in trechos), 2),
