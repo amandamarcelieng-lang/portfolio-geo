@@ -25,3 +25,19 @@ Arquivos por rota: troque X por A, B ou C.
 2. Para cada rota: python geoprocessamento/dimensiona_coletor_C.py --rota A --cnefe ARQUIVO.csv --faces ARQUIVO.shp --mdt mdt_niteroi_2m.tif --saida saida/A
 3. Custo e multicritério: python geoprocessamento/orcamento_rotas.py saida
 4. Cenários: --taxa 0 (sem crescimento), --q (consumo), --ano-fim (horizonte).
+
+## Travessia no km 2,62 e elevatória na chegada
+
+**AutoCAD (travessia_km262.dxf)**
+1. Abra o arquivo. O eixo X é a distância em metros e o eixo Y é a cota multiplicada por 10.
+2. Para refazer: PLINE do terreno com as cotas a cada 20 m (km 2,54 a 2,70), depois o tubo (fundo e topo) e o retângulo do envelope de 2,60 a 2,64 km, 0,20 m além do tubo.
+3. Camadas: TERRENO, TUBO, ENVELOPE e TEXTO.
+
+**Excel (elevatoria_chegada.xlsx)**
+1. Altura manométrica = cota do terreno - cota de chegada + 2 m de perdas.
+2. Potência (kW) = 9,81 × vazão (m³/s) × altura / 0,65.
+3. Custo = 134425 × P^-0,4818 × P × 2 × 2,8 × 1,2418, com P sendo o motor adotado.
+
+**Python:** `python geoprocessamento/travessia_e_chegada.py` gera a figura, o DXF e a planilha.
+
+É proposta de triagem: a travessia precisa de vistoria e a elevatória depende da cota de entrada da ETE.
