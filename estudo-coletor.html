@@ -250,6 +250,7 @@
 
   <section class="es-sec" id="orcamento">
     <h2>3 · Viabilidade econômica: CAPEX paramétrico (A × B × C)</h2>
+    <p class="es-flag" style="display:block;border-radius:12px"><b>CAPEX em revisão:</b> os valores abaixo não incluem as elevatórias nem os diâmetros maiores do <a href="#revisao">pré-dimensionamento</a>, e o custo real tende a ser bem mais alto.</p>
     <p>Para fechar a comparação sob a ótica econômica (nível de triagem, <b>Classe AACE 4/5 · margem ±30%</b>), apliquei custos paramétricos referenciais de saneamento (ordem de grandeza SINAPI/EMOP-RJ) sobre os quantitativos medidos em cada rota — todos vinculados por fórmulas na planilha Excel abaixo.</p>
     <div class="es-tab" role="table" aria-label="Orçamento conceitual comparativo A, B e C">
       <div class="es-r c4 es-h" role="row"><span role="columnheader">Componente (paramétrico)</span><span role="columnheader">Alt. A · menor</span><span role="columnheader">Alt. B · reduz APP</span><span role="columnheader">Alt. C · AHP</span></div>
@@ -295,7 +296,7 @@
 
   <section class="es-sec" id="revisao">
     <h2>Revisão preliminar: relevo a laser e Censo 2022</h2>
-    <p><b>Em revisão.</b> Um modelo do terreno a laser (MDT 2019, 2 m) e os setores do Censo 2022 mostram um terreno mais baixo e uma população bem maior que as premissas usadas nesta página. Os perfis, o AHP, o CAPEX, a hidráulica e as pranchas CAD ainda usam o relevo de 30 m e a demanda fictícia, e serão recalculados.</p>
+    <p><b>Em revisão.</b> Um modelo do terreno a laser (MDT 2019, 2 m) e os setores do Censo 2022 mostram um terreno mais baixo e uma população bem maior que as premissas usadas nesta página. Os perfis, o AHP, o CAPEX, a hidráulica dos 320 m e as pranchas CAD ainda usam o relevo de 30 m e a demanda fictícia, e serão recalculados.</p>
     <div class="es-tab" role="table" aria-label="Premissas atuais e revisão preliminar">
       <div class="es-r es-h" role="row"><span role="columnheader">Dado</span><span role="columnheader">Usado no estudo</span><span role="columnheader">Revisão</span></div>
       <div class="es-r" role="row"><span>Cota do terreno no PV-01</span><span>15,15 m</span><span>6,74 m</span></div>
@@ -305,11 +306,17 @@
     </div>
     <a class="es-fig" href="img/area-contribuicao.png" target="_blank" rel="noopener"><img src="img/area-contribuicao.png" alt="Mapa da área de contribuição preliminar à rota C, com os bairros Santo Antônio, Serra Grande, Maravista, Engenho do Mato e Itaipu" loading="lazy" decoding="async" style="width:100%;height:auto"><span>Abrir o mapa em tamanho completo</span></a>
     <ul class="es-read">
-      <li><b>Desnível.</b> Na rota C, o terreno desce 4,4 m em 4,8 km (0,09%). A necessidade de elevatória será verificada no dimensionamento.</li>
+      <li><b>Desnível.</b> Na rota C, o terreno desce 4,4 m em 4,8 km (0,09%). Veja abaixo o pré-dimensionamento.</li>
       <li><b>Área de contribuição.</b> 17,9 km², delimitada pelo escoamento superficial no terreno. Não é a bacia de esgotamento cadastrada: ruas e rede existente podem mudar o limite.</li>
       <li><b>Fontes.</b> <a href="https://zenodo.org/records/15608807" target="_blank" rel="noopener">MDT 2019, Prefeitura de Niterói</a> (CC BY 4.0) e IBGE, Censo 2022.</li>
     </ul>
     <div class="actions"><a class="btn btn-ghost" href="estudos/coletor-itaipu/cotas_rotas_ABC_20m.csv" download>Cotas das rotas (CSV)</a><a class="btn btn-ghost" href="estudos/coletor-itaipu/setores_area_contribuicao.csv" download>Setores censitários (CSV)</a></div>
+    <h3>Pré-dimensionamento da rota C (4,8 km)</h3>
+    <p>Com cerca de 40 mil habitantes, a vazão de fim de plano chega a 101 L/s e o diâmetro vai de DN 150, no início, a DN 500. Com profundidade limitada a 5 m, é necessária uma elevatória perto do km 0,88; sem ela, a vala chegaria a cerca de 7 m.</p>
+    <a href="img/perfil_dimensionado_rota_C.png" target="_blank" rel="noopener"><img src="img/perfil_dimensionado_rota_C.png" alt="Perfil da rota C: terreno, fundo do tubo, diâmetros e elevatória" style="width:100%;height:auto;border-radius:12px" loading="lazy"></a>
+    <p><b>Pontos em aberto.</b> Na chegada à ETE o fundo do tubo fica em −2,0 m (4,4 m de profundidade), o que provavelmente exige bombeamento. No km 2,62 a cobertura cai para 0,43 m, em um provável curso d'água que pede solução de travessia.</p>
+    <p><b>Premissas.</b> Cada setor censitário entra no ponto mais próximo da rota; população de 2022 sem crescimento; infiltração só no coletor. É uma triagem, não um projeto.</p>
+    <p><a href="estudos/coletor-itaipu/dimensionamento_rota_C.csv" download>Tabela do dimensionamento (CSV)</a></p>
   </section>
 
   <section class="es-sec">
