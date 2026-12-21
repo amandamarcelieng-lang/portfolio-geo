@@ -215,15 +215,15 @@ ax.plot(X, Z, color="#0f9a6b", lw=2, label="Terreno (MDT a laser 2019)")
 for k, t in enumerate(trechos):
     ax.plot([t["a"], t["b"]], [t["mont"], t["jus"]], color="#0a84ff", lw=2.5, label="Fundo do tubo" if k == 0 else None)
 for s in eee:
-    ax.axvline(s, color="#c0392b", ls="--"); ax.text(s+40, 8.3, "Elevatória (EEE)", color="#c0392b")
+    ax.axvline(s, color="#c0392b", ls="--", label="Elevatória (EEE)" if s == eee[0] else None)
 ant = None
 for t in trechos:
     if t["dn"] != ant: ax.text(t["a"], -3.4, f"DN {t['dn']}", fontsize=8, rotation=90, va="bottom"); ant = t["dn"]
-ax.axhline(0, color="grey", lw=.6); ax.set_ylim(-3.6, 9.2); ax.grid(alpha=.25); ax.legend(loc="upper right")
+ax.axhline(0, color="grey", lw=.8, label="Cota zero do MDT"); ax.set_ylim(-3.6, 9.2); ax.grid(alpha=.25); ax.legend(loc="upper right")
 ax.set_xlabel("Distância a partir do PV-01 (m)"); ax.set_ylabel("Cota (m)")
-ax.set_title(f"Rota C: perfil preliminar com população distribuída pelas ruas (profundidade máxima {arg.prof_max:g} m)")
+ax.set_title("Rota C: perfil preliminar do coletor-tronco", loc="left", fontweight="bold")
 ax.spines[:].set_visible(False); ax.tick_params(length=0); ax.get_legend().get_frame().set_linewidth(0)
-ax.set_title("")
+ax.text(0, -0.17, "DN: diâmetro (mm) a partir do ponto marcado", transform=ax.transAxes, fontsize=9, color="#6b7a88")
 plt.tight_layout(); plt.savefig(OUT/"perfil_dimensionado_rota_C.png")
 
 print("habitantes", round(P), "| EEE em", [round(s) for s in eee], "| Q fim", round(trechos[-1]["Qf"]), "L/s | H max", round(max(t["H"] for t in trechos), 2),
