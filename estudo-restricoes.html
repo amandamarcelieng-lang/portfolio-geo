@@ -35,16 +35,10 @@
   <p class="es-flag">Exercício de portfólio: lote fictício, dados públicos. Sem responsabilidade técnica.</p>
 
   <section class="es-sec">
-    <h2>A implantação</h2>
-    <div class="mp-box"><a href="estudos/restricoes-lote/implantacao-lote.pdf" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/implantacao.png?v=3" alt="Prancha de implantação e corte: sobrado de dois pavimentos no lote, recuos, APP, cotas e perfil do terreno" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
-    <p class="es-src">Implantação e corte, desenho em CAD. Toque para abrir o PDF e ampliar.</p>
-  </section>
-
-  <section class="es-sec">
     <h2>A resposta</h2>
     <ol class="mp-rank">
       <li><span>Melhor área para construir</span><b>617 m²</b><small>uma mancha contínua, com declividade abaixo de 30%, junto à rua</small></li>
-      <li><span>Projeção máxima da construção</span><b>522 m²</b><small>30% do lote; a área construída total também é 522 m² (coeficiente 0,3)</small></li>
+      <li><span>Projeção máxima da construção</span><b>522 m²</b><small>taxa de ocupação de 30%; a área construída total também é 522 m² (coeficiente de aproveitamento 0,3)</small></li>
       <li><span>Altura máxima</span><b>2 pav.</b><small>zona ZCA+2 da Lei Municipal 3.905/2024</small></li>
     </ol>
     <ul class="es-read">
@@ -55,9 +49,29 @@
   </section>
 
   <section class="es-sec">
+    <h2>A implantação</h2>
+    <div class="mp-box"><a href="estudos/restricoes-lote/planta-celular.png?v=1" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/planta-celular.png?v=1" alt="Planta do lote com o sobrado, a área boa, a parte íngreme, os recuos e a APP" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
+    <p class="es-src">Verde: melhor área. Amarelo: íngreme. Cinza: recuos. Vermelho: APP. Azul: sobrado.</p>
+    <div class="mp-box"><a href="estudos/restricoes-lote/corte-celular.png?v=1" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/corte-celular.png?v=1" alt="Corte A-A: sobrado, terra retirada com muro de arrimo de um lado e aterro do outro" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
+    <p class="es-src">Corte A-A, do sul para o norte. Linha tracejada: terreno antes da obra. <a href="estudos/restricoes-lote/implantacao-lote.pdf" target="_blank" rel="noopener">Ver a prancha completa (PDF)</a></p>
+  </section>
+
+  <section class="es-sec">
+    <h2>Água da chuva</h2>
+    <p>O reservatório de retardo segura a chuva do telhado e solta aos poucos na rede. Usei a fórmula de Niterói (Lei 2.630/2009):</p>
+    <ol class="es-steps">
+      <li><b>Fórmula.</b> V = K × Ai × h</li>
+      <li><b>Valores.</b> K = 0,15 (coeficiente de abatimento); Ai = 261 m² (área impermeável: o telhado); h = 0,07 m (altura de chuva).</li>
+      <li><b>Conta.</b> V = 0,15 × 261 × 0,07 = 2,74 m³.</li>
+      <li><b>Adotado.</b> Reservatório de 3.000 litros. Pátio ou garagem impermeável entram em Ai e aumentam o volume.</li>
+    </ol>
+    <p class="es-src">Não dimensionados: orifício de saída, extravasor e sistema de reúso de água cinza.</p>
+  </section>
+
+  <section class="es-sec">
     <h2>A análise no QGIS</h2>
-    <div class="mp-box"><a href="estudos/restricoes-lote/prancha-restricoes-ambientais.pdf" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/prancha.png?v=4" title="Toque para ampliar" alt="Prancha A3 mostrando no lote a área edificável, os recuos e a APP, com quadro de áreas e parâmetros da zona" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
-    <p class="es-src">Verde: melhor área. Amarelo: edificável, mas íngreme. Cinza: recuos. Vermelho: APP. Toque para ampliar.</p>
+    <div class="mp-box"><a href="estudos/restricoes-lote/prancha-restricoes-ambientais.pdf" target="_blank" rel="noopener"><img src="estudos/restricoes-lote/prancha.png?v=4" title="Abrir PDF para ampliar" alt="Prancha A3 mostrando no lote a área edificável, os recuos e a APP, com quadro de áreas e parâmetros da zona" style="display:block;width:100%;height:auto;border-radius:22px;background:#fff"></a></div>
+    <p class="es-src">Verde: melhor área. Amarelo: edificável, mas íngreme. Cinza: recuos. Vermelho: APP. Abra a imagem para ampliar.</p>
   </section>
 
   <section class="es-sec">
@@ -72,7 +86,7 @@
       <li><span>Edificável, abaixo de 30%</span><b>35,5%</b><small>617 m²</small></li>
       <li><span>Edificável, 30% ou mais</span><b>39,2%</b><small>681 m²: exige solução de contenção e atendimento a exigências específicas</small></li>
       <li><span>Recuos adotados</span><b>16,5%</b><small>288 m²: frente 3 m, exigidos em via local; laterais e fundo 1,5 m, para abrir janelas (a lei urbanística os dispensa até 10 m de altura)</small></li>
-      <li><span>APP de declividade</span><b>8,8%</b><small>154 m²: não edificar</small></li>
+      <li><span>APP de declividade</span><b>8,8%</b><small>154 m²: camada oficial do SIGeo para encostas acima de 45° (100%); não edificar</small></li>
     </ol>
   </section>
 
@@ -82,7 +96,7 @@
       <li><b>Escolha do terreno.</b> Procurei um lote com rua na frente, sem edificação mapeada, com parte aproveitável e alguma restrição para analisar.</li>
       <li><b>Restrições.</b> Sobrepus o lote às camadas do SIGeo Niterói: APPs, APP municipal, zona de restrição à ocupação, unidades de conservação, PARNIT e vida silvestre. Só a APP de declividade atinge o lote.</li>
       <li><b>Zoneamento.</b> Identifiquei a zona e apliquei os parâmetros dos quadros da Lei 3.905/2024.</li>
-      <li><b>Relevo.</b> Modelo público de superfície de cerca de 30 m (SRTM, que pode incluir copas e telhados), com declividade calculada em malha de 1 m.</li>
+      <li><b>Relevo.</b> Modelo público de superfície de cerca de 30 m (SRTM, que pode incluir copas e telhados), com declividade calculada em malha de 1 m. Essa malha serve só ao cálculo e ao recorte das áreas; não aumenta a precisão do relevo.</li>
       <li><b>Entrega.</b> Análise no QGIS, implantação e corte em CAD (DXF), memorial.</li>
     </ol>
   </section>
@@ -108,7 +122,7 @@
       <a href="estudos/restricoes-lote/implantacao-lote.dxf" download><b>Desenho CAD</b><span>DXF, abre no AutoCAD</span></a>
       <a href="estudos/restricoes-lote/prancha-restricoes-ambientais.pdf" target="_blank" rel="noopener"><b>Mapa de análise</b><span>PDF, escala 1:500</span></a>
       <a href="estudos/restricoes-lote/memorial-restricoes-ambientais.pdf" target="_blank" rel="noopener"><b>Memorial descritivo</b><span>PDF</span></a>
-      <a href="estudos/restricoes-lote/pacote-qgis-lote.zip" download><b>Projeto QGIS</b><span>Camadas, prancha e passo a passo (.zip)</span></a>
+      <a href="estudos/restricoes-lote/pacote-qgis-lote.zip" download><b>Projeto QGIS</b><span>Feito no QGIS 3.34: camadas, prancha e passo a passo (.zip)</span></a>
     </div>
     <p class="es-src">Fontes: Prefeitura de Niterói, SIGeo; Lei Municipal 3.905/2024; AWS Terrain Tiles / SRTM.</p>
   </section>
