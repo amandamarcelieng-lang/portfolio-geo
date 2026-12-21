@@ -23,7 +23,7 @@ Arquivos por rota: troque X por A, B ou C.
 ## Regras do perfil (para refazer à mão)
 1. Ponha um poço de visita em cada curva acima de 15° e, entre eles, no máximo a cada 80 m.
 2. Onde o diâmetro aumenta, rebaixe o tubo maior até o nível d'água dele não ficar acima do nível do trecho anterior (nível = cota do fundo + lâmina y/D × diâmetro).
-3. Vala de até 5,5 m; se passar, entra uma elevatória.
+3. Vala de até 5,5 m em cada poço; se passar, entra uma elevatória.
 
 ## Python (opcional)
 1. Baixe o repositório e instale: pip install geopandas networkx rasterio scipy pandas matplotlib ezdxf openpyxl

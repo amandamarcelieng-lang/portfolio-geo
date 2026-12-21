@@ -42,7 +42,7 @@ tx(f"cobertura no ponto baixo {cob:.2f} m".replace(".", ","), 2625, -10)
 for x in range(2540, 2701, 20): tx(f"{x}", x, -16, 2)
 doc.saveas(D / "travessia_km262.dxf")
 
-# elevatória na chegada: mesma curva de custo usada na elevatória do km 0,88
+# elevatória na chegada: mesma curva de custo usada na elevatória do km 0,9
 wb = openpyxl.Workbook(); w = wb.active; w.title = "Chegada ETE"
 w.append(["rota", "vazão (L/s)", "cota do terreno (m)", "cota de chegada (m)", "altura manométrica (m)", "potência (kW)", "motor adotado (kW)", "custo com BDI (R$)"])
 motor = {"A": 20, "B": 25, "C": 25}; out = {}
