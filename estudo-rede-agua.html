@@ -129,7 +129,7 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:#0a84ff;display:b
 <li><b>Um tubo por rua:</b> nas avenidas de duas pistas, um em cada pista. Numa rede real, pode haver um tubo grande e outro só para as casas na mesma rua.</li>
 <li><b>Sem água:</b> pressão abaixo de 1 mca ou rua isolada pelo fechamento.</li>
 <li><b>Fora do estudo:</b> ruas abaixo da cota 8 m, onde a pressão passaria de 50 mca, e acima de 38 m, que precisariam de bombeamento ou de outro reservatório.</li>
-<li><b>Animação:</b> o sentido da água vem do cálculo das 9 horas. Nas outras horas, a velocidade é ajustada pelo consumo.</li></ul></details></div></div>
+<li><b>Animação:</b> o sentido e a velocidade da água vêm do cálculo de cada hora.</li></ul></details></div></div>
 <p class="sm mut" style="margin-top:18px;max-width:none">Fontes: Prefeitura de Niterói, SIGeo e <a href="https://zenodo.org/records/15608807">Modelo Digital de Terreno 2019</a> (CC BY 4.0); IBGE, Censo 2022; Plano Municipal de Saneamento Básico; <a href="https://overturemaps.org">Overture Maps</a>, © OpenStreetMap contributors, Microsoft e Google (ODbL); ABNT NBR 12218; <a href="https://github.com/epanet-js/epanet-js-toolkit">epanet-js</a> (MIT).</p></div></section>
 </main>
 <dialog id="dg" aria-label="Prancha ampliada"><div><img id="di" alt=""></div><button id="fx">Fechar</button></dialog>
@@ -142,7 +142,7 @@ const cor=p=>{if(p<10)return'#ee6a32';for(let i=1;i<ST.length;i++)if(p<=ST[i][0]
 $('esc').style.background=`linear-gradient(90deg,${[10,20,30,40,50].map(cor)})`;
 const P=(q,t,i)=>{const b=A[t*nN+i];return(q<0?b:(b+A[((q+1)*24+t)*nN+i])&255)/5};
 function conta(q,t){let a=0,b=0,mn=99;const e=q<0?null:D.p[q];if(e)a=e[3];for(let i=0;i<nN;i++){if(i==D.R)continue;let w=D.pop[i];if(e){if(e[0]==i)w-=e[3]/2;if(e[1]==i)w-=e[3]/2}const p=P(q,t,i);if(p<1)a+=w;else if(p<10)b+=w;mn=Math.min(mn,p)}return[Math.round(a),Math.round(b),mn]}
-const F=(q,i)=>{const L=D.p.length,b=V[i]<<24>>24;let v=q<0?b:(b+V[(q+1)*L+i])<<24>>24;return Math.sign(v)*(v/13)**2*D.pat[h]/1.5};
+const F=(q,i)=>{const L=D.p.length,b=V[h*L+i]<<24>>24,v=q<0?b:(b+V[((q+1)*24+h)*L+i])<<24>>24;return Math.sign(v)*(v/13)**2};
 const bg=document.createElement('canvas'),y=bg.getContext('2d');const bor='filter'in y,lz=document.createElement('canvas'),u=lz.getContext('2d');let est=[],on=true,ult=0;const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function trac(c,e){c.beginPath();e[5].forEach((q,i)=>c[i?'lineTo':'moveTo'](q[0],q[1]))}
 // camada parada: quadriculado, brilho e tubos
@@ -163,15 +163,17 @@ function casas(){if(!E.length)return;const G=[[],[],[]],ve=[-ox/s-40,-oy/s-40,(c
 function pinta(t){const r=Math.min(2,devicePixelRatio||1);x.setTransform(1,0,0,1,0,0);x.drawImage(bg,0,0);x.setTransform(r*s,0,0,r*s,r*ox,r*oy);x.lineCap=x.lineJoin='round';x.setLineDash([5/s,15/s]);
  const gq=cv.clientWidth*z;for(const o of est){const q=Math.abs(o.q);if(q<.004)continue;const v=q/1000/(Math.PI*(o.e[4]/2000)**2);trac(x,o.e);x.lineDashOffset=-Math.sign(o.q)*t/1000*(5+Math.min(1.2,v)*62)/s;x.strokeStyle='#ffffffea';x.lineWidth=Math.max((gq<600?.9:1.1)/s,o.l*.5);x.stroke()}
  x.setLineDash([]);const R=D.n[D.R];x.beginPath();x.arc(R[0],R[1],Math.max(40,7/s),0,7);x.fillStyle='#0a84ff';x.fill();x.lineWidth=2.5/s;x.strokeStyle='#fff';x.stroke();
- if(k>=0){const g=D.p[k][5],i=g.length>>1,a=g[i-1]||g[0],b=g[i],X=(a[0]+b[0])/2,Y=(a[1]+b[1])/2,d=14/s;trac(x,D.p[k]);x.strokeStyle='#c22a12';x.lineWidth=Math.min(Math.max(24,4/s),11/s);x.stroke();x.beginPath();x.arc(X,Y,d*.9,0,7);x.fillStyle='#c22a12';x.fill();x.strokeStyle='#fff';x.lineWidth=2.5/s;x.stroke();x.beginPath();for(const m of[1,-1]){x.moveTo(X-d*.35,Y-d*.35*m);x.lineTo(X+d*.35,Y+d*.35*m)}x.lineWidth=3/s;x.stroke()}
+ if(k>=0){const[X,Y]=meio(D.p[k][5]),d=14/s;trac(x,D.p[k]);x.strokeStyle='#c22a12';x.lineWidth=Math.min(Math.max(24,4/s),11/s);x.stroke();x.beginPath();x.arc(X,Y,d*.9,0,7);x.fillStyle='#c22a12';x.fill();x.strokeStyle='#fff';x.lineWidth=2.5/s;x.stroke();x.beginPath();for(const m of[1,-1]){x.moveTo(X-d*.35,Y-d*.35*m);x.lineTo(X+d*.35,Y+d*.35*m)}x.lineWidth=3/s;x.stroke()}
  // aviso dentro da imagem, para aparecer também em prints
  x.setTransform(r,0,0,r,0,0);x.font='700 13px "Plus Jakarta Sans",system-ui,sans-serif';const tx='Simulação · rede fictícia',tw=x.measureText(tx).width,by=cv.clientHeight-(cv.clientWidth<600?34:38);x.beginPath();x.rect(10,by,tw+22,28);x.fillStyle='#ffffffeb';x.fill();x.lineWidth=1;x.strokeStyle='#b9c6d3';x.stroke();x.fillStyle='#15202b';x.textBaseline='middle';x.fillText(tx,21,by+14.5)}
 function anda(t){if(on&&t-ult>30){ult=t;pinta(t)}requestAnimationFrame(anda)}
 const ni=()=>{const n=inv();return n?` Em cerca de ${n} ${n>1?'trechos':'trecho'}, a água passou a correr no sentido contrário.`:''};
-const inv=()=>{let n=0;const H=h;h=9;D.p.forEach((_,i)=>{if(i==k)return;const a=F(-1,i),b=F(k,i);if(a*b<0&&Math.abs(a)>.05&&Math.abs(b)>.05)n++});h=H;return n};
+const inv=()=>{let n=0;D.p.forEach((_,i)=>{if(i==k)return;const a=F(-1,i),b=F(k,i);if(a*b<0&&Math.abs(a)>.05&&Math.abs(b)>.05)n++});return n};
+// ponto na metade do comprimento do tubo
+const meio=g=>{let t=0;for(let i=1;i<g.length;i++)t+=Math.hypot(g[i][0]-g[i-1][0],g[i][1]-g[i-1][1]);t/=2;for(let i=1;i<g.length;i++){const d=Math.hypot(g[i][0]-g[i-1][0],g[i][1]-g[i-1][1]);if(t<=d&&d)return[g[i-1][0]+(g[i][0]-g[i-1][0])*t/d,g[i-1][1]+(g[i][1]-g[i-1][1])*t/d];t-=d}return g[0]};
 function ver(){des();const[a,b,mn]=conta(k,h),e=D.p[k];$('sem').textContent=f(a);$('bai').textContent=f(b);
  $('est').textContent=k<0?'Rede funcionando. Toque num tubo para fechá-lo.':`Trecho ${k+1} fechado · ${e[4]} mm, ${f(e[2])}\u00a0m`;
- $('sub').textContent=k<0?`Menor pressão agora: ${mn.toFixed(0)} mca. A rede atende ${f(Math.round(D.pop.reduce((a,b)=>a+b)))} pessoas.`:a+b<=Math.round(e[3])+1?`A água continua chegando às outras ruas por outro caminho.${ni()}`:`${ni()||'Não há outro caminho para a água, ou o desvio não dá conta.'} ${ni()?'Os tubos do desvio são menores, e a pressão cai.':''}`;
+ $('sub').textContent=k<0?`Menor pressão agora: ${mn.toFixed(0)} mca. A rede atende ${f(Math.round(D.pop.reduce((a,b)=>a+b)))} pessoas.`:a+b<=Math.round(e[3])+1?`A água continua chegando às outras ruas por outro caminho.${ni()}`:`${ni()||'Não há outro caminho para a água, ou o desvio não dá conta.'} ${ni()?'Os tubos do desvio são menores, e a pressão cai, primeiro nas ruas mais altas.':''}`;
  $('ok').style.visibility=k<0?'hidden':'visible';const v=[...Array(24)].map((_,t)=>{const c=conta(k,t);return c[0]+c[1]}),mx=Math.max(...v);
  $('hh').textContent=`${String(h).padStart(2,'0')}h · ${mx?'pessoas afetadas em cada hora':'ninguém afetado neste dia'}`;$('bars').innerHTML=v.map((n,t)=>`<i class="${t==h?'on':''}" style="height:${mx?n/mx*100:0}%"></i>`).join('');
  if(E.length){let a=0,b=0;for(const e of E){const c=sit(est[e[0]]);c==2?a++:c==1&&b++}$('cs').textContent=a+b?`Casas e prédios: cerca de ${f(a)} sem água e ${f(b)} com pressão baixa.`:'';}
@@ -181,12 +183,12 @@ cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,ox,oy,0];if(z>1)cv.setPointerCapt
 cv.onpointermove=e=>{if(!drag)return;const a=e.clientX-drag[0],b=e.clientY-drag[1];if(Math.hypot(a,b)>8)drag[4]=1;if(z>1&&drag[4]){ox=drag[2]+a;oy=drag[3]+b;des()}};
 cv.onpointerup=e=>{if(drag&&!drag[4]&&D)toque(e);drag=null};cv.onpointercancel=()=>drag=null;
 document.querySelectorAll('.pr').forEach(b=>b.onclick=()=>{$('di').src=b.dataset.hd;$('di').alt=b.querySelector('img').alt;$('dg').showModal()});$('fx').onclick=()=>$('dg').close();
-const zm=n=>{const w=cv.clientWidth/2,H=cv.clientHeight/2,o=z;if(z==1&&n>1&&k>=0){const c=D.p[k][5],q=c[c.length>>1];ox=w-q[0]*s;oy=H-q[1]*s}z=Math.max(1,Math.min(9,n));ox=w-(w-ox)*z/o;oy=H-(H-oy)*z/o;cv.style.touchAction=z>1?'none':'auto';des()};
+const zm=n=>{const w=cv.clientWidth/2,H=cv.clientHeight/2,o=z;if(z==1&&n>1&&k>=0){const q=meio(D.p[k][5]);ox=w-q[0]*s;oy=H-q[1]*s}z=Math.max(1,Math.min(9,n));ox=w-(w-ox)*z/o;oy=H-(H-oy)*z/o;cv.style.touchAction=z>1?'none':'auto';des()};
 $('zi').onclick=()=>D&&zm(z*1.6);$('zo').onclick=()=>D&&zm(z/1.6);
 $('ok').onclick=()=>{k=-1;ver()};$('h').oninput=e=>{h=+e.target.value;D&&ver()};
 $('play').onclick=()=>{if(!D)return;if(tm){clearInterval(tm);tm=0}else tm=setInterval(()=>{h=(h+1)%24;ver()},650);$('play').textContent=tm?'❚❚ Pausar':'▶ Dia'};
 const abre=async q=>new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(q),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
-const pega=async n=>{const[a,b,c]=await Promise.all(['rede','pressoes','fluxos'].map(u=>fetch('estudos/rede-agua/'+u+n+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()})));return[a,await abre(b[0]),await abre(c[0])]};
+const pega=async n=>{const[a,b,c]=await Promise.all(['rede','pressoes','fluxos'].map(u=>fetch('estudos/rede-agua/'+u+n+'.json?v=2').then(r=>{if(!r.ok)throw r.status;return r.json()})));return[a,await abre(b[0]),await abre(c[0])]};
 async function rede(i){if(!C[i]){$('est').textContent='Carregando a rede…';C[i]=await pega(i?'2':'')}[D,A,V]=C[i];ci=i;$('lr').hidden=!i;nN=D.n.length;if(k>=D.p.length)k=-1;$('cen').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i))}
 const vai=async(i,q)=>{try{await rede(i);if(q!=null)k=q;ver()}catch(e){$('est').textContent='Não foi possível carregar. Tente de novo.';console.error(e)}},sobe=()=>$('cen').scrollIntoView({block:'start',behavior:calmo?'auto':'smooth'});
 $('cen').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>vai(i));document.querySelectorAll('.bt button').forEach(b=>b.onclick=()=>{vai(+b.dataset.c,691);sobe()});
