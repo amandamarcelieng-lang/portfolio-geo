@@ -60,7 +60,7 @@ Estudo acadêmico de triagem, sem responsabilidade técnica, para comparar traç
   <img src="https://img.shields.io/badge/QGIS-589632?style=flat-square&logo=qgis&logoColor=white" alt="QGIS" />
   <img src="https://img.shields.io/badge/ArcGIS-2C7AC3?style=flat-square&logo=arcgis&logoColor=white" alt="ArcGIS" />
   <img src="https://img.shields.io/badge/AHP_%26_Monte_Carlo-0F766E?style=flat-square&logoColor=white" alt="AHP e Monte Carlo" />
-  <img src="https://img.shields.io/badge/Copernicus_GLO--30-334155?style=flat-square&logoColor=white" alt="Copernicus GLO-30" />
+  <img src="https://img.shields.io/badge/Relevo_a_laser_(MDT_2019)_e_SRTM-334155?style=flat-square&logoColor=white" alt="Relevo a laser (MDT 2019) e SRTM" />
 </p>
 
 ---

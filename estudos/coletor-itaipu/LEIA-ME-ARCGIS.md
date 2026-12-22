@@ -11,7 +11,7 @@ O que o Python calculou serve de **gabarito**. Se o ArcGIS der números parecido
 |---|---|---|
 | Extensão | 4.716 m | 4.980 m |
 | Trecho em APP | 1.967 m | 1.188 m |
-| Travessias de curso d'água | 9 | 5 |
+| Travessias de curso d'água | 11 | 5 |
 
 ## Passo a passo no ArcGIS Pro
 1. **Novo projeto** e adicione `vias`, `cursos_dagua`, `lagoa`, `pontos` (do GeoPackage). Defina o mapa em EPSG:31983.
@@ -29,4 +29,4 @@ O que o Python calculou serve de **gabarito**. Se o ArcGIS der números parecido
 ## Premissas e limites (iguais aos da prancha)
 - PV-01 e ETE Itaipu são pontos assumidos.
 - APP de 30 m como triagem. A hidrografia do Mapa 6 inclui trechos canalizados e talvegues sem água permanente.
-- Relevo aproximado (SRTM 30 m, perfil em `relevo.json`): terreno quase plano, ~12 m de desnível em 5 km. Cota de fundo exige topografia de campo.
+- O estudo publicado usa o modelo de terreno a laser da Prefeitura (2 m, 2019). O perfil em `relevo.json` é de uma versão anterior, com SRTM de 30 m, e serve só de referência. Cota de fundo exige topografia de campo.
