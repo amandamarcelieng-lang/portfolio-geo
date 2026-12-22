@@ -4,7 +4,7 @@ Exercício acadêmico. Lote fictício, dados públicos, sem responsabilidade té
 PARA SÓ VER PRONTO
 1. Extraia o .zip inteiro numa pasta (não abra de dentro do zip).
 2. Abra restricoes-lote.qgz.
-3. Prancha: menu Projeto > Layouts > Prancha A3.
+3. Prancha: menu Projeto > Layouts > Prancha 01 - Lote.
 
 PARA REFAZER (treino)
 Projeto novo em SIRGAS 2000 / UTM 23S (EPSG:31983). Os nomes dos menus podem mudar conforme a versão.
