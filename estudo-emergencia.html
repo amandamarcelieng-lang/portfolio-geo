@@ -82,8 +82,8 @@ ul{padding-left:20px;margin:10px 0}li{margin:9px 0;max-width:72ch}a{color:var(--
 <div class="card"><h2>Quem perde <em>mais tempo</em></h2><p class="mut sm" id="bs"></p><div id="bb"></div></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3, escala 1:75.000, feitos no QGIS. Toque para ampliar.</p>
-<div class="prs"><a href="img/emergencia-dia-normal-hd.jpg" target="_blank" rel="noopener"><img src="img/emergencia-dia-normal.jpg" width="1400" height="990" loading="lazy" alt="Prancha A3 com o tempo de carro até a emergência em dia normal"><span>Prancha 01 · Dia normal</span></a><a href="img/emergencia-chuva-hd.jpg" target="_blank" rel="noopener"><img src="img/emergencia-chuva.jpg" width="1400" height="990" loading="lazy" alt="Prancha A3 com o tempo de carro até a emergência com metade da área alagada e água a 20 cm"><span>Prancha 02 · Metade da área alagada, água a 20 cm</span></a></div>
-<div class="dl"><a href="estudos/emergencia-niteroi/prancha_01_dia_normal.pdf" target="_blank" rel="noopener">Prancha 01<small>PDF, A3</small></a><a href="estudos/emergencia-niteroi/prancha_02_chuva.pdf" target="_blank" rel="noopener">Prancha 02<small>PDF, A3</small></a><a href="estudos/emergencia-niteroi/passo-a-passo-qgis.pdf" target="_blank" rel="noopener">Passo a passo<small>PDF, como refazer no QGIS</small></a><a href="estudos/emergencia-niteroi/pacote-qgis-emergencia.zip" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div>
+<div class="prs"><a href="img/emergencia-dia-normal-hd.jpg?v=2" target="_blank" rel="noopener"><img src="img/emergencia-dia-normal.jpg?v=2" width="1400" height="990" loading="lazy" alt="Prancha A3 com o tempo de carro até a emergência em dia normal"><span>Prancha 01 · Dia normal</span></a><a href="img/emergencia-chuva-hd.jpg?v=2" target="_blank" rel="noopener"><img src="img/emergencia-chuva.jpg?v=2" width="1400" height="990" loading="lazy" alt="Prancha A3 com o tempo de carro até a emergência com metade da área alagada e água a 20 cm"><span>Prancha 02 · Metade da área alagada, água a 20 cm</span></a></div>
+<div class="dl"><a href="estudos/emergencia-niteroi/prancha_01_dia_normal.pdf?v=2" target="_blank" rel="noopener">Prancha 01<small>PDF, A3</small></a><a href="estudos/emergencia-niteroi/prancha_02_chuva.pdf?v=2" target="_blank" rel="noopener">Prancha 02<small>PDF, A3</small></a><a href="estudos/emergencia-niteroi/passo-a-passo-qgis.pdf" target="_blank" rel="noopener">Passo a passo<small>PDF, como refazer no QGIS</small></a><a href="estudos/emergencia-niteroi/pacote-qgis-emergencia.zip" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div>
 <p class="mut sm">Os números das pranchas variam um pouco em relação ao mapa interativo (89 e 114 mil, contra 92 e 108 mil), porque o QGIS e a página ligam cada unidade à rua de forma diferente.</p></div></div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>Como foi feito e <em>até onde vale</em></h2>
 <ul>
@@ -94,7 +94,7 @@ ul{padding-left:20px;margin:10px 0}li{margin:9px 0;max-width:72ch}a{color:var(--
 <li><b>População.</b> Censo 2022, 481.749 moradores, divididos pelas ruas de cada setor.</li>
 <li><b>Não entra.</b> Mão única, congestionamento, deslizamento e rotas ou hospitais de São Gonçalo e Maricá. Perto da divisa, o tempo real pode ser diferente.</li>
 </ul>
-<p class="mut sm">Inspirado em Yu e outros, “Disruption of emergency response to vulnerable populations during floods”, Nature Sustainability, 2020. O estudo inglês mede ambulâncias; este mede o trajeto do morador. Ruas: SIGeo Niterói. Hidrografia: Prefeitura de Niterói, 2019. Exercício acadêmico, sem responsabilidade técnica. Serve para comparar cenários, não para decidir rota em emergência.</p>
+<p class="mut sm">Inspirado em Yu e outros, “Disruption of emergency response to vulnerable populations during floods”, Nature Sustainability, 2020. O estudo inglês mede ambulâncias; este mede o trajeto do morador. Ruas: SIGeo Niterói. Hidrografia: Prefeitura de Niterói, 2019. Municípios vizinhos: IBGE. Lagoas: Overture Maps, © OpenStreetMap contributors. Exercício acadêmico, sem responsabilidade técnica. Serve para comparar cenários, não para decidir rota em emergência.</p>
 </div></div></section>
 <script>
 {
@@ -102,7 +102,7 @@ const $=i=>document.getElementById(i),cv=$('m'),x=cv.getContext('2d'),C=['#35b58
 const X=[['Dia normal',0],['25%',1],['50%',2],['100%',3]],A=[15,20,25],vel=c=>.0009*(c*10)**2-.5529*c*10+86.9448;
 const f0=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:0}),mil=n=>f0(n/1e3)+' mil',esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),cl=t=>t<=5?0:t<=10?1:t<=15?2:t<=20?3:4;
 let D,adj,sx=2,cm=20,off=-1,sel=-1,T,B0,NOW,tot;
-$('leg').innerHTML=F.map((f,i)=>`<span><i style="background:${C[i]}"></i>${f}</span>`).join('')+'<span><i style="background:var(--flood);height:12px"></i>pode inundar</span>';
+$('leg').innerHTML=F.map((f,i)=>`<span><i style="background:${C[i]}"></i>${f}</span>`).join('')+'<span><i style="background:var(--flood);height:12px"></i>pode inundar</span><span><i style="background:#e1e5ea;height:12px"></i>outros municípios</span>';
 function run(s,c,o){const n=D.n,d=new Float64Array(n).fill(1e9),W=D.e.map(e=>{const f=s?e[3+s]:0;return e[2]*((1-f)/e[3]+(f?f/Math.min(vel(c),e[3]):0))*.06});
  const H=[];const push=(k,v)=>{let i=H.length;H.push([k,v]);while(i){const p=i-1>>1;if(H[p][0]<=k)break;H[i]=H[p];i=p}H[i]=[k,v]},pop=()=>{const r=H[0],l=H.pop();if(H.length){let i=0;for(;;){let j=2*i+1;if(j>=H.length)break;if(j+1<H.length&&H[j+1][0]<H[j][0])j++;if(H[j][0]>=l[0])break;H[i]=H[j];i=j}H[i]=l}return r};
  D.u.forEach((u,i)=>{if(i!=o&&u[2]<d[u[1]]){d[u[1]]=u[2];push(u[2],u[1])}});
@@ -114,8 +114,9 @@ function view(){let a=0,b=0,c=D.w,d=D.h;if(sel>=0){a=b=1e9;c=d=0;D.e.forEach(e=>
  const W=cv.clientWidth,H=Math.round(W*(W<560?.86:.72)),p=sel>=0?300:200;a-=p;b-=p;c+=p;d+=p;const s=Math.min(W/(c-a),H/(d-b));T={W,H,s,ox:(W-(c-a)*s)/2-a*s,oy:(H-(d-b)*s)/2-b*s}}
 function draw(){if(!D||!cv.clientWidth)return;view();const r=Math.min(devicePixelRatio||1,2.5),{W,H,s,ox,oy}=T;cv.style.height=H+'px';cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0);x.lineCap=x.lineJoin='round';
  const poly=(R,c)=>{x.fillStyle=c;x.beginPath();for(const g of R){g.forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0]*s+ox,p[1]*s+oy));x.closePath()}x.fill()};
- const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#9fd0ff');g.addColorStop(1,'#a5e6d0');x.fillStyle=g;x.fillRect(0,0,W,H);poly(D.lim,'#fff');if(sx)poly(D.alta,'#b5dcf7');
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#9fd0ff');g.addColorStop(1,'#a5e6d0');x.fillStyle=g;x.fillRect(0,0,W,H);poly(D.viz,'#e1e5ea');poly(D.lim,'#fff');if(sx)poly(D.alta,'#b5dcf7');poly(D.lag,'#a2d6ef');
  for(let k=0;k<5;k++){x.strokeStyle=C[k];x.lineWidth=sel>=0?2.8:Math.max(.9,W/850);x.beginPath();D.e.forEach((e,i)=>{if(cl(NOW[i])!=k)return;x.moveTo(e[9]*s+ox,e[10]*s+oy);for(let j=11;j<e.length;j+=2)x.lineTo(e[j]*s+ox,e[j+1]*s+oy)});x.stroke()}
+ if(sel<0){x.font='600 13px "Plus Jakarta Sans",system-ui,sans-serif';x.fillStyle='#5b6876';x.textAlign='center';for(const [n,a,b] of [['São Gonçalo',14200,2900],['Maricá',16300,11700]])x.fillText(n,a*s+ox,b*s+oy);x.textAlign='start'}
  x.font='700 13px "Plus Jakarta Sans",system-ui,sans-serif';x.textBaseline='middle';
  D.u.forEach(([n,,,a,b],i)=>{const X=a*s+ox,Y=b*s+oy,z=i==off;if(X<0||Y<0||X>W||Y>H)return;x.fillStyle=z?'#c3222b':'#15202b';x.beginPath();x.arc(X,Y,z?11:9,0,7);x.fill();x.save();x.translate(X,Y);if(z)x.rotate(Math.PI/4);x.fillStyle='#fff';x.fillRect(-1.5,-5,3,10);x.fillRect(-5,-1.5,10,3);x.restore();
   if(W>620||sel>=0||z){const w=x.measureText(n).width,L=X+15+w>W?X-15-w:X+15;x.strokeStyle='#fff';x.lineWidth=4;x.strokeText(n,L,Y);x.fillStyle='#15202b';x.fillText(n,L,Y)}})}
@@ -141,7 +142,7 @@ const ro=new ResizeObserver(()=>draw());ro.observe(cv.parentElement);
 const init=j=>{D=j;adj=Array.from({length:D.n},()=>[]);D.e.forEach((e,i)=>{adj[e[0]].push([e[1],i]);adj[e[1]].push([e[0],i])});tot=D.e.reduce((a,e)=>a+e[7],0);B0=run(0,0,-1);
  $('off').insertAdjacentHTML('beforeend',D.u.map((u,i)=>`<option value="${i}">Sem ${esc(u[0])}</option>`).join(''));$('bairro').insertAdjacentHTML('beforeend',D.b.map((q,i)=>[q,i]).sort((a,b)=>a[0].localeCompare(b[0],'pt')).map(q=>`<option value="${q[1]}">${esc(q[0])}</option>`).join(''));all();
  window.__t=(s,c,o)=>{const t=run(s,c,o);return[Math.round(fora(t)),+med(t).toFixed(2)]}};
-fetch('estudos/emergencia-niteroi/dados.json').then(r=>r.json()).then(init).catch(()=>$('tip').textContent='O mapa não carregou. Atualize a página.');
+fetch('estudos/emergencia-niteroi/dados.json?v=2').then(r=>r.json()).then(init).catch(()=>$('tip').textContent='O mapa não carregou. Atualize a página.');
 }
 </script>
 </body>

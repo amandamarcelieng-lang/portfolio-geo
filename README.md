@@ -2,8 +2,8 @@
 
 # Amanda Marceli Perez Rodrigues
 
-**Estudante de Engenharia · Tecnóloga em Gestão Ambiental (IFF)**  
-Engenharia Ambiental e Sanitária · Geoprocessamento (`QGIS` / `ArcGIS`) · Saneamento · Python · AutoCAD · Niterói, RJ
+**Estudante de Engenharia Ambiental e Sanitária · Tecnóloga em Gestão Ambiental (IFF)**  
+Geoprocessamento (`QGIS` / `ArcGIS`) · Saneamento · Python · AutoCAD · Niterói, RJ
 
 <p>
   <a href="https://amandamarcelieng-lang.github.io/portfolio-geo/">
@@ -19,9 +19,9 @@ Engenharia Ambiental e Sanitária · Geoprocessamento (`QGIS` / `ArcGIS`) · San
 
 <p>
   <img src="https://img.shields.io/badge/Rotas_Comparadas-4%2C7_a_5%2C0_km-0A84FF?style=flat-square" alt="Rotas 4,7 a 5,0 km" />
-  <img src="https://img.shields.io/badge/AHP_+_Monte_Carlo-77%25_em_1.000_sorteios-059669?style=flat-square" alt="77% em 1.000 sorteios" />
-  <img src="https://img.shields.io/badge/Pré--dimensionamento-320_m_(PV--01_a_PV--05)-0284C7?style=flat-square" alt="320 m de rede" />
-  <img src="https://img.shields.io/badge/Bacia_Lagoa_de_Itaipu-23%2C7_km²-7C3AED?style=flat-square" alt="23,7 km²" />
+  <img src="https://img.shields.io/badge/AHP_+_Monte_Carlo-10_mil_sorteios-059669?style=flat-square" alt="10 mil sorteios" />
+  <img src="https://img.shields.io/badge/Pré--dimensionamento-DN_150_a_700-0284C7?style=flat-square" alt="DN 150 a 700" />
+  <img src="https://img.shields.io/badge/Área_de_contribuição-17%2C9_km²-7C3AED?style=flat-square" alt="17,9 km²" />
 </p>
 
 </div>
@@ -32,17 +32,23 @@ Engenharia Ambiental e Sanitária · Geoprocessamento (`QGIS` / `ArcGIS`) · San
 
 <p align="center">
   <a href="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-coletor.html">
-    <img src="img/prancha-coletor.jpg" alt="Prancha do estudo de alternativa locacional do coletor-tronco" width="90%" />
+    <img src="img/prancha-rotas-abc.jpg" alt="Prancha do estudo de alternativa locacional do coletor-tronco" width="90%" />
   </a>
 </p>
 
-Estudo técnico de engenharia sanitária, geoprocessamento e CAD para definição de traçado de coletor-tronco de esgoto na **Bacia da Lagoa de Itaipu (Niterói/RJ)**:
+Estudo acadêmico de triagem, sem responsabilidade técnica, para comparar traçados de coletor-tronco de esgoto na **Bacia da Lagoa de Itaipu (Niterói/RJ)**:
 
-- **1 · Comparação de rotas e análise multicritério (AHP + Monte Carlo):** comparação de rotas de **4,7 a 5,0 km** entre o PV-01 e a ETE Itaipu considerando APP, travessias e interferências urbanas; análise multicritério com 7 critérios e teste de sensibilidade em **1.000 sorteios** (rota equilibrada escolhida em **77%** dos cenários).
-- **2 · Pré-dimensionamento hidráulico e CAD (DXF):** trecho inicial de **320 m** (PV-01 a PV-05) com planta, perfil longitudinal, verificação hidráulica por **Manning**, quantitativo de **467 m³ de escavação**, desenho técnico em camadas (DXF) e pranchas padronizadas **A4 e A3**.
-- **3 · Delimitação hidrográfica da bacia:** delimitação da **Bacia da Lagoa de Itaipu (23,7 km²)** a partir do modelo digital de elevação (**Copernicus GLO-30**), alcançando **86% de sobreposição** com o limite oficial.
+- **Comparação de rotas (AHP + Monte Carlo):** três rotas de **4,7 a 5,0 km** até a ETE Itaipu, com 7 critérios e **10 mil sorteios**. B e C ficam empatadas (46,4% e 53,5%), e a distância do Parque Estadual da Serra da Tiririca pesa a favor da C.
+- **Pré-dimensionamento (NBR 9649):** rota C inteira, para 2046, com **196 L/s** e tubos de **DN 150 a 700**.
+- **Custo de triagem (±30%):** R$ 9,45 mi (A), R$ 10,10 mi (B) e R$ 9,92 mi (C), sem rebaixamento do lençol nem bombeamento na chegada à ETE.
+- **Área de contribuição:** **17,9 km²**, com 40.022 habitantes no Censo 2022.
 
-👉 **[Acessar o estudo interativo, pranchas e relatório técnico completo →](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-coletor.html)**
+👉 **[Acessar o estudo interativo, pranchas e arquivos →](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-coletor.html)**
+
+## 📌 Outros estudos
+
+- **[O que dá para construir num lote em encosta?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-restricoes.html)** Proteção ambiental, declividade e zoneamento de um lote fictício, com QGIS e CAD.
+- **[Se Niterói alagar, quem demora mais para chegar à emergência?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-emergencia.html)** Mapa interativo e pranchas no QGIS.
 
 ---
 
