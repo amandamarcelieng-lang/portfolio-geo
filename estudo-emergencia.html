@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Se Niterói alagar, quem demora mais para chegar à emergência? · Amanda M. Rodrigues</title>
+<meta name="description" content="Mapa interativo do tempo de carro até a emergência pública 24 horas em Niterói, em dia normal e com chuva forte, com pranchas A3 feitas no QGIS.">
+<meta property="og:title" content="Se Niterói alagar, quem demora mais para chegar à emergência?">
+<meta property="og:description" content="Mapa interativo do tempo de carro até a emergência pública 24 horas em Niterói, em dia normal e com chuva forte, com pranchas A3 feitas no QGIS.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-emergencia.html">
+<meta property="og:image" content="https://amandamarcelieng-lang.github.io/portfolio-geo/img/emergencia-chuva.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-emergencia.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+:root{color-scheme:light;--ink:#15202b;--mut:#4a5868;--blue:#0a84ff;--deep:#0060c7;--green:#0b7a53;--c0:#35b58f;--c1:#2f86d6;--c2:#e9a01c;--c3:#e0521f;--c4:#8e1440;--flood:#b5dcf7}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%}[hidden]{display:none!important}body{margin:0;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;overflow-x:clip;background:#eceff4 radial-gradient(60vw 620px at 100% 0,#bdeed6,transparent 75%) no-repeat;}
+body::before{content:"";position:absolute;inset:0 auto auto 0;width:55vw;height:1200px;background:radial-gradient(closest-side at 0 50%,#b7d6fb,transparent);z-index:-1;pointer-events:none}
+.band{padding-block:clamp(22px,3.4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:auto}
+.nav,.card{background:rgba(255,255,255,.74);border:1px solid #fff;box-shadow:0 14px 34px -18px rgba(20,50,90,.32)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:24px;padding:10px 12px 10px 20px;font-weight:700;margin-bottom:clamp(24px,4vw,44px)}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#12a37a,#3b82f6);vertical-align:-5px;margin-right:10px}
+.card{border-radius:26px;padding:clamp(16px,2.4vw,28px)}
+.chip{display:inline-block;background:rgba(255,255,255,.85);border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tags span{background:rgba(255,255,255,.85);border:1px solid rgba(60,60,67,.12);border-radius:12px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--mut)}
+h1{font-size:clamp(34px,6vw,58px);font-weight:800;line-height:1.06;letter-spacing:-.035em;margin:16px 0 14px;max-width:17ch}
+h2{font-size:clamp(25px,3.4vw,36px);font-weight:800;line-height:1.12;letter-spacing:-.03em;margin:0 0 8px}
+em{font:italic 400 1.12em/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;background:linear-gradient(90deg,#0a84ff,#12a37a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+p{margin:8px 0;max-width:66ch}.mut{color:var(--mut)}.sm{font-size:14px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px 24px;align-items:end;margin-bottom:16px}
+fieldset{border:0;margin:0;padding:0}legend,label{font-size:14px;font-weight:600;color:var(--mut);padding:0 0 6px;display:block}
+.seg{display:flex;background:rgba(118,118,128,.13);border-radius:999px;padding:4px;gap:2px}
+button,select{font:600 14.5px "Plus Jakarta Sans",system-ui,sans-serif;min-height:44px;border:0;color:#2c3642;cursor:pointer;background:transparent}
+.seg button{flex:1;border-radius:999px;padding:0 6px}.seg button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+select{font-size:16px;background:#fff;border-radius:16px;padding:0 14px;width:100%}
+fieldset[disabled]{opacity:.45}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+canvas{display:block;width:100%;border-radius:20px;touch-action:pan-y;cursor:crosshair}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:12px}.leg i{display:inline-block;width:20px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+#tip{font-weight:700;margin:10px 0 0;min-height:26px}
+.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}.k b{display:block;font-size:clamp(34px,4.6vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.15}.k.hot b{color:var(--deep)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.un{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;text-align:left;padding:10px 14px;border-radius:16px;margin-top:4px}.un[aria-pressed=true]{background:#fff;box-shadow:0 3px 12px rgba(20,50,90,.14)}
+.un u{grid-column:1/-1;display:block;height:9px;border-radius:5px;background:var(--c1)}.un.max u{background:var(--c3)}.un[aria-pressed=true] span:first-child{color:var(--deep)}
+.r{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;font-size:15px}.r u{display:block;height:9px;border-radius:5px}.v{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3}
+ul{padding-left:20px;margin:10px 0}li{margin:9px 0;max-width:72ch}a{color:var(--deep)}
+.btn{background:var(--blue);background:#0071e3;color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font-size:14px;white-space:nowrap}
+.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin:16px 0}.prs img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #d9e1ea}.prs a{text-decoration:none;font-weight:600;font-size:15px}.prs span{display:block;margin-top:8px}
+.dl{display:flex;flex-wrap:wrap;gap:10px}.dl a{background:#fff;border:1px solid #d5e0ec;border-radius:16px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:15px}.dl small{display:block;color:var(--mut);font-weight:500;font-size:13.5px}
+.nav a.logo{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:10px"><div class="in">
+<div class="nav"><a class="logo" href="index.html"><span class="dot"></span>Amanda M. Rodrigues</a><a class="btn" href="index.html#destaques">← Voltar</a></div>
+<span class="chip">Estudo de caso · Clima · Geoprocessamento</span>
+<h1>Se Niterói alagar, quem <em>demora mais</em> para chegar à emergência?</h1>
+<p class="mut">Comparei o tempo de carro até a emergência pública 24 horas mais próxima em dia normal e com chuva forte. Cada linha do mapa é uma rua. Mude a chuva, desligue uma unidade e veja o que acontece.</p>
+<div class="tags" role="list" aria-label="Ferramentas e métodos"><span role="listitem">Python</span><span role="listitem">QGIS 3.34</span><span role="listitem">GeoPandas</span><span role="listitem">NetworkX</span><span role="listitem">JavaScript</span><span role="listitem">Análise de redes</span><span role="listitem">SIGeo Niterói</span><span role="listitem">Censo 2022</span></div>
+</div></header>
+<section class="band" style="padding-top:12px"><div class="in"><div class="card">
+<div class="ctl">
+<fieldset><legend>Quanto da área que pode inundar está com água</legend><div class="seg" id="sx"></div></fieldset>
+<fieldset id="fa"><legend>Altura da água na rua</legend><div class="seg" id="sa"></div></fieldset>
+<div><label for="off">E se uma unidade parar?</label><select id="off"><option value="-1">Todas funcionando</option></select></div>
+<div><label for="bairro">Aproximar um bairro</label><select id="bairro"><option value="-1">Cidade inteira</option></select></div>
+</div>
+<div><canvas id="m" role="img" aria-label="Mapa de Niterói com as ruas coloridas pelo tempo até a emergência"></canvas></div>
+<div class="leg" id="leg"></div><p id="tip" aria-live="polite">Carregando o mapa…</p>
+</div></div></section>
+<section class="band" style="padding-block:6px"><div class="in ks" id="ks"></div></section>
+<section class="band"><div class="in two">
+<div class="card"><h2>E se uma emergência <em>parar?</em></h2><p class="mut sm" id="us"></p><div id="ub"></div><p class="mut sm">Cinco das seis unidades ficam na área que pode inundar. Isso não quer dizer que o prédio alaga, só que o entorno pode ficar com água. A parada pesa muito mesmo em dia seco: escolha “Dia normal” para comparar.</p></div>
+<div class="card"><h2>Quem perde <em>mais tempo</em></h2><p class="mut sm" id="bs"></p><div id="bb"></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3, escala 1:75.000, feitos no QGIS. Toque para ampliar.</p>
+<div class="prs"><a href="img/emergencia-dia-normal-hd.jpg" target="_blank" rel="noopener"><img src="img/emergencia-dia-normal.jpg" width="1400" height="990" loading="lazy" alt="Prancha A3 com o tempo de carro até a emergência em dia normal"><span>Prancha 01 · Dia normal</span></a><a href="img/emergencia-chuva-hd.jpg" target="_blank" rel="noopener"><img src="img/emergencia-chuva.jpg" width="1400" height="990" loading="lazy" alt="Prancha A3 com o tempo de carro até a emergência com metade da área alagada e água a 20 cm"><span>Prancha 02 · Metade da área alagada, água a 20 cm</span></a></div>
+<div class="dl"><a href="estudos/emergencia-niteroi/prancha_01_dia_normal.pdf" target="_blank" rel="noopener">Prancha 01<small>PDF, A3</small></a><a href="estudos/emergencia-niteroi/prancha_02_chuva.pdf" target="_blank" rel="noopener">Prancha 02<small>PDF, A3</small></a><a href="estudos/emergencia-niteroi/passo-a-passo-qgis.pdf" target="_blank" rel="noopener">Passo a passo<small>PDF, como refazer no QGIS</small></a><a href="estudos/emergencia-niteroi/pacote-qgis-emergencia.zip" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div>
+<p class="mut sm">Os números das pranchas variam um pouco em relação ao mapa interativo (89 e 114 mil, contra 92 e 108 mil), porque o QGIS e a página ligam cada unidade à rua de forma diferente.</p></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>Como foi feito e <em>até onde vale</em></h2>
+<ul>
+<li><b>Destinos.</b> UPA do Fonseca, SPA Engenhoca, SPA Largo da Batalha, Mário Monteiro, Azevedo Lima e Carlos Tortelly, da lista da Secretaria Municipal de Saúde. Hospitais particulares, infantis e especializados ficaram de fora. Com os particulares, os tempos cairiam.</li>
+<li><b>Onde entra água.</b> Área de alta suscetibilidade a inundação do Serviço Geológico do Brasil (2015). Ela mostra onde pode inundar, sem dizer com que frequência. Nos cenários parciais, alagam primeiro as ruas mais perto de rios, canais e lagoas: até cerca de 22 m no de 25% e 69 m no de 50%. Essa ordem é uma simplificação minha.</li>
+<li><b>Altura da água.</b> A velocidade segura vem da curva de Pregnolato e outros (2017): cerca de 24 km/h com 15 cm, 12 km/h com 20 cm e 5 km/h com 25 cm. Com 30 cm, um carro comum já não deve passar.</li>
+<li><b>Dia normal.</b> Velocidade média suposta de 15 km/h em rua local, 20 em coletora, 25 em arterial e 30 em eixo, já contando paradas. Não há dado de trânsito real. Se os carros andarem mais rápido ou mais devagar, os números mudam bastante.</li>
+<li><b>População.</b> Censo 2022, 481.749 moradores, divididos pelas ruas de cada setor.</li>
+<li><b>Não entra.</b> Mão única, congestionamento, deslizamento e rotas ou hospitais de São Gonçalo e Maricá. Perto da divisa, o tempo real pode ser diferente.</li>
+</ul>
+<p class="mut sm">Inspirado em Yu e outros, “Disruption of emergency response to vulnerable populations during floods”, Nature Sustainability, 2020. O estudo inglês mede ambulâncias; este mede o trajeto do morador. Ruas: SIGeo Niterói. Hidrografia: Prefeitura de Niterói, 2019. Exercício acadêmico, sem responsabilidade técnica. Serve para comparar cenários, não para decidir rota em emergência.</p>
+</div></div></section>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('m'),x=cv.getContext('2d'),C=['#35b58f','#2f86d6','#e9a01c','#e0521f','#8e1440'],F=['até 5 min','5 a 10','10 a 15','15 a 20','mais de 20'];
+const X=[['Dia normal',0],['25%',1],['50%',2],['100%',3]],A=[15,20,25],vel=c=>.0009*(c*10)**2-.5529*c*10+86.9448;
+const f0=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:0}),mil=n=>f0(n/1e3)+' mil',esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),cl=t=>t<=5?0:t<=10?1:t<=15?2:t<=20?3:4;
+let D,adj,sx=2,cm=20,off=-1,sel=-1,T,B0,NOW,tot;
+$('leg').innerHTML=F.map((f,i)=>`<span><i style="background:${C[i]}"></i>${f}</span>`).join('')+'<span><i style="background:var(--flood);height:12px"></i>pode inundar</span>';
+function run(s,c,o){const n=D.n,d=new Float64Array(n).fill(1e9),W=D.e.map(e=>{const f=s?e[3+s]:0;return e[2]*((1-f)/e[3]+(f?f/Math.min(vel(c),e[3]):0))*.06});
+ const H=[];const push=(k,v)=>{let i=H.length;H.push([k,v]);while(i){const p=i-1>>1;if(H[p][0]<=k)break;H[i]=H[p];i=p}H[i]=[k,v]},pop=()=>{const r=H[0],l=H.pop();if(H.length){let i=0;for(;;){let j=2*i+1;if(j>=H.length)break;if(j+1<H.length&&H[j+1][0]<H[j][0])j++;if(H[j][0]>=l[0])break;H[i]=H[j];i=j}H[i]=l}return r};
+ D.u.forEach((u,i)=>{if(i!=o&&u[2]<d[u[1]]){d[u[1]]=u[2];push(u[2],u[1])}});
+ while(H.length){const [k,v]=pop();if(k>d[v])continue;for(const [w,i] of adj[v]){const z=k+W[i];if(z<d[w]){d[w]=z;push(z,w)}}}
+ return D.e.map(e=>(d[e[0]]+d[e[1]])/2)}
+const fora=t=>D.e.reduce((a,e,i)=>a+(t[i]>10?e[7]:0),0),med=t=>D.e.reduce((a,e,i)=>a+t[i]*e[7],0)/tot;
+const porB=t=>{const s=D.b.map(()=>0),p=D.b.map(()=>0);D.e.forEach((e,i)=>{if(e[8]>=0){s[e[8]]+=t[i]*e[7];p[e[8]]+=e[7]}});return s.map((v,i)=>v/p[i])};
+function view(){let a=0,b=0,c=D.w,d=D.h;if(sel>=0){a=b=1e9;c=d=0;D.e.forEach(e=>{if(e[8]==sel)for(let k=9;k<e.length;k+=2){a=Math.min(a,e[k]);c=Math.max(c,e[k]);b=Math.min(b,e[k+1]);d=Math.max(d,e[k+1])}})}
+ const W=cv.clientWidth,H=Math.round(W*(W<560?.86:.72)),p=sel>=0?300:200;a-=p;b-=p;c+=p;d+=p;const s=Math.min(W/(c-a),H/(d-b));T={W,H,s,ox:(W-(c-a)*s)/2-a*s,oy:(H-(d-b)*s)/2-b*s}}
+function draw(){if(!D||!cv.clientWidth)return;view();const r=Math.min(devicePixelRatio||1,2.5),{W,H,s,ox,oy}=T;cv.style.height=H+'px';cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0);x.lineCap=x.lineJoin='round';
+ const poly=(R,c)=>{x.fillStyle=c;x.beginPath();for(const g of R){g.forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0]*s+ox,p[1]*s+oy));x.closePath()}x.fill()};
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#9fd0ff');g.addColorStop(1,'#a5e6d0');x.fillStyle=g;x.fillRect(0,0,W,H);poly(D.lim,'#fff');if(sx)poly(D.alta,'#b5dcf7');
+ for(let k=0;k<5;k++){x.strokeStyle=C[k];x.lineWidth=sel>=0?2.8:Math.max(.9,W/850);x.beginPath();D.e.forEach((e,i)=>{if(cl(NOW[i])!=k)return;x.moveTo(e[9]*s+ox,e[10]*s+oy);for(let j=11;j<e.length;j+=2)x.lineTo(e[j]*s+ox,e[j+1]*s+oy)});x.stroke()}
+ x.font='700 13px "Plus Jakarta Sans",system-ui,sans-serif';x.textBaseline='middle';
+ D.u.forEach(([n,,,a,b],i)=>{const X=a*s+ox,Y=b*s+oy,z=i==off;if(X<0||Y<0||X>W||Y>H)return;x.fillStyle=z?'#c3222b':'#15202b';x.beginPath();x.arc(X,Y,z?11:9,0,7);x.fill();x.save();x.translate(X,Y);if(z)x.rotate(Math.PI/4);x.fillStyle='#fff';x.fillRect(-1.5,-5,3,10);x.fillRect(-5,-1.5,10,3);x.restore();
+  if(W>620||sel>=0||z){const w=x.measureText(n).width,L=X+15+w>W?X-15-w:X+15;x.strokeStyle='#fff';x.lineWidth=4;x.strokeText(n,L,Y);x.fillStyle='#15202b';x.fillText(n,L,Y)}})}
+const cen=()=>sx?`${X[sx][0]} da área alagada, água a ${cm} cm`:'dia normal';
+function all(){if(!D)return;NOW=run(sx,cm,off);
+ $('sx').querySelectorAll('button').forEach((b,i)=>b.ariaPressed=String(i==sx));$('sa').querySelectorAll('button').forEach((b,i)=>b.ariaPressed=String(A[i]==cm));$('fa').disabled=!sx;$('off').value=off;draw();
+ const a=fora(B0),b=fora(NOW),un=off>=0?`, sem ${D.u[off][0]}`:'';
+ $('ks').innerHTML=[[mil(a),'moradores a mais de 10 minutos da emergência em dia normal, com tudo funcionando',''],[mil(b),`moradores nessa situação agora: ${cen()}${un}`,'hot'],[`${f0(med(B0))} → ${f0(med(NOW))} min`,'tempo médio, do dia normal para o cenário escolhido','']].map(q=>`<div class="card k ${q[2]}"><b>${q[0]}</b>${esc(q[1])}</div>`).join('');
+ const S=D.u.map((u,i)=>[u[0],fora(run(sx,cm,i)),i]).sort((p,q)=>q[1]-p[1]),t0=fora(run(sx,cm,-1));
+ $('us').textContent=`Moradores a mais de 10 minutos se cada unidade parar (${cen()}). Com todas funcionando: ${mil(t0)}. Toque para ver no mapa.`;
+ $('ub').innerHTML=S.map((q,i)=>`<button class="un ${i?'':'max'}" id="u${q[2]}" data-u="${q[2]}" aria-pressed="${q[2]==off}"><span>${esc(q[0])}</span><span>${mil(q[1])}</span><u style="width:${q[1]/S[0][1]*100}%"></u></button>`).join('');
+ const b0=porB(B0),b1=porB(NOW),R=D.b.map((n,i)=>[n,b0[i],b1[i]]).sort((p,q)=>(q[2]-q[1])-(p[2]-p[1])).slice(0,8),mx=Math.max(...R.map(q=>q[2]));
+ $('bs').textContent=sx||off>=0?`Tempo médio em minutos. Azul: dia normal. Laranja: ${cen()}${un}.`:'Escolha uma chuva ou desligue uma unidade para comparar.';
+ $('bb').innerHTML=sx||off>=0?R.map(q=>`<div class="r"><b>${esc(q[0])}</b><div>${[[q[1],C[1]],[q[2],C[3]]].map(z=>`<div class="v"><u style="width:${z[0]/mx*82}%;background:${z[1]}"></u>${f0(z[0])}</div>`).join('')}</div></div>`).join(''):'';
+ say()}
+const say=()=>{$('tip').textContent=sel<0?'Toque numa rua para ver o tempo.':`${D.b[sel]}: ${f0(porB(B0)[sel])} min em dia normal, ${f0(porB(NOW)[sel])} min neste cenário.`};
+$('sx').innerHTML=X.map((q,i)=>`<button id="x${i}">${q[0]}</button>`).join('');$('sa').innerHTML=A.map(q=>`<button id="a${q}">${q} cm</button>`).join('');
+$('sx').onclick=e=>{const b=e.target.closest('button');if(b){sx=+b.id.slice(1);all()}};$('sa').onclick=e=>{const b=e.target.closest('button');if(b){cm=+b.id.slice(1);all()}};
+$('off').onchange=e=>{off=+e.target.value;all()};$('ub').onclick=e=>{const b=e.target.closest('button');if(b){off=off==+b.dataset.u?-1:+b.dataset.u;const i=b.id;all();$(i).focus({preventScroll:true})}};
+$('bairro').onchange=e=>{sel=+e.target.value;draw();say()};
+cv.onclick=e=>{if(!D)return;const r=cv.getBoundingClientRect(),X=(e.clientX-r.left-T.ox)/T.s,Y=(e.clientY-r.top-T.oy)/T.s;let m=1e12,b=-1;D.e.forEach((g,i)=>{for(let k=9;k<g.length;k+=2){const d=(g[k]-X)**2+(g[k+1]-Y)**2;if(d<m){m=d;b=i}}});if(Math.sqrt(m)*T.s>24)return;const n=D.e[b][8];$('tip').textContent=`${n>=0?D.b[n]+', neste ponto: ':'Neste ponto: '}${f0(B0[b])} min em dia normal, ${f0(NOW[b])} min neste cenário.`};
+const ro=new ResizeObserver(()=>draw());ro.observe(cv.parentElement);
+const init=j=>{D=j;adj=Array.from({length:D.n},()=>[]);D.e.forEach((e,i)=>{adj[e[0]].push([e[1],i]);adj[e[1]].push([e[0],i])});tot=D.e.reduce((a,e)=>a+e[7],0);B0=run(0,0,-1);
+ $('off').insertAdjacentHTML('beforeend',D.u.map((u,i)=>`<option value="${i}">Sem ${esc(u[0])}</option>`).join(''));$('bairro').insertAdjacentHTML('beforeend',D.b.map((q,i)=>[q,i]).sort((a,b)=>a[0].localeCompare(b[0],'pt')).map(q=>`<option value="${q[1]}">${esc(q[0])}</option>`).join(''));all();
+ window.__t=(s,c,o)=>{const t=run(s,c,o);return[Math.round(fora(t)),+med(t).toFixed(2)]}};
+fetch('estudos/emergencia-niteroi/dados.json').then(r=>r.json()).then(init).catch(()=>$('tip').textContent='O mapa não carregou. Atualize a página.');
+}
+</script>
+</body>
+</html>
