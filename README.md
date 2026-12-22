@@ -47,6 +47,7 @@ Estudo acadêmico de triagem, sem responsabilidade técnica, para comparar traç
 
 ## 📌 Outros estudos
 
+- **[Se um tubo romper, quem fica sem água?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-rede-agua.html)** Simulação de uma rede de água fictícia no EPANET, com mapa animado e pranchas no QGIS.
 - **[O que dá para construir num lote em encosta?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-restricoes.html)** Proteção ambiental, declividade e zoneamento de um lote fictício, com QGIS e CAD.
 - **[Se Niterói alagar, quem demora mais para chegar à emergência?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-emergencia.html)** Mapa interativo e pranchas no QGIS.
 

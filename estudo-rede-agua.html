@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Se um tubo romper, quem fica sem água? · Amanda M. Rodrigues</title>
+<meta name="description" content="Simulação de uma rede de água fictícia em Niterói: 726 tubos fechados um por um, mapa animado, pranchas no QGIS e teste de uma segunda saída do reservatório.">
+<meta property="og:title" content="Se um tubo romper, quem fica sem água?">
+<meta property="og:description" content="Simulação de uma rede de água fictícia em Niterói: 726 tubos fechados um por um, mapa animado, pranchas no QGIS e teste de uma segunda saída do reservatório.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-rede-agua.html">
+<meta property="og:image" content="https://amandamarcelieng-lang.github.io/portfolio-geo/img/rede-agua.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="990">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-rede-agua.html">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235aa9ff'/%3E%3Cstop offset='1' stop-color='%2317b58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 11c-8 10-13 16-13 23a13 13 0 0 0 26 0c0-7-5-13-13-23z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#15202b;--mut:#4a5868;--blue:#0a84ff;--deep:#0060c7;--green:#0b7a53;--c0:#35b58f;--c1:#2f86d6;--c2:#e9a01c;--c3:#e0521f;--c4:#8e1440;--flood:#b5dcf7}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%}[hidden]{display:none!important}body{margin:0;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;overflow-x:clip;background:#eceff4 radial-gradient(60vw 620px at 100% 0,#bdeed6,transparent 75%) no-repeat;}
+body::before{content:"";position:absolute;inset:0 auto auto 0;width:55vw;height:1200px;background:radial-gradient(closest-side at 0 50%,#b7d6fb,transparent);z-index:-1;pointer-events:none}
+.band{padding-block:clamp(22px,3.4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:auto}
+.nav,.card{background:rgba(255,255,255,.74);border:1px solid #fff;box-shadow:0 14px 34px -18px rgba(20,50,90,.32)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:24px;padding:10px 12px 10px 20px;font-weight:700;margin-bottom:clamp(24px,4vw,44px)}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#12a37a,#3b82f6);vertical-align:-5px;margin-right:10px}
+.card{border-radius:26px;padding:clamp(16px,2.4vw,28px)}
+.chip{display:inline-block;background:rgba(255,255,255,.85);border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tags span{background:rgba(255,255,255,.85);border:1px solid rgba(60,60,67,.12);border-radius:12px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--mut)}
+h1{font-size:clamp(34px,6vw,58px);font-weight:800;line-height:1.06;letter-spacing:-.035em;margin:16px 0 14px;max-width:17ch}
+h2{font-size:clamp(25px,3.4vw,36px);font-weight:800;line-height:1.12;letter-spacing:-.03em;margin:0 0 8px}
+em{font:italic 400 1.12em/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;background:linear-gradient(90deg,#0a84ff,#12a37a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+p{margin:8px 0;max-width:66ch}.mut{color:var(--mut)}.sm{font-size:14px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px 24px;align-items:end;margin-bottom:16px}
+fieldset{border:0;margin:0;padding:0}legend,label{font-size:14px;font-weight:600;color:var(--mut);padding:0 0 6px;display:block}
+.seg{display:flex;background:rgba(118,118,128,.13);border-radius:999px;padding:4px;gap:2px}
+button,select{font:600 14.5px "Plus Jakarta Sans",system-ui,sans-serif;min-height:44px;border:0;color:#2c3642;cursor:pointer;background:transparent}
+.seg button{flex:1;border-radius:999px;padding:0 6px}.seg button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+select{font-size:16px;background:#fff;border-radius:16px;padding:0 14px;width:100%}
+fieldset[disabled]{opacity:.45}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+canvas{display:block;width:100%;border-radius:20px;touch-action:pan-y;cursor:crosshair}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:12px}.leg i{display:inline-block;width:20px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+#tip{font-weight:700;margin:10px 0 0;min-height:26px}
+.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}.k b{display:block;font-size:clamp(34px,4.6vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.15}.k.hot b{color:var(--deep)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.un{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;text-align:left;padding:10px 14px;border-radius:16px;margin-top:4px}.un[aria-pressed=true]{background:#fff;box-shadow:0 3px 12px rgba(20,50,90,.14)}
+.un u{grid-column:1/-1;display:block;height:9px;border-radius:5px;background:var(--c1)}.un.max u{background:var(--c3)}.un[aria-pressed=true] span:first-child{color:var(--deep)}
+.r{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;font-size:15px}.r u{display:block;height:9px;border-radius:5px}.v{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3}
+ul{padding-left:20px;margin:10px 0}li{margin:9px 0;max-width:72ch}a{color:var(--deep)}
+.btn{background:var(--blue);background:#0071e3;color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font-size:14px;white-space:nowrap}
+.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin:16px 0}.prs img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #d9e1ea}.prs a{text-decoration:none;font-weight:600;font-size:15px}.prs span{display:block;margin-top:8px}
+.dl{display:flex;flex-wrap:wrap;gap:10px}.dl a{background:#fff;border:1px solid #d5e0ec;border-radius:16px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:15px}.dl small{display:block;color:var(--mut);font-weight:500;font-size:13.5px}
+.nav a.logo{color:inherit;text-decoration:none}
+
+.pr{display:block;width:100%;padding:0;margin:14px 0 6px;border-radius:14px;overflow:hidden;border:1px solid #d9e1ea;cursor:zoom-in}.pr img{display:block;width:100%;height:auto}
+.mini{display:none;flex-wrap:wrap;gap:4px 16px;font-size:14px}.mini i{display:inline-block;width:20px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}@media(max-width:600px){.mini{display:flex}}
+#cen{max-width:420px;margin-top:14px}.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}.cmp div{background:#fff;border:1px solid #dfe7ef;border-radius:20px;padding:14px 18px}.cmp span{font-size:14px;color:var(--mut)}.cmp p{margin:4px 0 0;display:flex;gap:12px;align-items:baseline}.cmp s{color:#7a8794;font-size:22px;font-weight:600}.cmp b{font-size:36px;letter-spacing:-.04em;line-height:1.1;color:#0b7a53}
+.bt{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.bt button{border-radius:999px;padding:8px 20px;font-weight:700;background:#fff;border:1px solid #d5e0ec;color:var(--deep)}.bt button+button{background:#0071e3;border-color:#0071e3;color:#fff}
+summary{cursor:pointer;font-weight:700;color:var(--deep);padding:10px 0}
+.et{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 26px}.et b{display:block;font-size:18px}.et li{margin:0}
+.dn{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:16px}.dn i{display:block;border-radius:9px;margin-bottom:8px}.dn b,.dn span{font-size:16px}.dn span{float:right}.dn small{display:block;color:var(--mut);font-size:13.5px;line-height:1.35;margin-top:2px}
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff}dialog div{width:100%;height:100%;overflow:auto}dialog img{display:block;max-width:none;width:max(100%,1700px);height:auto}#fx{position:fixed;right:14px;top:14px;background:#0071e3;color:#fff;border-radius:999px;padding:0 20px;font-weight:700}
+html{scroll-padding-top:122px;scroll-behavior:smooth}
+.topo{position:sticky;top:12px;z-index:9;padding-top:12px;padding-bottom:0}.nav{margin:0;padding:12px 14px 12px 22px;background:rgba(240,243,247,.8);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+.menu{display:flex;gap:4px;background:rgba(255,255,255,.75);border-radius:999px;padding:4px}.menu a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px}.menu a:hover{background:#fff;color:var(--deep)}
+.app{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px 20px}
+.mapa{align-self:start;position:relative;background:#eceff4;border:1px solid #d9e1ea;border-radius:20px;overflow:hidden}canvas{border-radius:0;touch-action:auto}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:8px}.zoom button{box-shadow:0 3px 12px rgba(20,50,90,.2);width:44px;border-radius:50%;background:rgba(255,255,255,.92);font-size:21px}
+.lado{padding:10px 8px 0 0;display:flex;flex-direction:column;gap:14px}#est{font-weight:800;font-size:18px;line-height:1.3}
+.k2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.k2 b{display:block;font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums}.k2 span,.sub{font-size:14px;line-height:1.4;display:block;color:var(--mut)}#bai{color:#c93a12}
+#ok{background:#fff;border:1px solid #d5e0ec;border-radius:999px;color:var(--deep);font-weight:700}#play{background:#0071e3;color:#fff;border-radius:999px;min-width:112px;font-weight:700}
+.esc{height:12px;border-radius:9px;margin:6px 0 4px}.rr{display:flex;justify-content:space-between;font-size:14px}.lg div{font-size:14px;margin-top:6px}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+.tempo{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end;padding:0 8px 6px}
+#bars{display:flex;gap:2px;height:44px;align-items:end;padding:0 9px}#bars i{flex:1;background:#b9cfe6;border-radius:4px 4px 0 0;min-height:2px}#bars i.on{background:#0a84ff}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:#0a84ff;display:block}
+.un.on{background:#fff;box-shadow:0 3px 12px rgba(20,50,90,.14)}.un.on span:first-child{color:var(--deep)}.un{font-variant-numeric:tabular-nums}.un u{background:var(--c3)}
+#cr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 20px;margin-top:10px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.tempo{grid-row:2}.lado{padding:4px 8px 8px}.menu{display:none}.nav{padding:10px 10px 10px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="band topo"><div class="in"><header class="nav"><a class="logo" href="index.html"><span class="dot"></span>Amanda M. Rodrigues</a><nav class="menu"><a href="#estudo">Estudo</a><a href="#rede">Rede</a><a href="#mapa">Simulação</a><a href="#criticos">Críticos</a><a href="#reforco">Reforço</a><a href="#dados">Dados</a></nav><a class="btn" href="index.html#destaques">← Início</a></header></div></div>
+<main>
+<section class="band" style="padding-bottom:10px"><div class="in"><span class="chip">Saneamento · Simulação hidráulica</span>
+<h1>Se um tubo romper, quem fica <em>sem água</em>?</h1>
+<p>Criei uma rede de água fictícia e fechei cada tubo no computador, um por vez. Dos 726 trechos, <b>só 12 deixam mais de mil pessoas sem água ou com pressão baixa</b>, e 9 deles são o mesmo tubo principal, de 1,5 km. <b>Uma segunda saída do reservatório, com 590 m de tubo, corta os críticos pela metade.</b></p>
+<div class="tags"><span>QGIS</span><span>EPANET</span><span>Python</span><span>JavaScript</span><span>SIGeo Niterói</span><span>Censo 2022</span></div>
+<p class="sm" style="margin-top:16px"><b>Rede fictícia.</b> As ruas são reais, mas os tubos e o reservatório foram inventados. Não representa a rede de água da cidade.</p></div></section>
+<section class="band" id="estudo" style="padding-top:12px;padding-bottom:10px"><div class="in"><div class="card"><h2>O <em>estudo</em></h2>
+<ol class="et"><li><b>Desenhar a rede.</b> Coloquei um reservatório e os tubos sobre as ruas do Engenho do Mato, da Serra Grande e de parte do Maravista, com o relevo real.</li><li><b>Ver a pressão normal.</b> Com tudo funcionando, a água precisa chegar às casas com pelo menos 10 mca.</li><li><b>Fechar um tubo por vez.</b> Foram 726 testes, para contar quem fica sem água ou com pressão baixa.</li><li><b>Testar um reforço.</b> Repeti tudo com uma segunda saída do reservatório, para ver quanto melhora.</li></ol></div></div></section>
+<section class="band" id="rede" style="padding-top:12px;padding-bottom:10px"><div class="in"><div class="card"><h2>1 · A <em>tubulação</em></h2><p class="mut">A água sai do reservatório pelo tubo mais grosso e se divide em tubos cada vez menores. São 80,6 km.</p><button class="pr" data-hd="img/rede-p1-hd.jpg" aria-label="Ampliar: Prancha 01, tubulação por diâmetro"><picture><source media="(max-width:600px)" srcset="img/rede-m1.jpg" width="1100" height="961"><img src="img/rede-p1.jpg" width="1500" height="1060" alt="Prancha 01, tubulação por diâmetro" loading="lazy"></picture></button><p class="sm mut" style="max-width:none">Prancha 01 · A3, escala 1:15.000, feita no QGIS. Toque para ampliar.</p><div class="dn"><div><i style="background:#8fa9bf;height:5px"></i><b>50 mm</b><span>64,1 km</span><small>Ruas, ligação das casas</small></div><div><i style="background:#4aa3d8;height:6px"></i><b>75 mm</b><span>6,4 km</span><small>Reforço dentro dos bairros</small></div><div><i style="background:#1f63b0;height:6px"></i><b>100 mm</b><span>3,7 km</span><small>Distribuição entre quadras</small></div><div><i style="background:#2c9b6b;height:8px"></i><b>150 mm</b><span>2,7 km</span><small>Tubos principais dos bairros</small></div><div><i style="background:#e9a01c;height:10px"></i><b>200 mm</b><span>2,1 km</span><small>Tronco</small></div><div><i style="background:#e0521f;height:11px"></i><b>250 mm</b><span>1,0 km</span><small>Tronco</small></div><div><i style="background:#8e1440;height:13px"></i><b>300 mm</b><span>0,5 km</span><small>Saída do reservatório</small></div></div></div></div></section>
+<section class="band" id="pressao" style="padding-top:12px;padding-bottom:10px"><div class="in"><div class="card"><h2>2 · A pressão em dia <em>normal</em></h2><p class="mut">Às 9 horas, quando se gasta mais água, a pressão vai de 13 a 43 mca. Ela é maior nas partes baixas e menor nas mais altas. Nenhum ponto fica abaixo de 10.</p><button class="pr" data-hd="img/rede-p2-hd.jpg" aria-label="Ampliar: Prancha 02, pressão da água às 9 horas"><picture><source media="(max-width:600px)" srcset="img/rede-m2.jpg" width="1100" height="961"><img src="img/rede-p2.jpg" width="1500" height="1060" alt="Prancha 02, pressão da água às 9 horas" loading="lazy"></picture></button><p class="sm mut" style="max-width:none">Prancha 02 · mca é metro de coluna de água: 10 mca empurram a água até 10 m de altura. Toque para ampliar.</p><div class="mini"><span><i style="background:#e0521f"></i>10 a 20 mca</span><span><i style="background:#e9a01c"></i>20 a 30</span><span><i style="background:#35b58f"></i>30 a 40</span><span><i style="background:#2f6fd6"></i>40 a 50</span></div></div></div></section>
+<section class="band" id="mapa" style="padding-top:12px"><div class="in"><div class="card"><h2>3 · Agora, <em>rompa</em> um tubo</h2><p class="mut">Há um tubo por rua, e eles se ligam nas esquinas. Toque num tubo para fechá-lo: a água procura outro caminho, e você vê para onde ela corre. O contorno das casas afetadas aparece junto: aproxime com o + para ver. Cada quadrado tem 100 m.</p><div class="seg" id="cen" role="group" aria-label="Rede"><button aria-pressed="true">Rede original</button><button aria-pressed="false">Com segunda saída</button></div><div class="app">
+<div class="mapa"><canvas id="m" tabindex="0" role="img" aria-label="Mapa da tubulação com a água em movimento"></canvas><div class="zoom"><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button></div></div>
+<div class="lado"><div id="est" aria-live="polite">Carregando a rede…</div>
+<div class="k2"><div><b id="sem">–</b><span>pessoas sem água</span></div><div><b id="bai">–</b><span>com pressão abaixo de 10 mca</span></div></div>
+<div class="sub" id="cs"></div><div class="sub" id="sub"></div><button id="ok">Consertar o tubo</button>
+<div class="lg"><b class="sm">Pressão (mca)</b><div class="esc" id="esc"></div><div class="rr"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+<div><i style="background:#ee6a32"></i>Abaixo de 10: pressão baixa</div><div><i style="background:repeating-linear-gradient(90deg,#a3afbb 0 4px,transparent 4px 7px);height:5px;vertical-align:3px;width:18px"></i>Sem água</div><div><i style="background:#f9b48f;border:2px solid #d9480f"></i>Casa com pressão baixa</div><div><i style="background:#cfd3d8;border:2px solid #15202b"></i>Casa sem água</div><div><i style="background:repeating-linear-gradient(90deg,#fff 0 4px,#2284d6 4px 9px);height:6px;vertical-align:3px;width:18px"></i>Água correndo no tubo</div><div><i style="background:#0a84ff;border-radius:50%"></i>Reservatório fictício</div><div id="lr" hidden><i style="background:#2284d6;border:2px solid #15202b;height:9px;width:18px;vertical-align:1px"></i>Segunda saída</div></div></div>
+<div class="tempo"><button id="play">▶ Dia</button><div><div class="sub" id="hh"></div><div id="bars" aria-hidden="true"></div><input id="h" type="range" min="0" max="23" value="9" aria-label="Hora do dia"></div></div>
+</div></div></div></section>
+<section class="band" id="criticos" style="padding-top:6px"><div class="in"><div class="card"><h2>4 · Os 12 trechos <em>críticos</em></h2><p class="mut">Pessoas afetadas no pior horário do dia, se cada um for fechado. </p><button class="pr" data-hd="img/rede-p3-hd.jpg" aria-label="Ampliar: Prancha 03, pessoas afetadas se cada tubo romper"><picture><source media="(max-width:600px)" srcset="img/rede-m3.jpg" width="1100" height="961"><img src="img/rede-p3.jpg" width="1500" height="1060" alt="Prancha 03, pessoas afetadas se cada tubo romper" loading="lazy"></picture></button><p class="sm mut" style="max-width:none">Prancha 03 · Toque para ampliar.</p><div class="mini"><span><i style="background:#a9b8c6"></i>Até 100 pessoas</span><span><i style="background:#4aa3d8"></i>100 a 1.000</span><span><i style="background:#e9a01c"></i>1.000 a 5.000</span><span><i style="background:#b3123c"></i>Mais de 5.000</span></div><p class="mut" style="margin-top:18px">Toque num trecho para vê-lo rompido no mapa animado.</p><div id="cr"></div>
+<p class="sm mut" style="margin-top:14px"><b>São só três lugares.</b> Nove trechos formam o tubo principal, que sai do reservatório e se divide em dois. Os trechos 726 e 692 são a única saída: sem um deles, quase toda a rede para. Os outros três, 505, 54 e 501, ficam no caminho para o sul.</p></div></div></section>
+<section class="band" id="reforco" style="padding-top:6px"><div class="in"><div class="card"><h2>5 · E com uma <em>segunda saída</em>?</h2>
+<p class="mut">Se o reservatório tem uma saída só, tudo depende dela. Testei outra: 216 m de tubo novo e a troca de 374 m de tubo fino numa rua que já existe, tudo com 250 mm. As duas saídas se encontram e formam um anel.</p>
+<div class="cmp"><div><span>Trechos críticos</span><p><s>12</s><b>6</b></p></div><div><span>Pessoas afetadas no pior caso</span><p><s>21.490</s><b>10.054</b></p></div><div><span>Menor pressão em dia normal</span><p><s>13</s><b>16 mca</b></p></div></div>
+<button class="pr" data-hd="img/rede-p4-hd.jpg" aria-label="Ampliar: Prancha 04, pessoas afetadas com a segunda saída"><picture><source media="(max-width:600px)" srcset="img/rede-m4.jpg" width="1100" height="961"><img src="img/rede-p4.jpg" width="1500" height="1060" alt="Prancha 04, pessoas afetadas com a segunda saída" loading="lazy"></picture></button><p class="sm mut" style="max-width:none">Prancha 04 · A segunda saída está em verde-escuro. Toque para ampliar.</p>
+<p>Romper a saída principal deixa de parar a rede. O próximo ponto fraco passa a ser o trecho 330, de 42 m, logo depois do encontro das duas saídas.</p>
+<div class="bt"><button data-c="0">Romper a saída na rede original</button><button data-c="1">Romper a saída com o reforço</button></div>
+<p class="sm mut">Não calculei custo nem vi se o terreno permite a obra. O tubo novo passa fora de rua, e isso precisaria de vistoria.</p></div></div></section>
+<section class="band" id="arquivos" style="padding-top:6px"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl" style="margin-top:12px"><a href="estudos/rede-agua/prancha_01_tubulacao.pdf">Prancha 01<small>Tubulação, PDF A3</small></a><a href="estudos/rede-agua/prancha_02_pressao_normal.pdf">Prancha 02<small>Pressão normal, PDF A3</small></a><a href="estudos/rede-agua/prancha_03_trechos_criticos.pdf">Prancha 03<small>Trechos críticos, PDF A3</small></a><a href="estudos/rede-agua/prancha_04_segunda_saida.pdf">Prancha 04<small>Segunda saída, PDF A3</small></a><a href="estudos/rede-agua/passo-a-passo-qgis.pdf">Passo a passo<small>Como refazer no QGIS, PDF</small></a><a href="estudos/rede-agua/pacote-qgis-rede.zip">Projeto QGIS<small>Camadas, pranchas e EPANET (.zip)</small></a><a href="estudos/rede-agua/rede_ficticia_engenho_do_mato.inp">EPANET<small>Rede original (.inp)</small></a><a href="estudos/rede-agua/rede_ficticia_segunda_saida.inp">EPANET<small>Com segunda saída (.inp)</small></a></div></div></div></section>
+<section class="band" id="dados" style="padding-top:6px"><div class="in"><div class="two">
+<div class="card"><h2>De onde vêm os <em>dados</em></h2><ul>
+<li><b>Ruas:</b> SIGeo Niterói, no Engenho do Mato, na Serra Grande e em parte do Maravista. São 80,6 km.</li>
+<li><b>Relevo:</b> modelo a laser da Prefeitura, de 2019, com malha de 2 m.</li>
+<li><b>População:</b> 21.490 pessoas, do Censo 2022, divididas pelas ruas de cada setor.</li>
+<li><b>Casas:</b> contornos da Overture Maps, tirados de imagens de satélite. Cada uma foi ligada ao tubo mais próximo, até 45 m. A contagem é aproximada e inclui comércio e anexos.</li>
+<li><b>Consumo:</b> 184 L por pessoa por dia, do Plano Municipal de Saneamento. Soma 20% no dia de maior consumo e chega a 1,5 vez na hora de pico.</li>
+<li><b>Inventados:</b> o reservatório, num terreno de 54 m e com água na cota 58 m, a curva de consumo ao longo do dia, os tubos e os diâmetros, de 50 a 300 mm.</li></ul></div>
+<div class="card"><h2>Como foi feito e <em>até onde vale</em></h2><ul>
+<li><b>Cálculo:</b> os 726 trechos foram fechados, um de cada vez, hora a hora, no motor EPANET com a biblioteca aberta epanet-js. Os 12 críticos e mais 18 sorteados foram conferidos em outro simulador, o WNTR, com o mesmo resultado. A rede com o reforço passou pela mesma conferência, com 24 casos.</li>
+<li><b>Rede normal:</b> a pressão fica entre 13 e 49 mca. Referência adotada: mínimo de 10 e máximo de 50 mca (NBR 12218).</li>
+<li><b>Se o consumo mudar:</b> com 20% a menos, os críticos são 11. Com 20% a mais, são 15, no mesmo tubo principal e no mesmo caminho para o sul, e um ponto já fica pouco abaixo de 10 mca em dia normal.</li>
+<li><b>Depende do projeto:</b> os tubos foram dimensionados neste estudo. Outra rede teria outros pontos críticos. Com tubos maiores, os críticos passam a 11, nos mesmos lugares.</li>
+
+<li><b>Exercício acadêmico,</b> sem responsabilidade técnica.</li></ul><details><summary>Simplificações e o que ficou de fora</summary><ul><li><b>Simplificações:</b> há registro nas duas pontas de cada trecho e o conserto dura o dia todo. Não entram vazamentos nem caixas-d’água nas casas, que atrasariam a falta.</li>
+<li><b>Um tubo por rua:</b> nas avenidas de duas pistas, um em cada pista. Numa rede real, pode haver um tubo grande e outro só para as casas na mesma rua.</li>
+<li><b>Sem água:</b> pressão abaixo de 1 mca ou rua isolada pelo fechamento.</li>
+<li><b>Fora do estudo:</b> ruas abaixo da cota 8 m, onde a pressão passaria de 50 mca, e acima de 38 m, que precisariam de bombeamento ou de outro reservatório.</li>
+<li><b>Animação:</b> o sentido da água vem do cálculo das 9 horas. Nas outras horas, a velocidade é ajustada pelo consumo.</li></ul></details></div></div>
+<p class="sm mut" style="margin-top:18px;max-width:none">Fontes: Prefeitura de Niterói, SIGeo e <a href="https://zenodo.org/records/15608807">Modelo Digital de Terreno 2019</a> (CC BY 4.0); IBGE, Censo 2022; Plano Municipal de Saneamento Básico; <a href="https://overturemaps.org">Overture Maps</a>, © OpenStreetMap contributors, Microsoft e Google (ODbL); ABNT NBR 12218; <a href="https://github.com/epanet-js/epanet-js-toolkit">epanet-js</a> (MIT).</p></div></section>
+</main>
+<dialog id="dg" aria-label="Prancha ampliada"><div><img id="di" alt=""></div><button id="fx">Fechar</button></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),f=n=>n.toLocaleString('pt-BR'),cv=$('m'),x=cv.getContext('2d');
+let D,A,V,E=[],C=[],ci=0,nN,k=-1,h=9,z=1,ox=0,oy=0,s=1,tm=0,crit=[],drag=null;
+const ST=[[10,[140,214,184]],[20,[88,196,160]],[30,[44,176,150]],[40,[34,132,214]],[50,[10,74,168]]];
+const cor=p=>{if(p<10)return'#ee6a32';for(let i=1;i<ST.length;i++)if(p<=ST[i][0]||i==ST.length-1){const[a,c]=ST[i-1],[b,d]=ST[i],t=Math.min(1,(p-a)/(b-a));return`rgb(${c.map((v,j)=>Math.round(v+(d[j]-v)*t))})`}};
+$('esc').style.background=`linear-gradient(90deg,${[10,20,30,40,50].map(cor)})`;
+const P=(q,t,i)=>{const b=A[t*nN+i];return(q<0?b:(b+A[((q+1)*24+t)*nN+i])&255)/5};
+function conta(q,t){let a=0,b=0,mn=99;const e=q<0?null:D.p[q];if(e)a=e[3];for(let i=0;i<nN;i++){if(i==D.R)continue;let w=D.pop[i];if(e){if(e[0]==i)w-=e[3]/2;if(e[1]==i)w-=e[3]/2}const p=P(q,t,i);if(p<1)a+=w;else if(p<10)b+=w;mn=Math.min(mn,p)}return[Math.round(a),Math.round(b),mn]}
+const F=(q,i)=>{const L=D.p.length,b=V[i]<<24>>24;let v=q<0?b:(b+V[(q+1)*L+i])<<24>>24;return Math.sign(v)*(v/13)**2*D.pat[h]/1.5};
+const bg=document.createElement('canvas'),y=bg.getContext('2d');const bor='filter'in y,lz=document.createElement('canvas'),u=lz.getContext('2d');let est=[],on=true,ult=0;const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function trac(c,e){c.beginPath();e[5].forEach((q,i)=>c[i?'lineTo':'moveTo'](q[0],q[1]))}
+// camada parada: quadriculado, brilho e tubos
+function des(){const r=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,H=Math.round(w*D.H/D.W)+(w<600?36:0);if(cv.width!=Math.round(w*r)){cv.width=bg.width=Math.round(w*r);cv.height=bg.height=Math.round(H*r);cv.style.height=H+'px'}
+ s=w/D.W*z;ox=Math.min(0,Math.max(w-D.W*s,ox));oy=Math.min(0,Math.max(H-D.H*s,oy));
+ y.setTransform(r,0,0,r,0,0);{const g=y.createLinearGradient(0,H,w,0);g.addColorStop(0,'#e3edfb');g.addColorStop(.6,'#f3f6fa');g.addColorStop(1,'#dcf4e9');y.fillStyle=g}y.fillRect(0,0,w,H);
+ y.setTransform(r*s,0,0,r*s,r*ox,r*oy);for(let i=0;i<=D.W;i+=100){y.beginPath();y.moveTo(i,0);y.lineTo(i,D.H+500);y.lineWidth=(i%500?.6:1.2)/s;y.strokeStyle=i%500?'#c9d6e480':'#b3c5d8b0';y.stroke()}for(let i=0;i<=D.H+500;i+=100){y.beginPath();y.moveTo(0,i);y.lineTo(D.W,i);y.lineWidth=(i%500?.6:1.2)/s;y.strokeStyle=i%500?'#c9d6e480':'#b3c5d8b0';y.stroke()}
+ y.lineCap=y.lineJoin='round';const ult=D.p.length-1;
+ est=D.p.map((e,i)=>{const a=P(k,h,e[0]),b=P(k,h,e[1]),p=e[0]==D.R?b:(a+b)/2,seco=i==k||p<1&&(a<1||b<1);return{e,i,p,c:seco?'#a3afbb':cor(p),seco,l:Math.max(1.7/s,Math.min(5+e[4]/9,(3+e[4]/40)/s)),q:seco?0:F(k,i)}});
+ const gl=Math.min(1,w*z/800);if(bor){const w0=Math.ceil(bg.width/2),h0=Math.ceil(bg.height/2);if(lz.width!=w0||lz.height!=h0){lz.width=w0;lz.height=h0}u.setTransform(1,0,0,1,0,0);u.clearRect(0,0,w0,h0);u.setTransform(r*s/2,0,0,r*s/2,r*ox/2,r*oy/2);u.lineCap=u.lineJoin='round';for(const t of est)if(!t.seco){trac(u,t.e);u.strokeStyle=t.c;u.lineWidth=t.l*(1+gl)+6*gl*gl/s;u.stroke()}y.save();y.setTransform(1,0,0,1,0,0);y.globalAlpha=.55;y.filter='blur('+(3.2*r*gl)+'px)';y.drawImage(lz,0,0,w0*2,h0*2);y.restore()}else for(const t of est)if(!t.seco)for(const[m,o]of[[9,.12],[5,.2]]){trac(y,t.e);y.globalAlpha=o;y.strokeStyle=t.c;y.lineWidth=t.l+m*gl/s;y.stroke()}
+ y.globalAlpha=1;casas();if(D.up)for(const i of D.up){trac(y,D.p[i]);y.strokeStyle='#15202b';y.lineWidth=est[i].l+5/s;y.stroke()}for(const t of est){trac(y,t.e);y.strokeStyle=t.c;y.lineWidth=t.l;y.setLineDash(t.seco?[4/s,5/s]:[]);y.stroke()}y.setLineDash([]);
+ pinta(performance.now())}
+// casas: contorno pela situação do tubo mais próximo
+const sit=t=>t.seco?2:t.p<10?1:0;
+function casas(){if(!E.length)return;const G=[[],[],[]],ve=[-ox/s-40,-oy/s-40,(cv.clientWidth-ox)/s+40,(cv.clientHeight-oy)/s+40],perto=z>=1.6;for(const e of E){const c=sit(est[e[0]]);if(!c&&!perto)continue;const X=e[1]/2,Y=e[2]/2;if(X<ve[0]||Y<ve[1]||X>ve[2]||Y>ve[3])continue;G[c].push(e)}
+ const lj=y.lineJoin;y.lineJoin='miter';[['#ffffffb0','#8fa5bb',.8],['#f9b48fb0','#d9480f',1.1],['#c9ced4','#15202b',1.1]].forEach(([f,l,w],i)=>{y.fillStyle=perto?f:l+'b0';y.strokeStyle=l;y.lineWidth=w/s;for(let a=0;a<G[i].length;a+=60){y.beginPath();for(const e of G[i].slice(a,a+60)){let X=e[1]/2,Y=e[2]/2;y.moveTo(X,Y);for(let n=3;n<e.length;n+=2){X+=e[n]/2;Y+=e[n+1]/2;y.lineTo(X,Y)}y.closePath()}y.fill();if(perto)y.stroke()}});y.lineJoin=lj}
+// camada viva: a água andando no sentido do fluxo
+function pinta(t){const r=Math.min(2,devicePixelRatio||1);x.setTransform(1,0,0,1,0,0);x.drawImage(bg,0,0);x.setTransform(r*s,0,0,r*s,r*ox,r*oy);x.lineCap=x.lineJoin='round';x.setLineDash([5/s,15/s]);
+ const gq=cv.clientWidth*z;for(const o of est){const q=Math.abs(o.q);if(q<.004)continue;const v=q/1000/(Math.PI*(o.e[4]/2000)**2);trac(x,o.e);x.lineDashOffset=-Math.sign(o.q)*t/1000*(5+Math.min(1.2,v)*62)/s;x.strokeStyle='#ffffffea';x.lineWidth=Math.max((gq<600?.9:1.1)/s,o.l*.5);x.stroke()}
+ x.setLineDash([]);const R=D.n[D.R];x.beginPath();x.arc(R[0],R[1],Math.max(40,7/s),0,7);x.fillStyle='#0a84ff';x.fill();x.lineWidth=2.5/s;x.strokeStyle='#fff';x.stroke();
+ if(k>=0){const g=D.p[k][5],i=g.length>>1,a=g[i-1]||g[0],b=g[i],X=(a[0]+b[0])/2,Y=(a[1]+b[1])/2,d=14/s;trac(x,D.p[k]);x.strokeStyle='#c22a12';x.lineWidth=Math.min(Math.max(24,4/s),11/s);x.stroke();x.beginPath();x.arc(X,Y,d*.9,0,7);x.fillStyle='#c22a12';x.fill();x.strokeStyle='#fff';x.lineWidth=2.5/s;x.stroke();x.beginPath();for(const m of[1,-1]){x.moveTo(X-d*.35,Y-d*.35*m);x.lineTo(X+d*.35,Y+d*.35*m)}x.lineWidth=3/s;x.stroke()}
+ // aviso dentro da imagem, para aparecer também em prints
+ x.setTransform(r,0,0,r,0,0);x.font='700 13px "Plus Jakarta Sans",system-ui,sans-serif';const tx='Simulação · rede fictícia',tw=x.measureText(tx).width,by=cv.clientHeight-(cv.clientWidth<600?34:38);x.beginPath();x.rect(10,by,tw+22,28);x.fillStyle='#ffffffeb';x.fill();x.lineWidth=1;x.strokeStyle='#b9c6d3';x.stroke();x.fillStyle='#15202b';x.textBaseline='middle';x.fillText(tx,21,by+14.5)}
+function anda(t){if(on&&t-ult>30){ult=t;pinta(t)}requestAnimationFrame(anda)}
+const ni=()=>{const n=inv();return n?` Em cerca de ${n} ${n>1?'trechos':'trecho'}, a água passou a correr no sentido contrário.`:''};
+const inv=()=>{let n=0;const H=h;h=9;D.p.forEach((_,i)=>{if(i==k)return;const a=F(-1,i),b=F(k,i);if(a*b<0&&Math.abs(a)>.05&&Math.abs(b)>.05)n++});h=H;return n};
+function ver(){des();const[a,b,mn]=conta(k,h),e=D.p[k];$('sem').textContent=f(a);$('bai').textContent=f(b);
+ $('est').textContent=k<0?'Rede funcionando. Toque num tubo para fechá-lo.':`Trecho ${k+1} fechado · ${e[4]} mm, ${f(e[2])}\u00a0m`;
+ $('sub').textContent=k<0?`Menor pressão agora: ${mn.toFixed(0)} mca. A rede atende ${f(Math.round(D.pop.reduce((a,b)=>a+b)))} pessoas.`:a+b<=Math.round(e[3])+1?`A água continua chegando às outras ruas por outro caminho.${ni()}`:`${ni()||'Não há outro caminho para a água, ou o desvio não dá conta.'} ${ni()?'Os tubos do desvio são menores, e a pressão cai.':''}`;
+ $('ok').style.visibility=k<0?'hidden':'visible';const v=[...Array(24)].map((_,t)=>{const c=conta(k,t);return c[0]+c[1]}),mx=Math.max(...v);
+ $('hh').textContent=`${String(h).padStart(2,'0')}h · ${mx?'pessoas afetadas em cada hora':'ninguém afetado neste dia'}`;$('bars').innerHTML=v.map((n,t)=>`<i class="${t==h?'on':''}" style="height:${mx?n/mx*100:0}%"></i>`).join('');
+ if(E.length){let a=0,b=0;for(const e of E){const c=sit(est[e[0]]);c==2?a++:c==1&&b++}$('cs').textContent=a+b?`Casas e prédios: cerca de ${f(a)} sem água e ${f(b)} com pressão baixa.`:'';}
+ $('h').value=h;$('h').setAttribute('aria-valuetext',h+' horas');document.querySelectorAll('#cr button').forEach(q=>q.classList.toggle('on',!ci&&+q.dataset.k==k))}
+function toque(ev){const r=cv.getBoundingClientRect(),X=(ev.clientX-r.left-ox)/s,Y=(ev.clientY-r.top-oy)/s;let m=26/s,q=-1;D.p.forEach((e,i)=>{for(let j=1;j<e[5].length;j++){const[a,b]=e[5][j-1],[c,d]=e[5][j],l=(c-a)**2+(d-b)**2||1,t=Math.max(0,Math.min(1,((X-a)*(c-a)+(Y-b)*(d-b))/l)),w=Math.hypot(X-a-t*(c-a),Y-b-t*(d-b));if(w<m){m=w;q=i}}});if(q>=0){k=q;ver()}}
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,ox,oy,0];if(z>1)cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const a=e.clientX-drag[0],b=e.clientY-drag[1];if(Math.hypot(a,b)>8)drag[4]=1;if(z>1&&drag[4]){ox=drag[2]+a;oy=drag[3]+b;des()}};
+cv.onpointerup=e=>{if(drag&&!drag[4]&&D)toque(e);drag=null};cv.onpointercancel=()=>drag=null;
+document.querySelectorAll('.pr').forEach(b=>b.onclick=()=>{$('di').src=b.dataset.hd;$('di').alt=b.querySelector('img').alt;$('dg').showModal()});$('fx').onclick=()=>$('dg').close();
+const zm=n=>{const w=cv.clientWidth/2,H=cv.clientHeight/2,o=z;if(z==1&&n>1&&k>=0){const c=D.p[k][5],q=c[c.length>>1];ox=w-q[0]*s;oy=H-q[1]*s}z=Math.max(1,Math.min(9,n));ox=w-(w-ox)*z/o;oy=H-(H-oy)*z/o;cv.style.touchAction=z>1?'none':'auto';des()};
+$('zi').onclick=()=>D&&zm(z*1.6);$('zo').onclick=()=>D&&zm(z/1.6);
+$('ok').onclick=()=>{k=-1;ver()};$('h').oninput=e=>{h=+e.target.value;D&&ver()};
+$('play').onclick=()=>{if(!D)return;if(tm){clearInterval(tm);tm=0}else tm=setInterval(()=>{h=(h+1)%24;ver()},650);$('play').textContent=tm?'❚❚ Pausar':'▶ Dia'};
+const abre=async q=>new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(q),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+const pega=async n=>{const[a,b,c]=await Promise.all(['rede','pressoes','fluxos'].map(u=>fetch('estudos/rede-agua/'+u+n+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()})));return[a,await abre(b[0]),await abre(c[0])]};
+async function rede(i){if(!C[i]){$('est').textContent='Carregando a rede…';C[i]=await pega(i?'2':'')}[D,A,V]=C[i];ci=i;$('lr').hidden=!i;nN=D.n.length;if(k>=D.p.length)k=-1;$('cen').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i))}
+const vai=async(i,q)=>{try{await rede(i);if(q!=null)k=q;ver()}catch(e){$('est').textContent='Não foi possível carregar. Tente de novo.';console.error(e)}},sobe=()=>$('cen').scrollIntoView({block:'start',behavior:calmo?'auto':'smooth'});
+$('cen').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>vai(i));document.querySelectorAll('.bt button').forEach(b=>b.onclick=()=>{vai(+b.dataset.c,691);sobe()});
+cv.onkeydown=e=>{const m={ArrowRight:1,ArrowLeft:-1}[e.key];if(m&&D){e.preventDefault();k=(k+m+D.p.length)%D.p.length;ver()}};
+(async()=>{try{await rede(0);
+ const t=D.p.map((_,q)=>{let m=0;for(let j=0;j<24;j++){const c=conta(q,j);m=Math.max(m,c[0]+c[1])}return[q,m]});crit=t.filter(c=>c[1]>1000).sort((a,b)=>b[1]-a[1]);
+ $('cr').innerHTML=crit.map(([q,m])=>`<button class="un" data-k="${q}"><span>Trecho ${q+1} · ${D.p[q][4]} mm</span><span>${f(m)}</span><u style="width:${m/crit[0][1]*100}%"></u></button>`).join('');
+ $('cr').onclick=e=>{const b=e.target.closest('button');if(b){vai(0,+b.dataset.k);sobe()}};
+ k=681;ver();fetch('estudos/rede-agua/casas.json').then(r=>r.json()).then(q=>{E=q;ver()}).catch(console.error);new ResizeObserver(()=>des()).observe(cv.parentNode);new IntersectionObserver(e=>on=e[0].isIntersecting).observe(cv);if(!calmo)requestAnimationFrame(anda)}catch(e){$('est').textContent='Não foi possível carregar a simulação. Atualize a página.';console.error(e)}})();
+}
+</script></body></html>
