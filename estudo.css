@@ -51,3 +51,10 @@
 .es-wrap .bc,.es-wrap .rd{scroll-margin-top:80px}
 
 .es-nivel{background:#f4f9ff;border:1px solid #d6e8fb;border-radius:22px;padding:6px 22px 18px;margin:0 0 28px}.es-nivel h2{margin-top:14px}
+
+/* Quadro "Arquivos": mesmo padrão em todos os estudos */
+.dl-card{background:rgba(255,255,255,.74);border:1px solid #fff;box-shadow:0 14px 34px -18px rgba(20,50,90,.32);border-radius:26px;padding:clamp(16px,2.4vw,28px);margin-bottom:18px}
+.es-sec .dl-card h2{font-size:clamp(25px,3.4vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.12;margin:0 0 12px}
+.dl-card .dl{display:flex;flex-wrap:wrap;gap:10px}
+.dl-card .dl a{background:#fff;border:1px solid #d5e0ec;border-radius:16px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:15px;color:#0060c7}
+.dl-card .dl small{display:block;font-weight:500;font-size:13.5px;color:#4a5868}
