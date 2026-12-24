@@ -359,7 +359,7 @@ pre, code { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; }
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="ios-card p-5 lg:col-span-5">
         <div class="mb-4">
-          <h2 class="text-[15px] font-bold tracking-tight text-[#1C1C1E]">Investimento per Capita × Coleta de Esgoto</h2>
+          <h2 class="text-[15px] font-bold tracking-tight text-[#1C1C1E]">Investimento anual per capita × Coleta de Esgoto</h2>
           <p class="text-xs text-[#6E6E73] mt-0.5">Quadrantes: Ref. R$ 223,82/hab. &amp; Meta 90% · Bolha = População</p>
         </div>
         <div class="relative h-72"><canvas id="c-scat"></canvas></div>
@@ -396,47 +396,37 @@ pre, code { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; }
     </section>
   </div>
 
+  <section id="sec-powerbi" class="ios-card p-6 scroll-mt-24">
+    <div class="mb-4">
+      <span class="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">Power BI Desktop</span>
+      <h2 class="text-xl font-bold tracking-[-0.02em] text-[#1C1C1E] mt-0.5">Painel de saneamento: 7 municípios, 2023 e 2024</h2>
+      <p class="text-xs text-[#6E6E73] mt-1">Captura do próprio projeto que está para download. Indicadores ponderados pela população; clique na imagem para ampliar.</p>
+    </div>
+    <a href="estudos/saneamento-snis/painel-power-bi.png" target="_blank" rel="noopener"><img src="estudos/saneamento-snis/painel-power-bi.png" width="1171" height="684" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block" alt="Painel do Power BI com cartões de água, esgoto, perdas e investimento, rankings por município e mapa"></a>
+  </section>
+
   <!-- Section 2: Downloads -->
   <section id="sec-downloads" class="ios-card p-6 scroll-mt-24">
     <div class="mb-5">
       <span class="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">Arquivos do projeto</span>
-      <h2 class="text-xl font-bold tracking-[-0.02em] text-[#1C1C1E] mt-0.5">Planilha Excel e Kit Power BI prontos para baixar</h2>
+      <h2 class="text-xl font-bold tracking-[-0.02em] text-[#1C1C1E] mt-0.5">Painel do Power BI e planilha</h2>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      <div class="rounded-[20px] p-4 bg-[#F2F2F7]/75 border border-black/[0.05] flex flex-col justify-between gap-4 hover:bg-white transition">
+        <div>
+          <span class="inline-flex items-center font-semibold px-2.5 py-1 rounded-full bg-[#007AFF]/12 text-[#007AFF]">Power BI (.zip)</span>
+          <h3 class="text-sm font-bold text-[#1C1C1E] mt-3">Projeto do painel</h3>
+          <p class="text-[#6E6E73] mt-1 leading-relaxed">Projeto .pbip com modelo, medidas e mapa. Abrir no Power BI Desktop e clicar em “Atualizar agora”.</p>
+        </div>
+        <a href="estudos/saneamento-snis/painel-power-bi.zip" download class="ios-btn-primary w-full font-semibold py-2.5 text-center block">Baixar Painel (.zip)</a>
+      </div>
       <div class="rounded-[20px] p-4 bg-[#F2F2F7]/75 border border-black/[0.05] flex flex-col justify-between gap-4 hover:bg-white transition">
         <div>
           <span class="inline-flex items-center font-semibold px-2.5 py-1 rounded-full bg-[#34C759]/15 text-[#0B7A53]">Excel (.xlsx)</span>
           <h3 class="text-sm font-bold text-[#1C1C1E] mt-3">Planilha SNIS/SINISA</h3>
-          <p class="text-[#6E6E73] mt-1 leading-relaxed">4 abas prontas (Resumo_Executivo, Base_SNIS, Parametros_Metas e Guia_PowerBI).</p>
+          <p class="text-[#6E6E73] mt-1 leading-relaxed">4 abas: Resumo_Executivo, Base_SNIS, Parametros_Metas e Guia_PowerBI (medidas do painel).</p>
         </div>
         <button type="button" id="dl-xl" class="ios-btn-green w-full font-semibold py-2.5">Baixar Planilha (.xlsx)</button>
-      </div>
-
-      <div class="rounded-[20px] p-4 bg-[#F2F2F7]/75 border border-black/[0.05] flex flex-col justify-between gap-4 hover:bg-white transition">
-        <div>
-          <span class="inline-flex items-center font-semibold px-2.5 py-1 rounded-full bg-[#007AFF]/12 text-[#007AFF]">Power BI (.json)</span>
-          <h3 class="text-sm font-bold text-[#1C1C1E] mt-3">Tema Personalizado</h3>
-          <p class="text-[#6E6E73] mt-1 leading-relaxed">Paleta amanda.geo (#0F3554, #0A7CFF, #0F9A6B) pronta para importar no Power BI.</p>
-        </div>
-        <button type="button" id="dl-js" class="ios-btn-soft w-full font-semibold py-2.5">Baixar Tema (.json)</button>
-      </div>
-
-      <div class="rounded-[20px] p-4 bg-[#F2F2F7]/75 border border-black/[0.05] flex flex-col justify-between gap-4 hover:bg-white transition">
-        <div>
-          <span class="inline-flex items-center font-semibold px-2.5 py-1 rounded-full bg-[#5856D6]/12 text-[#5856D6]">Layout 16:9 (.png)</span>
-          <h3 class="text-sm font-bold text-[#1C1C1E] mt-3">Fundo 1920×1080</h3>
-          <p class="text-[#6E6E73] mt-1 leading-relaxed">Template de tela de fundo estilo iOS com cabeçalho, KPIs e grid pronto para os visuais.</p>
-        </div>
-        <button type="button" id="dl-pn" class="ios-btn-primary w-full font-semibold py-2.5">Baixar Fundo (.png)</button>
-      </div>
-
-      <div class="rounded-[20px] p-4 bg-[#F2F2F7]/75 border border-black/[0.05] flex flex-col justify-between gap-4 hover:bg-white transition">
-        <div>
-          <span class="inline-flex items-center font-semibold px-2.5 py-1 rounded-full bg-[#FF9500]/15 text-[#B25E00]">DAX &amp; M (.txt)</span>
-          <h3 class="text-sm font-bold text-[#1C1C1E] mt-3">Kit Scripts Completo</h3>
-          <p class="text-[#6E6E73] mt-1 leading-relaxed">Script Power Query (M) + medidas DAX com filtro de outliers e médias ponderadas.</p>
-        </div>
-        <button type="button" id="dl-tx" class="ios-btn-soft w-full font-semibold py-2.5">Baixar DAX &amp; M (.txt)</button>
       </div>
     </div>
   </section>
@@ -479,7 +469,7 @@ pre, code { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; }
       <h2 class="text-xl font-bold tracking-[-0.02em] text-[#1C1C1E]">Conclusões técnicas (SINISA 2023–2024)</h2>
       <div class="space-y-2.5 pt-1">
         <div class="rounded-[16px] bg-[#F2F2F7]/75 border border-black/[0.04] p-3.5">
-          <strong class="text-[#1C1C1E]">Lei nº 14.026/2020 (meta 2033):</strong> Niterói cumpre integralmente água (<span class="tnum font-semibold text-[#0F9A6B]">100,0%</span> vs. 99,0%) e coleta/tratamento de esgoto (<span class="tnum font-semibold text-[#0F9A6B]">95,6%</span> e <span class="tnum font-semibold text-[#0F9A6B]">97,9%</span> vs. 90,0%); a média simples da RMRJ em esgoto é <span class="tnum font-semibold">45,3%</span>.
+          <strong class="text-[#1C1C1E]">Lei nº 14.026/2020 (meta 2033):</strong> Niterói cumpre integralmente água (<span class="tnum font-semibold text-[#0F9A6B]">100,0%</span> vs. 99,0%) e coleta/tratamento de esgoto (<span class="tnum font-semibold text-[#0F9A6B]">95,6%</span> e <span class="tnum font-semibold text-[#0F9A6B]">97,9%</span> vs. 90,0%); a média simples da coleta nos 7 municípios é <span class="tnum font-semibold">45,3%</span>.
         </div>
         <div class="rounded-[16px] bg-[#F2F2F7]/75 border border-black/[0.04] p-3.5">
           <strong class="text-[#1C1C1E]">Portaria MDR nº 490/2021 (meta 2034):</strong> Niterói atende IPD ≤ 25,0% (<span class="tnum font-semibold text-[#0F9A6B]">19,9%</span>), mas seu IPL (<span class="tnum font-semibold text-[#B25E00]">353,2 L/lig./dia</span>) ainda supera o teto de 216 L/lig./dia.
@@ -546,39 +536,82 @@ const DATA=[
 ];
 
 const CODES={
-  dax:`-- MEDIDAS DAX (TABELA: Base_SNIS)
-Atendimento Água (%) = AVERAGE(Base_SNIS[Atend_Água_Pct])
-Atendimento Esgoto (%) = AVERAGE(Base_SNIS[Atend_Esgoto_Pct])
-Tratamento Esgoto (%) = AVERAGE(Base_SNIS[Trat_Esgoto_Pct])
-Atendimento Esgoto Ponderado (%) = DIVIDE(SUMX(Base_SNIS, Base_SNIS[Atend_Esgoto_Pct] * Base_SNIS[População_IBGE]), SUM(Base_SNIS[População_IBGE]))
-Perdas na Distribuição (%) = CALCULATE(AVERAGE(Base_SNIS[Perdas_Distrib_Pct]), Base_SNIS[Perdas_Distrib_Pct] >= 0.05, Base_SNIS[Perdas_Distrib_Pct] <= 0.80)
-Perdas por Ligação (L/lig./dia) = CALCULATE(AVERAGE(Base_SNIS[Perdas_Lig_L_Dia]), Base_SNIS[Perdas_Lig_L_Dia] <= 5000)
-Investimento per Capita (R$) = AVERAGE(Base_SNIS[Invest_PerCapita_BRL])
-Gap Meta Esgoto 2033 (p.p.) = MAX(0, 0.90 - [Atendimento Esgoto (%)])
-Var. Esgoto YoY (p.p.) = VAR A=[Atendimento Esgoto (%)] VAR Y=MAX(Base_SNIS[Ano_Base]) VAR P=CALCULATE([Atendimento Esgoto (%)],ALL(Base_SNIS[Ano_Base]),Base_SNIS[Ano_Base]=Y-1) RETURN IF(NOT ISBLANK(P),A-P)
-Status Meta Perdas = VAR ipd=AVERAGE(Base_SNIS[Perdas_Distrib_Pct]) RETURN SWITCH(TRUE(),ipd<0.05||ipd>0.80,"Revisar Dado (Outlier)",ipd<=0.25,"Na Meta (≤25%)","Acima da Meta")`,
-  m:`// POWER QUERY (M) — LIMPEZA DA ABA Base_SNIS
+  dax:`-- MEDIDAS DAX DO PAINEL (TABELA: Base)
+Água (%) = VAR a = MAX(Base[Ano]) RETURN CALCULATE(DIVIDE(SUMX(Base, Base[Água] * Base[População]), SUM(Base[População])), ALLEXCEPT(Base, Base[Município]), Base[Ano] = a)
+Coleta de esgoto (%) = VAR a = MAX(Base[Ano]) RETURN CALCULATE(DIVIDE(SUMX(Base, Base[Coleta de esgoto] * Base[População]), SUM(Base[População])), ALLEXCEPT(Base, Base[Município]), Base[Ano] = a)
+Tratamento de esgoto (%) = VAR a = MAX(Base[Ano]) RETURN CALCULATE(DIVIDE(SUMX(Base, Base[Tratamento de esgoto] * Base[População]), SUM(Base[População])), ALLEXCEPT(Base, Base[Município]), Base[Ano] = a)
+Investimento 5 anos = VAR a = MAX(Base[Ano]) RETURN CALCULATE(SUM(Base[Investimento 5 anos (R$ mi)]), ALLEXCEPT(Base, Base[Município]), Base[Ano] = a)
+Perdas (%) = VAR a = MAX(Base[Ano]) RETURN CALCULATE(DIVIDE(SUMX(Base, Base[Perdas na distribuição] * Base[População]), SUM(Base[População])), ALLEXCEPT(Base, Base[Município]), Base[Ano] = a, KEEPFILTERS(FILTER(Base, Base[Perdas na distribuição] >= 0.05 && Base[Perdas na distribuição] <= 0.8)))
+Var Água (%) = VAR a = MAX(Base[Ano]) VAR atual = [Água (%)] VAR ant = CALCULATE([Água (%)], ALLEXCEPT(Base, Base[Município]), Base[Ano] = a - 1) VAR d = (atual - ant) * 100 RETURN IF(ISBLANK(ant) || ISBLANK(atual), "sem ano anterior", IF(d >= 0, "▲ +", "▼ ") & FORMAT(d, "0.0", "pt-BR") & " p.p. sobre " & (a - 1))
+Cor Água (%) = VAR a = MAX(Base[Ano]) VAR atual = [Água (%)] VAR ant = CALCULATE([Água (%)], ALLEXCEPT(Base, Base[Município]), Base[Ano] = a - 1) RETURN IF(ISBLANK(ant), "#AAB3D6", IF(atual >= ant, "#4ADE80", "#FB7185"))
+Var Coleta de esgoto (%) = VAR a = MAX(Base[Ano]) VAR atual = [Coleta de esgoto (%)] VAR ant = CALCULATE([Coleta de esgoto (%)], ALLEXCEPT(Base, Base[Município]), Base[Ano] = a - 1) VAR d = (atual - ant) * 100 RETURN IF(ISBLANK(ant) || ISBLANK(atual), "sem ano anterior", IF(d >= 0, "▲ +", "▼ ") & FORMAT(d, "0.0", "pt-BR") & " p.p. sobre " & (a - 1))
+Cor Coleta de esgoto (%) = VAR a = MAX(Base[Ano]) VAR atual = [Coleta de esgoto (%)] VAR ant = CALCULATE([Coleta de esgoto (%)], ALLEXCEPT(Base, Base[Município]), Base[Ano] = a - 1) RETURN IF(ISBLANK(ant), "#AAB3D6", IF(atual >= ant, "#4ADE80", "#FB7185"))
+Var Tratamento de esgoto (%) = VAR a = MAX(Base[Ano]) VAR atual = [Tratamento de esgoto (%)] VAR ant = CALCULATE([Tratamento de esgoto (%)], ALLEXCEPT(Base, Base[Município]), Base[Ano] = a - 1) VAR d = (atual - ant) * 100 RETURN IF(ISBLANK(ant) || ISBLANK(atual), "sem ano anterior", IF(d >= 0, "▲ +", "▼ ") & FORMAT(d, "0.0", "pt-BR") & " p.p. sobre " & (a - 1))
+Cor Tratamento de esgoto (%) = VAR a = MAX(Base[Ano]) VAR atual = [Tratamento de esgoto (%)] VAR ant = CALCULATE([Tratamento de esgoto (%)], ALLEXCEPT(Base, Base[Município]), Base[Ano] = a - 1) RETURN IF(ISBLANK(ant), "#AAB3D6", IF(atual >= ant, "#4ADE80", "#FB7185"))
+Var Perdas (%) = VAR a = MAX(Base[Ano]) VAR atual = [Perdas (%)] VAR ant = CALCULATE([Perdas (%)], ALLEXCEPT(Base, Base[Município]), Base[Ano] = a - 1) VAR d = (atual - ant) * 100 RETURN IF(ISBLANK(ant) || ISBLANK(atual), "sem ano anterior", IF(d >= 0, "▲ +", "▼ ") & FORMAT(d, "0.0", "pt-BR") & " p.p. sobre " & (a - 1))
+Cor Perdas (%) = VAR a = MAX(Base[Ano]) VAR atual = [Perdas (%)] VAR ant = CALCULATE([Perdas (%)], ALLEXCEPT(Base, Base[Município]), Base[Ano] = a - 1) RETURN IF(ISBLANK(ant), "#AAB3D6", IF(atual <= ant, "#4ADE80", "#FB7185"))
+Var Investimento 5 anos = VAR a = MAX(Base[Ano]) VAR atual = [Investimento 5 anos] VAR ant = CALCULATE([Investimento 5 anos], ALLEXCEPT(Base, Base[Município]), Base[Ano] = a - 1) VAR d = DIVIDE(atual - ant, ant) * 100 RETURN IF(ISBLANK(ant) || ISBLANK(atual), "sem ano anterior", IF(d >= 0, "▲ +", "▼ ") & FORMAT(d, "0.0", "pt-BR") & "% sobre " & (a - 1))
+Cor Investimento 5 anos = VAR a = MAX(Base[Ano]) VAR atual = [Investimento 5 anos] VAR ant = CALCULATE([Investimento 5 anos], ALLEXCEPT(Base, Base[Município]), Base[Ano] = a - 1) RETURN IF(ISBLANK(ant), "#AAB3D6", IF(atual >= ant, "#4ADE80", "#FB7185"))
+Cor Niterói = IF(SELECTEDVALUE(Base[Município]) = "Niterói", "#5AE0FF", "#4A5FB0")
+Investimento por habitante = VAR a = MAX(Base[Ano]) RETURN CALCULATE(DIVIDE(SUMX(Base, Base[Investimento por habitante (R$)] * Base[População]), SUM(Base[População])), ALLEXCEPT(Base, Base[Município]), Base[Ano] = a)`,
+  m:`// POWER QUERY (M): dados incorporados ao próprio arquivo
 let
-  Fonte = Excel.Workbook(File.Contents("C:\\Caminho\\saneamento-perdas-snis-rmrj.xlsx"), null, true),
-  Aba = Fonte{[Item="Base_SNIS",Kind="Sheet"]}[Data],
-  Cabecalho = Table.PromoteHeaders(Table.Skip(Aba, 3), [PromoteAllScalars=true]),
-  Validos = Table.SelectRows(Cabecalho, each ([Município] <> null and [Município] <> "")),
-  Tipado = Table.TransformColumnTypes(Validos,{{"Município",type text},{"Ano_Base",Int64.Type},{"Ranking_Brasil",Int64.Type},{"População_IBGE",Int64.Type},{"Atend_Água_Pct",type number},{"Atend_Esgoto_Pct",type number},{"Trat_Esgoto_Pct",type number},{"Invest_5Anos_MM",type number},{"Invest_PerCapita_BRL",type number},{"Perdas_Distrib_Pct",type number},{"Perdas_Lig_L_Dia",type number}}),
-  ComFlag = Table.AddColumn(Tipado,"Flag_Perdas_Valida",each if [Perdas_Distrib_Pct]>=0.05 and [Perdas_Distrib_Pct]<=0.80 then "Válido" else "Outlier SINISA",type text)
-in ComFlag`,
+  Fonte = #table(type table [#"Município" = text, #"Ano" = Int64.Type, #"Ranking Brasil" = Int64.Type, #"População" = Int64.Type, #"Água" = number, #"Coleta de esgoto" = number, #"Tratamento de esgoto" = number, #"Investimento 5 anos (R$ mi)" = number, #"Investimento por habitante (R$)" = number, #"Perdas na distribuição" = number, #"Perdas por ligação (L/dia)" = number, #"Prestador" = text, #"Observação" = text], {
+    {"Niterói", 2023, 3, 481749, 1.0000, 0.9560, 1.0000, 197.04, 81.80, 0.1992, 361.63, "CAN (Águas de Niterói)", "Dado consistente"},
+    {"Niterói", 2024, 7, 516720, 1.0000, 0.9555, 0.9790, 189.99, 73.54, 0.1990, 353.23, "CAN (Águas de Niterói)", "Dado consistente"},
+    {"Rio de Janeiro", 2023, 59, 6211223, 0.8917, 0.8706, 0.8947, 2886.72, 92.95, 0.5049, 1292.59, "ADR4; IGUARJ; ADR1; RIO+", "Dado consistente"},
+    {"Rio de Janeiro", 2024, 50, 6729894, 0.9132, 0.8578, 0.8598, 3869.26, 114.99, 0.3892, 852.72, "IGUARJ; ADR1; RIO+; ADR4", "Queda relevante nas perdas em 2024"},
+    {"Nova Iguaçu", 2023, 74, 785867, 0.9891, 0.3005, 0.1763, 1125.52, 286.44, 0.0189, 282.35, "CEDAE; ADR4", "Atenção: perdas 2023 atipicamente baixas"},
+    {"Nova Iguaçu", 2024, 78, 843046, 0.9959, 0.2762, 0.1831, 1363.21, 323.40, 0.9609, 15878.96, "CEDAE; ADR4", "Outlier de perdas reportado no SINISA 2024"},
+    {"São João de Meriti", 2023, 88, 440962, 0.8996, 0.6411, 0.0000, 59.33, 26.91, 0.2642, 281.18, "ADR4", "Sem tratamento de esgoto reportado"},
+    {"São João de Meriti", 2024, 87, 466536, 0.9458, 0.6033, 0.0000, 105.34, 45.16, 0.2590, 300.10, "ADR4", "Sem tratamento de esgoto reportado"},
+    {"São Gonçalo", 2023, 94, 896744, 0.9586, 0.1107, 0.2202, 305.71, 68.18, 0.2691, 601.39, "CEDAE; ADR1", "Dado consistente"},
+    {"São Gonçalo", 2024, 88, 960652, 0.9695, 0.1999, 0.2320, 454.75, 94.68, 0.4038, 916.91, "CEDAE; ADR1", "Avanço de +8,9 p.p. em coleta de esgoto"},
+    {"Duque de Caxias", 2023, 90, 808161, 0.8138, 0.1417, 0.0617, 306.09, 75.75, 0.1171, 143.13, "CEDAE; ADR4", "Dado consistente"},
+    {"Duque de Caxias", 2024, 89, 866347, 0.8679, 0.1995, 0.0621, 421.85, 97.39, 0.2777, 444.53, "CEDAE; ADR4", "Avanço em água e esgoto; alta nas perdas"},
+    {"Belford Roxo", 2023, 96, 483087, 0.9511, 0.0659, 0.0994, 143.21, 59.29, 0.3880, 378.73, "ADR4", "Dado consistente"},
+    {"Belford Roxo", 2024, 95, 518263, 0.9700, 0.0762, 0.1000, 193.55, 74.69, 0.3773, 391.85, "ADR4", "Dado consistente"}
+  })
+in
+  Fonte`,
   json:`{
-  "name": "Amanda.Geo — Saneamento SNIS (iOS)",
-  "dataColors": ["#007AFF", "#0F9A6B", "#1C1C1E", "#FF9500", "#FF3B30", "#5AC8FA"],
-  "good": "#0F9A6B",
-  "neutral": "#FF9500",
-  "bad": "#FF3B30",
-  "background": "#FFFFFF",
-  "foreground": "#1C1C1E",
-  "tableAccent": "#007AFF"
+  "name": "Amanda Saneamento Escuro",
+  "dataColors": [
+    "#2F6BFF",
+    "#22C1C3",
+    "#8B5CF6",
+    "#E0487A",
+    "#F59E0B",
+    "#34D399",
+    "#93C5FD"
+  ],
+  "background": "#171C3F",
+  "foreground": "#E8ECF8",
+  "tableAccent": "#2F6BFF",
+  "visualStyles": {
+    "page": {
+      "*": {
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#15202B"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
 }`
 };
 
-const CODE_FILES={dax:"medidas-snis.dax",m:"limpeza-base-snis.pq",json:"tema-amanda-geo.json"};
+const CODE_FILES={dax:"medidas-snis.dax",m:"limpeza-base-snis.pq",json:"tema-painel.json"};
 const st={y:2024,c:"ALL",w:false,o:true,tab:"dax"};
 let ch1,ch2,ch3,tm;
 
@@ -622,20 +655,6 @@ function dlCsv(){
   const hdr="Município,Ano_Base,Ranking_Brasil,População_IBGE,Atend_Água_Pct,Atend_Esgoto_Pct,Trat_Esgoto_Pct,Invest_5Anos_MM,Invest_PerCapita_BRL,Perdas_Distrib_Pct,Perdas_Lig_L_Dia,Prestador_Água,Nota_Qualidade_Dado";
   const rows=DATA.map(r=>[`"${r.c}"`,r.y,r.r,r.p,r.ag,r.es,r.tr,r.i5,r.ip,r.pd,r.pl,`"${r.pr}"`,`"${r.nt}"`].join(","));
   dl(new Blob(["\uFEFF"+hdr+"\n"+rows.join("\n")],{type:"text/csv;charset=utf-8"}),"saneamento-snis-rmrj.csv");
-}
-
-function dlPng(){
-  const cv=document.createElement("canvas");cv.width=1920;cv.height=1080;const x=cv.getContext("2d");
-  x.fillStyle="#F2F2F7";x.fillRect(0,0,1920,1080);
-  const box=(a,b,w,h,r=24)=>{x.fillStyle="#FFFFFF";x.strokeStyle="rgba(60,60,67,0.10)";x.lineWidth=1.5;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();x.stroke();};
-  box(36,28,1848,108,28);
-  x.fillStyle="#1C1C1E";x.font="700 28px -apple-system, Inter, sans-serif";x.fillText("Indicadores de Saneamento e Perdas de Água — Niterói & RMRJ",68,78);
-  x.fillStyle="#6E6E73";x.font="500 16px -apple-system, Inter, sans-serif";x.fillText("SINISA 2023–2024 · Lei nº 14.026/2020 & Portaria MDR nº 490/2021 · amanda.geo",68,110);
-  const kw=(1848-66)/4;
-  for(let i=0;i<4;i++)box(36+i*(kw+22),158,kw,136,24);
-  box(36,316,970,360,24);box(1028,316,856,360,24);
-  box(36,698,780,346,24);box(838,698,1046,346,24);
-  cv.toBlob(b=>dl(b,"background-dashboard-snis-16x9.png"),"image/png");
 }
 
 Chart.defaults.font.family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif';
@@ -839,9 +858,6 @@ document.getElementById("btn-copy").addEventListener("click",()=>{
 });
 document.getElementById("btn-dl-top").addEventListener("click",dlExcel);
 document.getElementById("dl-xl").addEventListener("click",dlExcel);
-document.getElementById("dl-js").addEventListener("click",()=>dl(new Blob([CODES.json],{type:"application/json"}),"tema-amanda-geo.json"));
-document.getElementById("dl-pn").addEventListener("click",dlPng);
-document.getElementById("dl-tx").addEventListener("click",()=>dl(new Blob([CODES.m+"\n\n"+CODES.dax],{type:"text/plain"}),"kit-powerbi-dax-e-m.txt"));
 document.getElementById("dl-csv").addEventListener("click",dlCsv);
 document.querySelectorAll("[data-nav]").forEach(l=>l.addEventListener("click",()=>{
   document.querySelectorAll("[data-nav]").forEach(e=>e.classList.remove("active"));
