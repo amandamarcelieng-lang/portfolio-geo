@@ -2,7 +2,7 @@
 
 # Amanda M. P. Rodrigues
 
-**Estudante de Engenharia Ambiental e Sanitária (2º período · UCA)**  
+**Estudante de Engenharia Ambiental e Sanitária · UCA**  
 Geoprocessamento (`QGIS`) · Saneamento (`EPANET`) · Python · AutoCAD · Niterói, RJ
 
 <p>
