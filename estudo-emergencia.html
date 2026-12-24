@@ -5,7 +5,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Se Niterói alagar, quem demora mais para chegar à emergência? · Amanda M. Rodrigues</title>
+<title>Se Niterói alagar, quem demora mais para chegar à emergência? · Amanda M. P. Rodrigues</title>
 <meta name="description" content="Mapa interativo do tempo de carro até a emergência pública 24 horas em Niterói, em dia normal e com chuva forte, com pranchas A3 feitas no QGIS.">
 <meta property="og:title" content="Se Niterói alagar, quem demora mais para chegar à emergência?">
 <meta property="og:description" content="Mapa interativo do tempo de carro até a emergência pública 24 horas em Niterói, em dia normal e com chuva forte, com pranchas A3 feitas no QGIS.">
@@ -60,11 +60,11 @@ ul{padding-left:20px;margin:10px 0}li{margin:9px 0;max-width:72ch}a{color:var(--
 </head>
 <body>
 <header class="band" style="padding-bottom:10px"><div class="in">
-<div class="nav"><a class="logo" href="index.html"><span class="dot"></span>Amanda M. Rodrigues</a><a class="btn" href="index.html#destaques">← Voltar</a></div>
+<div class="nav"><a class="logo" href="index.html"><span class="dot"></span>Amanda M. P. Rodrigues</a><a class="btn" href="index.html#destaques">← Início</a></div>
 <span class="chip">Estudo de caso · Clima · Geoprocessamento</span>
 <h1>Se Niterói alagar, quem <em>demora mais</em> para chegar à emergência?</h1>
 <p class="mut">Comparei o tempo de carro até a emergência pública 24 horas mais próxima em dia normal e com chuva forte. Cada linha do mapa é uma rua. Mude a chuva, desligue uma unidade e veja o que acontece.</p>
-<div class="tags" role="list" aria-label="Ferramentas e métodos"><span role="listitem">Python</span><span role="listitem">QGIS 3.34</span><span role="listitem">GeoPandas</span><span role="listitem">NetworkX</span><span role="listitem">JavaScript</span><span role="listitem">Análise de redes</span><span role="listitem">SIGeo Niterói</span><span role="listitem">Censo 2022</span></div>
+<div class="tags" role="list" aria-label="Ferramentas e métodos"><span role="listitem">Python</span><span role="listitem">QGIS 3.44</span><span role="listitem">GeoPandas</span><span role="listitem">NetworkX</span><span role="listitem">JavaScript</span><span role="listitem">Análise de redes</span><span role="listitem">SIGeo Niterói</span><span role="listitem">Censo 2022</span></div>
 </div></header>
 <section class="band" style="padding-top:12px"><div class="in"><div class="card">
 <div class="ctl">
@@ -82,18 +82,19 @@ ul{padding-left:20px;margin:10px 0}li{margin:9px 0;max-width:72ch}a{color:var(--
 <div class="card"><h2>Quem perde <em>mais tempo</em></h2><p class="mut sm" id="bs"></p><div id="bb"></div></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3, escala 1:75.000, feitos no QGIS. Toque para ampliar.</p>
-<div class="prs"><a href="img/emergencia-dia-normal-hd.jpg?v=2" target="_blank" rel="noopener"><img src="img/emergencia-dia-normal.jpg?v=2" width="1400" height="990" loading="lazy" alt="Prancha A3 com o tempo de carro até a emergência em dia normal"><span>Prancha 01 · Dia normal</span></a><a href="img/emergencia-chuva-hd.jpg?v=2" target="_blank" rel="noopener"><img src="img/emergencia-chuva.jpg?v=2" width="1400" height="990" loading="lazy" alt="Prancha A3 com o tempo de carro até a emergência com metade da área alagada e água a 20 cm"><span>Prancha 02 · Metade da área alagada, água a 20 cm</span></a></div>
-<div class="dl"><a href="estudos/emergencia-niteroi/prancha_01_dia_normal.pdf?v=2" target="_blank" rel="noopener">Prancha 01<small>PDF, A3</small></a><a href="estudos/emergencia-niteroi/prancha_02_chuva.pdf?v=2" target="_blank" rel="noopener">Prancha 02<small>PDF, A3</small></a><a href="estudos/emergencia-niteroi/passo-a-passo-qgis.pdf" target="_blank" rel="noopener">Passo a passo<small>PDF, como refazer no QGIS</small></a><a href="estudos/emergencia-niteroi/pacote-qgis-emergencia.zip" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div>
-<p class="mut sm">O número de moradores a mais de 10 minutos varia um pouco entre as pranchas e o mapa interativo: 89 mil e 92 mil em dia normal, 114 mil e 108 mil com chuva. Isso acontece porque o QGIS e a página ligam cada unidade à rua de forma diferente.</p></div></div></section>
+<div class="prs"><a href="img/emergencia-dia-normal-hd.jpg?v=3" target="_blank" rel="noopener"><img src="img/emergencia-dia-normal.jpg?v=3" width="1400" height="990" loading="lazy" alt="Prancha A3 com o tempo de carro até a emergência em dia normal"><span>Prancha 01 · Dia normal</span></a><a href="img/emergencia-chuva-hd.jpg?v=3" target="_blank" rel="noopener"><img src="img/emergencia-chuva.jpg?v=3" width="1400" height="990" loading="lazy" alt="Prancha A3 com o tempo de carro até a emergência com metade da área alagada e água a 20 cm"><span>Prancha 02 · Metade da área alagada, água a 20 cm</span></a></div>
+<div class="dl"><a href="estudos/emergencia-niteroi/prancha_01_dia_normal.pdf?v=3" target="_blank" rel="noopener">Prancha 01<small>PDF, A3</small></a><a href="estudos/emergencia-niteroi/prancha_02_chuva.pdf?v=3" target="_blank" rel="noopener">Prancha 02<small>PDF, A3</small></a><a href="estudos/emergencia-niteroi/passo-a-passo-qgis.pdf" target="_blank" rel="noopener">Passo a passo<small>PDF, como refazer no QGIS</small></a><a href="estudos/emergencia-niteroi/pacote-qgis-emergencia.zip?v=3" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div>
+<p class="mut sm">As pranchas e o mapa interativo usam o mesmo cálculo na malha de ruas: 91.610 moradores (92 mil · 19,0%) a mais de 10 minutos em dia normal e 108.172 (108 mil · 22,5%) com metade da área alagada e água a 20 cm.</p></div></div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>Como foi feito e <em>até onde vale</em></h2>
 <ul>
 <li><b>Destinos.</b> UPA do Fonseca, SPA Engenhoca, SPA Largo da Batalha, Mário Monteiro, Azevedo Lima e Carlos Tortelly, da lista da Secretaria Municipal de Saúde. Hospitais particulares, infantis e especializados ficaram de fora. Com os particulares, os tempos cairiam.</li>
 <li><b>Onde entra água.</b> Área de alta suscetibilidade a inundação do Serviço Geológico do Brasil (2015). Ela mostra onde pode inundar, sem dizer com que frequência. Nos cenários parciais, alagam primeiro as ruas mais perto de rios, canais e lagoas: até cerca de 22 m no de 25% e 69 m no de 50%. Essa ordem é uma simplificação minha.</li>
-<li><b>Altura da água.</b> A velocidade segura vem da curva de Pregnolato e outros (2017): cerca de 24 km/h com 15 cm, 12 km/h com 20 cm e 5 km/h com 25 cm. Com 30 cm, um carro comum já não deve passar.</li>
+<li><b>Altura da água.</b> A velocidade segura vem da curva de Pregnolato e outros (2017): cerca de 24 km/h com 15 cm, 12 km/h com 20 cm e 5 km/h com 25 cm — valendo sempre a menor entre essa velocidade e a velocidade normal da via (a chuva nunca acelera o trânsito). Com 30 cm, um carro comum já não deve passar.</li>
 <li><b>Dia normal.</b> Velocidade média suposta de 15 km/h em rua local, 20 em coletora, 25 em arterial e 30 em eixo, já contando paradas. Não há dado de trânsito real. Se os carros andarem mais rápido ou mais devagar, os números mudam bastante.</li>
 <li><b>População.</b> Censo 2022, 481.749 moradores, divididos pelas ruas de cada setor.</li>
 <li><b>Não entra.</b> Mão única, congestionamento, deslizamento e rotas ou hospitais de São Gonçalo e Maricá. Perto da divisa, o tempo real pode ser diferente.</li>
 </ul>
+<p class="mut sm">Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia</p>
 <p class="mut sm">Inspirado em Yu e outros, “Disruption of emergency response to vulnerable populations during floods”, Nature Sustainability, 2020. O estudo inglês mede ambulâncias; este mede o trajeto do morador. Ruas: SIGeo Niterói. Hidrografia: Prefeitura de Niterói, 2019. Municípios vizinhos: IBGE. Lagoas: Overture Maps, © OpenStreetMap contributors. Exercício acadêmico, sem responsabilidade técnica. Serve para comparar cenários, não para decidir rota em emergência.</p>
 </div></div></section>
 <script>
