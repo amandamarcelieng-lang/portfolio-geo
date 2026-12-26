@@ -48,7 +48,7 @@ Estudo acadêmico em nível de triagem (sem ART) comparando três traçados de c
 
 ## 📌 Estudos Públicos no Portfólio
 
-1. **[Por onde levar o esgoto de Itaipu até a estação?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-coletor.html)** — Alternativa locacional de coletor-tronco com QGIS (4 pranchas A3), AutoCAD (DXF/PDF), AHP + Monte Carlo, NBR 9649 e custo SINAPI.
+1. **[Por onde levar o esgoto de Itaipu até a estação?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-coletor.html)** — Alternativa locacional de coletor-tronco com QGIS (4 pranchas A3), DXF em Python e seção da vala no AutoCAD, AHP + Monte Carlo, NBR 9649 e custo SINAPI.
 2. **[Se um tubo romper, quem fica sem água?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-rede-agua.html)** — Simulação hidráulica de rede de água fictícia no EPANET (724 trechos testados), mapa animado e 4 pranchas A3 no QGIS.
 3. **[O que dá para construir num lote em encosta?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-restricoes.html)** — Viabilidade ambiental e urbanística em Viçoso Jardim (APP, declividade, ZCA+2), com QGIS, CAD (DXF) e memorial.
 4. **[Se Niterói alagar, quem demora mais para chegar à emergência?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-emergencia.html)** — Análise de redes e acessibilidade em cenários de alagamento, com mapa interativo e pranchas A3 no QGIS 3.44.

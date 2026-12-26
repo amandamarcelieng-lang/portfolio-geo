@@ -9,25 +9,7 @@
   "edif": "Edificações a até 12 m do eixo"
  },
  "padronizacao": {
-  "ideal": {
-   "ext": 4715.92,
-   "app": 1120.66,
-   "trav": 5,
-   "traf": 8567.03,
-   "sub": 8.9,
-   "baixa": 156.73,
-   "edif": 87
-  },
-  "anti_ideal": {
-   "ext": 7022.23,
-   "app": 2556.63,
-   "trav": 21,
-   "traf": 15462.29,
-   "sub": 28.5,
-   "baixa": 2638.79,
-   "edif": 368
-  },
-  "regra": "linear entre ideal (0) e anti-ideal (1), do quadro de payoff: cada critério otimizado sozinho"
+  "regra": "cada valor dividido pelo maior entre as rotas A, B e C; menor é melhor; custo e parque fora do índice"
  },
  "ahp": {
   "matriz": [
@@ -114,12 +96,12 @@
    "app": 1967.3,
    "trav": 11,
    "traf": 12845.7,
-   "sub": 16.6,
-   "baixa": 831.7,
+   "sub": 9.809999999999995,
+   "baixa": 2715.8999999999996,
    "edif": 106,
    "trav_unicas": 9,
    "n_int": 28,
-   "indice": 0.356,
+   "indice": 0.903,
    "pct_app": 42
   },
   {
@@ -128,12 +110,12 @@
    "app": 1187.7,
    "trav": 5,
    "traf": 10565.7,
-   "sub": 13.0,
-   "baixa": 1748.8,
+   "sub": 12.349999999999989,
+   "baixa": 3019.8,
    "edif": 224,
    "trav_unicas": 5,
    "n_int": 19,
-   "indice": 0.179,
+   "indice": 0.788,
    "pct_app": 24
   },
   {
@@ -142,278 +124,26 @@
    "app": 1300.1,
    "trav": 6,
    "traf": 11086.9,
-   "sub": 11.7,
-   "baixa": 1331.0,
+   "sub": 11.789999999999987,
+   "baixa": 2877.3999999999996,
    "edif": 175,
    "trav_unicas": 6,
    "n_int": 20,
-   "indice": 0.165,
+   "indice": 0.786,
    "pct_app": 27
   }
  ],
- "cenarios": {
-  "Menor caminho": {
-   "nome": "Menor caminho",
-   "ext": 4715.9,
-   "app": 1967.3,
-   "trav": 11,
-   "traf": 12845.7,
-   "sub": 16.6,
-   "baixa": 831.7,
-   "edif": 106,
-   "trav_unicas": 9,
-   "n_int": 28,
-   "indice": 0.356,
-   "pct_app": 42,
-   "igual_a_C": false
-  },
-  "Ambiental": {
-   "nome": "Ambiental",
-   "ext": 4979.8,
-   "app": 1187.7,
-   "trav": 5,
-   "traf": 10565.7,
-   "sub": 13.0,
-   "baixa": 1748.8,
-   "edif": 224,
-   "trav_unicas": 5,
-   "n_int": 19,
-   "indice": 0.179,
-   "pct_app": 24,
-   "igual_a_C": false
-  },
-  "Obra e operação": {
-   "nome": "Obra e operação",
-   "ext": 4817.6,
-   "app": 1435.3,
-   "trav": 7,
-   "traf": 11096.8,
-   "sub": 12.0,
-   "baixa": 1324.1,
-   "edif": 150,
-   "trav_unicas": 7,
-   "n_int": 23,
-   "indice": 0.196,
-   "pct_app": 30,
-   "igual_a_C": false
-  },
-  "Equilibrado (AHP)": {
-   "nome": "Equilibrado (AHP)",
-   "ext": 4837.4,
-   "app": 1300.1,
-   "trav": 6,
-   "traf": 11086.9,
-   "sub": 11.7,
-   "baixa": 1331.0,
-   "edif": 175,
-   "trav_unicas": 6,
-   "n_int": 20,
-   "indice": 0.165,
-   "pct_app": 27,
-   "igual_a_C": true
-  }
- },
- "oat": [
-  {
-   "criterio": "ext",
-   "fator": 0.8,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "ext",
-   "fator": 1.2,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "app",
-   "fator": 0.8,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "app",
-   "fator": 1.2,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "trav",
-   "fator": 0.8,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "trav",
-   "fator": 1.2,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "traf",
-   "fator": 0.8,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "traf",
-   "fator": 1.2,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "sub",
-   "fator": 0.8,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "sub",
-   "fator": 1.2,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "baixa",
-   "fator": 0.8,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "baixa",
-   "fator": 1.2,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "edif",
-   "fator": 0.8,
-   "igual_base": true,
-   "mudou_m": 0
-  },
-  {
-   "criterio": "edif",
-   "fator": 1.2,
-   "igual_base": true,
-   "mudou_m": 0
-  }
- ],
  "monte_carlo": {
-  "n": 1000,
+  "n": 10000,
   "kappa": 40.0,
-  "rotas_distintas": 18,
-  "mais_frequentes": [
-   {
-    "freq_pct": 77.4,
-    "nome": "rota",
-    "ext": 4837.4,
-    "app": 1300.1,
-    "trav": 6,
-    "traf": 11086.9,
-    "sub": 11.7,
-    "baixa": 1331.0,
-    "edif": 175,
-    "trav_unicas": 6,
-    "n_int": 20,
-    "indice": 0.165,
-    "pct_app": 27
-   },
-   {
-    "freq_pct": 11.3,
-    "nome": "rota",
-    "ext": 4989.3,
-    "app": 1187.7,
-    "trav": 5,
-    "traf": 10575.2,
-    "sub": 12.9,
-    "baixa": 1758.3,
-    "edif": 220,
-    "trav_unicas": 5,
-    "n_int": 19,
-    "indice": 0.179,
-    "pct_app": 24
-   },
-   {
-    "freq_pct": 4.2,
-    "nome": "rota",
-    "ext": 4979.8,
-    "app": 1187.7,
-    "trav": 5,
-    "traf": 10565.7,
-    "sub": 13.0,
-    "baixa": 1748.8,
-    "edif": 224,
-    "trav_unicas": 5,
-    "n_int": 19,
-    "indice": 0.179,
-    "pct_app": 24
-   },
-   {
-    "freq_pct": 3.4,
-    "nome": "rota",
-    "ext": 4867.1,
-    "app": 1300.1,
-    "trav": 6,
-    "traf": 10937.9,
-    "sub": 11.7,
-    "baixa": 1308.9,
-    "edif": 183,
-    "trav_unicas": 6,
-    "n_int": 20,
-    "indice": 0.168,
-    "pct_app": 27
-   },
-   {
-    "freq_pct": 0.7,
-    "nome": "rota",
-    "ext": 4847.6,
-    "app": 1336.5,
-    "trav": 7,
-    "traf": 11068.0,
-    "sub": 12.0,
-    "baixa": 1331.0,
-    "edif": 156,
-    "trav_unicas": 7,
-    "n_int": 22,
-    "indice": 0.18,
-    "pct_app": 28
-   },
-   {
-    "freq_pct": 0.6,
-    "nome": "rota",
-    "ext": 5046.3,
-    "app": 1187.7,
-    "trav": 5,
-    "traf": 10347.2,
-    "sub": 12.9,
-    "baixa": 1736.3,
-    "edif": 229,
-    "trav_unicas": 5,
-    "n_int": 19,
-    "indice": 0.183,
-    "pct_app": 24
-   }
-  ],
-  "freq_rota_C_pct": 77.4
+  "semente": 42,
+  "vence_pct": {
+   "A": 0.2,
+   "B": 46.4,
+   "C": 53.5
+  },
+  "relevo": "MDT a laser 2 m (2019)"
  },
- "nao_dominadas": [
-  "A",
-  "B",
-  "MC1",
-  "MC2",
-  "MC3",
-  "MC4",
-  "MC5",
-  "MC6",
-  "MC7",
-  "MC8",
-  "MC9",
-  "MC10",
-  "MC11",
-  "MC12"
- ],
- "rota_C_igual_a_B": false,
  "rota_C_geojson": {
   "type": "MultiLineString",
   "coordinates": [
