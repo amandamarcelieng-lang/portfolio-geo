@@ -52,6 +52,7 @@ Estudo acadêmico em nível de triagem (sem ART) comparando três traçados de c
 2. **[Se um tubo romper, quem fica sem água?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-rede-agua.html)** — Simulação hidráulica de rede de água fictícia no EPANET (724 trechos testados), mapa animado e 4 pranchas A3 no QGIS.
 3. **[O que dá para construir num lote em encosta?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-restricoes.html)** — Viabilidade ambiental e urbanística em Viçoso Jardim (APP, declividade, ZCA+2), com QGIS, CAD (DXF) e memorial.
 4. **[Se Niterói alagar, quem demora mais para chegar à emergência?](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-emergencia.html)** — Análise de redes e acessibilidade em cenários de alagamento, com mapa interativo e pranchas A3 no QGIS 3.44.
+5. **[Inventário de fauna na Enseada de Jurujuba](https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-inventario.html)** — Experiência de campo, prancha A3 no QGIS e relatório. O inventário é da Prefeitura de Niterói, com a consultoria Piper 3D.
 
 ---
 
