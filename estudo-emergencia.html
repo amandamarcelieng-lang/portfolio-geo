@@ -98,11 +98,13 @@ ul{padding-left:20px;margin:10px 0}li{margin:9px 0;max-width:72ch}a{color:var(--
 <p class="mut sm">Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia</p>
 <p class="mut sm">Inspirado em Yu e outros, “Disruption of emergency response to vulnerable populations during floods”, Nature Sustainability, 2020. O estudo inglês mede ambulâncias; este mede o trajeto do morador. Ruas: SIGeo Niterói. Hidrografia: Prefeitura de Niterói, 2019. Municípios vizinhos: IBGE. Lagoas: Overture Maps, © OpenStreetMap contributors. Exercício acadêmico, sem responsabilidade técnica. Serve para comparar cenários, não para decidir rota em emergência.</p>
 </div></div></section>
+<script src="idioma/estudo-emergencia.js?v=1"></script>
+<script src="idioma.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('m'),x=cv.getContext('2d'),C=['#35b58f','#2f86d6','#e9a01c','#e0521f','#8e1440'],F=['até 5 min','5 a 10','10 a 15','15 a 20','mais de 20'];
 const X=[['Dia normal',0],['25%',1],['50%',2],['100%',3]],A=[15,20,25],vel=c=>.0009*(c*10)**2-.5529*c*10+86.9448;
-const f0=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:0}),mil=n=>f0(n/1e3)+' mil',esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),cl=t=>t<=5?0:t<=10?1:t<=15?2:t<=20?3:4;
+const f0=n=>n.toLocaleString(document.documentElement.lang==='en'?'en-US':'pt-BR',{maximumFractionDigits:0}),mil=n=>f0(n/1e3)+' mil',esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),cl=t=>t<=5?0:t<=10?1:t<=15?2:t<=20?3:4;
 let D,adj,sx=2,cm=20,off=-1,sel=-1,T,B0,NOW,tot;
 $('leg').innerHTML=F.map((f,i)=>`<span><i style="background:${C[i]}"></i>${f}</span>`).join('')+'<span><i style="background:var(--flood);height:12px"></i>pode inundar</span><span><i style="background:#e1e5ea;height:12px"></i>outros municípios</span>';
 function run(s,c,o){const n=D.n,d=new Float64Array(n).fill(1e9),W=D.e.map(e=>{const f=s?e[3+s]:0;return e[2]*((1-f)/e[3]+(f?f/Math.min(vel(c),e[3]):0))*.06});

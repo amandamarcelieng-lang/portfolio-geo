@@ -43,7 +43,8 @@
     "DXF em Python": "DXF in Python",
     "AHP e Monte Carlo": "AHP and Monte Carlo",
     "Custo de triagem ±30%": "Screening cost ±30%",
-    "Abrir estudo completo →": "Open full study (in Portuguese) →",
+    "Abrir estudo completo →": "Open full study →",
+    "← Início": "← Home",
     "Estudo de caso · Saneamento · Simulação animada": "Case study · Sanitation · Animated simulation",
     "Se um tubo romper, quem fica sem água?": "If a pipe breaks, who loses water?",
     "Criei uma rede de água fictícia, fechei os 724 trechos de tubo um por um e testei um reforço que reduz os pontos críticos de 11 para 5.": "I built a fictional water network, closed its 724 pipe segments one at a time and tested a reinforcement that cuts critical points from 11 to 5.",
@@ -146,7 +147,13 @@
   var TITULOS = {
     "Amanda · Geoprocessamento, saneamento e meio ambiente": "Amanda · GIS, sanitation and environment"
   };
-  var ATRIBUTOS = ['alt', 'aria-label', 'title'];
+  var ATRIBUTOS = ['alt', 'aria-label', 'title', 'data-lb-title', 'data-lb-sub', 'data-lb-cap'];
+  // Cada estudo traz as próprias traduções em idioma/<página>.js
+  var PAGINA = window.EN_PAGINA || {};
+  var BLOCOS = PAGINA.blocos || {};
+  var TEXTOS = PAGINA.textos || {};
+  var PADROES = PAGINA.padroes || [];
+  var tem = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 
   var pedido = new URLSearchParams(location.search).get('lang');
   var idioma = pedido;
@@ -159,7 +166,47 @@
   function chave(s) { return s.replace(/\s+/g, ' ').trim(); }
   function traducao(s) {
     var k = chave(s);
-    return Object.prototype.hasOwnProperty.call(EN, k) && EN[k] !== k ? EN[k] : null;
+    var v = tem(TEXTOS, k) ? TEXTOS[k] : tem(EN, k) ? EN[k] : null;
+    if (v === null) {
+      // frases montadas pelo mapa: cada padrão traduz o seu pedaço
+      v = k;
+      for (var i = 0; i < PADROES.length; i++) v = v.replace(PADROES[i][0], PADROES[i][1]);
+    }
+    return v === k ? null : v;
+  }
+  // Um "bloco" é um elemento com texto próprio e sem controles dentro: troca-se o HTML inteiro,
+  // para a frase em inglês poder mudar a ordem das palavras em volta de negritos e links.
+  function temTexto(el) {
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var n = el.childNodes[i];
+      if (n.nodeType === 3 && /[A-Za-zÀ-ÿ]/.test(n.nodeValue)) return true;
+    }
+    return false;
+  }
+  function blocos(el, fazer) {
+    if (/^(script|style|noscript)$/i.test(el.nodeName)) return;
+    if (el !== document.body && temTexto(el) && !el.querySelector('input,select,textarea,canvas,svg,iframe,button,[id]')) { fazer(el); return; }
+    for (var i = 0; i < el.children.length; i++) blocos(el.children[i], fazer);
+  }
+  // A chave de cada bloco é um resumo do HTML em português: se o texto mudar, o bloco volta a aparecer em português.
+  function resumo(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+  function trocaBloco(el) {
+    var k = resumo(chave(el.innerHTML));
+    if (!tem(BLOCOS, k)) return;
+    var antigos = el.querySelectorAll('*');
+    el.innerHTML = BLOCOS[k];
+    // links, imagens e estilos continuam os do português: copia os atributos por tipo de elemento, na ordem
+    var fila = {};
+    antigos.forEach(function (a) { (fila[a.tagName] = fila[a.tagName] || []).push(a); });
+    el.querySelectorAll('*').forEach(function (novo) {
+      var antigo = fila[novo.tagName] && fila[novo.tagName].shift();
+      if (!antigo) return;
+      for (var j = 0; j < antigo.attributes.length; j++) novo.setAttribute(antigo.attributes[j].name, antigo.attributes[j].value);
+    });
   }
   function texto(no) {
     if (!no.parentElement || no.parentElement.closest('script,style')) return;
@@ -175,14 +222,15 @@
   function traduz(raiz) {
     if (raiz.nodeType === 3) return texto(raiz);
     if (raiz.nodeType !== 1) return;
+    blocos(raiz, trocaBloco);
     atributos(raiz);
-    raiz.querySelectorAll('[alt],[aria-label],[title]').forEach(atributos);
+    raiz.querySelectorAll(ATRIBUTOS.map(function (a) { return '[' + a + ']'; }).join()).forEach(atributos);
     var andar = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), no;
     while ((no = andar.nextNode())) texto(no);
   }
 
   function botao() {
-    var contato = document.querySelector('header.nav > a.btn');
+    var contato = document.querySelector('header.nav > a.btn, header .nav > a.btn');
     if (!contato) return;
     var grupo = document.createElement('div');
     grupo.setAttribute('role', 'group');
@@ -208,13 +256,21 @@
 
     // No celular o topo não tem espaço: o botão vai para a barra de baixo.
     var barra = document.querySelector('header.nav > nav.menu');
+    // em alguns estudos o menu some no celular: aí o botão não pode ir para dentro dele
+    var visivel = function () { return barra && getComputedStyle(barra).display !== 'none'; };
     var estreito = window.matchMedia('(max-width:720px)');
     function posiciona() {
-      if (estreito.matches && barra) {
+      if (estreito.matches && visivel()) {
         grupo.style.margin = '0';
         grupo.style.alignSelf = 'center';
         barra.appendChild(grupo);
+      } else if (estreito.matches) {
+        // Páginas de estudo não têm barra de baixo: o botão flutua no canto.
+        grupo.style.cssText += ';position:fixed;right:14px;bottom:14px;margin:0;z-index:40;background:rgba(236,239,243,.94);box-shadow:0 4px 16px rgba(20,40,60,.18);color:#15202b';
+        document.body.appendChild(grupo);
       } else {
+        grupo.style.position = 'static';
+        grupo.style.boxShadow = 'none';
         grupo.style.margin = '0 10px 0 auto';
         grupo.style.alignSelf = '';
         contato.parentNode.insertBefore(grupo, contato);
@@ -224,11 +280,21 @@
     estreito.addEventListener('change', posiciona);
   }
 
+  // Para textos desenhados em canvas, que não passam pela tradução da página.
+  window.tr = function (s) { var v = idioma === 'en' ? traducao(s) : null; return v === null ? s : v; };
+
   botao();
   if (idioma === 'en') {
     document.documentElement.lang = 'en';
-    if (TITULOS[document.title]) document.title = TITULOS[document.title];
+    if (PAGINA.titulo || TITULOS[document.title]) document.title = PAGINA.titulo || TITULOS[document.title];
     traduz(document.body);
+    var abertura = document.querySelector('.lead') || document.querySelector('header .mut') || document.querySelector('h1 + p');
+    if (PAGINA.aviso && abertura) {
+      var nota = document.createElement('p');
+      nota.className = 'es-flag';
+      nota.textContent = PAGINA.aviso;
+      abertura.parentNode.insertBefore(nota, abertura.nextSibling);
+    }
     new MutationObserver(function (mudancas) {
       mudancas.forEach(function (m) {
         if (m.type === 'characterData') texto(m.target);
