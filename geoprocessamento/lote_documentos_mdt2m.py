@@ -84,6 +84,7 @@ doc = ezdxf.new("R2010", setup=True)
 doc.units = ezdxf.units.M
 doc.header["$LASTSAVEDBY"] = "Amanda M. P. Rodrigues"
 msp = doc.modelspace()
+doc.styles.get("Standard").dxf.font = "arial.ttf"
 CAMADAS = {"LOTE_DECLIV_BAIXA": 3, "LOTE_DECLIV_ALTA": 2, "LOTE_RECUOS": 9, "LOTE_APP": 1, "RUAS": 8, "RUAS_EIXO": 8,
            "EDIFICACOES": 8, "CURVAS": 33, "LOTE_LIMITE": 6, "RECUO_LINHA": 8, "CASA_PREENCH": 151, "CASA": 5, "TEXTO": 7,
            "ACESSO_RAMPA": 9, "ACESSO_VAGAS": 9, "ACESSO_PASSARELA": 9, "COTAS": 8, "VERTICES": 7, "LINHA_CORTE": 7,
@@ -135,18 +136,19 @@ for camada, chave in [("ACESSO_RAMPA", "rampa"), ("ACESSO_VAGAS", "vagas"), ("AC
         hatch(camada, p); pl(camada, p[0][:-1], True)
 for p in G["casa"]:
     hatch("CASA_PREENCH", p); pl("CASA", p[0][:-1], True)
-txt("TEXTO", f"SOBRADO {C['area_pav']} m2 x {C['pav']} pav.", C["cx"], C["cy"] + 0.9, 1.1)
+txt("TEXTO", f"SOBRADO {C['area_pav']} m² x {C['pav']} pav.", C["cx"], C["cy"] + 0.9, 1.1)
 txt("TEXTO", f"{br(C['larg'], 2)} x {br(C['prof'], 2)} m - térreo {br(T1, 2)}", C["cx"], C["cy"] - 1.2, 0.9)
 txt("TEXTO", "2 VAGAS", V["centro"][0], V["centro"][1] + 0.6, 0.9)
 txt("TEXTO", f"cota {br(V['cota'], 2)}", V["centro"][0], V["centro"][1] - 0.8, 0.8)
 meio = G["passarela"][0][0]
 txt("TEXTO", "passarela", sum(p[0] for p in meio[:4]) / 4, sum(p[1] for p in meio[:4]) / 4 + 1.4, 0.8)
 centro = (sum(p[0] for p in LOTE) / 5, sum(p[1] for p in LOTE) / 5)
-estilo = dict(dimlfac=1, dimtxt=1.1, dimasz=0.7, dimexe=0.4, dimexo=0.4, dimtsz=0.45, dimdec=2, dimdsep=ord(","), dimzin=0, dimgap=0.3)
+estilo = dict(dimlfac=1, dimtxt=1.1, dimasz=0.7, dimexe=0.4, dimexo=0.4, dimtsz=0.45, dimdec=2, dimdsep=ord(","), dimzin=0, dimgap=0.3, dimtxsty="Standard")
 for i, (p, q) in enumerate(zip(LOTE, LOTE[1:] + LOTE[:1])):
     nx, ny = (q[1] - p[1]), -(q[0] - p[0])
     fora = 1 if ((p[0] + q[0]) / 2 - centro[0]) * nx + ((p[1] + q[1]) / 2 - centro[1]) * ny > 0 else -1
     ang = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
+    ang -= 180 if ang > 90 else -180 if ang <= -90 else 0      # texto da cota nunca de cabeça para baixo
     d = 3.4
     nn = math.hypot(nx, ny)
     base = (p[0] + fora * nx / nn * d, p[1] + fora * ny / nn * d)
@@ -155,8 +157,8 @@ for nome, p in zip(NOMES, LOTE):
     msp.add_circle(p, 0.55, dxfattribs={"layer": "VERTICES"})
     dx, dy = p[0] - centro[0], p[1] - centro[1]; n = math.hypot(dx, dy)
     txt("VERTICES", nome, p[0] + dx / n * 2.2, p[1] + dy / n * 2.2, 1.2)
-for n0, n1 in ((7466717.0, CO["casa_y"][0] - 0.6), (CO["casa_y"][1] + 0.6, 7466759.3),
-               (7466761.3, 7466762.4)):   # interrompida no texto da cota de 63,00
+for n0, n1 in ((7466717.0, CO["casa_y"][0] - 0.6), (CO["casa_y"][1] + 0.6, 7466757.6),
+               (7466759.8, 7466762.4)):   # interrompida no texto da cota de 63,00
     pl("LINHA_CORTE", [(CO["x"], n0), (CO["x"], n1)])
 for y in (7466715.2, 7466763.8):
     txt("TEXTO", "A", CO["x"], y, 1.5)
@@ -227,8 +229,8 @@ for z, rot in ((T1, "Térreo"), (T2, "1º pav."), (T3, "Cobertura")):
     msp.add_line((cx_(yb), cz_(z)), (cx_(yb) + 1.0, cz_(z)), dxfattribs={"layer": "COTAS"})
 txt("TEXTO", "Térreo", cx_((ya + yb) / 2), cz_(T1) + 1.5, 0.8)
 txt("TEXTO", "1º pavimento", cx_((ya + yb) / 2), cz_(T2) + 1.5, 0.8)
-txt("TEXTO", "CORTE (terra retirada)", cx_(sul) - 0.5, cz_(T1) - 1.6, 0.8, TextEntityAlignment.MIDDLE_LEFT)
-txt("TEXTO", "ATERRO", cx_(yb) - 1.5, cz_(z_em(norte)) - 0.9, 0.8)
+txt("TEXTO", "CORTE (terra retirada)", cx_(sul) - 0.8, cz_(T1) - 0.9, 0.8, TextEntityAlignment.MIDDLE_RIGHT)
+txt("TEXTO", "ATERRO", cx_(yb) + 1.0, cz_(T1) - 1.7, 0.8, TextEntityAlignment.MIDDLE_LEFT)
 txt("TEXTO", "Muro de arrimo", cx_(sul) - 1.0, cz_(z_em(sul)) + 2.4, 0.8, TextEntityAlignment.MIDDLE_RIGHT)
 txt("TEXTO", "CORTE A-A", cx_(yc), cz_(T3) + 3.0, 1.4)
 txt("TEXTO", "Tracejado: terreno antes da obra", cx_(yc), cz_(z_min) - 1.2, 0.8)
@@ -238,6 +240,13 @@ doc.layers.get("LINHA_CORTE").dxf.linetype = "DASHDOT"
 doc.layers.get("RECUO_LINHA").dxf.linetype = "DASHED"
 doc.layers.get("RUAS_EIXO").dxf.linetype = "DASHDOT"
 doc.header["$LTSCALE"] = 2.0
+for nome, cor in {"LOTE_DECLIV_BAIXA": "8fd0aa", "LOTE_DECLIV_ALTA": "f2d27a", "LOTE_RECUOS": "b9c4d0", "LOTE_APP": "ee9a8a",
+                  "CASA_PREENCH": "9dbdf2", "CORTE_SOLO": "cdb49c", "CORTE_ESCAVACAO": "ee9a8a", "CORTE_ATERRO": "8fd0aa",
+                  "ACESSO_RAMPA": "c4bba8", "ACESSO_VAGAS": "c4bba8", "ACESSO_PASSARELA": "c4bba8", "CORTE_MUROS": "7c8794",
+                  "LOTE_LIMITE": "d6246a", "CASA": "3b82d6", "CORTE_EDIF": "3b82d6", "CORTE_DIVISA": "d6246a", "COTAS": "3a4754"}.items():
+    doc.layers.get(nome).rgb = tuple(bytes.fromhex(cor))
+for h in msp.query("HATCH"):
+    h.transparency = 0.45
 DXF = ESTUDO / "implantacao-lote.dxf"
 doc.saveas(DXF)
 assert not doc.audit().errors

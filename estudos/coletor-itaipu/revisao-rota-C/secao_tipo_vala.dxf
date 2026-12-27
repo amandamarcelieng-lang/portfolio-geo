@@ -33,19 +33,19 @@ $INSBASE
   9
 $EXTMIN
  10
--0.0000023155462259
+0.0
  20
--0.0000012887394405
+0.0
  30
--0.0000000116415251
+0.0
   9
 $EXTMAX
  10
-419.9999998036491
+420.0
  20
-296.9999981429191
+297.0
  30
--0.0000000116415251
+0.0
   9
 $LIMMIN
  10
@@ -509,11 +509,11 @@ $TDUUPDATE
   9
 $TDINDWG
  40
-0.0000115741
+0.0000810185
   9
 $TDUSRTIMER
  40
-0.0000115741
+0.0000810185
   9
 $USRTIMER
  70
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-3ED
+3F4
   9
 $SURFTAB1
  70
@@ -1247,7 +1247,7 @@ ObjectDBX Classes
  90
      1152
  91
-        1
+        2
 280
      0
 281
@@ -1405,7 +1405,7 @@ AcDbViewportTableRecord
  21
 1.0
  12
-209.9999987440515
+330.9415020913248
  22
 148.4999984270898
  13
@@ -1435,7 +1435,7 @@ AcDbViewportTableRecord
  40
 300.3370780769582
  41
-1.765478424015009
+2.570850202429149
  42
 50.0
  43
@@ -1941,7 +1941,7 @@ Standard
  42
 2.5
   3
-arial.ttf
+C:\Windows\Fonts\arial.ttf
   4
 
 1001
@@ -2777,9 +2777,9 @@ AcDbText
  30
 0.0
  40
-4.799999999999999
+4.799999999999998
   1
-SECAO TIPO DA VALA - COLETOR-TRONCO ITAIPU (ROTA C)
+SEÇÃO TIPO DA VALA - COLETOR-TRONCO ITAIPU (ROTA C)
  72
      1
  11
@@ -3971,7 +3971,7 @@ AcDbText
  40
 2.7
   1
-cob. 1.23 m
+cob. 1,23 m
  72
      2
  11
@@ -4123,7 +4123,7 @@ AcDbText
  40
 2.7
   1
-H = 1.38 m
+H = 1,38 m
 100
 AcDbText
   0
@@ -4267,7 +4267,7 @@ AcDbText
  40
 2.7
   1
-vala 0.75 m
+vala 0,75 m
  72
      1
  11
@@ -4299,7 +4299,7 @@ AcDbText
  40
 2.5
   1
-Q = 1.5 L/s | y/D = 26%
+Q = 1,5 L/s | y/D = 26%
  72
      1
  11
@@ -4331,7 +4331,7 @@ AcDbText
  40
 3.6
   1
-CORTE B - INTERMEDIARIO
+CORTE B - INTERMEDIÁRIO
  72
      1
  11
@@ -5707,7 +5707,7 @@ AcDbText
  40
 2.7
   1
-cob. 2.33 m
+cob. 2,33 m
  72
      2
  11
@@ -5859,7 +5859,7 @@ AcDbText
  40
 2.7
   1
-H = 2.68 m
+H = 2,68 m
 100
 AcDbText
   0
@@ -6003,7 +6003,7 @@ AcDbText
  40
 2.7
   1
-vala 0.95 m
+vala 0,95 m
  72
      1
  11
@@ -6035,7 +6035,7 @@ AcDbText
  40
 2.5
   1
-Q = 35.1 L/s | y/D = 60%
+Q = 35,1 L/s | y/D = 60%
  72
      1
  11
@@ -7825,7 +7825,7 @@ AcDbLine
  30
 0.0
  11
-346.8585712797929
+346.8585712797928
  21
 130.65
  31
@@ -7971,7 +7971,7 @@ AcDbText
  40
 2.7
   1
-cob. 4.16 m
+cob. 4,16 m
  72
      2
  11
@@ -8123,7 +8123,7 @@ AcDbText
  40
 2.7
   1
-H = 4.86 m
+H = 4,86 m
 100
 AcDbText
   0
@@ -8267,7 +8267,7 @@ AcDbText
  40
 2.7
   1
-vala 1.3 m
+vala 1,3 m
  72
      1
  11
@@ -8293,19 +8293,19 @@ AcDbText
  10
 319.9386084583902
  20
-97.24999999999999
+97.25000000000001
  30
 0.0
  40
 2.5
   1
-Q = 196.3 L/s | y/D = 60%
+Q = 196,3 L/s | y/D = 60%
  72
      1
  11
 340.0
  21
-97.24999999999999
+97.25000000000001
  31
 0.0
 100
@@ -8451,7 +8451,7 @@ AcDbText
  40
 3.0
   1
-NOTAS TECNICAS E CONVENCOES (ESCALA 1:40)
+NOTAS TÉCNICAS E CONVENÇÕES (ESCALA 1:40)
 100
 AcDbText
   0
@@ -8475,7 +8475,7 @@ AcDbText
  40
 2.5
   1
-1. Cotas em metros (m); diametros nominais em milimetros (mm).
+1. Cotas em metros (m); diâmetros nominais em milímetros (mm).
 100
 AcDbText
   0
@@ -8499,7 +8499,7 @@ AcDbText
  40
 2.5
   1
-2. Escoramento continuo previsto para valas acima de 1,25 m (NR-18).
+2. Escoramento contínuo previsto para valas acima de 1,25 m (NR-18).
 100
 AcDbText
   0
@@ -8547,7 +8547,7 @@ AcDbText
  40
 2.5
   1
-4. Lamina d'agua (linha verde) para vazao de pico em 2046 (y/D <= 75%).
+4. Lâmina d'água (linha verde) para vazão de pico em 2046 (y/D ≤ 75%).
 100
 AcDbText
   0
@@ -8571,7 +8571,7 @@ AcDbText
  40
 2.5
   1
-5. Trechos abaixo da cota zero podem exigir rebaixamento do lencol.
+5. Trechos abaixo da cota zero podem exigir rebaixamento do lençol.
 100
 AcDbText
   0
@@ -8593,7 +8593,7 @@ AcDbText
  30
 0.0
  40
-2.299999999999999
+2.299999999999998
   1
 Ref.: ABNT NBR 9649 | NBR 9814 | NBR 16752 | NR-18 | SINAPI.
 100
@@ -8835,7 +8835,7 @@ AcDbText
  40
 2.399999999999999
   1
-SECAO TIPO DA VALA (ROTA C - CORTES A, B E C)
+SEÇÃO TIPO DA VALA (ROTA C - CORTES A, B E C)
 100
 AcDbText
   0
@@ -8881,9 +8881,9 @@ AcDbText
  30
 0.0
  40
-2.299999999999999
+2.299999999999998
   1
-LOCAL: Itaipu, Niteroi/RJ | PORTFOLIO TECNICO
+LOCAL: Itaipu, Niterói/RJ | PORTFÓLIO TÉCNICO
 100
 AcDbText
   0
@@ -8955,7 +8955,7 @@ AcDbText
  40
 2.399999999999999
   1
-ESTUDO ACADEMICO DE TRIAGEM - SEM ART/TRT
+ESTUDO ACADÊMICO DE TRIAGEM - SEM ART/TRT
 100
 AcDbText
   0
@@ -9057,7 +9057,7 @@ EF
   3
 ACDB_RECOMPOSE_DATA
 350
-3EC
+3F3
   3
 AcDbVariableDictionary
 350
@@ -9119,9 +9119,9 @@ AcDbXrecord
 280
      1
 300
-
+ACD
 300
-
+2027
 300
 
   0
@@ -9555,7 +9555,7 @@ X-Ray
   0
 XRECORD
   5
-3EC
+3F3
 102
 {ACAD_REACTORS
 330
@@ -11157,7 +11157,7 @@ ANSI31
  40
 -0.2617993877991494
  40
-1.832595714594046
+1.832595714594045
   0
 TABLESTYLE
   5
@@ -11548,8 +11548,6 @@ AcDbVisualStyle
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -11810,8 +11808,6 @@ Basic
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -12072,8 +12068,6 @@ Brighten
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -12336,8 +12330,6 @@ ColorChange
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -12598,8 +12590,6 @@ Conceptual
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -12860,8 +12850,6 @@ Dim
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -13122,8 +13110,6 @@ EdgeColorOff
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -13384,8 +13370,6 @@ Facepattern
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -13646,8 +13630,6 @@ Flat
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -13908,8 +13890,6 @@ FlatWithEdges
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -14170,8 +14150,6 @@ Gouraud
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -14432,8 +14410,6 @@ GouraudWithEdges
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -14694,8 +14670,6 @@ Hidden
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -14956,8 +14930,6 @@ JitterOff
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -15218,8 +15190,6 @@ Linepattern
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -15480,8 +15450,6 @@ OverhangOff
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -15742,8 +15710,6 @@ Realistic
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -16006,8 +15972,6 @@ Shaded
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -16268,8 +16232,6 @@ Shaded with edges
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -16530,8 +16492,6 @@ Shades of Gray
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -16792,8 +16752,6 @@ Sketchy
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -17054,8 +17012,6 @@ Thicken
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -17316,8 +17272,6 @@ Wireframe
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -17578,8 +17532,6 @@ X-Ray
      1
  62
     18
-420
-        0
 176
      1
  90
@@ -17937,7 +17889,7 @@ AcDbDictionary
   3
 ACAD_ROUNDTRIP_2008_TABLESTYLE_CELLSTYLEMAP
 360
-3EB
+3F2
   0
 XRECORD
   5
@@ -18357,7 +18309,7 @@ AcDbXrecord
   0
 CELLSTYLEMAP
   5
-3EB
+3F2
 102
 {ACAD_REACTORS
 330
@@ -18429,9 +18381,9 @@ CELLMARGIN_BEGIN
  40
 1.5
  40
-4.5
+0.18
  40
-4.5
+0.18
 309
 CELLMARGIN_END
  94
@@ -18639,9 +18591,9 @@ CELLMARGIN_BEGIN
  40
 1.5
  40
-4.5
+0.18
  40
-4.5
+0.18
 309
 CELLMARGIN_END
  94
@@ -18849,9 +18801,9 @@ CELLMARGIN_BEGIN
  40
 1.5
  40
-4.5
+0.18
  40
-4.5
+0.18
 309
 CELLMARGIN_END
  94

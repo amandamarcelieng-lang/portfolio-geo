@@ -65,7 +65,7 @@ texto(f"{H:.2f} m".replace(".", ","), (p - 0.15, oy - H / 2), 0.14, TA.MIDDLE_RI
 texto("1,70 m", (p - 0.35, oy + 0.9), 0.1, TA.MIDDLE_RIGHT)
 texto("POÇO DE VISITA", (ox + 0.7, oy + 0.25), 0.12)
 texto(f"Corte no km 3,60 · DN {dn}", (ox + 0.3, oy - H - 0.4), 0.14)
-doc.saveas(D / "coletor_tronco_desenho.dxf")
+doc.styles.get("Standard").dxf.font = "arial.ttf"; doc.saveas(D / "coletor_tronco_desenho.dxf")
 
 if __name__ == "__main__":
     print("ok:", D / "coletor_tronco_desenho.dxf")
