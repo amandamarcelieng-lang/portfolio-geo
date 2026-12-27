@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://amandaportfolio.goatcounter.com; connect-src 'self' https://amandaportfolio.goatcounter.com; object-src 'none'; base-uri 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Se Niterói alagar, quem demora mais para chegar à emergência? · Amanda M. P. Rodrigues</title>
 <meta name="description" content="Mapa interativo do tempo de carro até a emergência pública 24 horas em Niterói, em dia normal e com chuva forte, com pranchas A3 feitas no QGIS.">
@@ -147,5 +147,6 @@ const init=j=>{D=j;adj=Array.from({length:D.n},()=>[]);D.e.forEach((e,i)=>{adj[e
 fetch('estudos/emergencia-niteroi/dados.json?v=2').then(r=>r.json()).then(init).catch(()=>$('tip').textContent='O mapa não carregou. Atualize a página.');
 }
 </script>
+<script data-goatcounter="https://amandaportfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

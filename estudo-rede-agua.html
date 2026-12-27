@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://amandaportfolio.goatcounter.com; connect-src 'self' https://amandaportfolio.goatcounter.com; object-src 'none'; base-uri 'self';">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Se um tubo romper, quem fica sem água? · Amanda M. P. Rodrigues</title>
 <meta name="description" content="Simulação de uma rede de água fictícia em Niterói: 724 tubos fechados um por um, mapa animado, pranchas no QGIS e teste de uma segunda saída do reservatório.">
@@ -210,4 +210,5 @@ cv.onkeydown=e=>{const m={ArrowRight:1,ArrowLeft:-1}[e.key];if(m&&D){e.preventDe
  $('cr').onclick=e=>{const b=e.target.closest('button');if(b){vai(0,+b.dataset.k);sobe()}};
  k=679;ver();fetch('estudos/rede-agua/casas.json?v=4').then(r=>r.json()).then(q=>{E=q;ver()}).catch(console.error);new ResizeObserver(()=>des()).observe(cv.parentNode);new IntersectionObserver(e=>on=e[0].isIntersecting).observe(cv);if(!calmo)requestAnimationFrame(anda)}catch(e){$('est').textContent='Não foi possível carregar a simulação. Atualize a página.';console.error(e)}})();
 }
-</script></body></html>
+</script><script data-goatcounter="https://amandaportfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body></html>
