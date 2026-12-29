@@ -254,7 +254,7 @@ o = QgsLayoutExporter.ImageExportSettings(); o.dpi = 300
 png = EST / "prancha-rotas-abc.png"
 if png.exists():
     png.unlink()
-r1 = x.exportToPdf(str(EST / "prancha-rotas-abc.pdf"), pdf)
+r1 = x.exportToPdf(str(EST / "AmandaRodrigues_ColetorItaipu_Prancha01_TresRotas.pdf"), pdf)
 r2 = x.exportToImage(str(png), o)
 QImage(str(png)).scaledToWidth(2480, Qt.SmoothTransformation).save(str(AQUI.parent / "img" / "prancha-rotas-abc.jpg"), "JPG", 88)
 png.unlink()

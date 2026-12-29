@@ -49,7 +49,7 @@ window.EN_PAGINA = {
     "d061jt": "Step 2 · How we can build",
     "kbbat9": "Made in QGIS. The steep part needs retaining structures. The APP is SIGeo’s official layer for slopes above 45°. Setbacks: 3 m at the front; 1.5 m at sides and rear, to allow windows. The house is 3.2 m or more from the boundaries. Tap to enlarge.",
     "1ssa6ac": "Terrain section",
-    "h64oan": "Section A-A, from south to north, drawn in the CAD file (DXF). Dashed line: ground before construction. <a>See the full drawing sheet (PDF)</a>",
+    "x3olds": "Section A-A, from south to north, drawn in the CAD file (DXF). Dashed line: ground before construction. <a>See the full drawing sheet (PDF)</a>",
     "4ngnre": "Access and parking",
     "13rsb0z": "The entrance is from the street, on the west side, near corner V1. The ground floor is 3.5 m below the parking level, so you arrive on the first floor.",
     "8zqa4h": "<b>Parking.</b> Two 2.50 × 5 m spaces (art. 69, §§5 and 8), on a platform at elevation 133, next to the street. The ramp is short, about 7 m from the road axis, with a slope of around 7%.",

@@ -13,12 +13,12 @@ Arquivos por rota: troque X por A, B ou C.
 2. Comando LAYER: uma camada por diâmetro (REDE_DN150 a REDE_DN700), além de PV, EEE e PERFIL_*.
 3. Perfil: comando PLINE com X = distância e Y = cota x 20.
 
-4. Seção da vala: abra secao_tipo_vala.dxf. Para redesenhar: RECTANG para vala (largura = DN + 0,60 m, mínimo 0,80 m), lastro de 0,15 m e pavimento (5 + 15 cm); CIRCLE para o tubo; uma camada para cada item.
+4. Seção da vala: abra AmandaRodrigues_ColetorItaipu_CAD_SecaoDaVala.dxf. Para redesenhar: RECTANG para vala (largura = DN + 0,60 m, mínimo 0,80 m), lastro de 0,15 m e pavimento (5 + 15 cm); CIRCLE para o tubo; uma camada para cada item.
 5. Desenho do coletor: abra coletor_tronco_desenho.dxf (metros). Para refazer: CIRCLE para as paredes do tubo, ARC e PLINE para o esgoto, COPY ao longo de uma linha para a perspectiva, uma camada para cada item.
 
 ## Excel
 1. conferencia_rota_X.xlsx: recalcula vazões, declividade mínima e capacidade com y/D = 0,75. Mude um dado e veja a coluna "confere?".
-2. orcamento_rotas_ABC_2046.xlsx: quantidade x preço unitário, com a fonte de cada preço. Troque os preços pelos do SINAPI do RJ.
+2. AmandaRodrigues_ColetorItaipu_Planilha_Orcamento.xlsx: quantidade x preço unitário, com a fonte de cada preço. Troque os preços pelos do SINAPI do RJ.
 
 ## Regras do perfil (para refazer à mão)
 1. Ponha um poço de visita em cada curva acima de 15° e, entre eles, no máximo a cada 80 m.
@@ -38,7 +38,7 @@ Arquivos por rota: troque X por A, B ou C.
 2. Para refazer: PLINE do terreno com as cotas a cada 20 m (km 2,54 a 2,70), depois o tubo (fundo e topo) e o retângulo do envelope de 2,60 a 2,64 km, 0,20 m além do tubo.
 3. Camadas: TERRENO, TUBO, ENVELOPE e TEXTO.
 
-**Excel (elevatoria_chegada.xlsx)**
+**Excel (AmandaRodrigues_ColetorItaipu_Planilha_Elevatoria.xlsx)**
 1. Altura manométrica = cota do terreno - cota de chegada + 2 m de perdas.
 2. Potência (kW) = 9,81 × vazão (m³/s) × altura / 0,65.
 3. Custo = 134425 × P^-0,4818 × P × 2 × 2,8 × 1,2418, com P sendo o motor adotado.

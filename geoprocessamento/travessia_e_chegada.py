@@ -52,6 +52,6 @@ for k, r in enumerate("ABC", start=2):
     out[r] = (9.81 * q / 1000 * (zt - zf + 2) / .65, 134425 * motor[r] ** -0.4818 * motor[r] * 2 * 2.8 * 1.2418)
 w.append(["Premissas: 2 m de perdas, rendimento 65%, 1 bomba + 1 reserva, curva UFMG 2010 atualizada por INCC (aprox.). Ordem de grandeza."])
 for c in "ABCDEFGH": w.column_dimensions[c].width = 22
-wb.save(D / "elevatoria_chegada.xlsx")
+wb.save(D / "AmandaRodrigues_ColetorItaipu_Planilha_Elevatoria.xlsx")
 for r, (p, c) in out.items(): print(r, "potencia", round(p, 1), "kW | custo", round(c / 1e6, 2), "mi")
 print("cobertura", round(cob, 2), "DN", dn)

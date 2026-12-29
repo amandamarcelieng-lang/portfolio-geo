@@ -4,7 +4,7 @@
 Rodar com o Python do QGIS, depois de lote_analise_mdt2m.py:
     python-qgis-ltr.bat lote_qgis_mdt2m.py
 
-Exporta, a partir dos layouts do próprio projeto: prancha-restricoes-ambientais.pdf, prancha.png,
+Exporta, a partir dos layouts do próprio projeto: AmandaRodrigues_Lote_Prancha_AnaliseAmbiental.pdf, prancha.png,
 terreno.png e planta-celular.png.
 """
 import json, re, shutil, tempfile, zipfile
@@ -254,7 +254,7 @@ def exportar_png(lay, destino, dpi):
 
 meta = P.metadata(); meta.setAuthor(AUTORA); meta.setTitle("Lote em encosta"); P.setMetadata(meta)
 s = QgsLayoutExporter.PdfExportSettings(); s.dpi = 300
-assert QgsLayoutExporter(pr).exportToPdf(str(ESTUDO / "prancha-restricoes-ambientais.pdf"), s) == QgsLayoutExporter.Success
+assert QgsLayoutExporter(pr).exportToPdf(str(ESTUDO / "AmandaRodrigues_Lote_Prancha_AnaliseAmbiental.pdf"), s) == QgsLayoutExporter.Success
 exportar_png(pr, ESTUDO / "prancha.png", 130)
 exportar_png(terreno, ESTUDO / "terreno.png", 300)
 exportar_png(planta, ESTUDO / "planta-celular.png", 300)

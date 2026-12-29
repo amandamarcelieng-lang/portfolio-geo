@@ -229,7 +229,7 @@ x = QgsLayoutExporter(L)
 pdf = QgsLayoutExporter.PdfExportSettings(); pdf.dpi = 300
 o = QgsLayoutExporter.ImageExportSettings(); o.dpi = 300
 png = QG / "prancha.png"
-r1 = x.exportToPdf(str(EST / "prancha-parque.pdf"), pdf)
+r1 = x.exportToPdf(str(EST / "AmandaRodrigues_ColetorItaipu_Prancha02_RotasEParque.pdf"), pdf)
 r2 = x.exportToImage(str(png), o)
 QImage(str(png)).scaledToWidth(2480, Qt.SmoothTransformation).save(str(AQUI.parent / "img" / "prancha-parque.jpg"), "JPG", 88)
 png.unlink()

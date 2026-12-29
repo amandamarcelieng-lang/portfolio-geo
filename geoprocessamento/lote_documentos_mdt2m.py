@@ -247,7 +247,7 @@ for nome, cor in {"LOTE_DECLIV_BAIXA": "8fd0aa", "LOTE_DECLIV_ALTA": "f2d27a", "
     doc.layers.get(nome).rgb = tuple(bytes.fromhex(cor))
 for h in msp.query("HATCH"):
     h.transparency = 0.45
-DXF = ESTUDO / "implantacao-lote.dxf"
+DXF = ESTUDO / "AmandaRodrigues_Lote_CAD_Implantacao.dxf"
 doc.saveas(DXF)
 assert not doc.audit().errors
 
@@ -534,7 +534,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
     tmp = Path(tmp)
     (tmp / "prancha.html").write_text(PRANCHA, encoding="utf-8")
     (tmp / "memorial.html").write_text(MEMORIAL, encoding="utf-8")
-    for nome, destino in [("prancha", ESTUDO / "implantacao-lote.pdf"), ("memorial", ESTUDO / "memorial-restricoes-ambientais.pdf")]:
+    for nome, destino in [("prancha", ESTUDO / "AmandaRodrigues_Lote_Prancha_ImplantacaoECorte.pdf"), ("memorial", ESTUDO / "AmandaRodrigues_Lote_Memorial.pdf")]:
         edge(["--no-pdf-header-footer", f"--print-to-pdf={destino}", (tmp / f"{nome}.html").as_uri()], destino)
     # PNG da prancha (1 mm CSS = 3,7795 px; escala 2 ≈ 192 dpi)
     W, H = 1588, 1123
@@ -601,12 +601,12 @@ O QUE SABER EXPLICAR
 - O relevo tem pixel de 2 m, mas não substitui o levantamento planialtimétrico.
 """
 (ESTUDO / "qgis/LEIA-ME.txt").write_text(LEIA, encoding="utf-8")
-ZIP = ESTUDO / "pacote-qgis-lote.zip"
+ZIP = ESTUDO / "AmandaRodrigues_Lote_ProjetoQGIS.zip"
 dados = sorted(p for p in (ESTUDO / "qgis/dados").iterdir() if p.suffix in (".gpkg", ".tif"))
 with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
     z.write(ESTUDO / "qgis/restricoes-lote.qgz", "restricoes-lote.qgz")
     z.write(ESTUDO / "qgis/LEIA-ME.txt", "LEIA-ME.txt")
-    for n in ["prancha-restricoes-ambientais.pdf", "implantacao-lote.pdf", "implantacao-lote.dxf"]:
+    for n in ["AmandaRodrigues_Lote_Prancha_AnaliseAmbiental.pdf", "AmandaRodrigues_Lote_Prancha_ImplantacaoECorte.pdf", "AmandaRodrigues_Lote_CAD_Implantacao.dxf"]:
         z.write(ESTUDO / n, n)
     for p in dados:
         z.write(p, f"dados/{p.name}")
