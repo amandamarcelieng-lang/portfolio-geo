@@ -1,62 +1,62 @@
-﻿id;leitura
-1;clara
-2;duvidosa
-3;clara
-4;duvidosa
-5;clara
-6;clara
-7;clara
-8;clara
-9;clara
-10;clara
-11;clara
-12;clara
-13;duvidosa
-14;duvidosa
-15;clara
-16;clara
-17;clara
-18;clara
-19;clara
-20;sutil
-21;clara
-22;clara
-23;clara
-24;clara
-25;clara
-26;sutil
-27;duvidosa
-28;clara
-29;clara
-30;duvidosa
-31;duvidosa
-32;clara
-33;duvidosa
-34;clara
-35;clara
-36;clara
-37;clara
-38;clara
-39;sutil
-40;sutil
-41;clara
-42;clara
-43;clara
-44;clara
-45;clara
-46;sutil
-47;clara
-48;clara
-49;clara
-50;clara
-51;clara
-52;clara
-53;clara
-54;sutil
-55;clara
-56;clara
-57;clara
-58;clara
-59;sutil
-60;clara
-61;clara
+﻿id;leitura;o_que_se_ve;imagem_depois
+1;clara;vegetação retirada;28/01/2026
+2;clara;vegetação seca ou morta;28/01/2026
+3;clara;vegetação retirada;28/01/2026
+4;clara;vegetação seca ou morta;28/01/2026
+5;clara;vegetação retirada;28/01/2026
+6;clara;vegetação retirada;28/01/2026
+7;clara;vegetação retirada;28/01/2026
+8;clara;vegetação retirada;20/09/2025
+9;clara;vegetação retirada;28/01/2026
+10;clara;vegetação retirada;28/01/2026
+11;clara;vegetação retirada;28/01/2026
+12;clara;vegetação retirada;20/09/2025
+13;clara;vegetação retirada;28/01/2026
+14;clara;vegetação seca ou morta;28/01/2026
+15;clara;vegetação retirada;20/09/2025
+16;clara;vegetação retirada;20/09/2025
+17;clara;vegetação retirada;28/01/2026
+18;clara;vegetação retirada;28/01/2026
+19;clara;vegetação retirada;28/01/2026
+20;clara;vegetação retirada;20/09/2025
+21;clara;vegetação retirada;28/01/2026
+22;clara;vegetação retirada;28/01/2026
+23;clara;vegetação retirada;28/01/2026
+24;clara;vegetação retirada;28/01/2026
+25;clara;vegetação retirada;20/09/2025
+26;clara;vegetação retirada;28/01/2026
+27;clara;vegetação seca ou morta;28/01/2026
+28;clara;vegetação retirada;28/01/2026
+29;clara;vegetação retirada;28/01/2026
+30;esperada;gramado trocado por grama sintética;28/01/2026
+31;clara;vegetação retirada;28/01/2026
+32;clara;vegetação retirada;28/01/2026
+33;clara;vegetação retirada;28/01/2026
+34;clara;vegetação retirada;20/09/2025
+35;clara;vegetação retirada;28/01/2026
+36;clara;vegetação retirada;28/01/2026
+37;clara;vegetação retirada;28/01/2026
+38;clara;vegetação retirada;28/01/2026
+39;clara;vegetação retirada;20/09/2025
+40;clara;vegetação retirada;28/01/2026
+41;clara;vegetação retirada;28/01/2026
+42;clara;vegetação retirada;28/01/2026
+43;clara;vegetação retirada;28/01/2026
+44;clara;vegetação retirada;20/09/2025
+45;clara;vegetação retirada;28/01/2026
+46;clara;vegetação retirada;28/01/2026
+47;clara;vegetação retirada;28/01/2026
+48;clara;vegetação retirada;20/09/2025
+49;clara;vegetação retirada;28/01/2026
+50;clara;vegetação retirada;28/01/2026
+51;clara;vegetação retirada;28/01/2026
+52;clara;vegetação retirada;28/01/2026
+53;clara;vegetação retirada;20/09/2025
+54;clara;vegetação retirada;20/09/2025
+55;clara;vegetação retirada;28/01/2026
+56;clara;vegetação retirada;28/01/2026
+57;clara;vegetação retirada;28/01/2026
+58;clara;vegetação retirada;28/01/2026
+59;clara;vegetação retirada;28/01/2026
+60;clara;vegetação retirada;28/01/2026
+61;clara;vegetação retirada;28/01/2026

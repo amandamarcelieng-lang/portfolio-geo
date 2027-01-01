@@ -3,7 +3,7 @@
   var EN = {
     "Estudo de caso · Sensoriamento remoto · Geoprocessamento": "Case study · Remote sensing · GIS",
     "Onde a vegetação mudou em Niterói? Um estudo com imagens de satélite": "Where did vegetation change in Niterói? A study with satellite imagery",
-    "Imagens de satélite de 2019 a 2026 apontam 53 manchas com queda persistente de vegetação. Estudo acadêmico com antes e depois e pranchas no QGIS.": "Satellite images from 2019 to 2026 show 53 patches with persistent vegetation loss. An academic study with before and after views and map sheets made in QGIS.",
+    "Imagens de satélite de 2019 a 2026 apontam 60 manchas com queda persistente de vegetação. Estudo acadêmico com antes e depois e pranchas no QGIS.": "Satellite images from 2019 to 2026 show 60 patches with persistent vegetation loss. An academic study with before and after views and map sheets made in QGIS.",
     // topo
     "Ir para o conteúdo": "Skip to content",
     "Projetos": "Projects",

@@ -40,11 +40,11 @@ def texto(pt, en):
 
 bloco('Onde a vegetação <em>mudou em Niterói?</em> Um estudo com imagens de satélite', 'Where did vegetation <em>change in Niterói?</em> A study with satellite imagery')
 texto("Estudo de caso · Sensoriamento remoto · Geoprocessamento", "Case study · Remote sensing · GIS")
-texto("Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, conforme o quanto a mudança é evidente. As de provável falso aparecem na lista, mas não entram nos totais.",
-      "I compared satellite images from the winters of 2019 to 2026 to find places where vegetation dropped and did not come back. The patches were split into three groups, according to how evident the change is. The likely false ones appear in the list but are left out of the totals.")
+texto("Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, conforme o quanto a mudança é evidente. As de mudança esperada aparecem na lista, mas não entram nos totais.",
+      "I compared satellite images from the winters of 2019 to 2026 to find places where vegetation dropped and did not come back. The patches were split into three groups, according to how evident the change is. Expected changes appear in the list but are left out of the totals.")
 texto("Censo 2022", "2022 Census")
-texto(f"manchas de 0,25 ha ou mais com queda persistente, sem contar {NG[3]} prováveis falsos",
-      f"patches of 0.25 ha or more with persistent loss, not counting {NG[3]} likely false ones")
+texto(f"manchas de 0,25 ha ou mais com queda persistente, sem contar {NG[3]} troca de gramado por grama sintética",
+      f"patches of 0.25 ha or more with persistent loss, not counting {NG[3]} natural-to-synthetic turf swap")
 texto(f"é a soma delas, de {br(R['vegetada_antes_ha'], 0)} ha que tinham vegetação",
       f"is their total, out of {_en(R['vegetada_antes_ha'], 0)} ha that had vegetation")
 texto(f"{br(HV)} ha", f"{_en(HV)} ha")
@@ -63,14 +63,14 @@ texto("Niterói vista pelo Sentinel-2 no inverno de 2019", "Niterói seen by Sen
 texto("Camada comparada com a imagem de 2019", "Layer compared with the 2019 image")
 for pt, en in (("Contorno das manchas", "Patch outline"), ("Em área de obra pública (numeradas)", "Inside a public works area (numbered)"),
                ("Aparecem em roxo as manchas com metade ou mais da área dentro do contorno de uma obra.", "Patches with half or more of their area inside the outline of a works are shown in purple."), ("Mudança mais evidente (numeradas)", "Most evident change (numbered)"), ("Mudança a confirmar", "Change to be confirmed"),
-               ("Provável falso (fora dos totais)", "Likely false (left out of totals)"), ("Proteção integral", "Strict protection"),
+               ("Mudança esperada (fora dos totais)", "Expected change (left out of totals)"), ("Proteção integral", "Strict protection"),
                ("Cursos d'água", "Waterways"), ("Queda de 0,20 ou mais", "Drop of 0.20 or more"),
                ("Queda de 0,10 a 0,20", "Drop of 0.10 to 0.20"), ("Pouca mudança", "Little change"),
                ("Ganho de mais de 0,10", "Gain above 0.10")):
     texto(pt, en)
 bloco('Mudança <em>mais evidente</em>', '<em>Most evident</em> change')
-texto("Entram aqui as manchas em que a mudança é clara nas imagens, o índice não voltou a subir e que continuam aparecendo com um corte mais exigente. A frase em negrito descreve o que se vê. Em 10 metros dá para notar que algo mudou, mas não a causa: pode ser obra licenciada, poda, fogo ou pedreira.",
-      "This group holds the patches where the change is clear in the images, the index has not risen again and the patch still shows up with a stricter threshold. The bold sentence describes what is visible. At 10 metres you can tell something changed, but not why: it may be licensed works, pruning, fire or quarrying.")
+texto("Entram aqui as manchas em que a mudança é clara nas imagens, o índice não voltou a subir e que continuam aparecendo com um corte mais exigente. A frase em negrito descreve o que se vê. A imagem mostra o que mudou, mas não a causa: pode ser obra licenciada, poda, fogo ou pedreira.",
+      "This group holds the patches where the change is clear in the images, the index has not risen again and the patch still shows up with a stricter threshold. The bold sentence describes what is visible. The image shows what changed, but not why: it may be licensed works, pruning, fire or quarrying.")
 texto(f"Das {NG[1]}, {g1_uc} tocam uma unidade de proteção integral no mapa, o que não significa irregularidade.",
       f"Of the {NG[1]}, {g1_uc} touch a strictly protected area on the map, which does not mean anything irregular.")
 bloco(f"<b>Um exemplo de leitura:</b> mancha 9, em Camboinhas. O NDVI foi de {br(m9['ndvi_2023'], 2)} em 2023 para {br(m9['ndvi_2026'], 2)} em 2026, e na imagem o verde deu lugar a coberturas claras e solo exposto.",
@@ -90,17 +90,19 @@ for m in G[1]:
     for ano in (2019, 2026):
         texto(f"Mancha {i} no inverno de {ano}", f"Patch {i} in winter {ano}")
 bloco('Os outros <em>dois grupos</em>', 'The other <em>two groups</em>')
-texto("Aqui a leitura é menos segura. Uma imagem de alta resolução ajudaria a confirmar.", "Here the reading is less certain. A high-resolution image would help to confirm it.")
+texto("No grupo 2, a mudança aparece na imagem de alta resolução, mas o índice já volta a subir ou a mancha some com um corte mais exigente.",
+      "In group 2 the change shows in the high-resolution image, but the index is already rising again or the patch disappears with a stricter threshold.")
 texto(TIT2, f"Change to be confirmed: {NG[2]} patches, {_en(HA[2])} ha")
-texto(TIT3, f"Likely false, left out of totals: {NG[3]} patches, {_en(HA[3])} ha")
+texto(TIT3, f"Expected change, left out of totals: {NG[3]} patch, {_en(HA[3])} ha")
 for pt, en in (("Nº", "No."), ("Bairro", "Neighbourhood"), ("Área", "Area"), ("Nativa 2019 (MapBiomas)", "Native 2019 (MapBiomas)"), ("Nativa (INEA)", "Native (INEA)"), ("Por que está aqui", "Why it is here"), ("Local", "Location"), ("mapa", "map")):
     texto(pt, en)
-MOTIVOS = {"leitura visual duvidosa": "unclear in the image",
+MOTIVOS = {"troca de gramado por grama sintética": "natural turf replaced by synthetic", "leitura visual duvidosa": "unclear in the image",
            "mudança sutil ou duvidosa na imagem": "subtle change in the image", "o índice já volta a subir": "index already rising again",
            "some com corte mais exigente": "disappears with a stricter threshold"}
 for m in G[2] + G[3]:
     texto(f"{br(m['area_ha'], 2)} ha", f"{_en(m['area_ha'], 2)} ha")
-    texto(observacao(m), MOTIVOS[motivo(m)] + (f" · {obra_en(m)}" if m["obra_publica"] else ""))
+    seca_en = " · dried or dead vegetation, no construction" if int(m["id"]) in SECA else ""
+    texto(observacao(m), MOTIVOS[motivo(m)] + seca_en + (f" · {obra_en(m)}" if m["obra_publica"] else ""))
     for campo in ("nativa_mapbiomas2019_pct", "nativa_inea_pct"):
         texto(f"{m[campo]}%", f"{m[campo]}%")
 for m in G[1]:
@@ -150,8 +152,8 @@ texto("O tamanho da queda que entra na conta é uma escolha, e ela pesa. Área d
 bloco(f"queda de 0,15 ou mais: <b>{br(s['-0.15'])} ha</b>", f"drop of 0.15 or more: <b>{_en(s['-0.15'])} ha</b>")
 bloco(f"queda de 0,20 ou mais (a usada aqui): <b>{br(s['-0.2'])} ha</b>", f"drop of 0.20 or more (used here): <b>{_en(s['-0.2'])} ha</b>")
 bloco(f"queda de 0,25 ou mais: <b>{br(s['-0.25'])} ha</b>", f"drop of 0.25 or more: <b>{_en(s['-0.25'])} ha</b>")
-texto(f"Antes de separar os prováveis falsos, mudar o corte, o período ou a vegetação mínima leva o total de manchas de {min(var_n)} a {max(var_n)}. Das {NV} que ficaram, {R['em_todas_variacoes']} aparecem em todas as variações.",
-      f"Before setting the likely false ones aside, changing the threshold, the period or the minimum vegetation moves the total from {min(var_n)} to {max(var_n)} patches. Of the {NV} kept, {R['em_todas_variacoes']} show up in every variation.")
+texto(f"Mudar o corte, o período ou a vegetação mínima leva o total de manchas de {min(var_n)} a {max(var_n)}. Das {NV} que entram nos totais, {R['em_todas_variacoes']} aparecem em todas as variações.",
+      f"Changing the threshold, the period or the minimum vegetation moves the total from {min(var_n)} to {max(var_n)} patches. Of the {NV} in the totals, {R['em_todas_variacoes']} show up in every variation.")
 texto("Por isso este é um exercício de leitura de mudança, não uma medida de quanto Niterói desmatou.",
       "So this is an exercise in reading change, not a measure of how much Niterói has deforested.")
 bloco('O estudo <em>em prancha</em>', 'The study <em>as map sheets</em>')
@@ -171,20 +173,21 @@ bloco(f"<b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de
       f"<b>Before and after.</b> Before is the median of 2019 to 2021. After is 2024 to 2026. This way one bad date does not decide the result. In {desde_2021} patches the drop already shows in 2021, still inside the earlier period. There the three-year median tends to take the 2019 or 2020 value, so the comparison still holds.")
 bloco("<b>O que entra.</b> Pixel com NDVI de 0,50 ou mais no antes, queda de 0,20 ou mais, e ainda pelo menos 0,15 abaixo em 2025 e em 2026. Manchas menores que 0,25 ha ficam de fora.",
       "<b>What counts.</b> A pixel with NDVI of 0.50 or more before, a drop of 0.20 or more, and still at least 0.15 lower in both 2025 and 2026. Patches under 0.25 ha are left out.")
-bloco(f"<b>Três grupos.</b> As {R['manchas']} foram comparadas nas imagens de 2019 e 2026: {leit['clara']} com mudança clara, {leit['sutil']} sutil e {leit['duvidosa']} duvidosa, que formam o grupo de provável falso. Essa leitura está na coluna leitura_visual do CSV. \"Corte mais exigente\" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. Das {NV} que entram nos totais, {fora_uc} ficam inteiramente fora da proteção integral.",
-      f"<b>Three groups.</b> All {R['manchas']} were compared on the 2019 and 2026 images: {leit['clara']} with a clear change, {leit['sutil']} subtle and {leit['duvidosa']} unclear, which make up the likely false group. This reading is in the leitura_visual column of the CSV. A \"stricter threshold\" means the patch also shows up with a 0.25 drop, with a prior NDVI of 0.60 and without 2021 in the earlier period. Of the {NV} in the totals, {fora_uc} are entirely outside strict protection.")
-bloco("<b>Validação.</b> Ainda não houve conferência com imagem de alta resolução nem visita a campo, então não sei quantas das manchas se confirmam.",
-      "<b>Validation.</b> There has been no check against high-resolution imagery and no site visit yet, so I do not know how many of the patches hold up.")
+bloco(f"<b>Três grupos.</b> O grupo 1 reúne as manchas cujo índice não voltou a subir e que seguem aparecendo com um corte mais exigente; o 2, as demais; o 3, a mudança esperada. \"Corte mais exigente\" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. Das {NV} que entram nos totais, {fora_uc} ficam inteiramente fora da proteção integral.",
+      f"<b>Three groups.</b> Group 1 holds the patches whose index has not risen again and that still show up with a stricter threshold; group 2, the rest; group 3, the expected change. A \"stricter threshold\" means the patch also shows up with a 0.25 drop, with a prior NDVI of 0.60 and without 2021 in the earlier period. Of the {NV} in the totals, {fora_uc} are entirely outside strict protection.")
+bloco(f"<b>Conferência.</b> As {R['manchas']} manchas foram olhadas em imagem de alta resolução: a ortofoto de 2019 da Prefeitura (antes) e a Esri World Imagery de 20/09/2025 ou 28/01/2026 (depois). Em todas, a vegetação de 2019 mudou: em {TIRADA} foi retirada, no todo ou em parte; em {len(SECA)} está seca ou morta, sem construção (manchas {lista(sorted(SECA))}); e em {SINT} o gramado virou grama sintética. A leitura foi feita com apoio de IA (Claude). Não é uma conferência independente nem visita a campo, e não mede o que o método deixou de detectar.",
+      f"<b>Image check.</b> All {R['manchas']} patches were inspected on high-resolution imagery: the City Hall’s 2019 orthophoto (before) and Esri World Imagery from 20 September 2025 or 28 January 2026 (after). In all of them the 2019 vegetation had changed: in {TIRADA} it was removed, wholly or partly; in {len(SECA)} it is dried or dead, with no construction (patches {lista_en(sorted(SECA))}); and in {SINT} natural turf became synthetic. The reading was done with AI assistance (Claude). It is not an independent check or a site visit, and it does not measure what the method failed to detect.")
 bloco("<b>O que não entra.</b> Causa, legalidade e licença não foram avaliadas, e não houve visita a campo. Relevo e sombra de inverno podem criar falso alarme.",
       "<b>What is not covered.</b> Cause, legality and permits were not assessed, and there was no site visit. Terrain and winter shadow can raise false alarms.")
 _ref = _re.search(r"<li>(<b>Referências\.</b>.*?)</li>", html, _re.S).group(1)
-bloco(_ref, "<b>References.</b> Boundary, neighbouring cities and neighbourhoods from IBGE (2022 Census). Protected areas from SIGeo Niterói and INEA. Waterways from the City Hall’s Map 6 (2019); the distance is measured on plan and does not indicate impact. Water masked with ESA WorldCover 2021 and lagoons from Overture Maps, © OpenStreetMap contributors. Images: Copernicus Sentinel, modified data, via Earth Search on AWS. Accessed on 1 January 2027.")
+bloco(_ref, "<b>References.</b> Boundary, neighbouring cities and neighbourhoods from IBGE (2022 Census). Protected areas from SIGeo Niterói and INEA. Waterways from the City Hall’s Map 6 (2019); the distance is measured on plan and does not indicate impact. Water masked with ESA WorldCover 2021 and lagoons from Overture Maps, © OpenStreetMap contributors. Images: Copernicus Sentinel, modified data, via Earth Search on AWS. Image check: SIGeo Niterói 2019 mosaic and Esri World Imagery (Esri, Vantor). Accessed on 1 January 2027.")
 # a linha de links só tem pontuação solta entre os elementos: traduz cada texto separadamente
 for pt, en in (("Links das fontes.", "Source links."), ("Malhas territoriais (IBGE)", "Territorial boundaries (IBGE)"),
                ("SIGeo (Prefeitura de Niterói)", "SIGeo (Niterói City Hall)"),
                ("Parque Estadual da Serra da Tiririca (INEA)", "Serra da Tiririca State Park (INEA)"),
                ("Mapa 6 (Prefeitura de Niterói)", "Map 6 (Niterói City Hall)"),
-               ("Parque Orla de Piratininga (Prefeitura de Niterói)", "Piratininga Waterfront Park (Niterói City Hall)")):
+               ("Parque Orla de Piratininga (Prefeitura de Niterói)", "Piratininga Waterfront Park (Niterói City Hall)"),
+               ("Mosaico 2019 (SIGeo Niterói)", "2019 mosaic (SIGeo Niterói)")):
     texto(pt, en)
 texto("Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia", "Author: Amanda M. P. Rodrigues — Engineering student")
 texto("Exercício acadêmico, sem responsabilidade técnica. A lista mostra onde as imagens mudaram e não acusa ninguém.",

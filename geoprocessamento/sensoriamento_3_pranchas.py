@@ -66,7 +66,7 @@ ds = None
 # da maior para a menor (o número já é a posição por área)
 G1.sort(key=lambda t: t[0]["id"])
 GRUPOS = ((1, "Mudança mais evidente", "#c0392b", "#8e1b12"), (2, "Mudança a confirmar", "#f2a33c", "#9a5b0a"),
-          (3, "Provável falso, fora dos totais", "#a7b0ba", "#5f6b78"))
+          (3, "Mudança esperada, fora dos totais", "#a7b0ba", "#5f6b78"))
 # manchas com metade ou mais da área dentro de obra pública têm cor própria no mapa; o grupo delas não muda
 OBRA_COR, OBRA_BORDA = "#8e44ad", "#5b2c6f"
 
@@ -224,7 +224,7 @@ def texto(lay, x, y, t):
 
 FONTES = ("Fontes: Copernicus Sentinel-2 L2A, invernos de 2019 a 2026 (Earth Search/AWS; contém dados Copernicus modificados); "
           "ESA WorldCover 10 m, 2021 (água); IBGE, Censo 2022 (limite, vizinhos e bairros) e malha municipal do RJ (localização); SIGeo Niterói e INEA "
-          "(unidades de conservação); MapBiomas Coleção 11, 2019 (CC BY 4.0) e INEA, 1:25.000 (vegetação nativa); Prefeitura de Niterói, Mapa 6, 2019 (cursos d'água); Overture Maps, © OpenStreetMap contributors (lagoas); contorno da pista da UFF traçado sobre Esri World Imagery. Consulta em 01/01/2027.")
+          "(unidades de conservação); MapBiomas Coleção 11, 2019 (CC BY 4.0) e INEA, 1:25.000 (vegetação nativa); Prefeitura de Niterói, Mapa 6, 2019 (cursos d'água); Overture Maps, © OpenStreetMap contributors (lagoas); contorno da pista da UFF e conferência das manchas: Esri World Imagery (Esri, Vantor), 2025 e 2026, e SIGeo, Mosaico 2019. Consulta em 01/01/2027.")
 
 
 def montar(num, nome, titulo, camadas, legenda, linhas, notas):
@@ -266,7 +266,7 @@ def montar(num, nome, titulo, camadas, legenda, linhas, notas):
                          "Queda de NDVI não prova supressão nem irregularidade.")
     rod = em(lay, QgsLayoutItemLabel, 18, 273)
     rod.setText(FONTES)
-    rod.attemptResize(QgsLayoutSize(274, 11))
+    rod.attemptResize(QgsLayoutSize(274, 13))
     return lay
 
 
@@ -278,8 +278,8 @@ def grupo_txt(g):
     return f"{d['manchas']} · {br(d['ha'])} ha"
 
 
-NOTAS_G = ("Grupo 1: mudança clara nas imagens, índice que não voltou a subir e que se mantém com corte mais exigente. "
-           "Grupo 3: leitura visual duvidosa, fora do total. Grupo 2: o restante.\n"
+NOTAS_G = ("Grupo 1: índice que não voltou a subir e que se mantém com corte mais exigente. Grupo 3: gramado trocado por "
+           "grama sintética, fora do total. Grupo 2: o restante. Mudança conferida em imagem de alta resolução.\n"
                       "Não é denúncia: estar em proteção integral no mapa não significa irregularidade.\n"
            f"Roxo: {sum(len(o['dentro']) for o in R['obras'])} manchas com metade ou mais da área em obra pública; o grupo delas não muda.\n"
            f"{len(R['nativa']['ambos'])} manchas têm metade ou mais da área sobre vegetação nativa no MapBiomas 2019 e no INEA.\n"
@@ -292,7 +292,7 @@ p1 = montar("01", "Prancha 01 - Onde mudou", "ONDE A VEGETAÇÃO MUDOU  ·  TRÊ
             [("1 · Mudança mais evidente", grupo_txt(1)),
              ("2 · Mudança a confirmar", grupo_txt(2)),
              ("Total dos grupos 1 e 2", f"{R['validas']['manchas']} · {br(R['validas']['ha'])} ha"),
-             ("3 · Provável falso, fora do total", grupo_txt(3))], NOTAS_G)
+             ("3 · Mudança esperada, fora do total", grupo_txt(3))], NOTAS_G)
 
 a = gdal.Open(os.path.join(DADOS, "diferenca_ndvi.tif")).ReadAsArray()
 v = a[a != -9999]

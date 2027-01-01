@@ -208,6 +208,8 @@ R["nativa"] = dict(mapbiomas_2019=len(mb_meia), inea=len(inea_meia), ambos=ambos
                    so_mapbiomas=sorted(mb_meia - inea_meia), ambos_grupo1=[i for i in ambos if grupo[i] == 1],
                    nenhum_dos_dois=sum(saida[i][0] == 0 and saida[i][3] == 0 for i in validas),
                    ha={k: round(v, 1) for k, v in ha.items()})
+# total sem o grupo 3 medido nas geometrias (somar as áreas já arredondadas do CSV dava 0,1 ha a menos)
+R["validas"]["ha"] = int(ha["total"] * 10 + 0.5 + 1e-6) / 10  # 28,95 arredonda para cima
 R["obras"] = [dict(nome=nome, fonte=url, dentro=sorted(i for i, v in saida.items() if v[1] == nome and v[2] >= 50),
                    em_parte=sorted(i for i, v in saida.items() if v[1] == nome and v[2] < 50)) for nome, _, url in OBRAS.values()]
 json.dump(R, open(os.path.join(DADOS, "resumo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

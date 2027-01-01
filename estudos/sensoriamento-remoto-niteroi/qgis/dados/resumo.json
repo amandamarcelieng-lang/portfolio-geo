@@ -528,34 +528,39 @@
  },
  "grupos": {
   "1": {
-   "manchas": 18,
-   "ha": 9.29
+   "manchas": 20,
+   "ha": 10.1
   },
   "2": {
-   "manchas": 35,
-   "ha": 14.89
+   "manchas": 40,
+   "ha": 18.85
   },
   "3": {
-   "manchas": 8,
-   "ha": 5.11
+   "manchas": 1,
+   "ha": 0.34
   }
  },
- "em_todas_variacoes": 22,
+ "em_todas_variacoes": 24,
  "nativa": {
-  "mapbiomas_2019": 6,
-  "inea": 14,
+  "mapbiomas_2019": 9,
+  "inea": 19,
   "ambos": [
+   2,
+   14,
    17,
    19,
    22,
+   27,
    39,
    40,
    53
   ],
   "so_inea": [
    3,
+   4,
    8,
    9,
+   13,
    21,
    23,
    32,
@@ -567,13 +572,13 @@
    19,
    22
   ],
-  "nenhum_dos_dois": 30,
+  "nenhum_dos_dois": 31,
   "ha": {
-   "total": 24.2,
-   "urbana_2019": 16.3,
-   "sem_dado_2019": 0.2,
-   "nativa_2019": 2.6,
-   "nativa_inea": 6.2
+   "total": 29.0,
+   "urbana_2019": 17.5,
+   "sem_dado_2019": 1.3,
+   "nativa_2019": 4.9,
+   "nativa_inea": 10.3
   }
  },
  "obras": [
@@ -616,8 +621,8 @@
   }
  ],
  "validas": {
-  "manchas": 53,
-  "ha": 24.18
+  "manchas": 60,
+  "ha": 29.0
  },
  "por_bairro_validas": [
   [
@@ -626,9 +631,14 @@
    3.95
   ],
   [
+   "Itaipu",
+   7,
+   3.36
+  ],
+  [
    "Piratininga",
-   6,
-   1.93
+   7,
+   2.67
   ],
   [
    "Centro",
@@ -656,14 +666,19 @@
    1.39
   ],
   [
-   "Itaipu",
-   4,
-   1.19
+   "Jurujuba",
+   1,
+   1.23
   ],
   [
    "Santo Antônio",
    4,
    1.1
+  ],
+  [
+   "São Francisco",
+   3,
+   1.08
   ],
   [
    "Ingá",
@@ -674,11 +689,6 @@
    "Maria Paula",
    2,
    0.8
-  ],
-  [
-   "São Francisco",
-   2,
-   0.76
   ],
   [
    "Cafubá",
@@ -696,6 +706,11 @@
    0.69
   ],
   [
+   "Engenhoca",
+   2,
+   0.68
+  ],
+  [
    "Serra Grande",
    2,
    0.58
@@ -709,11 +724,6 @@
    "Barreto",
    1,
    0.4
-  ],
-  [
-   "Engenhoca",
-   1,
-   0.37
   ],
   [
    "Baldeador",
