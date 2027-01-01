@@ -65,6 +65,19 @@ ul{padding-left:20px;margin:10px 0}li{margin:9px 0;max-width:72ch}
 dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}dialog::backdrop{background:rgba(10,16,26,.82);backdrop-filter:blur(8px)}
 dialog img{display:block;max-width:96vw;max-height:88vh;border-radius:16px;width:min(96vw,900px);object-fit:contain}
 dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
+
+@media (max-width:560px){
+  .nav{padding:8px 10px 8px 14px;gap:8px;border-radius:18px;margin-bottom:18px}
+  .nav a.logo{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dot{width:18px;height:18px;vertical-align:-4px;margin-right:7px}
+  .btn{padding:8px 14px;font-size:13px}
+  .seg button{min-height:40px;font-size:13px;padding:0 4px}
+  .hud{font-size:11px;padding:4px 9px}
+  .tags{gap:6px}.tags span{font-size:12.5px;padding:5px 10px}
+  .card{padding:14px;border-radius:20px}
+  .ks{gap:10px}.k b{font-size:32px}
+  .r{grid-template-columns:minmax(0,7.2em) minmax(0,1fr);gap:8px;font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -109,7 +122,7 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <a href="estudos/sensoriamento-remoto-niteroi/web/mancha01_2026.jpg?v=2" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha01_2026.jpg?v=2" loading="lazy" alt="Mancha 1 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Pista de atletismo e coberturas claras onde antes havia verde: parece obra.</p>
-<p class="mut sm">NDVI 0,62 → 0,24<br>Queda visível no índice desde 2023<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 1721 m</p>
+<p class="mut sm">NDVI 0,62 → 0,24<br>Queda visível no índice desde 2023<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 1.721 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.89715,-43.13189&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
 <div class="mh"><span class="num">2</span><div><b>Itaipu</b><small>1,25 ha</small></div></div>
@@ -136,7 +149,7 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <a href="estudos/sensoriamento-remoto-niteroi/web/mancha04_2026.jpg?v=2" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha04_2026.jpg?v=2" loading="lazy" alt="Mancha 4 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Provável alarme falso: encosta junto ao mar mais amarronzada, sem obra visível.</p>
-<p class="mut sm">NDVI 0,81 → 0,52<br>Queda visível no índice desde 2025<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 1069 m</p>
+<p class="mut sm">NDVI 0,81 → 0,52<br>Queda visível no índice desde 2025<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 1.069 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.93786,-43.12651&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
 <div class="mh"><span class="num">5</span><div><b>São Domingos</b><small>1,16 ha</small></div></div>
@@ -145,7 +158,7 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <a href="estudos/sensoriamento-remoto-niteroi/web/mancha05_2026.jpg?v=2" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha05_2026.jpg?v=2" loading="lazy" alt="Mancha 5 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Parte do verde virou superfície clara, de obra ou pavimento.</p>
-<p class="mut sm">NDVI 0,68 → 0,20<br>Queda visível no índice desde 2023<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 1565 m</p>
+<p class="mut sm">NDVI 0,68 → 0,20<br>Queda visível no índice desde 2023<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 1.565 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.89762,-43.1295&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
 <div class="mh"><span class="num">6</span><div><b>São Domingos</b><small>0,93 ha</small></div></div>
@@ -154,7 +167,7 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <a href="estudos/sensoriamento-remoto-niteroi/web/mancha06_2026.jpg?v=2" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha06_2026.jpg?v=2" loading="lazy" alt="Mancha 6 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Faixa verde junto à orla virou superfície clara: parece pavimento ou obra.</p>
-<p class="mut sm">NDVI 0,68 → 0,25<br>Queda visível no índice desde 2021<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 2161 m</p>
+<p class="mut sm">NDVI 0,68 → 0,25<br>Queda visível no índice desde 2021<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 2.161 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.8985,-43.13519&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
 <div class="mh"><span class="num">7</span><div><b>Ingá</b><small>0,88 ha</small></div></div>
