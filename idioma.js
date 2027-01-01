@@ -62,6 +62,11 @@
     "Inventário de fauna na Enseada de Jurujuba": "Wildlife inventory at Jurujuba Cove",
     "Quando cursava Gestão Ambiental, fui a campo acompanhar o levantamento das espécies. Reuni as fotos, uma prancha no QGIS e um relatório.": "While studying Environmental Management, I joined the field survey of species. I put together the photos, a QGIS map sheet and a report.",
     "Trabalho de campo": "Fieldwork",
+    "Abrir estudo da bacia do rio João Mendes": "Open the study of the João Mendes river basin",
+    "Prancha com a bacia do rio João Mendes, o relevo e a drenagem": "Map sheet with the João Mendes river basin, its relief and drainage",
+    "Estudo de caso · Recursos hídricos · Geoprocessamento": "Case study · Water resources · GIS",
+    "Quanto de uma chuva forte vira escoamento no rio João Mendes?": "How much of a heavy rain becomes runoff in the João Mendes river?",
+    "Delimitei a bacia pelo modelo de elevação e calculei o escoamento para chuvas fortes. Pelo modelo, cerca de 65% de uma chuva de 25 anos escoa hoje. Não há calibração com medição do rio.": "I delineated the basin from an elevation model and estimated runoff for heavy rains. In the model, about 65% of a 25-year storm runs off today. It is not calibrated against river measurements.",
 
     // ferramentas
     "Como eu uso": "How I use",
