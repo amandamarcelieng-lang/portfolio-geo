@@ -1,12 +1,102 @@
 {
- "1": ["Pista de atletismo e coberturas claras onde antes havia verde: parece obra.", "A running track and bright roofs where there was green: it looks like construction work."],
- "2": ["Dúvida: o verde ficou marrom, sem construção visível. Pode ser vegetação seca, fogo ou água.", "Unclear: green turned brown with no visible construction. It could be dry vegetation, fire or water."],
- "3": ["Mata virou solo exposto ao lado da via.", "Forest turned into bare soil next to the road."],
- "4": ["Provável alarme falso: encosta junto ao mar mais amarronzada, sem obra visível.", "Probably a false alarm: a seaside slope looks browner, with no visible works."],
- "5": ["Parte do verde virou superfície clara, de obra ou pavimento.", "Part of the green area turned into a bright surface, from works or paving."],
- "6": ["Faixa verde junto à orla virou superfície clara: parece pavimento ou obra.", "A green strip by the shore turned bright: it looks like paving or works."],
- "7": ["Mata virou superfície clara no meio da encosta: obra, contenção ou corte de terreno.", "Forest turned into a bright surface mid-slope: works, slope containment or earth cut."],
- "8": ["Mata virou solo exposto ao lado de área já ocupada.", "Forest turned into bare soil next to an occupied area."],
- "9": ["Terreno verde virou telhados e solo exposto: ocupação nova.", "A green plot turned into roofs and bare soil: new occupation."],
- "10": ["Terreno com verde virou área limpa com cobertura nova.", "A plot with greenery became a cleared area with a new roof."]
+ "1": [
+  "Pista de atletismo e coberturas claras onde antes havia verde: parece obra.",
+  "A running track and bright roofs where there was green: it looks like construction work."
+ ],
+ "2": [
+  "Dúvida: o verde ficou marrom, sem construção visível. Pode ser vegetação seca, fogo ou água.",
+  "Unclear: green turned brown with no visible construction. It could be dry vegetation, fire or water."
+ ],
+ "3": [
+  "Mata virou solo exposto ao lado da via.",
+  "Forest turned into bare soil next to the road."
+ ],
+ "4": [
+  "Provável alarme falso: encosta junto ao mar mais amarronzada, sem obra visível.",
+  "Probably a false alarm: a seaside slope looks browner, with no visible works."
+ ],
+ "5": [
+  "Parte do verde virou superfície clara, de obra ou pavimento.",
+  "Part of the green area turned into a bright surface, from works or paving."
+ ],
+ "6": [
+  "Faixa verde junto à orla virou superfície clara: parece pavimento ou obra.",
+  "A green strip by the shore turned bright: it looks like paving or works."
+ ],
+ "7": [
+  "Mata virou superfície clara no meio da encosta: obra, contenção ou corte de terreno.",
+  "Forest turned into a bright surface mid-slope: works, slope containment or earth cut."
+ ],
+ "8": [
+  "Mata virou solo exposto ao lado de área já ocupada.",
+  "Forest turned into bare soil next to an occupied area."
+ ],
+ "9": [
+  "Terreno verde deu lugar a coberturas claras e solo exposto.",
+  "A green plot gave way to bright roofs and bare soil."
+ ],
+ "10": [
+  "Área com verde ficou sem vegetação, com cobertura clara nova.",
+  "A green area lost its vegetation and now has a new bright cover."
+ ],
+ "18": [
+  "Lote verde no meio do bairro virou área clara.",
+  "A green plot in the middle of the neighbourhood turned bright."
+ ],
+ "21": [
+  "Faixa verde na orla da lagoa virou superfície clara, com verde novo ao lado.",
+  "A green strip by the lagoon turned bright, with new greenery next to it."
+ ],
+ "22": [
+  "Clareira nova no meio da mata, com chão ou cobertura à mostra.",
+  "A new clearing inside the forest, showing bare ground or a cover."
+ ],
+ "24": [
+  "Parte de um trecho verde entre as casas virou solo ou construção.",
+  "Part of a green strip between houses turned into soil or buildings."
+ ],
+ "28": [
+  "Verde na encosta virou superfície muito clara, junto a uma grande área nova.",
+  "Greenery on the slope turned into a very bright surface, next to a large new area."
+ ],
+ "29": [
+  "Terreno verde junto às casas virou área clara.",
+  "A green plot next to houses turned bright."
+ ],
+ "32": [
+  "Vegetação virou solo claro junto à via.",
+  "Vegetation turned into bright soil next to the road."
+ ],
+ "34": [
+  "Verde entre a mata e as casas virou área construída.",
+  "Greenery between the forest and the houses became built-up."
+ ],
+ "36": [
+  "Vizinha da mancha 9: verde com construção pequena virou cobertura clara.",
+  "Next to patch 9: greenery with a small building became a bright roof."
+ ],
+ "45": [
+  "Lote verde virou área clara.",
+  "A green plot turned bright."
+ ],
+ "49": [
+  "Borda da mata junto às casas virou solo claro.",
+  "The forest edge next to houses turned into bright soil."
+ ],
+ "51": [
+  "Trecho de mata na borda do bairro virou área clara.",
+  "A patch of forest at the edge of the neighbourhood turned bright."
+ ],
+ "53": [
+  "Mata virou área clara ao lado da estrada.",
+  "Forest turned into a bright area beside the road."
+ ],
+ "55": [
+  "Junto à lagoa, a vegetação deu lugar a um trecho escuro, que pode ser água.",
+  "By the lagoon, vegetation gave way to a dark stretch, which may be water."
+ ],
+ "56": [
+  "Na ponta junto à lagoa, o verde virou cobertura clara.",
+  "At the tip by the lagoon, greenery became a bright roof."
+ ]
 }

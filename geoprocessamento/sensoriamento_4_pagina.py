@@ -12,7 +12,7 @@ M = [{k: v if k == "bairro" else v.replace(",", ".") for k, v in r.items()}
 # observações da conferência visual, uma por mancha: [PT, EN]
 OBS = json.load(open(os.path.join(DADOS, "conferencia_visual.json"), encoding="utf-8"))
 REL = "estudos/sensoriamento-remoto-niteroi"
-V = "?v=3"
+V = "?v=4"
 
 
 def br(v, c=1):
@@ -22,7 +22,7 @@ def br(v, c=1):
 # ---- ZIP do projeto: só o que o .qgz usa, mais as tabelas ----
 ZIP = os.path.join(EST, "AmandaRodrigues_SR_ProjetoQGIS.zip")
 USADOS = ["referencia.gpkg", "manchas.gpkg", "manchas.csv", "resumo.json", "rgb_2019.tif", "rgb_2026.tif",
-          "diferenca_ndvi.tif", "ndvi_antes_2019_2021.tif", "ndvi_depois_2024_2026.tif", "localizacao.gpkg"]
+          "diferenca_ndvi.tif", "ndvi_antes_2019_2021.tif", "ndvi_depois_2024_2026.tif", "localizacao.gpkg", "leitura_visual.csv"]
 LEIA = ("Projeto QGIS 3.44 do estudo de sensoriamento remoto em Niterói.\n"
         "Abra sensoriamento_remoto_niteroi.qgz. Os caminhos são relativos: mantenha a pasta dados junto.\n"
         "manchas.csv usa ponto e vírgula entre colunas e vírgula decimal. Amanda M. P. Rodrigues, estudante de Engenharia. Exercício acadêmico.\n")
@@ -32,40 +32,77 @@ with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(os.path.join(DADOS, n), "dados/" + n)
     z.writestr("LEIA-ME.txt", LEIA)
 
-TOP = M[:10]
 cenas_n = sum(len(v) for v in R["cenas"].values())
 # "fora" é quem não toca nenhuma unidade; manchas parcialmente dentro não entram
 fora_uc = sum(float(m["uc_integral_pct"]) == 0 for m in M)
 desde_2021 = sum(int(m["ano_queda"]) <= 2021 for m in M)
-sem_conferir = R["manchas"] - len(TOP)
+# grupo 1: primeiro as que tocam proteção integral, depois da maior para a menor
+G = {g: [m for m in M if int(m["grupo"]) == g] for g in (1, 2, 3)}
+G[1].sort(key=lambda m: (float(m["uc_integral_pct"]) == 0, int(m["id"])))
+NG = {g: len(G[g]) for g in G}
+HA = {g: R["grupos"][str(g)]["ha"] for g in G}
+var_n = [v["manchas"] for v in R["variacoes"].values()]
+leit = {k: sum(m["leitura_visual"] == k for m in M) for k in ("clara", "sutil", "duvidosa", "esperada")}
+g1_uc = sum(float(m["uc_integral_pct"]) > 0 for m in G[1])
+g1_uc_voltando = sum(float(m["uc_integral_pct"]) > 0 and m["voltando"] == "sim" for m in G[1])
+m9 = next(m for m in M if m["id"] == "9")
+assert m9["grupo"] == "1" and float(m9["dist_curso_m"]) <= 10, "revisar o texto de 'por onde começar'"
+
+
+def motivo(m):
+    if m["grupo"] == "3":
+        return "mudança esperada (pista de atletismo)" if m["leitura_visual"] == "esperada" else "leitura visual duvidosa"
+    if m["leitura_visual"] != "clara":
+        return "mudança sutil ou duvidosa na imagem"
+    if m["voltando"] == "sim":
+        return "o índice já volta a subir"
+    if int(m["ano_queda"]) < 2023:
+        return "queda anterior a 2023"
+    return "some com corte mais exigente"
+
+
 head = open(os.path.join(REPO, "estudo-emergencia.html"), encoding="utf-8").read()
 goat = head[head.index("<script data-goatcounter"):head.index("</body>")]
 icone = head[head.index('<link rel="icon"'):head.index('<link rel="apple-touch-icon"')]
 csp = head[head.index('<meta http-equiv="Content-Security-Policy"'):head.index('<meta name="viewport"')]
-TIT = "Onde Niterói perdeu vegetação e o que vale vistoriar?"
+TIT = "Onde a vegetação caiu em Niterói e o que vale conferir?"
 DESC = (f"Imagens Sentinel-2 de 2019 a 2026 apontam {R['manchas']} manchas com queda persistente de vegetação "
-        "em Niterói. Lista priorizada, antes e depois e pranchas no QGIS.")
+        f"em Niterói, {NG[1]} delas para conferir primeiro. Antes e depois e pranchas no QGIS.")
 
 linhas = []
-for m in TOP:
+for m in G[1]:
     i = int(m["id"])
     uc = "Sim" if float(m["uc_integral_pct"]) > 50 else ("Em parte" if float(m["uc_integral_pct"]) > 0 else "Não")
+    volta = '<p class="aviso sm">O índice já volta a subir.</p>' if m["voltando"] == "sim" else ""
     linhas.append(f"""<article class="card mc">
 <div class="mh"><span class="num">{i}</span><div><b>{m['bairro']}</b><small>{br(m['area_ha'], 2)} ha</small></div></div>
 <div class="par">
 <a href="{REL}/web/mancha{i:02d}_2019.jpg{V}" data-zoom><img src="{REL}/web/mancha{i:02d}_2019.jpg{V}" loading="lazy" alt="Mancha {i} no inverno de 2019"><span>2019</span></a>
 <a href="{REL}/web/mancha{i:02d}_2026.jpg{V}" data-zoom><img src="{REL}/web/mancha{i:02d}_2026.jpg{V}" loading="lazy" alt="Mancha {i} no inverno de 2026"><span>2026</span></a>
 </div>
-<p class="obs">{OBS[str(i)][0]}</p>
+<p class="obs">{OBS[str(i)][0]}</p>{volta}
 <p class="mut sm">NDVI {br(m['ndvi_antes'], 2)} → {br(m['ndvi_depois'], 2)}<br>Queda visível no índice desde {m['ano_queda']}<br>Em UC de proteção integral: {uc}<br>Curso d'água mais próximo: {br(m['dist_curso_m'], 0)} m</p>
 <a class="mapa" href="https://www.google.com/maps?q={m['latitude']},{m['longitude']}&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article>""")
 
+
+def tabela(g, titulo):
+    tr = "".join(f'<tr><td>{m["id"]}</td><td>{m["bairro"]}</td><td>{br(m["area_ha"], 2)} ha</td><td>{motivo(m)}</td>'
+                 f'<td><a href="https://www.google.com/maps?q={m["latitude"]},{m["longitude"]}&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr>'
+                 for m in G[g])
+    return (f'<details class="card grupo"><summary>{titulo}</summary><div class="rolar"><table><thead><tr><th>Nº</th><th>Bairro</th>'
+            f'<th>Área</th><th>Por que está aqui</th><th>Local</th></tr></thead><tbody>{tr}</tbody></table></div></details>')
+
+
+TIT2 = f"Conferir em imagem melhor: {NG[2]} manchas, {br(HA[2])} ha"
+TIT3 = f"Provável falso ou mudança esperada: {NG[3]} manchas, {br(HA[3])} ha"
+tabelas = tabela(2, TIT2) + tabela(3, TIT3)
+
 barras_max = max(h for _, _, h in R["por_bairro"][:8])
 barras = "".join(f'<div class="r"><b>{b}</b><div class="v"><u style="width:{h / barras_max * 78:.1f}%"></u>{br(h)} ha · {n}</div></div>'
                  for b, n, h in R["por_bairro"][:8])
-PR = [("01_OndeVistoriar", "Prancha 01", "Onde vistoriar"), ("02_DiferencaNDVI", "Prancha 02", "Quanto mudou"),
-      ("03_AntesDepois", "Prancha 03", "Antes e depois das 10")]
+PR = [("01_OndeVistoriar", "Prancha 01", "Onde conferir"), ("02_DiferencaNDVI", "Prancha 02", "Quanto mudou"),
+      ("03_AntesDepois", "Prancha 03", "Antes e depois do grupo 1")]
 pranchas = "".join(f'<a href="{REL}/AmandaRodrigues_SR_Prancha{a}.pdf{V}" target="_blank" rel="noopener">'
                    f'<img src="{REL}/AmandaRodrigues_SR_Prancha{a}.jpg{V}" loading="lazy" alt="{b}: {c}"><span>{b} · {c}</span></a>'
                    for a, b, c in PR)
@@ -80,6 +117,7 @@ FONTES = [
     ("Parque Estadual da Serra da Tiririca (INEA)", "http://www.inea.rj.gov.br/biodiversidade-territorio/conheca-as-unidades-de-conservacao/parque-estadual-da-serra-da-tiririca/"),
     ("Mapa 6 (Prefeitura de Niterói)", "https://urbanismo.niteroi.rj.gov.br/anexos/Plano%20Diretor/10.%20Plano%20Diretor%2092/15.%20PLANO%20DIRETOR%202019/01.%20Mapas/Mapa%206%20-%20Bacias%20Hidrogr%c3%a1ficas.pdf"),
     ("Overture Maps", "https://overturemaps.org"),
+    ("Parque Orla de Piratininga (Prefeitura de Niterói)", "https://prosustentavel.niteroi.rj.gov.br/wp-content/uploads/2024/10/PARQUE-ORLA-PIRATININGA-ALFREDO-SIRKIS-%E2%80%93-IMPLANTACAO-DE-INFRAESTRUTURA-SUSTENTAVEL-PARA-RECUPERACAO-SOCIOAMBIENTAL-DE-UM-SISTEMA-LAGUNAR-URBANO.pdf"),
 ]
 links = " · ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in FONTES)
 
@@ -139,7 +177,7 @@ a{{color:var(--deep)}}:focus-visible{{outline:3px solid var(--blue);outline-offs
 .mc{{padding:16px}}.mh{{display:flex;gap:12px;align-items:center;margin-bottom:10px}}.mh b{{display:block;line-height:1.2}}.mh small{{color:var(--mut);font-size:13.5px}}
 .num{{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #8e1b12;display:flex;align-items:center;justify-content:center;font-weight:800}}
 .par{{display:grid;grid-template-columns:1fr 1fr;gap:8px}}.par a{{position:relative;display:block;border-radius:12px;overflow:hidden}}.par img{{display:block;width:100%;height:auto;aspect-ratio:76/51;object-fit:cover}}.par span{{position:absolute;left:6px;bottom:6px;font-size:11.5px;font-weight:700;color:#fff;background:rgba(15,23,42,.66);border-radius:999px;padding:1px 8px}}
-.obs{{font-weight:700;font-size:14.5px;margin:10px 0 4px}}.mapa{{font-size:14px;font-weight:700;text-decoration:none}}
+.obs{{font-weight:700;font-size:14.5px;margin:10px 0 4px}}.aviso{{margin:0 0 4px;color:#8a4b00;font-weight:600}}.grupo{{margin-top:14px}}.grupo summary{{cursor:pointer;font-weight:800;font-size:17px;min-height:32px}}.rolar{{overflow-x:auto}}table{{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}}th,td{{text-align:left;padding:7px 8px;border-bottom:1px solid #dde5ee;vertical-align:top}}.mapa{{font-size:14px;font-weight:700;text-decoration:none}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}}
 .r{{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;font-size:15px}}.v{{display:flex;align-items:center;gap:8px;font-size:14px}}.v u{{display:block;height:9px;border-radius:5px;background:var(--red)}}
 .prs{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:16px 0 0}}.prs img{{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #d9e1ea}}.prs a{{text-decoration:none;font-weight:600;font-size:15px}}.prs span{{display:block;margin-top:8px}}
@@ -159,6 +197,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
   .tags{{gap:6px}}.tags span{{font-size:12.5px;padding:5px 10px}}
   .card{{padding:14px;border-radius:20px}}
   .ks{{gap:10px}}.k b{{font-size:32px}}
+  table{{font-size:12.5px}}th,td{{padding:6px 4px}}
   .r{{grid-template-columns:minmax(0,7.2em) minmax(0,1fr);gap:8px;font-size:14px}}
 }}
 </style>
@@ -167,15 +206,15 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <header class="band" style="padding-bottom:10px"><div class="in">
 <div class="nav"><a class="logo" href="index.html"><span class="dot"></span>Amanda M. P. Rodrigues</a><a class="btn" href="index.html#destaques">← Início</a></div>
 <span class="chip">Estudo de caso · Sensoriamento remoto · Geoprocessamento</span>
-<h1>Onde Niterói <em>perdeu vegetação</em> e o que vale vistoriar?</h1>
-<p class="mut">Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. O resultado é uma lista por tamanho, para decidir por onde começar a olhar.</p>
+<h1>Onde a vegetação <em>caiu em Niterói</em> e o que vale conferir?</h1>
+<p class="mut">Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, para decidir por onde começar a olhar.</p>
 <div class="tags" role="list" aria-label="Ferramentas e dados"><span role="listitem">Sentinel-2, 10 m</span><span role="listitem">NDVI</span><span role="listitem">Python</span><span role="listitem">GDAL</span><span role="listitem">QGIS 3.44</span><span role="listitem">Censo 2022</span><span role="listitem">SIGeo Niterói</span></div>
 </div></header>
 <section class="band" style="padding-block:6px"><div class="in ks">
-<div class="card k hot"><b>{R['manchas']}</b><span>manchas de 0,25 ha ou mais com queda persistente</span></div>
+<div class="card k"><b>{R['manchas']}</b><span>manchas de 0,25 ha ou mais com queda persistente</span></div>
 <div class="card k"><b>{br(R['manchas_ha'])} ha</b><span>é a soma delas, de {br(R['vegetada_antes_ha'], 0)} ha que tinham vegetação</span></div>
-<div class="card k"><b>{br(R['top10_ha'])} ha</b><span>estão nas 10 maiores</span></div>
-<div class="card k"><b>{fora_uc} de {R['manchas']}</b><span>ficam inteiramente fora das unidades de proteção integral</span></div>
+<div class="card k hot"><b>{NG[1]}</b><span>para conferir primeiro, somando {br(HA[1])} ha</span></div>
+<div class="card k"><b>{R['em_todas_variacoes']} de {R['manchas']}</b><span>aparecem em todas as variações de corte e período testadas</span></div>
 </div></section>
 <section class="band"><div class="in"><div class="card">
 <div class="seg" role="group" aria-label="O que comparar com 2019">
@@ -191,30 +230,38 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <input id="arraste" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar">
 </div>
 <div class="leg" data-leg="depois_2026"><span><i style="background:#ffd60a"></i>Contorno das manchas</span></div>
-<div class="leg" data-leg="manchas" hidden><span><i style="background:#c0392b"></i>Queda persistente</span><span><i style="background:#fff;border-radius:50%"></i>Número das 10 maiores</span><span><i style="background:#bfe0c4"></i>Proteção integral</span><span><i style="background:#4f8fc4"></i>Cursos d'água</span></div>
+<div class="leg" data-leg="manchas" hidden><span><i style="background:#c0392b"></i>Conferir primeiro (numeradas)</span><span><i style="background:#f2a33c"></i>Conferir em imagem melhor</span><span><i style="background:#a7b0ba"></i>Provável falso ou esperado</span><span><i style="background:#bfe0c4"></i>Proteção integral</span><span><i style="background:#4f8fc4"></i>Cursos d'água</span></div>
 <div class="leg" data-leg="diferenca" hidden><span><i style="background:#b3261e"></i>Queda de 0,20 ou mais</span><span><i style="background:#f0a37c"></i>Queda de 0,10 a 0,20</span><span><i style="background:#f3f2ec"></i>Pouca mudança</span><span><i style="background:#5a9e6f"></i>Ganho de mais de 0,10</span></div>
 </div></div></section>
 <section class="band" style="padding-top:0"><div class="in">
-<h2>As 10 maiores, <em>uma a uma</em></h2>
-<p class="mut">A frase em negrito descreve o que aparece ao comparar as duas imagens. Em 10 metros dá para notar que algo mudou, mas não a causa. Pode ser obra licenciada, poda, fogo, pedreira ou sombra. Só a vistoria ou uma imagem de alta resolução responde.</p>
-<p class="mut sm">Só estas {len(TOP)} passaram por conferência visual. As outras {sem_conferir} ainda não foram olhadas uma a uma.</p>
-<p class="card comeco"><b>Por onde começar:</b> manchas 3, 8 e 9. Nelas a vegetação virou solo exposto ou ocupação, e o contorno toca um curso d'água do mapa.</p>
+<h2>Conferir <em>primeiro</em></h2>
+<p class="card comeco"><b>Isto não é denúncia.</b> O satélite mostra que a vegetação mudou, não o motivo nem se havia autorização. Pode ser obra licenciada ou pública, poda, fogo ou erro da leitura. Aparecer dentro de proteção integral no mapa também não significa irregularidade, e nada aqui aponta responsável.</p>
+<p class="mut">Entram aqui as manchas em que a mudança é clara nas imagens e que, além disso, tocam uma unidade de proteção integral, ou caíram de 2023 em diante, não se recuperaram e continuam aparecendo com um corte mais exigente. A frase em negrito descreve o que se vê. Em 10 metros dá para notar que algo mudou, mas não a causa: pode ser obra licenciada, poda, fogo ou pedreira.</p>
+<p class="mut sm">As {g1_uc} primeiras tocam proteção integral. Em {g1_uc_voltando} delas o índice já volta a subir; ficaram no grupo por estarem em área protegida.</p>
+<p class="card comeco"><b>Por onde começar:</b> mancha 9, em Camboinhas. O NDVI foi de {br(m9['ndvi_2023'], 2)} em 2023 para {br(m9['ndvi_2026'], 2)} em 2026, o contorno toca um curso d'água e parte dela está em proteção integral.</p>
+<p class="mut sm">As manchas 21, 29, 32 e 55 ficam na orla de Piratininga, onde a Prefeitura tem o projeto do Parque Orla de Piratininga. Parte das mudanças ali pode ser obra pública; os locais ainda não foram comparados com o projeto.</p>
 <div class="lista">{''.join(linhas)}</div>
+<h2 style="margin-top:34px">Os outros <em>dois grupos</em></h2>
+<p class="mut">Continuam na lista, mas pedem outra conferência antes de uma ida a campo.</p>
+{tabelas}
 </div></section>
 <section class="band" style="padding-top:0"><div class="in two">
 <div class="card"><h2>Bairros com <em>mais área</em></h2><p class="mut sm">Hectares e número de manchas. Bairros do Censo 2022.</p>{barras}</div>
 <div class="card"><h2>O resultado <em>muda</em> com o corte</h2><p class="mut sm">O tamanho da queda que entra na conta é uma escolha, e ela pesa. Área de pixels que tinham vegetação antes e continuaram baixos em 2025 e em 2026, ainda sem descartar as manchas pequenas:</p>
 <ul><li>queda de 0,15 ou mais: <b>{br(s['-0.15'])} ha</b></li><li>queda de 0,20 ou mais (a usada aqui): <b>{br(s['-0.2'])} ha</b></li><li>queda de 0,25 ou mais: <b>{br(s['-0.25'])} ha</b></li></ul>
 <p class="mut sm">A Prancha 02 e a camada Diferença mostram {br(R['dif_ha']['queda_020'], 0)} ha com queda de 0,20 ou mais porque contam todo pixel de terra, sem esses dois filtros.</p>
-<p class="mut sm">Por isso a lista serve para priorizar a vistoria, não para dizer quanto Niterói desmatou.</p></div>
+<p class="mut sm">Mudando o corte, o período ou a vegetação mínima, o total de manchas vai de {min(var_n)} a {max(var_n)}, e {R['em_todas_variacoes']} das {R['manchas']} aparecem em todas as variações.</p>
+<p class="mut sm">Por isso a lista serve para priorizar a conferência, não para dizer quanto Niterói desmatou.</p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs">{pranchas}</div></div></div></section>
-<section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl">{downloads}<a href="{REL}/qgis/dados/manchas.csv{V}" download>Lista das manchas<small>Todas as {R['manchas']}, CSV</small></a><a href="{REL}/AmandaRodrigues_SR_ProjetoQGIS.zip{V}" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
+<section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl">{downloads}<a href="{REL}/qgis/dados/manchas.csv{V}" download>Lista das manchas<small>Todas as {R['manchas']}, com grupo, CSV</small></a><a href="{REL}/AmandaRodrigues_SR_ProjetoQGIS.zip{V}" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>Como foi feito e <em>até onde vale</em></h2>
 <ul>
 <li><b>Imagens.</b> Sentinel-2 L2A, de junho a setembro, {cenas_n} datas com pouca nuvem entre 2019 e 2026. De cada inverno entra a mediana dos pixels sem nuvem.</li>
 <li><b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de 2024 a 2026. Assim uma única data ruim não decide o resultado. Em {desde_2021} manchas a queda já aparece em 2021, ainda dentro do período anterior. Nelas a mediana dos três anos tende a ficar com o valor de 2019 ou 2020, então a comparação continua valendo.</li>
 <li><b>O que entra.</b> Pixel com NDVI de 0,50 ou mais no antes, queda de 0,20 ou mais, e ainda pelo menos 0,15 abaixo em 2025 e em 2026. Manchas menores que 0,25 ha ficam de fora.</li>
+<li><b>Três grupos.</b> As {R['manchas']} foram comparadas nas imagens de 2019 e 2026: {leit['clara']} com mudança clara, {leit['sutil']} sutil, {leit['duvidosa']} duvidosa e {leit['esperada']} esperada. Essa leitura está na coluna leitura_visual do CSV. "Corte mais exigente" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. {fora_uc} manchas ficam inteiramente fora da proteção integral.</li>
+<li><b>Validação.</b> Ainda não houve conferência com imagem de alta resolução nem visita a campo, então não sei quantas das manchas se confirmam.</li>
 <li><b>O que não entra.</b> Causa, legalidade e licença não foram avaliadas, e não houve visita a campo. Relevo e sombra de inverno podem criar falso alarme.</li>
 <li><b>Referências.</b> Limite, vizinhos e bairros do IBGE (Censo 2022). Unidades de conservação do SIGeo Niterói e do INEA. Cursos d'água do Mapa 6 da Prefeitura (2019); a distância é em planta e não indica impacto. Água mascarada com ESA WorldCover 2021 e lagoas do Overture Maps, © OpenStreetMap contributors. Imagens: Copernicus Sentinel, dados modificados, via Earth Search na AWS. Consulta em 01/01/2027.</li>
 <li><b>Links das fontes.</b> {links}.</li>
@@ -224,7 +271,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 </div></div></section>
 <dialog id="zoom" aria-label="Imagem ampliada"><button type="button" aria-label="Fechar">✕</button><img alt=""></dialog>
 <script src="idioma/estudo-sensoriamento.js{V}"></script>
-<script src="idioma.js?v=2"></script>
+<script src="idioma.js?v=3"></script>
 <script>
 {{
 const $=i=>document.getElementById(i),BASE="{REL}/web/",V="{V}";

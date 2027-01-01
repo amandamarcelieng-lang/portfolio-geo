@@ -499,5 +499,46 @@
   "queda_010_020": 592.92,
   "estavel": 10809.08,
   "ganho": 1209.66
- }
+ },
+ "variacoes": {
+  "queda_015": {
+   "manchas": 87,
+   "ha": 45.69
+  },
+  "queda_025": {
+   "manchas": 40,
+   "ha": 19.57
+  },
+  "antes_060": {
+   "manchas": 43,
+   "ha": 20.21
+  },
+  "antes_2019_2020": {
+   "manchas": 66,
+   "ha": 31.51
+  },
+  "depois_2025_2026": {
+   "manchas": 63,
+   "ha": 31.37
+  },
+  "persistir_2024_2026": {
+   "manchas": 48,
+   "ha": 23.24
+  }
+ },
+ "grupos": {
+  "1": {
+   "manchas": 18,
+   "ha": 7.86
+  },
+  "2": {
+   "manchas": 35,
+   "ha": 15.2
+  },
+  "3": {
+   "manchas": 8,
+   "ha": 6.23
+  }
+ },
+ "em_todas_variacoes": 25
 }

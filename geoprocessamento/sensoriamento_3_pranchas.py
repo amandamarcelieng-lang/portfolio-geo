@@ -25,23 +25,44 @@ def br(v, casas=1):
     return f"{v:,.{casas}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-# ---- pontos numerados das 10 maiores ----
+# ---- pontos numerados do grupo 1 (conferir primeiro) ----
 ds = ogr.Open(MAN, 1)
-if ds.GetLayerByName("top10"):
-    ds.DeleteLayer("top10")
+for velha in ("top10", "numeros"):
+    if ds.GetLayerByName(velha):
+        ds.DeleteLayer(velha)
 sr = ds.GetLayerByName("manchas").GetSpatialRef()
-pt = ds.CreateLayer("top10", sr, ogr.wkbPoint)
+pt = ds.CreateLayer("numeros", sr, ogr.wkbPoint)
 pt.CreateField(ogr.FieldDefn("id", ogr.OFTInteger))
-TOP = []
+G1 = []
 for f in ds.GetLayerByName("manchas"):
-    if f["id"] <= 10:
-        TOP.append((f.items(), f.GetGeometryRef().GetEnvelope()))
+    if f["grupo"] == 1:
+        G1.append((f.items(), f.GetGeometryRef().GetEnvelope()))
         n = ogr.Feature(pt.GetLayerDefn())
         n["id"] = f["id"]
         n.SetGeometry(f.GetGeometryRef().PointOnSurface())
         pt.CreateFeature(n)
+# afasta os números que ficariam um em cima do outro no mapa (menos de 400 m = 5 mm na escala)
+pts = [f for f in pt]
+for _ in range(20):
+    for a in pts:
+        for b in pts:
+            ga, gb = a.GetGeometryRef(), b.GetGeometryRef()
+            dx, dy = gb.GetX() - ga.GetX(), gb.GetY() - ga.GetY()
+            d = (dx * dx + dy * dy) ** 0.5
+            if a.GetFID() < b.GetFID() and d < 400:
+                ux, uy = (dx / d, dy / d) if d else (1.0, 0.0)
+                k = (400 - d) / 2 + 1
+                for f, sinal in ((a, -1), (b, 1)):
+                    g = f.GetGeometryRef().Clone()
+                    g.SetPoint_2D(0, g.GetX() + sinal * ux * k, g.GetY() + sinal * uy * k)
+                    f.SetGeometry(g)
+for f in pts:
+    pt.SetFeature(f)
 ds = None
-TOP.sort(key=lambda t: t[0]["id"])
+# primeiro as que tocam proteção integral; dentro de cada bloco, da maior para a menor
+G1.sort(key=lambda t: (t[0]["uc_integral_pct"] == 0, t[0]["id"]))
+GRUPOS = ((1, "Conferir primeiro", "#c0392b", "#8e1b12"), (2, "Conferir em imagem melhor", "#f2a33c", "#9a5b0a"),
+          (3, "Provável falso ou mudança esperada", "#a7b0ba", "#5f6b78"))
 
 # ---- estilo de referência (projeto da emergência) ----
 tmp = tempfile.mkdtemp()
@@ -112,9 +133,12 @@ uc_linha = [preench(vetor(REF, c, n + " (contorno)"), "0,0,0,0", "#1f6f45", 0.3)
             (("uc_integral", "UC de proteção integral"), ("parnit", "PARNIT"), ("peset", "PESET"))]
 cursos = vetor(REF, "cursos", "Cursos d'água (Mapa 6, 2019)")
 cursos.setRenderer(QgsSingleSymbolRenderer(QgsLineSymbol.createSimple({"color": "#4f8fc4", "width": "0.25"})))
-manchas = preench(vetor(MAN, "manchas", "Queda persistente de vegetação"), "#c0392b", "#8e1b12", 0.25)
+manchas = vetor(MAN, "manchas", "Queda persistente de vegetação, por grupo")
+manchas.setRenderer(QgsCategorizedSymbolRenderer("grupo", [QgsRendererCategory(
+    g, QgsFillSymbol.createSimple({"color": cor, "outline_color": borda, "outline_width": "0.25"}), nome)
+    for g, nome, cor, borda in GRUPOS]))
 manchas_c = preench(vetor(MAN, "manchas", "Contorno das manchas"), "0,0,0,0", "#ffd60a", 0.35)
-top = vetor(MAN, "top10", "10 maiores (número = posição)")
+top = vetor(MAN, "numeros", "Números do grupo 1")
 top.setRenderer(QgsSingleSymbolRenderer(QgsMarkerSymbol.createSimple(
     {"name": "circle", "size": "4.6", "color": "#ffffff", "outline_color": "#8e1b12", "outline_width": "0.5"})))
 pal = QgsPalLayerSettings()
@@ -218,12 +242,12 @@ def montar(num, nome, titulo, camadas, legenda, linhas, notas):
         texto(lay, 299, y, rot)
         texto(lay, 377, y, val)
     texto(lay, 299, 203, notas)
-    texto(lay, 303, 251, "ÁREAS A VISTORIAR EM NITERÓI")
+    texto(lay, 303, 251, "ÁREAS A CONFERIR EM NITERÓI")
     texto(lay, 303, 258, f"Prancha {num}/03 · A3 · Escala 1:75.000 · Janeiro/2027\n"
                          "Projeção UTM, fuso 23S · Datum SIRGAS 2000 (EPSG:31983)\n"
                          "Elaboração: Amanda M. P. Rodrigues, estudante de Engenharia")
-    texto(lay, 303, 273, "EXERCÍCIO ACADÊMICO. Sem responsabilidade técnica, sem ART/TRT.\n"
-                         "Queda de NDVI não prova supressão: exige vistoria.")
+    texto(lay, 303, 273, "EXERCÍCIO ACADÊMICO, sem ART/TRT. NÃO É DENÚNCIA.\n"
+                         "Queda de NDVI não prova supressão nem irregularidade.")
     rod = em(lay, QgsLayoutItemLabel, 18, 273)
     rod.setText(FONTES)
     rod.attemptResize(QgsLayoutSize(274, 11))
@@ -233,15 +257,25 @@ def montar(num, nome, titulo, camadas, legenda, linhas, notas):
 NOTAS = ("Antes: mediana do NDVI nos invernos de 2019 a 2021. Depois: 2024 a 2026.\n"
          "Mancha: NDVI antes de 0,50 ou mais, queda de 0,20 ou mais, ainda baixo em 2025 e em 2026, "
          "com pelo menos 0,25 ha. Pixel de 10 m.")
-p1 = montar("01", "Prancha 01 - Onde vistoriar", "ONDE VISTORIAR  ·  VEGETAÇÃO QUE CAIU E NÃO VOLTOU (2019–2026)",
+def grupo_txt(g):
+    d = R["grupos"][str(g)]
+    return f"{d['manchas']} · {br(d['ha'])} ha"
+
+
+NOTAS_G = ("Grupo 1: mudança clara nas imagens e, além disso, toca proteção integral, ou a queda é de 2023 em diante, "
+           "sem recuperação e se mantém com corte mais exigente. Grupo 3: leitura visual duvidosa ou mudança esperada, "
+           "fora de proteção integral. Grupo 2: o restante.\n"
+           "Não é denúncia: estar em proteção integral no mapa não significa irregularidade.\n"
+           "Mancha: NDVI de 2019–2021 de 0,50 ou mais, queda de 0,20 ou mais em 2024–2026, pelo menos 0,25 ha. Pixel de 10 m.")
+p1 = montar("01", "Prancha 01 - Onde conferir", "ONDE CONFERIR  ·  TRÊS GRUPOS DE PRIORIDADE  ·  QUEDA DE VEGETAÇÃO 2019–2026",
             [top, manchas] + uc_linha + [cursos, lagoas, bairros, contorno] + uc + [limite, vizinhos],
-            [(top, "10 maiores (número = posição)"), (manchas, "Queda persistente de vegetação"),
+            [(manchas, "Manchas (número = grupo 1)"),
              (uc[0], "Unidade de proteção integral"), (bairros, "Bairros (Censo 2022)"), (cursos, "Cursos d'água"), (lagoas, "Lagoas"),
              (vizinhos, "Municípios vizinhos (IBGE)")],
-            [("Área com vegetação em 2019–2021", br(R["vegetada_antes_ha"], 0) + " ha"),
-             ("Manchas com queda persistente", str(R["manchas"])),
-             ("Área somada das manchas", br(R["manchas_ha"]) + " ha"),
-             ("As 10 maiores somam", br(R["top10_ha"]) + " ha")], NOTAS)
+            [("1 · Conferir primeiro", grupo_txt(1)),
+             ("2 · Conferir em imagem melhor", grupo_txt(2)),
+             ("3 · Provável falso ou esperado", grupo_txt(3)),
+             ("Total detectado", f"{R['manchas']} · {br(R['manchas_ha'])} ha")], NOTAS_G)
 
 a = gdal.Open(os.path.join(DADOS, "diferenca_ndvi.tif")).ReadAsArray()
 v = a[a != -9999]
@@ -269,7 +303,7 @@ for it in list(p3.items()):
         p3.removeLayoutItem(it)
 for it in manter[1:]:
     it.attemptResize(QgsLayoutSize(396, 11))
-manter[2].setText("ANTES E DEPOIS  ·  AS 10 MAIORES MANCHAS  ·  INVERNOS DE 2019 E 2026")
+manter[2].setText("ANTES E DEPOIS  ·  GRUPO 1: CONFERIR PRIMEIRO  ·  INVERNOS DE 2019 E 2026")
 
 
 def rotulo(lay, t, x, y, w, h, tam=7.5, neg=False, cor="#15202a"):
@@ -287,16 +321,18 @@ def rotulo(lay, t, x, y, w, h, tam=7.5, neg=False, cor="#15202a"):
 
 
 CHIPS = {}
-LW, LH = 76.0, 51.0
-for i, (p, env) in enumerate(TOP):
-    col, grupo = i % 5, i // 5
-    x, y0 = 12 + col * 80.0, 25 + grupo * 121.0
-    rotulo(p3, f"{p['id']} · {p['bairro']} · {br(p['area_ha'], 2)} ha", x, y0, LW, 5, 7.5, True)
+assert len(G1) <= 20, "a grade da prancha 03 tem 20 posições"
+LW, LH = 47.5, 40.0
+for i, (p, env) in enumerate(G1):
+    col, lin = i % 4, i // 4
+    x0, y0 = 12 + col * 100.0, 25 + lin * 49.0
+    uc_txt = f" · UC {br(p['uc_integral_pct'], 0)}%" if p["uc_integral_pct"] else ""
+    rotulo(p3, f"{p['id']} · {p['bairro']} · {br(p['area_ha'], 2)} ha{uc_txt}", x0, y0, 97, 4.5, 7.2, True)
     cx, cy = (env[0] + env[1]) / 2, (env[2] + env[3]) / 2
-    larg = max(450.0, 1.8 * (env[1] - env[0]), 1.8 * (env[3] - env[2]) * LW / LH)
+    larg = max(330.0, 1.8 * (env[1] - env[0]), 1.8 * (env[3] - env[2]) * LW / LH)
     alt = larg * LH / LW
     for k, (ano, rgb) in enumerate((("2019", rgb19), ("2026", rgb26))):
-        y = y0 + 6 + k * (LH + 6.5)
+        x, y = x0 + k * (LW + 1.5), y0 + 5
         m = QgsLayoutItemMap(p3)
         p3.addLayoutItem(m)
         m.attemptMove(QgsLayoutPoint(x, y))
@@ -306,10 +342,12 @@ for i, (p, env) in enumerate(TOP):
         m.setBackgroundColor(QColor("#dcebf5"))
         m.setFrameEnabled(True)
         m.setExtent(QgsRectangle(cx - larg / 2, cy - alt / 2, cx + larg / 2, cy + alt / 2))
-        rotulo(p3, ano, x + 1.5, y + LH + 0.4, 30, 4.5, 7, False, "#4a5868")
+        r = rotulo(p3, ano, x + 0.8, y + LH - 4.8, 9, 4, 7, True, "#ffffff")
+        r.setBackgroundEnabled(True)
+        r.setBackgroundColor(QColor(15, 23, 42, 190))
         CHIPS[(p["id"], ano)] = QRectF(x, y, LW, LH)
 rotulo(p3, "Contorno amarelo: mancha detectada. Mesmo realce de cor nas duas datas (mediana das cenas sem nuvem de cada inverno).\n"
-           "Exercício acadêmico, sem ART/TRT. A imagem de 10 m mostra que algo mudou, não a causa. "
+           "Não é denúncia: a imagem de 10 m mostra que algo mudou, não a causa, a licença nem o responsável. Sem ART/TRT.\n"
            "Amanda M. P. Rodrigues, estudante de Engenharia · Prancha 03/03 · Janeiro/2027 · Contém dados Copernicus Sentinel modificados.",
        12, 273, 396, 11, 7)
 
@@ -349,9 +387,11 @@ for nome, lay in web_layouts.items():
     s = QgsLayoutExporter.ImageExportSettings()
     s.dpi = 1400 / 274 * 25.4
     assert QgsLayoutExporter(lay).exportToImage(os.path.join(WEB, nome + ".jpg"), s) == QgsLayoutExporter.Success
+for velho in glob.glob(os.path.join(WEB, "mancha[0-9]*.jpg")):
+    os.remove(velho)
 ex = QgsLayoutExporter(p3)
 for (i, ano), r in CHIPS.items():
-    img = ex.renderRegionToImage(r, QSize(), 180)
+    img = ex.renderRegionToImage(r, QSize(), 220)
     assert img.save(os.path.join(WEB, f"mancha{i:02d}_{ano}.jpg"), "JPG", 88)
 
 assert prj.write()
