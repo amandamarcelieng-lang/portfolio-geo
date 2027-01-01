@@ -19,6 +19,13 @@ def _en(v, c=1):
 
 
 blocos, textos = {}, {}
+NOMES_OBRA = {"Parque Orla de Piratininga": "Piratininga Waterfront Park", "Terminal do Caramujo": "Caramujo Bus Terminal",
+              "Parque Poliesportivo da Concha Acústica": "Concha Acústica Sports Park"}
+
+
+def obra_en(m):
+    inicio = "Inside a public works area" if int(m["obra_publica_pct"]) >= 50 else "Partly inside a public works area"
+    return f"{inicio}: {NOMES_OBRA[m['obra_publica']]}"
 
 
 def bloco(pt, en):
@@ -31,16 +38,16 @@ def texto(pt, en):
     textos[pt] = en
 
 
-bloco('Onde a vegetação <em>caiu em Niterói</em> e o que vale conferir?', 'Where vegetation <em>dropped in Niterói</em> and what is worth checking?')
+bloco('Onde a vegetação <em>mudou em Niterói?</em> Um estudo com imagens de satélite', 'Where did vegetation <em>change in Niterói?</em> A study with satellite imagery')
 texto("Estudo de caso · Sensoriamento remoto · Geoprocessamento", "Case study · Remote sensing · GIS")
-texto("Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, para decidir por onde começar a olhar.",
-      "I compared satellite images from the winters of 2019 to 2026 to find places where vegetation dropped and did not come back. The patches were split into three groups, to decide where to look first.")
+texto("Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, conforme o quanto a mudança é evidente.",
+      "I compared satellite images from the winters of 2019 to 2026 to find places where vegetation dropped and did not come back. The patches were split into three groups, according to how evident the change is.")
 texto("Censo 2022", "2022 Census")
 texto("manchas de 0,25 ha ou mais com queda persistente", "patches of 0.25 ha or more with persistent loss")
 texto(f"é a soma delas, de {br(R['vegetada_antes_ha'], 0)} ha que tinham vegetação",
       f"is their total, out of {_en(R['vegetada_antes_ha'], 0)} ha that had vegetation")
 texto(f"{br(R['manchas_ha'])} ha", f"{_en(R['manchas_ha'])} ha")
-texto(f"para conferir primeiro, somando {br(HA[1])} ha", f"to check first, totalling {_en(HA[1])} ha")
+texto(f"com mudança mais evidente, somando {br(HA[1])} ha", f"with the most evident change, totalling {_en(HA[1])} ha")
 texto(f"{R['em_todas_variacoes']} de {R['manchas']}", f"{R['em_todas_variacoes']} of {R['manchas']}")
 texto("aparecem em todas as variações de corte e período testadas", "show up in every threshold and period variation tested")
 texto("Imagem 2026", "2026 image")
@@ -53,21 +60,20 @@ texto("Arraste para comparar", "Drag to compare")
 texto("O que comparar com 2019", "What to compare with 2019")
 texto("Niterói vista pelo Sentinel-2 no inverno de 2019", "Niterói seen by Sentinel-2 in winter 2019")
 texto("Camada comparada com a imagem de 2019", "Layer compared with the 2019 image")
-for pt, en in (("Contorno das manchas", "Patch outline"), ("Conferir primeiro (numeradas)", "Check first (numbered)"), ("Conferir em imagem melhor", "Check on a better image"),
+for pt, en in (("Contorno das manchas", "Patch outline"), ("Em área de obra pública (numeradas)", "Inside a public works area (numbered)"),
+               ("No mapa, na lista e nos quadros, essas manchas aparecem em roxo.", "On the map, in the list and in the cards, these patches are shown in purple."), ("Mudança mais evidente (numeradas)", "Most evident change (numbered)"), ("Mudança a confirmar", "Change to be confirmed"),
                ("Provável falso ou esperado", "Likely false or expected"), ("Proteção integral", "Strict protection"),
                ("Cursos d'água", "Waterways"), ("Queda de 0,20 ou mais", "Drop of 0.20 or more"),
                ("Queda de 0,10 a 0,20", "Drop of 0.10 to 0.20"), ("Pouca mudança", "Little change"),
                ("Ganho de mais de 0,10", "Gain above 0.10")):
     texto(pt, en)
-bloco('Conferir <em>primeiro</em>', 'Check <em>first</em>')
-texto("Entram aqui as manchas em que a mudança é clara nas imagens e que, além disso, tocam uma unidade de proteção integral, ou caíram de 2023 em diante, não se recuperaram e continuam aparecendo com um corte mais exigente. A frase em negrito descreve o que se vê. Em 10 metros dá para notar que algo mudou, mas não a causa: pode ser obra licenciada, poda, fogo ou pedreira.",
-      "This group holds the patches where the change is clear in the images and that also either touch a strictly protected area, or dropped from 2023 onwards, have not recovered and still show up with a stricter threshold. The bold sentence describes what is visible. At 10 metres you can tell something changed, but not why: it may be licensed works, pruning, fire or quarrying.")
-texto(f"As {g1_uc} primeiras tocam proteção integral. Em {g1_uc_voltando} delas o índice já volta a subir; ficaram no grupo por estarem em área protegida.",
-      f"The first {g1_uc} touch a strictly protected area. In {g1_uc_voltando} of them the index is already rising again; they stay in the group because they are in protected land.")
-bloco(f"<b>Por onde começar:</b> mancha 9, em Camboinhas. O NDVI foi de {br(m9['ndvi_2023'], 2)} em 2023 para {br(m9['ndvi_2026'], 2)} em 2026, o contorno toca um curso d'água e parte dela está em proteção integral.",
-      f"<b>Where to start:</b> patch 9, in Camboinhas. NDVI went from {_en(m9['ndvi_2023'], 2)} in 2023 to {_en(m9['ndvi_2026'], 2)} in 2026, the outline touches a waterway and part of it is strictly protected.")
-texto("As manchas 21, 29, 32 e 55 ficam na orla de Piratininga, onde a Prefeitura tem o projeto do Parque Orla de Piratininga. Parte das mudanças ali pode ser obra pública; os locais ainda não foram comparados com o projeto.",
-      "Patches 21, 29, 32 and 55 are on the Piratininga lagoon shore, where the City Hall has the Piratininga Waterfront Park project. Some of the changes there may be public works; the locations have not yet been compared with the project.")
+bloco('Mudança <em>mais evidente</em>', '<em>Most evident</em> change')
+texto("Entram aqui as manchas em que a mudança é clara nas imagens, o índice não voltou a subir e que continuam aparecendo com um corte mais exigente. A frase em negrito descreve o que se vê. Em 10 metros dá para notar que algo mudou, mas não a causa: pode ser obra licenciada, poda, fogo ou pedreira.",
+      "This group holds the patches where the change is clear in the images, the index has not risen again and the patch still shows up with a stricter threshold. The bold sentence describes what is visible. At 10 metres you can tell something changed, but not why: it may be licensed works, pruning, fire or quarrying.")
+texto(f"Das {NG[1]}, {g1_uc} tocam uma unidade de proteção integral no mapa, o que não significa irregularidade.",
+      f"Of the {NG[1]}, {g1_uc} touch a strictly protected area on the map, which does not mean anything irregular.")
+bloco(f"<b>Um exemplo de leitura:</b> mancha 9, em Camboinhas. O NDVI foi de {br(m9['ndvi_2023'], 2)} em 2023 para {br(m9['ndvi_2026'], 2)} em 2026, e na imagem o verde deu lugar a coberturas claras e solo exposto.",
+      f"<b>A reading example:</b> patch 9, in Camboinhas. NDVI went from {_en(m9['ndvi_2023'], 2)} in 2023 to {_en(m9['ndvi_2026'], 2)} in 2026, and on the image green gave way to bright roofs and bare soil.")
 bloco("<b>Isto não é denúncia.</b> O satélite mostra que a vegetação mudou, não o motivo nem se havia autorização. Pode ser obra licenciada ou pública, poda, fogo ou erro da leitura. Aparecer dentro de proteção integral no mapa também não significa irregularidade, e nada aqui aponta responsável.",
       "<b>This is not an accusation.</b> The satellite shows that vegetation changed, not why or whether it was authorised. It may be licensed or public works, pruning, fire or a misreading. Falling inside a strictly protected area on the map does not mean anything irregular either, and nothing here points to anyone responsible.")
 for m in G[1]:
@@ -83,17 +89,51 @@ for m in G[1]:
     for ano in (2019, 2026):
         texto(f"Mancha {i} no inverno de {ano}", f"Patch {i} in winter {ano}")
 bloco('Os outros <em>dois grupos</em>', 'The other <em>two groups</em>')
-texto("Continuam na lista, mas pedem outra conferência antes de uma ida a campo.", "They stay on the list, but need another check before a site visit.")
-texto(TIT2, f"Check on a better image: {NG[2]} patches, {_en(HA[2])} ha")
+texto("Aqui a leitura é menos segura. Uma imagem de alta resolução ajudaria a confirmar.", "Here the reading is less certain. A high-resolution image would help to confirm it.")
+texto(TIT2, f"Change to be confirmed: {NG[2]} patches, {_en(HA[2])} ha")
 texto(TIT3, f"Likely false or expected change: {NG[3]} patches, {_en(HA[3])} ha")
-for pt, en in (("Nº", "No."), ("Bairro", "Neighbourhood"), ("Área", "Area"), ("Por que está aqui", "Why it is here"), ("Local", "Location"), ("mapa", "map")):
+for pt, en in (("Nº", "No."), ("Bairro", "Neighbourhood"), ("Área", "Area"), ("Nativa 2019 (MapBiomas)", "Native 2019 (MapBiomas)"), ("Nativa (INEA)", "Native (INEA)"), ("Por que está aqui", "Why it is here"), ("Local", "Location"), ("mapa", "map")):
     texto(pt, en)
 MOTIVOS = {"mudança esperada (pista de atletismo)": "expected change (running track)", "leitura visual duvidosa": "unclear in the image",
            "mudança sutil ou duvidosa na imagem": "subtle change in the image", "o índice já volta a subir": "index already rising again",
-           "queda anterior a 2023": "drop before 2023", "some com corte mais exigente": "disappears with a stricter threshold"}
+           "some com corte mais exigente": "disappears with a stricter threshold"}
 for m in G[2] + G[3]:
     texto(f"{br(m['area_ha'], 2)} ha", f"{_en(m['area_ha'], 2)} ha")
-    texto(motivo(m), MOTIVOS[motivo(m)])
+    texto(observacao(m), MOTIVOS[motivo(m)] + (f" · {obra_en(m)}" if m["obra_publica"] else ""))
+    for campo in ("nativa_mapbiomas2019_pct", "nativa_inea_pct"):
+        texto(f"{m[campo]}%", f"{m[campo]}%")
+for m in G[1]:
+    texto(rotulo_nativa(m), f"Native vegetation: {m['nativa_mapbiomas2019_pct']}% on MapBiomas 2019, {m['nativa_inea_pct']}% on INEA")
+    if m["obra_publica"]:
+        texto(rotulo_obra(m), obra_en(m))
+bloco('Era <em>vegetação nativa?</em>', 'Was it <em>native vegetation?</em>')
+def lista_en(ids):
+    return lista(ids).replace(" e ", " and ")
+
+
+texto(f"Comparei dois mapas. Nos dois, {len(NAT['ambos'])} das {R['manchas']} manchas tinham metade ou mais da área sobre vegetação nativa: {lista(NAT['ambos'])}.",
+      f"I compared two maps. On both, {len(NAT['ambos'])} of the {R['manchas']} patches had half or more of their area on native vegetation: {lista_en(NAT['ambos'])}.")
+bloco(f"MapBiomas, mapa de 2019: <b>{NAT['mapbiomas_2019']} manchas</b>", f"MapBiomas, 2019 map: <b>{NAT['mapbiomas_2019']} patches</b>")
+bloco(f"INEA, 1:25.000: <b>{NAT['inea']} manchas</b>", f"INEA, 1:25,000: <b>{NAT['inea']} patches</b>")
+bloco(f"nos dois e no grupo de mudança mais evidente: <b>manchas {lista(NAT['ambos_grupo1'])}</b>", f"on both and in the most evident change group: <b>patches {lista_en(NAT['ambos_grupo1'])}</b>")
+bloco(f"nos dois, mas no grupo de provável falso: <b>manchas {lista(NAT['ambos_grupo3'])}</b>", f"on both, but in the likely false group: <b>patches {lista_en(NAT['ambos_grupo3'])}</b>")
+texto(f"O MapBiomas mostra 2019, o começo do período, mas tem pixel de 30 m, grande para manchas pequenas: {br(NAT['ha']['urbana_2019'], 1)} dos {br(NAT['ha']['total'], 1)} ha caem em área urbana. O mapa do INEA é mais detalhado e não informa o ano. Onde os dois discordam, não dá para afirmar.",
+      f"MapBiomas shows 2019, the start of the period, but its 30 m pixel is large for small patches: {br(NAT['ha']['urbana_2019'], 1).replace(',', '.')} of the {br(NAT['ha']['total'], 1).replace(',', '.')} ha fall on urban area. The INEA map is more detailed and does not state its year. Where the two disagree, nothing can be claimed.")
+bloco('Há <em>obra pública?</em>', 'Is there <em>public works?</em>')
+for pt, en in (("Parque Orla de Piratininga", "Piratininga Waterfront Park"), ("Parque Poliesportivo da Concha Acústica", "Concha Acústica Sports Park"),
+               ("Terminal do Caramujo", "Caramujo Bus Terminal"), ("Notícia do parque", "News on the park"),
+               ("Notícia do parque esportivo", "News on the sports park"), ("Notícia do terminal", "News on the terminal")):
+    texto(pt, en)
+texto(f", inaugurado em 2024: manchas {lista(OBR[0]['dentro'])}; em parte, {lista(OBR[0]['em_parte'])}.",
+      f", opened in 2024: patches {lista(OBR[0]['dentro']).replace(' e ', ' and ')}; partly, {lista(OBR[0]['em_parte']).replace(' e ', ' and ')}.")
+texto(f", com obras em andamento em 2025: mancha {lista(OBR[1]['dentro'])}.", f", works in progress in 2025: patch {lista(OBR[1]['dentro'])}.")
+texto(f", obra iniciada em 2024: mancha {lista(OBR[2]['em_parte'])}, só em parte.", f", works started in 2024: patch {lista(OBR[2]['em_parte'])}, only in part.")
+texto("Estar dentro da área não prova que a obra causou a mudança. Os contornos são do OpenStreetMap, um mapa colaborativo. Não achar uma obra não quer dizer que as outras manchas não sejam de obra pública.",
+      "Being inside the area does not prove the works caused the change. The outlines come from OpenStreetMap, a collaborative map. Not finding works does not mean the other patches are not public works.")
+texto("Uso do solo 1:25.000 (INEA)", "1:25,000 land use (INEA)")
+texto("MapBiomas Coleção 11, cobertura 30 m (CC BY 4.0)", "MapBiomas Collection 11, 30 m land cover (CC BY 4.0)")
+bloco("<b>Vegetação nativa e obras.</b> A área de cada mancha foi cruzada com o MapBiomas de 2019 (30 m), com o mapa de uso do solo do INEA e com os contornos de três obras no OpenStreetMap. Esses cruzamentos não mudam os grupos.",
+      "<b>Native vegetation and works.</b> Each patch was overlaid with the 2019 MapBiomas map (30 m), with INEA's land use map and with the outlines of three works on OpenStreetMap. These overlays do not change the groups.")
 texto("Ver o local no mapa →", "See the place on the map →")
 texto(f"A Prancha 02 e a camada Diferença mostram {br(R['dif_ha']['queda_020'], 0)} ha com queda de 0,20 ou mais porque contam todo pixel de terra, sem esses dois filtros.",
       f"Sheet 02 and the Difference layer show {_en(R['dif_ha']['queda_020'], 0)} ha with a drop of 0.20 or more because they count every land pixel, without these two filters.")
@@ -109,12 +149,12 @@ bloco(f"queda de 0,20 ou mais (a usada aqui): <b>{br(s['-0.2'])} ha</b>", f"drop
 bloco(f"queda de 0,25 ou mais: <b>{br(s['-0.25'])} ha</b>", f"drop of 0.25 or more: <b>{_en(s['-0.25'])} ha</b>")
 texto(f"Mudando o corte, o período ou a vegetação mínima, o total de manchas vai de {min(var_n)} a {max(var_n)}, e {R['em_todas_variacoes']} das {R['manchas']} aparecem em todas as variações.",
       f"Changing the threshold, the period or the minimum vegetation, the total goes from {min(var_n)} to {max(var_n)} patches, and {R['em_todas_variacoes']} of the {R['manchas']} show up in every variation.")
-texto("Por isso a lista serve para priorizar a conferência, não para dizer quanto Niterói desmatou.",
-      "So the list helps to prioritise checks; it does not say how much Niterói has deforested.")
+texto("Por isso este é um exercício de leitura de mudança, não uma medida de quanto Niterói desmatou.",
+      "So this is an exercise in reading change, not a measure of how much Niterói has deforested.")
 bloco('O estudo <em>em prancha</em>', 'The study <em>as map sheets</em>')
 texto("Mapas em A3 feitos no QGIS. Toque para abrir o PDF.", "A3 maps made in QGIS. Tap to open the PDF.")
-for pt, en in (("Onde conferir", "Where to check"), ("Quanto mudou", "How much changed"), ("Antes e depois do grupo 1", "Before and after, group 1")):
-    n = {"Onde conferir": 1, "Quanto mudou": 2, "Antes e depois do grupo 1": 3}[pt]
+for pt, en in (("Onde mudou", "Where it changed"), ("Quanto mudou", "How much changed"), ("Antes e depois do grupo 1", "Before and after, group 1")):
+    n = {"Onde mudou": 1, "Quanto mudou": 2, "Antes e depois do grupo 1": 3}[pt]
     texto(f"Prancha 0{n} · {pt}", f"Sheet 0{n} · {en}")
     texto(f"Prancha 0{n}: {pt}", f"Sheet 0{n}: {en}")
     bloco(f"Prancha 0{n}<small>{pt}, PDF A3</small>", f"Sheet 0{n}<small>{en}, A3 PDF</small>")
@@ -144,12 +184,12 @@ for pt, en in (("Links das fontes.", "Source links."), ("Malhas territoriais (IB
                ("Parque Orla de Piratininga (Prefeitura de Niterói)", "Piratininga Waterfront Park (Niterói City Hall)")):
     texto(pt, en)
 texto("Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia", "Author: Amanda M. P. Rodrigues — Engineering student")
-texto("Exercício acadêmico, sem responsabilidade técnica. A lista indica onde olhar primeiro e não acusa ninguém.",
-      "Academic exercise, without technical liability. The list shows where to look first and accuses no one.")
+texto("Exercício acadêmico, sem responsabilidade técnica. A lista mostra onde as imagens mudaram e não acusa ninguém.",
+      "Academic exercise, without technical liability. The list shows where the images changed and accuses no one.")
 texto("Fechar", "Close")
 texto("Imagem ampliada", "Enlarged image")
 
-_pag = {"titulo": "Where vegetation dropped in Niterói and what is worth checking? · Amanda M. P. Rodrigues",
+_pag = {"titulo": "Where did vegetation change in Niterói? A study with satellite imagery · Amanda M. P. Rodrigues",
         "aviso": "Map sheets and downloadable files are in Portuguese.", "blocos": blocos, "textos": textos}
 with open(os.path.join(REPO, "idioma", "estudo-sensoriamento.js"), "w", encoding="utf-8", newline="\n") as f:
     f.write("window.EN_PAGINA = " + json.dumps(_pag, ensure_ascii=False, indent=1) + ";\n")

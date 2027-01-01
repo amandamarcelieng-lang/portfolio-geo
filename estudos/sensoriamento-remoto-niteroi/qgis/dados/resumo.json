@@ -529,16 +529,92 @@
  "grupos": {
   "1": {
    "manchas": 18,
-   "ha": 7.86
+   "ha": 9.29
   },
   "2": {
-   "manchas": 35,
-   "ha": 15.2
+   "manchas": 34,
+   "ha": 13.03
   },
   "3": {
-   "manchas": 8,
-   "ha": 6.23
+   "manchas": 9,
+   "ha": 6.97
   }
  },
- "em_todas_variacoes": 25
+ "em_todas_variacoes": 25,
+ "nativa": {
+  "mapbiomas_2019": 9,
+  "inea": 19,
+  "ambos": [
+   2,
+   14,
+   17,
+   19,
+   22,
+   27,
+   39,
+   40,
+   53
+  ],
+  "so_inea": [
+   3,
+   4,
+   8,
+   9,
+   13,
+   21,
+   23,
+   32,
+   49,
+   55
+  ],
+  "so_mapbiomas": [],
+  "ambos_grupo1": [
+   19,
+   22
+  ],
+  "ambos_grupo3": [
+   2,
+   14,
+   27
+  ],
+  "nenhum_dos_dois": 32,
+  "ha": {
+   "total": 29.3,
+   "urbana_2019": 17.6,
+   "sem_dado_2019": 1.3,
+   "nativa_2019": 4.9,
+   "nativa_inea": 10.3
+  }
+ },
+ "obras": [
+  {
+   "nome": "Parque Orla de Piratininga",
+   "fonte": "https://folhadoleste.com.br/axel-grael-entrega-parque-orla-piratininga-alfredo-sirkis-e-centro-ecocultural-sueli-pontes-a-populacao-de-niteroi/",
+   "dentro": [
+    21,
+    55,
+    56
+   ],
+   "em_parte": [
+    13,
+    32
+   ]
+  },
+  {
+   "nome": "Parque Poliesportivo da Concha Acústica",
+   "fonte": "https://folhadoleste.com.br/obras-parque-poliesportivo-concha-acustica-niteroi/",
+   "dentro": [
+    5
+   ],
+   "em_parte": []
+  },
+  {
+   "nome": "Terminal do Caramujo",
+   "fonte": "https://folhadoleste.com.br/obras-do-terminal-do-caramujo-tem-inicio/",
+   "dentro": [],
+   "em_parte": [
+    28
+   ]
+  }
+ ]
 }

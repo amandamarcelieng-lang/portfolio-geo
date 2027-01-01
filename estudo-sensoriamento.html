@@ -5,13 +5,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://amandaportfolio.goatcounter.com; connect-src 'self' https://amandaportfolio.goatcounter.com; object-src 'none'; base-uri 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onde a vegetação caiu em Niterói e o que vale conferir? · Amanda M. P. Rodrigues</title>
-<meta name="description" content="Imagens Sentinel-2 de 2019 a 2026 apontam 61 manchas com queda persistente de vegetação em Niterói, 18 delas para conferir primeiro. Antes e depois e pranchas no QGIS.">
-<meta property="og:title" content="Onde a vegetação caiu em Niterói e o que vale conferir?">
-<meta property="og:description" content="Imagens Sentinel-2 de 2019 a 2026 apontam 61 manchas com queda persistente de vegetação em Niterói, 18 delas para conferir primeiro. Antes e depois e pranchas no QGIS.">
+<title>Onde a vegetação mudou em Niterói? Um estudo com imagens de satélite · Amanda M. P. Rodrigues</title>
+<meta name="description" content="Imagens Sentinel-2 de 2019 a 2026 apontam 61 manchas com queda persistente de vegetação em Niterói. Estudo acadêmico com antes e depois e pranchas no QGIS.">
+<meta property="og:title" content="Onde a vegetação mudou em Niterói? Um estudo com imagens de satélite">
+<meta property="og:description" content="Imagens Sentinel-2 de 2019 a 2026 apontam 61 manchas com queda persistente de vegetação em Niterói. Estudo acadêmico com antes e depois e pranchas no QGIS.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-sensoriamento.html">
-<meta property="og:image" content="https://amandamarcelieng-lang.github.io/portfolio-geo/estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeVistoriar.jpg">
+<meta property="og:image" content="https://amandamarcelieng-lang.github.io/portfolio-geo/estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeMudou.jpg">
 <meta property="og:locale" content="pt_BR">
 <link rel="canonical" href="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-sensoriamento.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +56,7 @@ a{color:var(--deep)}:focus-visible{outline:3px solid var(--blue);outline-offset:
 .mc{padding:16px}.mh{display:flex;gap:12px;align-items:center;margin-bottom:10px}.mh b{display:block;line-height:1.2}.mh small{color:var(--mut);font-size:13.5px}
 .num{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #8e1b12;display:flex;align-items:center;justify-content:center;font-weight:800}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:8px}.par a{position:relative;display:block;border-radius:12px;overflow:hidden}.par img{display:block;width:100%;height:auto;aspect-ratio:76/51;object-fit:cover}.par span{position:absolute;left:6px;bottom:6px;font-size:11.5px;font-weight:700;color:#fff;background:rgba(15,23,42,.66);border-radius:999px;padding:1px 8px}
-.obs{font-weight:700;font-size:14.5px;margin:10px 0 4px}.aviso{margin:0 0 4px;color:#8a4b00;font-weight:600}.grupo{margin-top:14px}.grupo summary{cursor:pointer;font-weight:800;font-size:17px;min-height:32px}.rolar{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #dde5ee;vertical-align:top}.mapa{font-size:14px;font-weight:700;text-decoration:none}
+.obs{font-weight:700;font-size:14.5px;margin:10px 0 4px}.aviso{margin:0 0 4px;color:#8a4b00;font-weight:600}.selo{margin:0 0 4px;color:#1f6f45;font-weight:600}.obra{margin:0 0 4px;color:#6c2e8f;font-weight:700}.mc.emobra{border:2px solid #8e44ad}.mc.emobra .num{border-color:#8e44ad;background:#ead5f5}tr.emobra td{background:#f1e4f8}.grupo{margin-top:14px}.grupo summary{cursor:pointer;font-weight:800;font-size:17px;min-height:32px}.rolar{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #dde5ee;vertical-align:top}.mapa{font-size:14px;font-weight:700;text-decoration:none}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
 .r{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;font-size:15px}.v{display:flex;align-items:center;gap:8px;font-size:14px}.v u{display:block;height:9px;border-radius:5px;background:var(--red)}
 .prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:16px 0 0}.prs img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #d9e1ea}.prs a{text-decoration:none;font-weight:600;font-size:15px}.prs span{display:block;margin-top:8px}
@@ -85,14 +85,14 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <header class="band" style="padding-bottom:10px"><div class="in">
 <div class="nav"><a class="logo" href="index.html"><span class="dot"></span>Amanda M. P. Rodrigues</a><a class="btn" href="index.html#destaques">← Início</a></div>
 <span class="chip">Estudo de caso · Sensoriamento remoto · Geoprocessamento</span>
-<h1>Onde a vegetação <em>caiu em Niterói</em> e o que vale conferir?</h1>
-<p class="mut">Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, para decidir por onde começar a olhar.</p>
+<h1>Onde a vegetação <em>mudou em Niterói?</em> Um estudo com imagens de satélite</h1>
+<p class="mut">Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, conforme o quanto a mudança é evidente.</p>
 <div class="tags" role="list" aria-label="Ferramentas e dados"><span role="listitem">Sentinel-2, 10 m</span><span role="listitem">NDVI</span><span role="listitem">Python</span><span role="listitem">GDAL</span><span role="listitem">QGIS 3.44</span><span role="listitem">Censo 2022</span><span role="listitem">SIGeo Niterói</span></div>
 </div></header>
 <section class="band" style="padding-block:6px"><div class="in ks">
 <div class="card k"><b>61</b><span>manchas de 0,25 ha ou mais com queda persistente</span></div>
 <div class="card k"><b>29,3 ha</b><span>é a soma delas, de 8.296 ha que tinham vegetação</span></div>
-<div class="card k hot"><b>18</b><span>para conferir primeiro, somando 7,9 ha</span></div>
+<div class="card k hot"><b>18</b><span>com mudança mais evidente, somando 9,3 ha</span></div>
 <div class="card k"><b>25 de 61</b><span>aparecem em todas as variações de corte e período testadas</span></div>
 </div></section>
 <section class="band"><div class="in"><div class="card">
@@ -102,189 +102,220 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <button type="button" data-k="diferenca" aria-pressed="false">Diferença</button>
 </div>
 <div class="viewer">
-<img id="base" src="estudos/sensoriamento-remoto-niteroi/web/antes_2019.jpg?v=4" alt="Niterói vista pelo Sentinel-2 no inverno de 2019">
-<img id="over" src="estudos/sensoriamento-remoto-niteroi/web/depois_2026.jpg?v=4" alt="Camada comparada com a imagem de 2019">
+<img id="base" src="estudos/sensoriamento-remoto-niteroi/web/antes_2019.jpg?v=6" alt="Niterói vista pelo Sentinel-2 no inverno de 2019">
+<img id="over" src="estudos/sensoriamento-remoto-niteroi/web/depois_2026.jpg?v=6" alt="Camada comparada com a imagem de 2019">
 <div class="linha" id="linha"></div><div class="bola" id="bola">↔</div>
 <div class="hud" style="left:10px">Inverno de 2019</div><div class="hud" style="right:10px" id="hud">Inverno de 2026</div>
 <input id="arraste" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar">
 </div>
 <div class="leg" data-leg="depois_2026"><span><i style="background:#ffd60a"></i>Contorno das manchas</span></div>
-<div class="leg" data-leg="manchas" hidden><span><i style="background:#c0392b"></i>Conferir primeiro (numeradas)</span><span><i style="background:#f2a33c"></i>Conferir em imagem melhor</span><span><i style="background:#a7b0ba"></i>Provável falso ou esperado</span><span><i style="background:#bfe0c4"></i>Proteção integral</span><span><i style="background:#4f8fc4"></i>Cursos d'água</span></div>
+<div class="leg" data-leg="manchas" hidden><span><i style="background:#8e44ad"></i>Em área de obra pública (numeradas)</span><span><i style="background:#c0392b"></i>Mudança mais evidente (numeradas)</span><span><i style="background:#f2a33c"></i>Mudança a confirmar</span><span><i style="background:#a7b0ba"></i>Provável falso ou esperado</span><span><i style="background:#bfe0c4"></i>Proteção integral</span><span><i style="background:#4f8fc4"></i>Cursos d'água</span></div>
 <div class="leg" data-leg="diferenca" hidden><span><i style="background:#b3261e"></i>Queda de 0,20 ou mais</span><span><i style="background:#f0a37c"></i>Queda de 0,10 a 0,20</span><span><i style="background:#f3f2ec"></i>Pouca mudança</span><span><i style="background:#5a9e6f"></i>Ganho de mais de 0,10</span></div>
 </div></div></section>
 <section class="band" style="padding-top:0"><div class="in">
-<h2>Conferir <em>primeiro</em></h2>
+<h2>Mudança <em>mais evidente</em></h2>
 <p class="card comeco"><b>Isto não é denúncia.</b> O satélite mostra que a vegetação mudou, não o motivo nem se havia autorização. Pode ser obra licenciada ou pública, poda, fogo ou erro da leitura. Aparecer dentro de proteção integral no mapa também não significa irregularidade, e nada aqui aponta responsável.</p>
-<p class="mut">Entram aqui as manchas em que a mudança é clara nas imagens e que, além disso, tocam uma unidade de proteção integral, ou caíram de 2023 em diante, não se recuperaram e continuam aparecendo com um corte mais exigente. A frase em negrito descreve o que se vê. Em 10 metros dá para notar que algo mudou, mas não a causa: pode ser obra licenciada, poda, fogo ou pedreira.</p>
-<p class="mut sm">As 8 primeiras tocam proteção integral. Em 5 delas o índice já volta a subir; ficaram no grupo por estarem em área protegida.</p>
-<p class="card comeco"><b>Por onde começar:</b> mancha 9, em Camboinhas. O NDVI foi de 0,84 em 2023 para 0,11 em 2026, o contorno toca um curso d'água e parte dela está em proteção integral.</p>
-<p class="mut sm">As manchas 21, 29, 32 e 55 ficam na orla de Piratininga, onde a Prefeitura tem o projeto do Parque Orla de Piratininga. Parte das mudanças ali pode ser obra pública; os locais ainda não foram comparados com o projeto.</p>
+<p class="mut">Entram aqui as manchas em que a mudança é clara nas imagens, o índice não voltou a subir e que continuam aparecendo com um corte mais exigente. A frase em negrito descreve o que se vê. Em 10 metros dá para notar que algo mudou, mas não a causa: pode ser obra licenciada, poda, fogo ou pedreira.</p>
+<p class="mut sm">Das 18, 3 tocam uma unidade de proteção integral no mapa, o que não significa irregularidade.</p>
+<p class="card comeco"><b>Um exemplo de leitura:</b> mancha 9, em Camboinhas. O NDVI foi de 0,84 em 2023 para 0,11 em 2026, e na imagem o verde deu lugar a coberturas claras e solo exposto.</p>
 <div class="lista"><article class="card mc">
-<div class="mh"><span class="num">9</span><div><b>Camboinhas</b><small>0,83 ha</small></div></div>
-<div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha09_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha09_2019.jpg?v=4" loading="lazy" alt="Mancha 9 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha09_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha09_2026.jpg?v=4" loading="lazy" alt="Mancha 9 no inverno de 2026"><span>2026</span></a>
-</div>
-<p class="obs">Terreno verde deu lugar a coberturas claras e solo exposto.</p>
-<p class="mut sm">NDVI 0,79 → 0,17<br>Queda visível no índice desde 2025<br>Em UC de proteção integral: Em parte<br>Curso d'água mais próximo: 0 m</p>
-<a class="mapa" href="https://www.google.com/maps?q=-22.95719,-43.05189&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
-</article><article class="card mc">
-<div class="mh"><span class="num">21</span><div><b>Piratininga</b><small>0,44 ha</small></div></div>
-<div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha21_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha21_2019.jpg?v=4" loading="lazy" alt="Mancha 21 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha21_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha21_2026.jpg?v=4" loading="lazy" alt="Mancha 21 no inverno de 2026"><span>2026</span></a>
-</div>
-<p class="obs">Faixa verde na orla da lagoa virou superfície clara, com verde novo ao lado.</p><p class="aviso sm">O índice já volta a subir.</p>
-<p class="mut sm">NDVI 0,83 → 0,49<br>Queda visível no índice desde 2021<br>Em UC de proteção integral: Sim<br>Curso d'água mais próximo: 0 m</p>
-<a class="mapa" href="https://www.google.com/maps?q=-22.93714,-43.07416&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
-</article><article class="card mc">
-<div class="mh"><span class="num">29</span><div><b>Piratininga</b><small>0,36 ha</small></div></div>
-<div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha29_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha29_2019.jpg?v=4" loading="lazy" alt="Mancha 29 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha29_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha29_2026.jpg?v=4" loading="lazy" alt="Mancha 29 no inverno de 2026"><span>2026</span></a>
-</div>
-<p class="obs">Terreno verde junto às casas virou área clara.</p>
-<p class="mut sm">NDVI 0,77 → 0,26<br>Queda visível no índice desde 2024<br>Em UC de proteção integral: Sim<br>Curso d'água mais próximo: 7 m</p>
-<a class="mapa" href="https://www.google.com/maps?q=-22.94915,-43.05927&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
-</article><article class="card mc">
-<div class="mh"><span class="num">32</span><div><b>Piratininga</b><small>0,32 ha</small></div></div>
-<div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha32_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha32_2019.jpg?v=4" loading="lazy" alt="Mancha 32 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha32_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha32_2026.jpg?v=4" loading="lazy" alt="Mancha 32 no inverno de 2026"><span>2026</span></a>
-</div>
-<p class="obs">Vegetação virou solo claro junto à via.</p><p class="aviso sm">O índice já volta a subir.</p>
-<p class="mut sm">NDVI 0,80 → 0,24<br>Queda visível no índice desde 2021<br>Em UC de proteção integral: Sim<br>Curso d'água mais próximo: 0 m</p>
-<a class="mapa" href="https://www.google.com/maps?q=-22.94988,-43.0598&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
-</article><article class="card mc">
-<div class="mh"><span class="num">36</span><div><b>Camboinhas</b><small>0,31 ha</small></div></div>
-<div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha36_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha36_2019.jpg?v=4" loading="lazy" alt="Mancha 36 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha36_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha36_2026.jpg?v=4" loading="lazy" alt="Mancha 36 no inverno de 2026"><span>2026</span></a>
-</div>
-<p class="obs">Vizinha da mancha 9: verde com construção pequena virou cobertura clara.</p>
-<p class="mut sm">NDVI 0,70 → 0,14<br>Queda visível no índice desde 2024<br>Em UC de proteção integral: Em parte<br>Curso d'água mais próximo: 69 m</p>
-<a class="mapa" href="https://www.google.com/maps?q=-22.95638,-43.0522&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
-</article><article class="card mc">
-<div class="mh"><span class="num">53</span><div><b>Serra Grande</b><small>0,27 ha</small></div></div>
-<div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha53_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha53_2019.jpg?v=4" loading="lazy" alt="Mancha 53 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha53_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha53_2026.jpg?v=4" loading="lazy" alt="Mancha 53 no inverno de 2026"><span>2026</span></a>
-</div>
-<p class="obs">Mata virou área clara ao lado da estrada.</p><p class="aviso sm">O índice já volta a subir.</p>
-<p class="mut sm">NDVI 0,84 → 0,51<br>Queda visível no índice desde 2023<br>Em UC de proteção integral: Em parte<br>Curso d'água mais próximo: 0 m</p>
-<a class="mapa" href="https://www.google.com/maps?q=-22.91861,-43.00356&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
-</article><article class="card mc">
-<div class="mh"><span class="num">55</span><div><b>Piratininga</b><small>0,26 ha</small></div></div>
-<div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha55_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha55_2019.jpg?v=4" loading="lazy" alt="Mancha 55 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha55_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha55_2026.jpg?v=4" loading="lazy" alt="Mancha 55 no inverno de 2026"><span>2026</span></a>
-</div>
-<p class="obs">Junto à lagoa, a vegetação deu lugar a um trecho escuro, que pode ser água.</p><p class="aviso sm">O índice já volta a subir.</p>
-<p class="mut sm">NDVI 0,81 → 0,45<br>Queda visível no índice desde 2021<br>Em UC de proteção integral: Sim<br>Curso d'água mais próximo: 0 m</p>
-<a class="mapa" href="https://www.google.com/maps?q=-22.93785,-43.07337&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
-</article><article class="card mc">
-<div class="mh"><span class="num">56</span><div><b>Piratininga</b><small>0,26 ha</small></div></div>
-<div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha56_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha56_2019.jpg?v=4" loading="lazy" alt="Mancha 56 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha56_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha56_2026.jpg?v=4" loading="lazy" alt="Mancha 56 no inverno de 2026"><span>2026</span></a>
-</div>
-<p class="obs">Na ponta junto à lagoa, o verde virou cobertura clara.</p><p class="aviso sm">O índice já volta a subir.</p>
-<p class="mut sm">NDVI 0,70 → 0,12<br>Queda visível no índice desde 2021<br>Em UC de proteção integral: Em parte<br>Curso d'água mais próximo: 871 m</p>
-<a class="mapa" href="https://www.google.com/maps?q=-22.94884,-43.08921&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
-</article><article class="card mc">
 <div class="mh"><span class="num">3</span><div><b>Cantagalo</b><small>1,24 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha03_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha03_2019.jpg?v=4" loading="lazy" alt="Mancha 3 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha03_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha03_2026.jpg?v=4" loading="lazy" alt="Mancha 3 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha03_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha03_2019.jpg?v=6" loading="lazy" alt="Mancha 3 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha03_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha03_2026.jpg?v=6" loading="lazy" alt="Mancha 3 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Mata virou solo exposto ao lado da via.</p>
+<p class="selo sm">Vegetação nativa: 47% no MapBiomas 2019, 91% no INEA</p>
 <p class="mut sm">NDVI 0,85 → 0,23<br>Queda visível no índice desde 2024<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 0 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.92901,-43.06292&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
+<div class="mh"><span class="num">8</span><div><b>Rio do Ouro</b><small>0,84 ha</small></div></div>
+<div class="par">
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha08_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha08_2019.jpg?v=6" loading="lazy" alt="Mancha 8 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha08_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha08_2026.jpg?v=6" loading="lazy" alt="Mancha 8 no inverno de 2026"><span>2026</span></a>
+</div>
+<p class="obs">Mata virou solo exposto ao lado de área já ocupada.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 66% no INEA</p>
+<p class="mut sm">NDVI 0,76 → 0,17<br>Queda visível no índice desde 2021<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 0 m</p>
+<a class="mapa" href="https://www.google.com/maps?q=-22.91032,-42.98701&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
+</article><article class="card mc">
+<div class="mh"><span class="num">9</span><div><b>Camboinhas</b><small>0,83 ha</small></div></div>
+<div class="par">
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha09_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha09_2019.jpg?v=6" loading="lazy" alt="Mancha 9 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha09_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha09_2026.jpg?v=6" loading="lazy" alt="Mancha 9 no inverno de 2026"><span>2026</span></a>
+</div>
+<p class="obs">Terreno verde deu lugar a coberturas claras e solo exposto.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 78% no INEA</p>
+<p class="mut sm">NDVI 0,79 → 0,17<br>Queda visível no índice desde 2025<br>Em UC de proteção integral: Em parte<br>Curso d'água mais próximo: 0 m</p>
+<a class="mapa" href="https://www.google.com/maps?q=-22.95719,-43.05189&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
+</article><article class="card mc">
 <div class="mh"><span class="num">10</span><div><b>Centro</b><small>0,78 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha10_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha10_2019.jpg?v=4" loading="lazy" alt="Mancha 10 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha10_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha10_2026.jpg?v=4" loading="lazy" alt="Mancha 10 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha10_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha10_2019.jpg?v=6" loading="lazy" alt="Mancha 10 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha10_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha10_2026.jpg?v=6" loading="lazy" alt="Mancha 10 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Área com verde ficou sem vegetação, com cobertura clara nova.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
 <p class="mut sm">NDVI 0,66 → 0,14<br>Queda visível no índice desde 2023<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 933 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.88744,-43.12808&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
+<div class="mh"><span class="num">11</span><div><b>Centro</b><small>0,75 ha</small></div></div>
+<div class="par">
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha11_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha11_2019.jpg?v=6" loading="lazy" alt="Mancha 11 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha11_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha11_2026.jpg?v=6" loading="lazy" alt="Mancha 11 no inverno de 2026"><span>2026</span></a>
+</div>
+<p class="obs">Faixa verde virou área clara, com cobertura nova ao lado.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
+<p class="mut sm">NDVI 0,66 → 0,11<br>Queda visível no índice desde 2021<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 18 m</p>
+<a class="mapa" href="https://www.google.com/maps?q=-22.88438,-43.11701&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
+</article><article class="card mc">
+<div class="mh"><span class="num">15</span><div><b>Maria Paula</b><small>0,53 ha</small></div></div>
+<div class="par">
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha15_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha15_2019.jpg?v=6" loading="lazy" alt="Mancha 15 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha15_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha15_2026.jpg?v=6" loading="lazy" alt="Mancha 15 no inverno de 2026"><span>2026</span></a>
+</div>
+<p class="obs">Lote verde virou cobertura clara.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
+<p class="mut sm">NDVI 0,68 → 0,09<br>Queda visível no índice desde 2022<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 180 m</p>
+<a class="mapa" href="https://www.google.com/maps?q=-22.88037,-43.02458&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
+</article><article class="card mc">
 <div class="mh"><span class="num">18</span><div><b>São Francisco</b><small>0,46 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha18_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha18_2019.jpg?v=4" loading="lazy" alt="Mancha 18 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha18_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha18_2026.jpg?v=4" loading="lazy" alt="Mancha 18 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha18_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha18_2019.jpg?v=6" loading="lazy" alt="Mancha 18 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha18_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha18_2026.jpg?v=6" loading="lazy" alt="Mancha 18 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Lote verde no meio do bairro virou área clara.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
 <p class="mut sm">NDVI 0,68 → 0,25<br>Queda visível no índice desde 2025<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 417 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.91833,-43.0871&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
+<div class="mh"><span class="num">19</span><div><b>Cantagalo</b><small>0,45 ha</small></div></div>
+<div class="par">
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha19_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha19_2019.jpg?v=6" loading="lazy" alt="Mancha 19 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha19_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha19_2026.jpg?v=6" loading="lazy" alt="Mancha 19 no inverno de 2026"><span>2026</span></a>
+</div>
+<p class="obs">Trecho verde virou superfície clara.</p>
+<p class="selo sm">Vegetação nativa: 69% no MapBiomas 2019, 100% no INEA</p>
+<p class="mut sm">NDVI 0,79 → 0,24<br>Queda visível no índice desde 2021<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 0 m</p>
+<a class="mapa" href="https://www.google.com/maps?q=-22.9327,-43.06531&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
+</article><article class="card mc">
 <div class="mh"><span class="num">22</span><div><b>Vila Progresso</b><small>0,42 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha22_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha22_2019.jpg?v=4" loading="lazy" alt="Mancha 22 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha22_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha22_2026.jpg?v=4" loading="lazy" alt="Mancha 22 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha22_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha22_2019.jpg?v=6" loading="lazy" alt="Mancha 22 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha22_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha22_2026.jpg?v=6" loading="lazy" alt="Mancha 22 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Clareira nova no meio da mata, com chão ou cobertura à mostra.</p>
+<p class="selo sm">Vegetação nativa: 100% no MapBiomas 2019, 53% no INEA</p>
 <p class="mut sm">NDVI 0,82 → 0,33<br>Queda visível no índice desde 2023<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 200 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.8916,-43.02729&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
+<div class="mh"><span class="num">23</span><div><b>Itacoatiara</b><small>0,41 ha</small></div></div>
+<div class="par">
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha23_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha23_2019.jpg?v=6" loading="lazy" alt="Mancha 23 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha23_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha23_2026.jpg?v=6" loading="lazy" alt="Mancha 23 no inverno de 2026"><span>2026</span></a>
+</div>
+<p class="obs">Parte do verde entre as casas virou área clara.</p>
+<p class="selo sm">Vegetação nativa: 41% no MapBiomas 2019, 82% no INEA</p>
+<p class="mut sm">NDVI 0,86 → 0,29<br>Queda visível no índice desde 2022<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 267 m</p>
+<a class="mapa" href="https://www.google.com/maps?q=-22.97099,-43.02902&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
+</article><article class="card mc">
 <div class="mh"><span class="num">24</span><div><b>Barreto</b><small>0,40 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha24_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha24_2019.jpg?v=4" loading="lazy" alt="Mancha 24 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha24_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha24_2026.jpg?v=4" loading="lazy" alt="Mancha 24 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha24_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha24_2019.jpg?v=6" loading="lazy" alt="Mancha 24 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha24_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha24_2026.jpg?v=6" loading="lazy" alt="Mancha 24 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Parte de um trecho verde entre as casas virou solo ou construção.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
 <p class="mut sm">NDVI 0,81 → 0,36<br>Queda visível no índice desde 2024<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 0 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.8661,-43.10269&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
-</article><article class="card mc">
+</article><article class="card mc emobra">
 <div class="mh"><span class="num">28</span><div><b>Baldeador</b><small>0,36 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha28_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha28_2019.jpg?v=4" loading="lazy" alt="Mancha 28 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha28_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha28_2026.jpg?v=4" loading="lazy" alt="Mancha 28 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha28_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha28_2019.jpg?v=6" loading="lazy" alt="Mancha 28 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha28_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha28_2026.jpg?v=6" loading="lazy" alt="Mancha 28 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Verde na encosta virou superfície muito clara, junto a uma grande área nova.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p><p class="obra sm">Em parte na área de obra pública: Terminal do Caramujo</p>
 <p class="mut sm">NDVI 0,79 → 0,12<br>Queda visível no índice desde 2024<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 577 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.88105,-43.06594&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
+<div class="mh"><span class="num">29</span><div><b>Piratininga</b><small>0,36 ha</small></div></div>
+<div class="par">
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha29_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha29_2019.jpg?v=6" loading="lazy" alt="Mancha 29 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha29_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha29_2026.jpg?v=6" loading="lazy" alt="Mancha 29 no inverno de 2026"><span>2026</span></a>
+</div>
+<p class="obs">Terreno verde junto às casas virou área clara.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 45% no INEA</p>
+<p class="mut sm">NDVI 0,77 → 0,26<br>Queda visível no índice desde 2024<br>Em UC de proteção integral: Sim<br>Curso d'água mais próximo: 7 m</p>
+<a class="mapa" href="https://www.google.com/maps?q=-22.94915,-43.05927&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
+</article><article class="card mc">
 <div class="mh"><span class="num">34</span><div><b>Serra Grande</b><small>0,31 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha34_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha34_2019.jpg?v=4" loading="lazy" alt="Mancha 34 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha34_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha34_2026.jpg?v=4" loading="lazy" alt="Mancha 34 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha34_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha34_2019.jpg?v=6" loading="lazy" alt="Mancha 34 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha34_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha34_2026.jpg?v=6" loading="lazy" alt="Mancha 34 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Verde entre a mata e as casas virou área construída.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
 <p class="mut sm">NDVI 0,73 → 0,32<br>Queda visível no índice desde 2023<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 57 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.92544,-43.0113&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
+<div class="mh"><span class="num">36</span><div><b>Camboinhas</b><small>0,31 ha</small></div></div>
+<div class="par">
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha36_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha36_2019.jpg?v=6" loading="lazy" alt="Mancha 36 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha36_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha36_2026.jpg?v=6" loading="lazy" alt="Mancha 36 no inverno de 2026"><span>2026</span></a>
+</div>
+<p class="obs">Vizinha da mancha 9: verde com construção pequena virou cobertura clara.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 47% no INEA</p>
+<p class="mut sm">NDVI 0,70 → 0,14<br>Queda visível no índice desde 2024<br>Em UC de proteção integral: Em parte<br>Curso d'água mais próximo: 69 m</p>
+<a class="mapa" href="https://www.google.com/maps?q=-22.95638,-43.0522&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
+</article><article class="card mc">
 <div class="mh"><span class="num">45</span><div><b>Santo Antônio</b><small>0,29 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha45_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha45_2019.jpg?v=4" loading="lazy" alt="Mancha 45 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha45_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha45_2026.jpg?v=4" loading="lazy" alt="Mancha 45 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha45_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha45_2019.jpg?v=6" loading="lazy" alt="Mancha 45 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha45_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha45_2026.jpg?v=6" loading="lazy" alt="Mancha 45 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Lote verde virou área clara.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
 <p class="mut sm">NDVI 0,77 → 0,20<br>Queda visível no índice desde 2024<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 16 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.94457,-43.05076&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
 <div class="mh"><span class="num">49</span><div><b>Itaipu</b><small>0,28 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha49_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha49_2019.jpg?v=4" loading="lazy" alt="Mancha 49 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha49_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha49_2026.jpg?v=4" loading="lazy" alt="Mancha 49 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha49_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha49_2019.jpg?v=6" loading="lazy" alt="Mancha 49 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha49_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha49_2026.jpg?v=6" loading="lazy" alt="Mancha 49 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Borda da mata junto às casas virou solo claro.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 96% no INEA</p>
 <p class="mut sm">NDVI 0,78 → 0,30<br>Queda visível no índice desde 2025<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 337 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.94694,-43.04102&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article><article class="card mc">
 <div class="mh"><span class="num">51</span><div><b>Santa Bárbara</b><small>0,27 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha51_2019.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha51_2019.jpg?v=4" loading="lazy" alt="Mancha 51 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha51_2026.jpg?v=4" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha51_2026.jpg?v=4" loading="lazy" alt="Mancha 51 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha51_2019.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha51_2019.jpg?v=6" loading="lazy" alt="Mancha 51 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha51_2026.jpg?v=6" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha51_2026.jpg?v=6" loading="lazy" alt="Mancha 51 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Trecho de mata na borda do bairro virou área clara.</p>
+<p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 2% no INEA</p>
 <p class="mut sm">NDVI 0,86 → 0,21<br>Queda visível no índice desde 2023<br>Em UC de proteção integral: Não<br>Curso d'água mais próximo: 0 m</p>
 <a class="mapa" href="https://www.google.com/maps?q=-22.88459,-43.0484&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
 </article></div>
 <h2 style="margin-top:34px">Os outros <em>dois grupos</em></h2>
-<p class="mut">Continuam na lista, mas pedem outra conferência antes de uma ida a campo.</p>
-<details class="card grupo"><summary>Conferir em imagem melhor: 35 manchas, 15,2 ha</summary><div class="rolar"><table><thead><tr><th>Nº</th><th>Bairro</th><th>Área</th><th>Por que está aqui</th><th>Local</th></tr></thead><tbody><tr><td>5</td><td>São Domingos</td><td>1,16 ha</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.89762,-43.1295&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>6</td><td>São Domingos</td><td>0,93 ha</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.8985,-43.13519&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>7</td><td>Ingá</td><td>0,88 ha</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.90124,-43.11863&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>8</td><td>Rio do Ouro</td><td>0,84 ha</td><td>queda anterior a 2023</td><td><a href="https://www.google.com/maps?q=-22.91032,-42.98701&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>11</td><td>Centro</td><td>0,75 ha</td><td>queda anterior a 2023</td><td><a href="https://www.google.com/maps?q=-22.88438,-43.11701&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>12</td><td>Rio do Ouro</td><td>0,74 ha</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.91154,-42.99031&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>13</td><td>Piratininga</td><td>0,74 ha</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.94236,-43.06512&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>15</td><td>Maria Paula</td><td>0,53 ha</td><td>queda anterior a 2023</td><td><a href="https://www.google.com/maps?q=-22.88037,-43.02458&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>16</td><td>Engenho do Mato</td><td>0,49 ha</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.93909,-43.00511&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>17</td><td>Cafubá</td><td>0,47 ha</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.92635,-43.07027&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>19</td><td>Cantagalo</td><td>0,45 ha</td><td>queda anterior a 2023</td><td><a href="https://www.google.com/maps?q=-22.9327,-43.06531&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>20</td><td>Engenho do Mato</td><td>0,44 ha</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.93374,-43.00324&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>23</td><td>Itacoatiara</td><td>0,41 ha</td><td>queda anterior a 2023</td><td><a href="https://www.google.com/maps?q=-22.97099,-43.02902&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>25</td><td>Várzea das Moças</td><td>0,39 ha</td><td>queda anterior a 2023</td><td><a href="https://www.google.com/maps?q=-22.90688,-42.97152&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>26</td><td>Engenhoca</td><td>0,37 ha</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.8705,-43.10034&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>35</td><td>Santo Antônio</td><td>0,31 ha</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.94274,-43.04103&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>37</td><td>Itaipu</td><td>0,31 ha</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.96235,-43.035&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>38</td><td>Viradouro</td><td>0,30 ha</td><td>queda anterior a 2023</td><td><a href="https://www.google.com/maps?q=-22.90601,-43.07967&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>39</td><td>Várzea das Moças</td><td>0,30 ha</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.91147,-42.97413&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>40</td><td>Vila Progresso</td><td>0,30 ha</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.91364,-43.04316&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>41</td><td>São Francisco</td><td>0,30 ha</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.91473,-43.11069&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>42</td><td>Itaipu</td><td>0,30 ha</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.94777,-43.03145&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>43</td><td>Itaipu</td><td>0,30 ha</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.94824,-43.04437&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>44</td><td>Engenho do Mato</td><td>0,29 ha</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.94295,-43.01831&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>46</td><td>Piratininga</td><td>0,29 ha</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.95012,-43.0576&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>47</td><td>Caramujo</td><td>0,28 ha</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.89116,-43.06877&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>48</td><td>Engenho do Mato</td><td>0,28 ha</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.93454,-43.01341&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>50</td><td>Maria Paula</td><td>0,27 ha</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.88234,-43.03118&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>52</td><td>Santa Rosa</td><td>0,27 ha</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.90673,-43.09077&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>54</td><td>Engenho do Mato</td><td>0,26 ha</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.93416,-43.0085&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>57</td><td>Centro</td><td>0,25 ha</td><td>queda anterior a 2023</td><td><a href="https://www.google.com/maps?q=-22.88463,-43.11579&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>58</td><td>Cafubá</td><td>0,25 ha</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.93255,-43.07506&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>59</td><td>Santo Antônio</td><td>0,25 ha</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.9394,-43.04444&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>60</td><td>Santo Antônio</td><td>0,25 ha</td><td>queda anterior a 2023</td><td><a href="https://www.google.com/maps?q=-22.94131,-43.04612&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>61</td><td>Camboinhas</td><td>0,25 ha</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.95535,-43.05294&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr></tbody></table></div></details><details class="card grupo"><summary>Provável falso ou mudança esperada: 8 manchas, 6,2 ha</summary><div class="rolar"><table><thead><tr><th>Nº</th><th>Bairro</th><th>Área</th><th>Por que está aqui</th><th>Local</th></tr></thead><tbody><tr><td>1</td><td>São Domingos</td><td>1,86 ha</td><td>mudança esperada (pista de atletismo)</td><td><a href="https://www.google.com/maps?q=-22.89715,-43.13189&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>2</td><td>Itaipu</td><td>1,25 ha</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.96525,-43.03983&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>4</td><td>Jurujuba</td><td>1,23 ha</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.93786,-43.12651&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>14</td><td>Itaipu</td><td>0,55 ha</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.96336,-43.0364&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>27</td><td>Itaipu</td><td>0,37 ha</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.9645,-43.03692&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>30</td><td>Matapaca</td><td>0,34 ha</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.90286,-43.04706&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>31</td><td>São Francisco</td><td>0,32 ha</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.91358,-43.0977&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>33</td><td>Engenhoca</td><td>0,31 ha</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.87711,-43.09816&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr></tbody></table></div></details>
+<p class="mut">Aqui a leitura é menos segura. Uma imagem de alta resolução ajudaria a confirmar.</p>
+<details class="card grupo"><summary>Mudança a confirmar: 34 manchas, 13,0 ha</summary><div class="rolar"><table><thead><tr><th>Nº</th><th>Bairro</th><th>Área</th><th>Nativa 2019 (MapBiomas)</th><th>Nativa (INEA)</th><th>Por que está aqui</th><th>Local</th></tr></thead><tbody><tr class=emobra><td>5</td><td>São Domingos</td><td>1,16 ha</td><td>0%</td><td>0%</td><td>o índice já volta a subir · Dentro da área de obra pública: Parque Poliesportivo da Concha Acústica</td><td><a href="https://www.google.com/maps?q=-22.89762,-43.1295&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>6</td><td>São Domingos</td><td>0,93 ha</td><td>0%</td><td>0%</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.8985,-43.13519&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>7</td><td>Ingá</td><td>0,88 ha</td><td>0%</td><td>0%</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.90124,-43.11863&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>12</td><td>Rio do Ouro</td><td>0,74 ha</td><td>0%</td><td>3%</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.91154,-42.99031&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>16</td><td>Engenho do Mato</td><td>0,49 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.93909,-43.00511&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>17</td><td>Cafubá</td><td>0,47 ha</td><td>96%</td><td>100%</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.92635,-43.07027&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>20</td><td>Engenho do Mato</td><td>0,44 ha</td><td>0%</td><td>0%</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.93374,-43.00324&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr class=emobra><td>21</td><td>Piratininga</td><td>0,44 ha</td><td>0%</td><td>50%</td><td>o índice já volta a subir · Dentro da área de obra pública: Parque Orla de Piratininga</td><td><a href="https://www.google.com/maps?q=-22.93714,-43.07416&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>25</td><td>Várzea das Moças</td><td>0,39 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.90688,-42.97152&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>26</td><td>Engenhoca</td><td>0,37 ha</td><td>0%</td><td>0%</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.8705,-43.10034&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr class=emobra><td>32</td><td>Piratininga</td><td>0,32 ha</td><td>0%</td><td>97%</td><td>o índice já volta a subir · Em parte na área de obra pública: Parque Orla de Piratininga</td><td><a href="https://www.google.com/maps?q=-22.94988,-43.0598&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>35</td><td>Santo Antônio</td><td>0,31 ha</td><td>0%</td><td>0%</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.94274,-43.04103&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>37</td><td>Itaipu</td><td>0,31 ha</td><td>6%</td><td>14%</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.96235,-43.035&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>38</td><td>Viradouro</td><td>0,30 ha</td><td>10%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.90601,-43.07967&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>39</td><td>Várzea das Moças</td><td>0,30 ha</td><td>80%</td><td>100%</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.91147,-42.97413&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>40</td><td>Vila Progresso</td><td>0,30 ha</td><td>53%</td><td>90%</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.91364,-43.04316&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>41</td><td>São Francisco</td><td>0,30 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.91473,-43.11069&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>42</td><td>Itaipu</td><td>0,30 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.94777,-43.03145&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>43</td><td>Itaipu</td><td>0,30 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.94824,-43.04437&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>44</td><td>Engenho do Mato</td><td>0,29 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.94295,-43.01831&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>46</td><td>Piratininga</td><td>0,29 ha</td><td>0%</td><td>31%</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.95012,-43.0576&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>47</td><td>Caramujo</td><td>0,28 ha</td><td>25%</td><td>38%</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.89116,-43.06877&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>48</td><td>Engenho do Mato</td><td>0,28 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.93454,-43.01341&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>50</td><td>Maria Paula</td><td>0,27 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.88234,-43.03118&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>52</td><td>Santa Rosa</td><td>0,27 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.90673,-43.09077&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>53</td><td>Serra Grande</td><td>0,27 ha</td><td>63%</td><td>89%</td><td>o índice já volta a subir</td><td><a href="https://www.google.com/maps?q=-22.91861,-43.00356&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>54</td><td>Engenho do Mato</td><td>0,26 ha</td><td>0%</td><td>0%</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.93416,-43.0085&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr class=emobra><td>55</td><td>Piratininga</td><td>0,26 ha</td><td>0%</td><td>87%</td><td>o índice já volta a subir · Dentro da área de obra pública: Parque Orla de Piratininga</td><td><a href="https://www.google.com/maps?q=-22.93785,-43.07337&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr class=emobra><td>56</td><td>Piratininga</td><td>0,26 ha</td><td>0%</td><td>0%</td><td>o índice já volta a subir · Dentro da área de obra pública: Parque Orla de Piratininga</td><td><a href="https://www.google.com/maps?q=-22.94884,-43.08921&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>57</td><td>Centro</td><td>0,25 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.88463,-43.11579&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>58</td><td>Cafubá</td><td>0,25 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.93255,-43.07506&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>59</td><td>Santo Antônio</td><td>0,25 ha</td><td>0%</td><td>0%</td><td>mudança sutil ou duvidosa na imagem</td><td><a href="https://www.google.com/maps?q=-22.9394,-43.04444&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>60</td><td>Santo Antônio</td><td>0,25 ha</td><td>0%</td><td>0%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.94131,-43.04612&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>61</td><td>Camboinhas</td><td>0,25 ha</td><td>0%</td><td>4%</td><td>some com corte mais exigente</td><td><a href="https://www.google.com/maps?q=-22.95535,-43.05294&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr></tbody></table></div></details><details class="card grupo"><summary>Provável falso ou mudança esperada: 9 manchas, 7,0 ha</summary><div class="rolar"><table><thead><tr><th>Nº</th><th>Bairro</th><th>Área</th><th>Nativa 2019 (MapBiomas)</th><th>Nativa (INEA)</th><th>Por que está aqui</th><th>Local</th></tr></thead><tbody><tr><td>1</td><td>São Domingos</td><td>1,86 ha</td><td>0%</td><td>0%</td><td>mudança esperada (pista de atletismo)</td><td><a href="https://www.google.com/maps?q=-22.89715,-43.13189&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>2</td><td>Itaipu</td><td>1,25 ha</td><td>92%</td><td>100%</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.96525,-43.03983&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>4</td><td>Jurujuba</td><td>1,23 ha</td><td>9%</td><td>100%</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.93786,-43.12651&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr class=emobra><td>13</td><td>Piratininga</td><td>0,74 ha</td><td>0%</td><td>85%</td><td>leitura visual duvidosa · Em parte na área de obra pública: Parque Orla de Piratininga</td><td><a href="https://www.google.com/maps?q=-22.94236,-43.06512&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>14</td><td>Itaipu</td><td>0,55 ha</td><td>100%</td><td>100%</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.96336,-43.0364&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>27</td><td>Itaipu</td><td>0,37 ha</td><td>100%</td><td>99%</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.9645,-43.03692&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>30</td><td>Matapaca</td><td>0,34 ha</td><td>0%</td><td>0%</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.90286,-43.04706&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>31</td><td>São Francisco</td><td>0,32 ha</td><td>31%</td><td>0%</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.91358,-43.0977&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>33</td><td>Engenhoca</td><td>0,31 ha</td><td>0%</td><td>0%</td><td>leitura visual duvidosa</td><td><a href="https://www.google.com/maps?q=-22.87711,-43.09816&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr></tbody></table></div></details>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in two">
+<div class="card"><h2>Era <em>vegetação nativa?</em></h2>
+<p>Comparei dois mapas. Nos dois, 9 das 61 manchas tinham metade ou mais da área sobre vegetação nativa: 2, 14, 17, 19, 22, 27, 39, 40 e 53.</p>
+<ul><li>MapBiomas, mapa de 2019: <b>9 manchas</b></li><li>INEA, 1:25.000: <b>19 manchas</b></li><li>nos dois e no grupo de mudança mais evidente: <b>manchas 19 e 22</b></li><li>nos dois, mas no grupo de provável falso: <b>manchas 2, 14 e 27</b></li></ul>
+<p class="mut sm">O MapBiomas mostra 2019, o começo do período, mas tem pixel de 30 m, grande para manchas pequenas: 17,6 dos 29,3 ha caem em área urbana. O mapa do INEA é mais detalhado e não informa o ano. Onde os dois discordam, não dá para afirmar.</p></div>
+<div class="card"><h2>Há <em>obra pública?</em></h2>
+<p class="obra">No mapa, na lista e nos quadros, essas manchas aparecem em roxo.</p>
+<ul>
+<li><b>Parque Orla de Piratininga</b>, inaugurado em 2024: manchas 21, 55 e 56; em parte, 13 e 32. <a href="https://folhadoleste.com.br/axel-grael-entrega-parque-orla-piratininga-alfredo-sirkis-e-centro-ecocultural-sueli-pontes-a-populacao-de-niteroi/" target="_blank" rel="noopener">Notícia do parque</a></li>
+<li><b>Parque Poliesportivo da Concha Acústica</b>, com obras em andamento em 2025: mancha 5. <a href="https://folhadoleste.com.br/obras-parque-poliesportivo-concha-acustica-niteroi/" target="_blank" rel="noopener">Notícia do parque esportivo</a></li>
+<li><b>Terminal do Caramujo</b>, obra iniciada em 2024: mancha 28, só em parte. <a href="https://folhadoleste.com.br/obras-do-terminal-do-caramujo-tem-inicio/" target="_blank" rel="noopener">Notícia do terminal</a></li>
+</ul>
+<p class="mut sm">Estar dentro da área não prova que a obra causou a mudança. Os contornos são do OpenStreetMap, um mapa colaborativo. Não achar uma obra não quer dizer que as outras manchas não sejam de obra pública.</p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in two">
 <div class="card"><h2>Bairros com <em>mais área</em></h2><p class="mut sm">Hectares e número de manchas. Bairros do Censo 2022.</p><div class="r"><b>São Domingos</b><div class="v"><u style="width:78.0%"></u>4,0 ha · 3</div></div><div class="r"><b>Itaipu</b><div class="v"><u style="width:66.3%"></u>3,4 ha · 7</div></div><div class="r"><b>Piratininga</b><div class="v"><u style="width:52.7%"></u>2,7 ha · 7</div></div><div class="r"><b>Centro</b><div class="v"><u style="width:35.1%"></u>1,8 ha · 3</div></div><div class="r"><b>Engenho do Mato</b><div class="v"><u style="width:34.8%"></u>1,8 ha · 5</div></div><div class="r"><b>Cantagalo</b><div class="v"><u style="width:33.4%"></u>1,7 ha · 2</div></div><div class="r"><b>Rio do Ouro</b><div class="v"><u style="width:31.2%"></u>1,6 ha · 2</div></div><div class="r"><b>Camboinhas</b><div class="v"><u style="width:27.4%"></u>1,4 ha · 3</div></div></div>
@@ -292,10 +323,10 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <ul><li>queda de 0,15 ou mais: <b>267,8 ha</b></li><li>queda de 0,20 ou mais (a usada aqui): <b>173,6 ha</b></li><li>queda de 0,25 ou mais: <b>118,0 ha</b></li></ul>
 <p class="mut sm">A Prancha 02 e a camada Diferença mostram 274 ha com queda de 0,20 ou mais porque contam todo pixel de terra, sem esses dois filtros.</p>
 <p class="mut sm">Mudando o corte, o período ou a vegetação mínima, o total de manchas vai de 40 a 87, e 25 das 61 aparecem em todas as variações.</p>
-<p class="mut sm">Por isso a lista serve para priorizar a conferência, não para dizer quanto Niterói desmatou.</p></div>
+<p class="mut sm">Por isso este é um exercício de leitura de mudança, não uma medida de quanto Niterói desmatou.</p></div>
 </div></section>
-<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs"><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeVistoriar.pdf?v=4" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeVistoriar.jpg?v=4" loading="lazy" alt="Prancha 01: Onde conferir"><span>Prancha 01 · Onde conferir</span></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.pdf?v=4" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.jpg?v=4" loading="lazy" alt="Prancha 02: Quanto mudou"><span>Prancha 02 · Quanto mudou</span></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.pdf?v=4" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.jpg?v=4" loading="lazy" alt="Prancha 03: Antes e depois do grupo 1"><span>Prancha 03 · Antes e depois do grupo 1</span></a></div></div></div></section>
-<section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl"><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeVistoriar.pdf?v=4" target="_blank" rel="noopener">Prancha 01<small>Onde conferir, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.pdf?v=4" target="_blank" rel="noopener">Prancha 02<small>Quanto mudou, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.pdf?v=4" target="_blank" rel="noopener">Prancha 03<small>Antes e depois do grupo 1, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/qgis/dados/manchas.csv?v=4" download>Lista das manchas<small>Todas as 61, com grupo, CSV</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_ProjetoQGIS.zip?v=4" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs"><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeMudou.pdf?v=6" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeMudou.jpg?v=6" loading="lazy" alt="Prancha 01: Onde mudou"><span>Prancha 01 · Onde mudou</span></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.pdf?v=6" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.jpg?v=6" loading="lazy" alt="Prancha 02: Quanto mudou"><span>Prancha 02 · Quanto mudou</span></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.pdf?v=6" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.jpg?v=6" loading="lazy" alt="Prancha 03: Antes e depois do grupo 1"><span>Prancha 03 · Antes e depois do grupo 1</span></a></div></div></div></section>
+<section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl"><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeMudou.pdf?v=6" target="_blank" rel="noopener">Prancha 01<small>Onde mudou, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.pdf?v=6" target="_blank" rel="noopener">Prancha 02<small>Quanto mudou, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.pdf?v=6" target="_blank" rel="noopener">Prancha 03<small>Antes e depois do grupo 1, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/qgis/dados/manchas.csv?v=6" download>Lista das manchas<small>Todas as 61, com grupo, CSV</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_ProjetoQGIS.zip?v=6" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>Como foi feito e <em>até onde vale</em></h2>
 <ul>
 <li><b>Imagens.</b> Sentinel-2 L2A, de junho a setembro, 40 datas com pouca nuvem entre 2019 e 2026. De cada inverno entra a mediana dos pixels sem nuvem.</li>
@@ -303,19 +334,20 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <li><b>O que entra.</b> Pixel com NDVI de 0,50 ou mais no antes, queda de 0,20 ou mais, e ainda pelo menos 0,15 abaixo em 2025 e em 2026. Manchas menores que 0,25 ha ficam de fora.</li>
 <li><b>Três grupos.</b> As 61 foram comparadas nas imagens de 2019 e 2026: 45 com mudança clara, 7 sutil, 8 duvidosa e 1 esperada. Essa leitura está na coluna leitura_visual do CSV. "Corte mais exigente" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. 52 manchas ficam inteiramente fora da proteção integral.</li>
 <li><b>Validação.</b> Ainda não houve conferência com imagem de alta resolução nem visita a campo, então não sei quantas das manchas se confirmam.</li>
+<li><b>Vegetação nativa e obras.</b> A área de cada mancha foi cruzada com o MapBiomas de 2019 (30 m), com o mapa de uso do solo do INEA e com os contornos de três obras no OpenStreetMap. Esses cruzamentos não mudam os grupos.</li>
 <li><b>O que não entra.</b> Causa, legalidade e licença não foram avaliadas, e não houve visita a campo. Relevo e sombra de inverno podem criar falso alarme.</li>
 <li><b>Referências.</b> Limite, vizinhos e bairros do IBGE (Censo 2022). Unidades de conservação do SIGeo Niterói e do INEA. Cursos d'água do Mapa 6 da Prefeitura (2019); a distância é em planta e não indica impacto. Água mascarada com ESA WorldCover 2021 e lagoas do Overture Maps, © OpenStreetMap contributors. Imagens: Copernicus Sentinel, dados modificados, via Earth Search na AWS. Consulta em 01/01/2027.</li>
-<li><b>Links das fontes.</b> <a href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a" target="_blank" rel="noopener">Sentinel-2 L2A (Copernicus, via Earth Search)</a> · <a href="https://zenodo.org/records/7254221" target="_blank" rel="noopener">ESA WorldCover 2021</a> · <a href="https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/" target="_blank" rel="noopener">Malhas territoriais (IBGE)</a> · <a href="https://www.sigeo.niteroi.rj.gov.br/" target="_blank" rel="noopener">SIGeo (Prefeitura de Niterói)</a> · <a href="http://www.inea.rj.gov.br/biodiversidade-territorio/conheca-as-unidades-de-conservacao/parque-estadual-da-serra-da-tiririca/" target="_blank" rel="noopener">Parque Estadual da Serra da Tiririca (INEA)</a> · <a href="https://urbanismo.niteroi.rj.gov.br/anexos/Plano%20Diretor/10.%20Plano%20Diretor%2092/15.%20PLANO%20DIRETOR%202019/01.%20Mapas/Mapa%206%20-%20Bacias%20Hidrogr%c3%a1ficas.pdf" target="_blank" rel="noopener">Mapa 6 (Prefeitura de Niterói)</a> · <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a> · <a href="https://prosustentavel.niteroi.rj.gov.br/wp-content/uploads/2024/10/PARQUE-ORLA-PIRATININGA-ALFREDO-SIRKIS-%E2%80%93-IMPLANTACAO-DE-INFRAESTRUTURA-SUSTENTAVEL-PARA-RECUPERACAO-SOCIOAMBIENTAL-DE-UM-SISTEMA-LAGUNAR-URBANO.pdf" target="_blank" rel="noopener">Parque Orla de Piratininga (Prefeitura de Niterói)</a>.</li>
+<li><b>Links das fontes.</b> <a href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a" target="_blank" rel="noopener">Sentinel-2 L2A (Copernicus, via Earth Search)</a> · <a href="https://zenodo.org/records/7254221" target="_blank" rel="noopener">ESA WorldCover 2021</a> · <a href="https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/" target="_blank" rel="noopener">Malhas territoriais (IBGE)</a> · <a href="https://www.sigeo.niteroi.rj.gov.br/" target="_blank" rel="noopener">SIGeo (Prefeitura de Niterói)</a> · <a href="http://www.inea.rj.gov.br/biodiversidade-territorio/conheca-as-unidades-de-conservacao/parque-estadual-da-serra-da-tiririca/" target="_blank" rel="noopener">Parque Estadual da Serra da Tiririca (INEA)</a> · <a href="https://urbanismo.niteroi.rj.gov.br/anexos/Plano%20Diretor/10.%20Plano%20Diretor%2092/15.%20PLANO%20DIRETOR%202019/01.%20Mapas/Mapa%206%20-%20Bacias%20Hidrogr%c3%a1ficas.pdf" target="_blank" rel="noopener">Mapa 6 (Prefeitura de Niterói)</a> · <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a> · <a href="https://brasil.mapbiomas.org/en/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/" target="_blank" rel="noopener">MapBiomas Coleção 11, cobertura 30 m (CC BY 4.0)</a> · <a href="https://geoportal.inea.rj.gov.br/server/rest/services/Hosted/GPL_USO_COB_SICAR_ERJ_25_gdb/FeatureServer" target="_blank" rel="noopener">Uso do solo 1:25.000 (INEA)</a> · <a href="https://prosustentavel.niteroi.rj.gov.br/wp-content/uploads/2024/10/PARQUE-ORLA-PIRATININGA-ALFREDO-SIRKIS-%E2%80%93-IMPLANTACAO-DE-INFRAESTRUTURA-SUSTENTAVEL-PARA-RECUPERACAO-SOCIOAMBIENTAL-DE-UM-SISTEMA-LAGUNAR-URBANO.pdf" target="_blank" rel="noopener">Parque Orla de Piratininga (Prefeitura de Niterói)</a>.</li>
 </ul>
 <p class="mut sm">Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia</p>
-<p class="mut sm">Exercício acadêmico, sem responsabilidade técnica. A lista indica onde olhar primeiro e não acusa ninguém.</p>
+<p class="mut sm">Exercício acadêmico, sem responsabilidade técnica. A lista mostra onde as imagens mudaram e não acusa ninguém.</p>
 </div></div></section>
 <dialog id="zoom" aria-label="Imagem ampliada"><button type="button" aria-label="Fechar">✕</button><img alt=""></dialog>
-<script src="idioma/estudo-sensoriamento.js?v=4"></script>
-<script src="idioma.js?v=3"></script>
+<script src="idioma/estudo-sensoriamento.js?v=6"></script>
+<script src="idioma.js?v=4"></script>
 <script>
 {
-const $=i=>document.getElementById(i),BASE="estudos/sensoriamento-remoto-niteroi/web/",V="?v=4";
+const $=i=>document.getElementById(i),BASE="estudos/sensoriamento-remoto-niteroi/web/",V="?v=6";
 const NOMES={depois_2026:"Inverno de 2026",manchas:"Manchas",diferenca:"Diferença de NDVI"};
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
   const k=b.dataset.k;$('over').src=BASE+k+'.jpg'+V;$('hud').textContent=NOMES[k];

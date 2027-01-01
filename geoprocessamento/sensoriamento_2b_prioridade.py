@@ -1,6 +1,6 @@
-# Passo 2b: separa as manchas em três grupos de prioridade. Roda depois do passo 2.
-# Entra a leitura visual (leitura_visual.csv, editável) e três testes sobre os dados:
-#   toca proteção integral; queda recente sem recuperação; continua aparecendo com cortes mais exigentes.
+# Passo 2b: separa as manchas em três grupos, conforme a evidência da mudança. Roda depois do passo 2.
+# Entra a leitura visual (leitura_visual.csv, editável) e dois testes sobre os dados:
+#   o índice não voltou a subir; continua aparecendo com cortes mais exigentes.
 import csv, json, os, warnings
 import numpy as np
 from osgeo import gdal, ogr
@@ -12,7 +12,7 @@ CACHE = os.path.join(REPO, "..", "dados-sensoriamento")
 DADOS = os.path.join(REPO, "estudos", "sensoriamento-remoto-niteroi", "qgis", "dados")
 GT = [689500, 10, 0, 7472500, 0, -10]
 ANOS = range(2019, 2027)
-RECENTE, VOLTA = 2023, 0.10
+VOLTA = 0.10
 
 
 def ler(p):
@@ -85,13 +85,12 @@ linhas = list(leitor)
 for r in linhas:
     i = int(r["id"])
     serie = [float(np.nanmedian(anos[a][pixels[i]])) for a in ANOS]
-    uc = float(r["uc_integral_pct"].replace(",", "."))
     voltando = serie[-1] - min(serie) >= VOLTA
     resiste = all(fica[v][i] for v in EXIGENTES)
     vista = leitura[i]
     if vista in ("duvidosa", "esperada"):
-        grupo = 2 if uc > 0 else 3      # o que toca proteção integral não é descartado sem olhar melhor
-    elif vista == "clara" and (uc > 0 or (int(r["ano_queda"]) >= RECENTE and not voltando and resiste)):
+        grupo = 3
+    elif vista == "clara" and not voltando and resiste:
         grupo = 1
     else:
         grupo = 2
