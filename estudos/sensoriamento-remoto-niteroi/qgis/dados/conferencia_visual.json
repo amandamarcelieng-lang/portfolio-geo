@@ -1,0 +1,12 @@
+{
+ "1": ["Pista de atletismo e coberturas claras onde antes havia verde: parece obra.", "A running track and bright roofs where there was green: it looks like construction work."],
+ "2": ["Dúvida: o verde ficou marrom, sem construção visível. Pode ser vegetação seca, fogo ou água.", "Unclear: green turned brown with no visible construction. It could be dry vegetation, fire or water."],
+ "3": ["Mata virou solo exposto ao lado da via.", "Forest turned into bare soil next to the road."],
+ "4": ["Provável alarme falso: encosta junto ao mar mais amarronzada, sem obra visível.", "Probably a false alarm: a seaside slope looks browner, with no visible works."],
+ "5": ["Parte do verde virou superfície clara, de obra ou pavimento.", "Part of the green area turned into a bright surface, from works or paving."],
+ "6": ["Faixa verde junto à orla virou superfície clara: parece pavimento ou obra.", "A green strip by the shore turned bright: it looks like paving or works."],
+ "7": ["Mata virou superfície clara no meio da encosta: obra, contenção ou corte de terreno.", "Forest turned into a bright surface mid-slope: works, slope containment or earth cut."],
+ "8": ["Mata virou solo exposto ao lado de área já ocupada.", "Forest turned into bare soil next to an occupied area."],
+ "9": ["Terreno verde virou telhados e solo exposto: ocupação nova.", "A green plot turned into roofs and bare soil: new occupation."],
+ "10": ["Terreno com verde virou área limpa com cobertura nova.", "A plot with greenery became a cleared area with a new roof."]
+}

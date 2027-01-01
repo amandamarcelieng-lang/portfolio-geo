@@ -1,0 +1,218 @@
+# Passo 4: monta a página do estudo e o ZIP do projeto a partir dos resultados (nenhum número é digitado à mão).
+import csv, json, os, zipfile
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+EST = os.path.join(REPO, "estudos", "sensoriamento-remoto-niteroi")
+QDIR = os.path.join(EST, "qgis")
+DADOS = os.path.join(QDIR, "dados")
+R = json.load(open(os.path.join(DADOS, "resumo.json"), encoding="utf-8"))
+M = list(csv.DictReader(open(os.path.join(DADOS, "manchas.csv"), encoding="utf-8-sig"), delimiter=";"))
+# observações da conferência visual, uma por mancha: [PT, EN]
+OBS = json.load(open(os.path.join(DADOS, "conferencia_visual.json"), encoding="utf-8"))
+REL = "estudos/sensoriamento-remoto-niteroi"
+V = "?v=2"
+
+
+def br(v, c=1):
+    return f"{float(v):,.{c}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+# ---- ZIP do projeto: só o que o .qgz usa, mais as tabelas ----
+ZIP = os.path.join(EST, "AmandaRodrigues_SR_ProjetoQGIS.zip")
+USADOS = ["referencia.gpkg", "manchas.gpkg", "manchas.csv", "resumo.json", "rgb_2019.tif", "rgb_2026.tif",
+          "diferenca_ndvi.tif", "ndvi_antes_2019_2021.tif", "ndvi_depois_2024_2026.tif"]
+LEIA = ("Projeto QGIS 3.44 do estudo de sensoriamento remoto em Niterói.\n"
+        "Abra sensoriamento_remoto_niteroi.qgz. Os caminhos são relativos: mantenha a pasta dados junto.\n"
+        "manchas.csv usa ponto e vírgula. Amanda M. P. Rodrigues, estudante de Engenharia. Exercício acadêmico.\n")
+with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
+    z.write(os.path.join(QDIR, "sensoriamento_remoto_niteroi.qgz"), "sensoriamento_remoto_niteroi.qgz")
+    for n in USADOS:
+        z.write(os.path.join(DADOS, n), "dados/" + n)
+    z.writestr("LEIA-ME.txt", LEIA)
+
+TOP = M[:10]
+cenas_n = sum(len(v) for v in R["cenas"].values())
+fora_uc = R["manchas"] - R["manchas_em_uc"]
+head = open(os.path.join(REPO, "estudo-emergencia.html"), encoding="utf-8").read()
+goat = head[head.index("<script data-goatcounter"):head.index("</body>")]
+icone = head[head.index('<link rel="icon"'):head.index('<link rel="apple-touch-icon"')]
+csp = head[head.index('<meta http-equiv="Content-Security-Policy"'):head.index('<meta name="viewport"')]
+TIT = "Onde Niterói perdeu vegetação e o que vale vistoriar?"
+DESC = (f"Imagens Sentinel-2 de 2019 a 2026 apontam {R['manchas']} manchas com queda persistente de vegetação "
+        "em Niterói. Lista priorizada, antes e depois e pranchas no QGIS.")
+
+linhas = []
+for m in TOP:
+    i = int(m["id"])
+    uc = "Sim" if float(m["uc_integral_pct"]) > 50 else ("Em parte" if float(m["uc_integral_pct"]) > 0 else "Não")
+    linhas.append(f"""<article class="card mc">
+<div class="mh"><span class="num">{i}</span><div><b>{m['bairro']}</b><small>{br(m['area_ha'], 2)} ha</small></div></div>
+<div class="par">
+<a href="{REL}/web/mancha{i:02d}_2019.jpg{V}" data-zoom><img src="{REL}/web/mancha{i:02d}_2019.jpg{V}" loading="lazy" alt="Mancha {i} no inverno de 2019"><span>2019</span></a>
+<a href="{REL}/web/mancha{i:02d}_2026.jpg{V}" data-zoom><img src="{REL}/web/mancha{i:02d}_2026.jpg{V}" loading="lazy" alt="Mancha {i} no inverno de 2026"><span>2026</span></a>
+</div>
+<p class="obs">{OBS[str(i)][0]}</p>
+<p class="mut sm">NDVI {br(m['ndvi_antes'], 2)} → {br(m['ndvi_depois'], 2)}<br>Queda visível no índice desde {m['ano_queda']}<br>Em UC de proteção integral: {uc}<br>Curso d'água mais próximo: {m['dist_curso_m']} m</p>
+<a class="mapa" href="https://www.google.com/maps?q={m['latitude']},{m['longitude']}&amp;t=k" target="_blank" rel="noopener">Ver o local no mapa →</a>
+</article>""")
+
+barras_max = max(h for _, _, h in R["por_bairro"][:8])
+barras = "".join(f'<div class="r"><b>{b}</b><div class="v"><u style="width:{h / barras_max * 78:.1f}%"></u>{br(h)} ha · {n}</div></div>'
+                 for b, n, h in R["por_bairro"][:8])
+PR = [("01_OndeVistoriar", "Prancha 01", "Onde vistoriar"), ("02_DiferencaNDVI", "Prancha 02", "Quanto mudou"),
+      ("03_AntesDepois", "Prancha 03", "Antes e depois das 10")]
+pranchas = "".join(f'<a href="{REL}/AmandaRodrigues_SR_Prancha{a}.pdf{V}" target="_blank" rel="noopener">'
+                   f'<img src="{REL}/AmandaRodrigues_SR_Prancha{a}.jpg{V}" loading="lazy" alt="{b}: {c}"><span>{b} · {c}</span></a>'
+                   for a, b, c in PR)
+downloads = "".join(f'<a href="{REL}/AmandaRodrigues_SR_Prancha{a}.pdf{V}" target="_blank" rel="noopener">{b}<small>{c}, PDF A3</small></a>'
+                    for a, b, c in PR)
+s = R["sensibilidade_ha"]
+
+html = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{csp}<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{TIT} · Amanda M. P. Rodrigues</title>
+<meta name="description" content="{DESC}">
+<meta property="og:title" content="{TIT}">
+<meta property="og:description" content="{DESC}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-sensoriamento.html">
+<meta property="og:image" content="https://amandamarcelieng-lang.github.io/portfolio-geo/{REL}/AmandaRodrigues_SR_Prancha01_OndeVistoriar.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://amandamarcelieng-lang.github.io/portfolio-geo/estudo-sensoriamento.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{icone}<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+:root{{color-scheme:light;--ink:#15202b;--mut:#4a5868;--blue:#0a84ff;--deep:#0060c7;--red:#b3261e}}
+*{{box-sizing:border-box;min-width:0}}
+img{{max-width:100%}}[hidden]{{display:none!important}}body{{margin:0;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;overflow-x:clip;background:#eceff4 radial-gradient(60vw 620px at 100% 0,#bdeed6,transparent 75%) no-repeat}}
+body::before{{content:"";position:absolute;inset:0 auto auto 0;width:55vw;height:1200px;background:radial-gradient(closest-side at 0 50%,#b7d6fb,transparent);z-index:-1;pointer-events:none}}
+.band{{padding-block:clamp(22px,3.4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}}
+.in{{max-width:1120px;margin:auto}}
+.nav,.card{{background:rgba(255,255,255,.74);border:1px solid #fff;box-shadow:0 14px 34px -18px rgba(20,50,90,.32)}}
+.nav{{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:24px;padding:10px 12px 10px 20px;font-weight:700;margin-bottom:clamp(24px,4vw,44px)}}
+.dot{{display:inline-block;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#12a37a,#3b82f6);vertical-align:-5px;margin-right:10px}}
+.nav a.logo{{color:inherit;text-decoration:none}}
+.card{{border-radius:26px;padding:clamp(16px,2.4vw,28px)}}
+.chip{{display:inline-block;background:rgba(255,255,255,.85);border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:600}}
+.tags{{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}}.tags span{{background:rgba(255,255,255,.85);border:1px solid rgba(60,60,67,.12);border-radius:12px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--mut)}}
+h1{{font-size:clamp(34px,6vw,58px);font-weight:800;line-height:1.06;letter-spacing:-.035em;margin:16px 0 14px;max-width:18ch}}
+h2{{font-size:clamp(25px,3.4vw,36px);font-weight:800;line-height:1.12;letter-spacing:-.03em;margin:0 0 8px}}
+em{{font:italic 400 1.12em/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;background:linear-gradient(90deg,#0a84ff,#12a37a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}}
+p{{margin:8px 0;max-width:66ch}}.mut{{color:var(--mut)}}.sm{{font-size:14px}}
+a{{color:var(--deep)}}:focus-visible{{outline:3px solid var(--blue);outline-offset:2px}}
+.btn{{background:#0071e3;color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font-size:14px;white-space:nowrap}}
+.seg{{display:flex;flex-wrap:nowrap;background:rgba(118,118,128,.13);border-radius:999px;padding:4px;gap:2px;margin-bottom:14px}}
+.seg button{{flex:1;min-height:44px;border:0;border-radius:999px;padding:0 6px;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;color:#2c3642;background:transparent;cursor:pointer;white-space:nowrap}}
+.seg button[aria-pressed=true]{{background:#0a84ff;color:#fff;box-shadow:0 3px 10px rgba(10,132,255,.3)}}
+.viewer{{position:relative;border-radius:20px;overflow:hidden;background:#dcebf5;aspect-ratio:274/240;user-select:none}}
+.viewer img{{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}}
+#over{{clip-path:inset(0 0 0 50%)}}
+.linha{{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.45);pointer-events:none}}
+.bola{{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.28);pointer-events:none}}
+.hud{{position:absolute;bottom:10px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:rgba(15,23,42,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+#arraste{{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}}
+.leg{{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:12px}}.leg i{{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid rgba(0,0,0,.18)}}
+.ks{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}}.k b{{display:block;font-size:clamp(34px,4.6vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.15}}.k.hot b{{color:var(--red)}}
+.comeco{{max-width:none;margin-top:14px;border-left:5px solid var(--red)}}
+.lista{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}}
+.mc{{padding:16px}}.mh{{display:flex;gap:12px;align-items:center;margin-bottom:10px}}.mh b{{display:block;line-height:1.2}}.mh small{{color:var(--mut);font-size:13.5px}}
+.num{{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #8e1b12;display:flex;align-items:center;justify-content:center;font-weight:800}}
+.par{{display:grid;grid-template-columns:1fr 1fr;gap:8px}}.par a{{position:relative;display:block;border-radius:12px;overflow:hidden}}.par img{{display:block;width:100%;height:auto;aspect-ratio:76/51;object-fit:cover}}.par span{{position:absolute;left:6px;bottom:6px;font-size:11.5px;font-weight:700;color:#fff;background:rgba(15,23,42,.66);border-radius:999px;padding:1px 8px}}
+.obs{{font-weight:700;font-size:14.5px;margin:10px 0 4px}}.mapa{{font-size:14px;font-weight:700;text-decoration:none}}
+.two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}}
+.r{{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;font-size:15px}}.v{{display:flex;align-items:center;gap:8px;font-size:14px}}.v u{{display:block;height:9px;border-radius:5px;background:var(--red)}}
+.prs{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:16px 0 0}}.prs img{{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #d9e1ea}}.prs a{{text-decoration:none;font-weight:600;font-size:15px}}.prs span{{display:block;margin-top:8px}}
+.dl{{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}}.dl a{{background:#fff;border:1px solid #d5e0ec;border-radius:16px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:15px}}.dl small{{display:block;color:var(--mut);font-weight:500;font-size:13.5px}}
+ul{{padding-left:20px;margin:10px 0}}li{{margin:9px 0;max-width:72ch}}
+dialog{{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}}dialog::backdrop{{background:rgba(10,16,26,.82);backdrop-filter:blur(8px)}}
+dialog img{{display:block;max-width:96vw;max-height:88vh;border-radius:16px;width:min(96vw,900px);object-fit:contain}}
+dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:10px"><div class="in">
+<div class="nav"><a class="logo" href="index.html"><span class="dot"></span>Amanda M. P. Rodrigues</a><a class="btn" href="index.html#destaques">← Início</a></div>
+<span class="chip">Estudo de caso · Sensoriamento remoto · Geoprocessamento</span>
+<h1>Onde Niterói <em>perdeu vegetação</em> e o que vale vistoriar?</h1>
+<p class="mut">Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. O resultado é uma lista por tamanho, para decidir por onde começar a olhar.</p>
+<div class="tags" role="list" aria-label="Ferramentas e dados"><span role="listitem">Sentinel-2, 10 m</span><span role="listitem">NDVI</span><span role="listitem">Python</span><span role="listitem">GDAL</span><span role="listitem">QGIS 3.44</span><span role="listitem">Censo 2022</span><span role="listitem">SIGeo Niterói</span></div>
+</div></header>
+<section class="band" style="padding-block:6px"><div class="in ks">
+<div class="card k hot"><b>{R['manchas']}</b><span>manchas de 0,25 ha ou mais com queda persistente</span></div>
+<div class="card k"><b>{br(R['manchas_ha'])} ha</b><span>é a soma delas, de {br(R['vegetada_antes_ha'], 0)} ha que tinham vegetação</span></div>
+<div class="card k"><b>{br(R['top10_ha'])} ha</b><span>estão nas 10 maiores</span></div>
+<div class="card k"><b>{fora_uc} de {R['manchas']}</b><span>ficam fora das unidades de proteção integral</span></div>
+</div></section>
+<section class="band"><div class="in"><div class="card">
+<div class="seg" role="group" aria-label="O que comparar com 2019">
+<button type="button" data-k="depois_2026" aria-pressed="true">Imagem 2026</button>
+<button type="button" data-k="manchas" aria-pressed="false">Manchas</button>
+<button type="button" data-k="diferenca" aria-pressed="false">Diferença</button>
+</div>
+<div class="viewer">
+<img id="base" src="{REL}/web/antes_2019.jpg{V}" alt="Niterói vista pelo Sentinel-2 no inverno de 2019">
+<img id="over" src="{REL}/web/depois_2026.jpg{V}" alt="Camada comparada com a imagem de 2019">
+<div class="linha" id="linha"></div><div class="bola" id="bola">↔</div>
+<div class="hud" style="left:10px">Inverno de 2019</div><div class="hud" style="right:10px" id="hud">Inverno de 2026</div>
+<input id="arraste" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar">
+</div>
+<div class="leg" data-leg="depois_2026"><span><i style="background:#ffd60a"></i>Contorno das manchas</span></div>
+<div class="leg" data-leg="manchas" hidden><span><i style="background:#c0392b"></i>Queda persistente</span><span><i style="background:#fff;border-radius:50%"></i>Número das 10 maiores</span><span><i style="background:#bfe0c4"></i>Proteção integral</span><span><i style="background:#4f8fc4"></i>Cursos d'água</span></div>
+<div class="leg" data-leg="diferenca" hidden><span><i style="background:#b3261e"></i>Queda de 0,20 ou mais</span><span><i style="background:#f0a37c"></i>Queda de 0,10 a 0,20</span><span><i style="background:#f3f2ec"></i>Pouca mudança</span><span><i style="background:#5a9e6f"></i>Ganho de mais de 0,10</span></div>
+</div></div></section>
+<section class="band" style="padding-top:0"><div class="in">
+<h2>As 10 maiores, <em>uma a uma</em></h2>
+<p class="mut">A frase em negrito descreve o que aparece ao comparar as duas imagens. Em 10 metros dá para notar que algo mudou, mas não a causa. Pode ser obra licenciada, poda, fogo, pedreira ou sombra. Só a vistoria ou uma imagem de alta resolução responde.</p>
+<p class="card comeco"><b>Por onde começar:</b> manchas 3, 8 e 9. Nelas a vegetação virou solo exposto ou ocupação, e o contorno toca um curso d'água do mapa.</p>
+<div class="lista">{''.join(linhas)}</div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in two">
+<div class="card"><h2>Bairros com <em>mais área</em></h2><p class="mut sm">Hectares e número de manchas. Bairros do Censo 2022.</p>{barras}</div>
+<div class="card"><h2>O resultado <em>muda</em> com o corte</h2><p class="mut sm">O tamanho da queda que entra na conta é uma escolha, e ela pesa. Área de pixels marcados antes de descartar as manchas pequenas:</p>
+<ul><li>queda de 0,15 ou mais: <b>{br(s['-0.15'])} ha</b></li><li>queda de 0,20 ou mais (a usada aqui): <b>{br(s['-0.2'])} ha</b></li><li>queda de 0,25 ou mais: <b>{br(s['-0.25'])} ha</b></li></ul>
+<p class="mut sm">Por isso a lista serve para priorizar a vistoria, não para dizer quanto Niterói desmatou.</p></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs">{pranchas}</div></div></div></section>
+<section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl">{downloads}<a href="{REL}/qgis/dados/manchas.csv{V}" download>Lista das manchas<small>Todas as {R['manchas']}, CSV</small></a><a href="{REL}/AmandaRodrigues_SR_ProjetoQGIS.zip{V}" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>Como foi feito e <em>até onde vale</em></h2>
+<ul>
+<li><b>Imagens.</b> Sentinel-2 L2A, de junho a setembro, {cenas_n} datas com pouca nuvem entre 2019 e 2026. De cada inverno entra a mediana dos pixels sem nuvem.</li>
+<li><b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de 2024 a 2026. Assim uma única data ruim não decide o resultado.</li>
+<li><b>O que entra.</b> Pixel com NDVI de 0,50 ou mais no antes, queda de 0,20 ou mais, e ainda pelo menos 0,15 abaixo em 2025 e em 2026. Manchas menores que 0,25 ha ficam de fora.</li>
+<li><b>O que não entra.</b> Causa, legalidade e licença não foram avaliadas, e não houve visita a campo. Relevo e sombra de inverno podem criar falso alarme.</li>
+<li><b>Referências.</b> Limite, vizinhos e bairros do IBGE (Censo 2022). Unidades de conservação do SIGeo Niterói e do INEA. Cursos d'água do Mapa 6 da Prefeitura (2019); a distância é em planta e não indica impacto. Água mascarada com ESA WorldCover 2021 e lagoas do Overture Maps, © OpenStreetMap contributors. Imagens: Copernicus Sentinel, dados modificados, via Earth Search na AWS. Consulta em 01/01/2027.</li>
+</ul>
+<p class="mut sm">Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia</p>
+<p class="mut sm">Exercício acadêmico, sem responsabilidade técnica. A lista indica onde olhar primeiro e não acusa ninguém.</p>
+</div></div></section>
+<dialog id="zoom" aria-label="Imagem ampliada"><button type="button" aria-label="Fechar">✕</button><img alt=""></dialog>
+<script src="idioma/estudo-sensoriamento.js?v=1"></script>
+<script src="idioma.js?v=2"></script>
+<script>
+{{
+const $=i=>document.getElementById(i),BASE="{REL}/web/",V="{V}";
+const NOMES={{depois_2026:"Inverno de 2026",manchas:"Manchas",diferenca:"Diferença de NDVI"}};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{{
+  const k=b.dataset.k;$('over').src=BASE+k+'.jpg'+V;$('hud').textContent=NOMES[k];
+  document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
+  document.querySelectorAll('[data-leg]').forEach(l=>l.hidden=l.dataset.leg!==k);
+}}));
+$('arraste').addEventListener('input',e=>{{const v=e.target.value;$('over').style.clipPath=`inset(0 0 0 ${{v}}%)`;$('linha').style.left=$('bola').style.left=v+'%'}});
+const z=$('zoom'),zi=z.querySelector('img');
+document.querySelectorAll('[data-zoom]').forEach(a=>a.addEventListener('click',e=>{{e.preventDefault();zi.src=a.href;zi.alt=a.querySelector('img').alt;z.showModal()}}));
+z.addEventListener('click',e=>{{if(e.target!==zi)z.close()}});
+}}
+</script>
+{goat}</body>
+</html>
+"""
+with open(os.path.join(REPO, "estudo-sensoriamento.html"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(html)
+exec(open(os.path.join(os.path.dirname(__file__), "sensoriamento_4_traducao.py"), encoding="utf-8").read())
+print("pagina e zip prontos", os.path.getsize(ZIP) // 1e6, "MB")

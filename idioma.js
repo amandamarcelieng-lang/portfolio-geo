@@ -1,6 +1,9 @@
 // Botão PT | EN. O texto em português fica no HTML; as traduções para o inglês ficam aqui.
 (function () {
   var EN = {
+    "Estudo de caso · Sensoriamento remoto · Geoprocessamento": "Case study · Remote sensing · GIS",
+    "Onde Niterói perdeu vegetação e o que vale vistoriar?": "Where Niterói lost vegetation and what is worth inspecting?",
+    "Imagens de satélite de 2019 a 2026 apontam 61 manchas com queda persistente. Lista por tamanho, antes e depois e pranchas no QGIS.": "Satellite images from 2019 to 2026 show 61 patches with persistent loss. Ranked list, before and after views and map sheets made in QGIS.",
     // topo
     "Ir para o conteúdo": "Skip to content",
     "Projetos": "Projects",
