@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Bacia do rio João Mendes: página de prévia do estudo, com os números lidos do resultado do modelo.
 
-Uso: python hidro_jm_7_pagina.py   (grava ../estudo-bacia-joao-mendes.html)
+Uso: python hidro_jm_7_pagina.py   (grava ../estudo-bacia-joao-mendes.html e a tradução em ../idioma/)
 """
 import html, json
 from pathlib import Path
@@ -49,10 +49,22 @@ def faixa(T, chave):
     return f"+{v(ef[str(T)]['provavel'][chave], casas)}% <small>({v(min(vals), casas)} a {v(max(vals), casas)})</small>"
 
 
+CAB_EN = {
+    "Tempo de retorno": "Return period", "Chuva em 24 h": "24 h rainfall", "Escoado 1985": "Runoff 1985",
+    "Escoado 2024": "Runoff 2024", "Pico 1985": "Peak 1985", "Pico 2024": "Peak 2024", "Escoado hoje": "Runoff today",
+    "Escoado adensado": "Runoff with infill", "Pico hoje": "Peak today", "Pico adensado": "Peak with infill",
+    "Volume a mais com o adensamento": "Extra volume with infill", "O que mudou (TR 25, hoje)": "What changed (25-year storm, today)",
+    "Escoado": "Runoff", "Pico": "Peak", "Premissa de cobertura (TR 25)": "Land cover assumption (25-year storm)",
+    "CN 1985": "CN 1985", "CN 2024": "CN 2024", "Volume a mais": "Extra volume", "O que comparei": "What I compared",
+    "Neste estudo": "In this study", "Em outra fonte ou outro jeito": "Another source or method", "Dado": "Data",
+    "Órgão ou autor": "Agency or author", "Endereço": "Address", "Licença ou tipo": "Licence or type"}
+
+
 def tabela(cab, linhas):
     th = "".join(f"<th scope=col>{c}</th>" for c in cab)
     rot = [html.escape(c, quote=True) for c in cab]
-    tr = "".join("<tr>" + "".join(f'<td data-l="{rot[i]}">{c}</td>' for i, c in enumerate(l)) + "</tr>" for l in linhas)
+    rot_en = [html.escape(CAB_EN[c], quote=True) for c in cab]
+    tr = "".join("<tr>" + "".join(f'<td data-l="{rot[i]}" data-l-en="{rot_en[i]}">{c}</td>' for i, c in enumerate(l)) + "</tr>" for l in linhas)
     return f'<div class="rol"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
@@ -164,6 +176,8 @@ a{color:var(--deep)}ul,ol{padding-left:20px;margin:10px 0}li{margin:9px 0;max-wi
 th,td{text-align:left;padding:10px 14px;border-top:1px solid #e3e9f0;white-space:nowrap}th{background:#eaf1fc;border-top:0;font-size:13.5px}td small{color:var(--mut)}
 .dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.dl a{background:#fff;border:1px solid #d5e0ec;border-radius:16px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:15px}.dl small{display:block;color:var(--mut);font-weight:500;font-size:13.5px}
 .fig{max-width:760px;margin:12px 0}.fig img{display:block;width:100%;height:auto;background:#fff;border-radius:16px;padding:8px}
+.l-en{display:none}html[lang="en"] .l-en{display:block}html[lang="en"] .l-pt{display:none}
+.es-flag{font-size:14px;color:var(--mut);border-left:3px solid var(--blue);padding-left:12px}
 .mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;align-items:start}.mapa img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #d9e1ea}
 h3{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:26px 0 4px}
 #fontes td:first-child{white-space:normal;min-width:240px}#fontes td:nth-child(2){white-space:normal;min-width:180px}#fontes td:nth-child(3){white-space:normal;word-break:break-all;min-width:260px;font-size:13px}
@@ -177,16 +191,22 @@ td{white-space:normal}td:first-child{white-space:nowrap}#sens td:first-child,#pr
 .rol td::before{content:attr(data-l);color:var(--mut);font-weight:600;text-align:left}
 .rol td:first-child{display:block;text-align:left;font-weight:800;white-space:normal}.rol td:first-child::before{content:none}
 #conf td,#fontes td{display:block;text-align:left;min-width:0!important}#conf td::before,#fontes td::before{display:block}
+html[lang="en"] .rol td:not(:first-child)::before{content:attr(data-l-en)}
 }
 """
 
-def figura(arq, alt):
-    return (f'<div class="fig"><picture><source media="(max-width:600px)" srcset="{BASE}/qgis/graficos/{arq}_cel.svg">'
-            f'<img src="{BASE}/qgis/graficos/{arq}.svg" alt="{alt}"></picture></div>')
+def figura(arq, alt, alt_en):
+    def um(classe, sufixo, texto):
+        return (f'<picture class="{classe}"><source media="(max-width:600px)" srcset="{BASE}/qgis/graficos/{arq}_cel{sufixo}.svg">'
+                f'<img src="{BASE}/qgis/graficos/{arq}{sufixo}.svg" alt="{texto}" loading="lazy"></picture>')
+
+    return f'<div class="fig">{um("l-pt", "", alt)}{um("l-en", "_en", alt_en)}</div>'
 
 
-fig_hoje = figura("hidrograma_tr25", f"Chuva de 24 horas e vazão calculada para 25 anos, hoje e com adensamento. Picos de {v(hoje['Qp_m3s'])} e {v(tab[25, 'provavel', 'adensamento']['Qp_m3s'])} metros cúbicos por segundo")
-fig_1985 = figura("hidrograma_mapbiomas", f"Chuva de 24 horas e vazão calculada para 25 anos com a cobertura de 1985 e de 2024. Picos de {v(tab[25, 'provavel', 'mb1985']['Qp_m3s'])} e {v(tab[25, 'provavel', 'mb2024']['Qp_m3s'])} metros cúbicos por segundo")
+fig_hoje = figura("hidrograma_tr25", f"Chuva de 24 horas e vazão calculada para 25 anos, hoje e com adensamento. Picos de {v(hoje['Qp_m3s'])} e {v(tab[25, 'provavel', 'adensamento']['Qp_m3s'])} metros cúbicos por segundo",
+                  f"24-hour rain and computed 25-year flow, today and with infill. Peaks of {hoje['Qp_m3s']:.0f} and {tab[25, 'provavel', 'adensamento']['Qp_m3s']:.0f} cubic metres per second")
+fig_1985 = figura("hidrograma_mapbiomas", f"Chuva de 24 horas e vazão calculada para 25 anos com a cobertura de 1985 e de 2024. Picos de {v(tab[25, 'provavel', 'mb1985']['Qp_m3s'])} e {v(tab[25, 'provavel', 'mb2024']['Qp_m3s'])} metros cúbicos por segundo",
+                  f"24-hour rain and computed 25-year flow with the 1985 and 2024 land cover. Peaks of {tab[25, 'provavel', 'mb1985']['Qp_m3s']:.0f} and {tab[25, 'provavel', 'mb2024']['Qp_m3s']:.0f} cubic metres per second")
 
 pagina = f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -307,11 +327,14 @@ pagina = f"""<!DOCTYPE html>
 <p class="mut sm"><b>Ferramentas.</b> QGIS 3.44 (projeto e pranchas), GRASS 8.5 (delimitação), Python com NumPy e GDAL (chuva e escoamento), Matplotlib (gráficos), openpyxl e Excel (planilha). Scripts escritos com apoio do Claude Code.</p>
 <p class="mut sm">Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia. Exercício acadêmico, sem responsabilidade técnica. Não usar para projeto, obra ou alerta de inundação.</p>
 </div></div></section>
+<script src="idioma/estudo-bacia-joao-mendes.js?v=1"></script>
+<script src="idioma.js?v=6"></script>
 <script data-goatcounter="https://amandaportfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
 """
 (RAIZ / "estudo-bacia-joao-mendes.html").write_text(pagina, encoding="utf-8", newline="\n")
 
-faltam = [x for x in __import__("re").findall(r'(?:href|src)="(estudos/[^"]+)"', pagina) if not (RAIZ / x).exists()]
+faltam = [x for x in __import__("re").findall(r'(?:href|src|srcset)="(estudos/[^"]+)"', pagina) if not (RAIZ / x).exists()]
 print("página gravada; arquivos citados que não existem:", faltam)
+exec((RAIZ / "geoprocessamento/hidro_jm_8_traducao.py").read_text(encoding="utf-8"))
