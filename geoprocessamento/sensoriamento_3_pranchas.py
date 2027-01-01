@@ -90,7 +90,20 @@ limite = vetor(REF, "limite", "Limite municipal de Niterói (IBGE, 2022)", model
 vizinhos = vetor(REF, "vizinhos", "Municípios vizinhos (IBGE)", modelo("Municípios vizinhos (IBGE)", True))
 lagoas = vetor(REF, "lagoas", "Lagoas", modelo("Lagoas"))
 loc_nit = vetor(REF, "limite", "Localização: Niterói", modelo("Localização: Niterói"))
-loc_viz = vetor(REF, "vizinhos", "Localização: municípios vizinhos", modelo("Localização: municípios"))
+# localização: Niterói dentro do estado (malha municipal do IBGE)
+RJ = os.path.join(DADOS, "localizacao.gpkg")
+if os.path.exists(RJ):
+    os.remove(RJ)
+gdal.VectorTranslate(RJ, os.path.join(REPO, "geoprocessamento", "dados", "rj_municipios_ibge.geojson"), format="GPKG",
+                     layerName="rj", srcSRS="EPSG:4674", dstSRS="EPSG:31983", reproject=True, geometryType="PROMOTE_TO_MULTI")
+loc_rj = preench(vetor(RJ, "rj", "Localização: municípios do RJ (IBGE)"), "#d5d9de", "#ffffff", 0.1)
+alvo = QgsVectorLayer("Point?crs=EPSG:31983", "Localização: posição de Niterói", "memory")
+marca = QgsFeature()
+marca.setGeometry(next(loc_nit.getFeatures()).geometry().pointOnSurface())
+alvo.dataProvider().addFeature(marca)
+alvo.setRenderer(QgsSingleSymbolRenderer(QgsMarkerSymbol.createSimple(
+    {"name": "circle", "size": "7", "color": "0,0,0,0", "outline_color": "#b3261e", "outline_width": "0.5"})))
+prj.addMapLayer(alvo)
 contorno = preench(vetor(REF, "limite", "Contorno de Niterói"), "0,0,0,0", "#3a4653", 0.25)
 bairros = preench(vetor(REF, "bairros", "Bairros (Censo 2022)"), "0,0,0,0", "#b9c0c8", 0.15)
 uc = [preench(vetor(REF, c, n), "#bfe0c4", "#4f8a63", 0.2) for c, n in
@@ -170,7 +183,7 @@ def texto(lay, x, y, t):
 
 
 FONTES = ("Fontes: Copernicus Sentinel-2 L2A, invernos de 2019 a 2026 (Earth Search/AWS; contém dados Copernicus modificados); "
-          "ESA WorldCover 10 m, 2021 (água); IBGE, Censo 2022 (limite, vizinhos e bairros); SIGeo Niterói e INEA "
+          "ESA WorldCover 10 m, 2021 (água); IBGE, Censo 2022 (limite, vizinhos e bairros) e malha municipal do RJ (localização); SIGeo Niterói e INEA "
           "(unidades de conservação); Prefeitura de Niterói, Mapa 6, 2019 (cursos d'água); Overture Maps, © OpenStreetMap contributors (lagoas). Consulta em 01/01/2027.")
 
 
@@ -181,8 +194,13 @@ def montar(num, nome, titulo, camadas, legenda, linhas, notas):
     mapa.setLayers(camadas)
     mapa.setKeepLayerSet(True)
     loc = em(lay, QgsLayoutItemMap, 299, 106)
-    loc.setLayers([loc_nit, loc_viz])
+    loc.setLayers([alvo, loc_nit, loc_rj])
     loc.setKeepLayerSet(True)
+    loc.setBackgroundColor(QColor("#ffffff"))
+    estado = loc_rj.extent()
+    estado.scale(1.06)
+    loc.zoomToExtent(estado)
+    texto(lay, 361, 107, "Estado do Rio de\nJaneiro, em cinza,\npor município.\n\nNiterói em vermelho,\ndentro do círculo.")
     leg = itens(lay, QgsLayoutItemLegend)[0]
     leg.setAutoUpdateModel(False)
     raiz = leg.model().rootGroup()
@@ -240,8 +258,8 @@ p2 = montar("02", "Prancha 02 - Diferença de NDVI", "QUANTO MUDOU  ·  NDVI DE 
              ("Queda de 0,10 a 0,20", br(R["dif_ha"]["queda_010_020"], 0) + " ha"),
              ("Pouca mudança", br(R["dif_ha"]["estavel"], 0) + " ha"),
              ("Ganho de mais de 0,10", br(R["dif_ha"]["ganho"], 0) + " ha")],
-            "Todos os pixels de terra firme, sem filtro de tamanho nem de persistência. "
-            "Serve de contexto para a prancha 01. Lagoas ficam de fora.")
+            "Todos os pixels de terra firme, sem filtro de tamanho, de persistência nem de vegetação anterior. "
+            "Por isso a queda aqui soma muito mais que as manchas da prancha 01. Lagoas ficam de fora.")
 
 # ---- prancha 03: antes e depois das 10 maiores ----
 p3 = carregar("Prancha 03 - Antes e depois")

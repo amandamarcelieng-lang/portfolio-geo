@@ -204,7 +204,8 @@ out = None
 with open(os.path.join(DADOS, "manchas.csv"), "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, [n for n, _ in CAMPOS], delimiter=";")
     w.writeheader()
-    w.writerows(linhas)
+    # vírgula decimal, para o Excel em português ler como número
+    w.writerows([{k: str(v).replace(".", ",") if isinstance(v, float) else v for k, v in r.items()} for r in linhas])
 
 por_bairro = {}
 for r in linhas:
