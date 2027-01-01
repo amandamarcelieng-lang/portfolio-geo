@@ -6,6 +6,8 @@
 #    onde o Drive para computador a mostra. Depois do recorte, a cópia pode ir para a lixeira.
 #  - INEA, uso e cobertura do solo 1:25.000 (base do CAR; o serviço não informa o ano das imagens).
 #  - Contornos das obras do OpenStreetMap (© colaboradores, ODbL); a existência de cada obra vem de notícia (OBRAS).
+#    A pista de atletismo da UFF não tem contorno no OpenStreetMap: PISTA foi traçado por mim sobre a imagem Esri
+#    World Imagery (consulta em 01/01/2027).
 import csv, json, os, sys, urllib.parse, urllib.request
 import numpy as np
 from osgeo import gdal, ogr, osr
@@ -20,8 +22,14 @@ NATIVAS = {"ANF": "Floresta", "NNF": "Natural não florestada", "RESTINGA": "Res
 NATIVAS_MB = [3, 4, 5, 6, 7, 11, 12, 49, 50, 77, 84]
 URBANA_MB = 24
 CAIXA = [689500, 7455000, 711500, 7472500]
+PISTA = [(691600, 7466697), (691611, 7466709), (691638, 7466718), (691667, 7466718), (691688, 7466710), (691696, 7466720),
+         (691707, 7466726), (691732, 7466726), (691732, 7466674), (691720, 7466672), (691720, 7466662), (691706, 7466662),
+         (691706, 7466571), (691696, 7466553), (691680, 7466540), (691651, 7466533), (691624, 7466537), (691606, 7466553),
+         (691593, 7466585), (691593, 7466680)]  # EPSG:31983
 NOTICIA = "https://folhadoleste.com.br/"
 OBRAS = {
+    "pista": ("Pista de atletismo da UFF", [],
+              "https://ion.niteroi.rj.gov.br/noticias/prefeito-vistoria-obras-do-centro-poliesportivo-da-concha-acustica/"),
     "parque": ("Parque Orla de Piratininga", ["relation/13298760", "way/1319729513", "way/1319735627", "way/1319729511"],
                NOTICIA + "axel-grael-entrega-parque-orla-piratininga-alfredo-sirkis-e-centro-ecocultural-sueli-pontes-a-populacao-de-niteroi/"),
     "concha": ("Parque Poliesportivo da Concha Acústica", ["way/126575305"], NOTICIA + "obras-parque-poliesportivo-concha-acustica-niteroi/"),
@@ -83,6 +91,12 @@ osm = {f"{e['type']}/{e['id']}": e for e in guardado("osm_obras.json", baixar_os
 pegadas = {}
 for chave, (nome, ids, _) in OBRAS.items():
     uniao = None
+    if chave == "pista":
+        anel = ogr.Geometry(ogr.wkbLinearRing)
+        for x, y in PISTA + PISTA[:1]:
+            anel.AddPoint_2D(x, y)
+        uniao = ogr.Geometry(ogr.wkbPolygon)
+        uniao.AddGeometry(anel)
     for i in ids:
         g = poligono(osm[i])
         uniao = g if uniao is None else uniao.Union(g)
@@ -129,6 +143,8 @@ for f in camada:
     px = classes_2019(g)
     mb = float(np.isin(px, NATIVAS_MB).mean())
     saida[f["id"]] = (min(100, round(nativa * 100)), obra, round(dentro * 100), round(mb * 100))
+    if f["grupo"] == 3:      # provável falso: fora dos totais
+        continue
     for chave, fracao in (("total", 1), ("urbana_2019", float((px == URBANA_MB).mean())), ("sem_dado_2019", float((px == 0).mean())),
                           ("nativa_2019", mb), ("nativa_inea", min(1, nativa))):
         ha[chave] += fracao * area / 1e4
@@ -184,12 +200,13 @@ ds = None
 
 R = json.load(open(os.path.join(DADOS, "resumo.json"), encoding="utf-8"))
 grupo = {int(r["id"]): int(r["grupo"]) for r in linhas}
-mb_meia = {i for i, v in saida.items() if v[3] >= 50}
-inea_meia = {i for i, v in saida.items() if v[0] >= 50}
+validas = {i for i in saida if grupo[i] != 3}
+mb_meia = {i for i in validas if saida[i][3] >= 50}
+inea_meia = {i for i in validas if saida[i][0] >= 50}
 ambos = sorted(mb_meia & inea_meia)
 R["nativa"] = dict(mapbiomas_2019=len(mb_meia), inea=len(inea_meia), ambos=ambos, so_inea=sorted(inea_meia - mb_meia),
                    so_mapbiomas=sorted(mb_meia - inea_meia), ambos_grupo1=[i for i in ambos if grupo[i] == 1],
-                   ambos_grupo3=[i for i in ambos if grupo[i] == 3], nenhum_dos_dois=sum(v[0] == 0 and v[3] == 0 for v in saida.values()),
+                   nenhum_dos_dois=sum(saida[i][0] == 0 and saida[i][3] == 0 for i in validas),
                    ha={k: round(v, 1) for k, v in ha.items()})
 R["obras"] = [dict(nome=nome, fonte=url, dentro=sorted(i for i, v in saida.items() if v[1] == nome and v[2] >= 50),
                    em_parte=sorted(i for i, v in saida.items() if v[1] == nome and v[2] < 50)) for nome, _, url in OBRAS.values()]

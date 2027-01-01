@@ -532,35 +532,30 @@
    "ha": 9.29
   },
   "2": {
-   "manchas": 34,
-   "ha": 13.03
+   "manchas": 35,
+   "ha": 14.89
   },
   "3": {
-   "manchas": 9,
-   "ha": 6.97
+   "manchas": 8,
+   "ha": 5.11
   }
  },
- "em_todas_variacoes": 25,
+ "em_todas_variacoes": 22,
  "nativa": {
-  "mapbiomas_2019": 9,
-  "inea": 19,
+  "mapbiomas_2019": 6,
+  "inea": 14,
   "ambos": [
-   2,
-   14,
    17,
    19,
    22,
-   27,
    39,
    40,
    53
   ],
   "so_inea": [
    3,
-   4,
    8,
    9,
-   13,
    21,
    23,
    32,
@@ -572,21 +567,24 @@
    19,
    22
   ],
-  "ambos_grupo3": [
-   2,
-   14,
-   27
-  ],
-  "nenhum_dos_dois": 32,
+  "nenhum_dos_dois": 30,
   "ha": {
-   "total": 29.3,
-   "urbana_2019": 17.6,
-   "sem_dado_2019": 1.3,
-   "nativa_2019": 4.9,
-   "nativa_inea": 10.3
+   "total": 24.2,
+   "urbana_2019": 16.3,
+   "sem_dado_2019": 0.2,
+   "nativa_2019": 2.6,
+   "nativa_inea": 6.2
   }
  },
  "obras": [
+  {
+   "nome": "Pista de atletismo da UFF",
+   "fonte": "https://ion.niteroi.rj.gov.br/noticias/prefeito-vistoria-obras-do-centro-poliesportivo-da-concha-acustica/",
+   "dentro": [
+    1
+   ],
+   "em_parte": []
+  },
   {
    "nome": "Parque Orla de Piratininga",
    "fonte": "https://folhadoleste.com.br/axel-grael-entrega-parque-orla-piratininga-alfredo-sirkis-e-centro-ecocultural-sueli-pontes-a-populacao-de-niteroi/",
@@ -616,5 +614,131 @@
     28
    ]
   }
+ ],
+ "validas": {
+  "manchas": 53,
+  "ha": 24.18
+ },
+ "por_bairro_validas": [
+  [
+   "São Domingos",
+   3,
+   3.95
+  ],
+  [
+   "Piratininga",
+   6,
+   1.93
+  ],
+  [
+   "Centro",
+   3,
+   1.78
+  ],
+  [
+   "Engenho do Mato",
+   5,
+   1.76
+  ],
+  [
+   "Cantagalo",
+   2,
+   1.69
+  ],
+  [
+   "Rio do Ouro",
+   2,
+   1.58
+  ],
+  [
+   "Camboinhas",
+   3,
+   1.39
+  ],
+  [
+   "Itaipu",
+   4,
+   1.19
+  ],
+  [
+   "Santo Antônio",
+   4,
+   1.1
+  ],
+  [
+   "Ingá",
+   1,
+   0.88
+  ],
+  [
+   "Maria Paula",
+   2,
+   0.8
+  ],
+  [
+   "São Francisco",
+   2,
+   0.76
+  ],
+  [
+   "Cafubá",
+   2,
+   0.72
+  ],
+  [
+   "Vila Progresso",
+   2,
+   0.72
+  ],
+  [
+   "Várzea das Moças",
+   2,
+   0.69
+  ],
+  [
+   "Serra Grande",
+   2,
+   0.58
+  ],
+  [
+   "Itacoatiara",
+   1,
+   0.41
+  ],
+  [
+   "Barreto",
+   1,
+   0.4
+  ],
+  [
+   "Engenhoca",
+   1,
+   0.37
+  ],
+  [
+   "Baldeador",
+   1,
+   0.36
+  ],
+  [
+   "Viradouro",
+   1,
+   0.3
+  ],
+  [
+   "Caramujo",
+   1,
+   0.28
+  ],
+  [
+   "Santa Bárbara",
+   1,
+   0.27
+  ],
+  [
+   "Santa Rosa",
+   1,
+   0.27
+  ]
  ]
 }

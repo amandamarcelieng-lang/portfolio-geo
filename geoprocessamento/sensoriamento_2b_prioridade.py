@@ -118,7 +118,16 @@ R["variacoes"] = resumo_var
 R["grupos"] = {g: dict(manchas=sum(r["grupo"] == g for r in linhas),
                        ha=round(sum(float(r["area_ha"].replace(",", ".")) for r in linhas if r["grupo"] == g), 2))
                for g in (1, 2, 3)}
-R["em_todas_variacoes"] = sum(all(fica[v][i] for v in VARIACOES) for i in pixels)
+# o grupo 3 (provável falso) fica na lista, mas fora dos totais
+validas = [r for r in linhas if r["grupo"] != 3]
+area = lambda r: float(r["area_ha"].replace(",", "."))
+bairros = {}
+for r in validas:
+    n, h = bairros.get(r["bairro"], (0, 0.0))
+    bairros[r["bairro"]] = (n + 1, h + area(r))
+R["validas"] = dict(manchas=len(validas), ha=round(sum(map(area, validas)), 2))
+R["por_bairro_validas"] = sorted(([b, n, round(h, 2)] for b, (n, h) in bairros.items()), key=lambda t: -t[2])
+R["em_todas_variacoes"] = sum(all(fica[v][int(r["id"])] for v in VARIACOES) for r in validas)
 json.dump(R, open(os.path.join(DADOS, "resumo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(R["grupos"], resumo_var, R["em_todas_variacoes"])
 for g in (1, 2, 3):

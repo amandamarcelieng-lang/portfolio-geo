@@ -12,7 +12,7 @@ M = [{k: v if k == "bairro" else v.replace(",", ".") for k, v in r.items()}
 # observações da conferência visual, uma por mancha: [PT, EN]
 OBS = json.load(open(os.path.join(DADOS, "conferencia_visual.json"), encoding="utf-8"))
 REL = "estudos/sensoriamento-remoto-niteroi"
-V = "?v=6"
+V = "?v=7"
 
 
 def br(v, c=1):
@@ -26,7 +26,8 @@ USADOS = ["referencia.gpkg", "manchas.gpkg", "manchas.csv", "resumo.json", "rgb_
 LEIA = ("Projeto QGIS 3.44 do estudo de sensoriamento remoto em Niterói.\n"
         "Abra sensoriamento_remoto_niteroi.qgz. Os caminhos são relativos: mantenha a pasta dados junto.\n"
         "manchas.csv usa ponto e vírgula entre colunas e vírgula decimal. Amanda M. P. Rodrigues, estudante de Engenharia. Exercício acadêmico.\n"
-        "contexto.gpkg: vegetação nativa (MapBiomas Coleção 11, 2019, CC BY 4.0; INEA) e contornos de obras (© OpenStreetMap contributors, ODbL).\n")
+        "contexto.gpkg: vegetação nativa (MapBiomas Coleção 11, 2019, CC BY 4.0; INEA) e contornos de obras (© OpenStreetMap contributors, ODbL; "
+        "pista da UFF traçada sobre Esri World Imagery).\n")
 with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
     z.write(os.path.join(QDIR, "sensoriamento_remoto_niteroi.qgz"), "sensoriamento_remoto_niteroi.qgz")
     for n in USADOS:
@@ -34,9 +35,12 @@ with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("LEIA-ME.txt", LEIA)
 
 cenas_n = sum(len(v) for v in R["cenas"].values())
+# totais sem o grupo 3 (provável falso)
+VAL = [m for m in M if m["grupo"] != "3"]
+NV, HV = R["validas"]["manchas"], R["validas"]["ha"]
 # "fora" é quem não toca nenhuma unidade; manchas parcialmente dentro não entram
-fora_uc = sum(float(m["uc_integral_pct"]) == 0 for m in M)
-desde_2021 = sum(int(m["ano_queda"]) <= 2021 for m in M)
+fora_uc = sum(float(m["uc_integral_pct"]) == 0 for m in VAL)
+desde_2021 = sum(int(m["ano_queda"]) <= 2021 for m in VAL)
 # grupo 1: primeiro as que tocam proteção integral, depois da maior para a menor
 G = {g: [m for m in M if int(m["grupo"]) == g] for g in (1, 2, 3)}
 G[1].sort(key=lambda m: int(m["id"]))
@@ -51,7 +55,7 @@ assert m9["grupo"] == "1", "revisar o exemplo de leitura"
 
 def motivo(m):
     if m["grupo"] == "3":
-        return "mudança esperada (pista de atletismo)" if m["leitura_visual"] == "esperada" else "leitura visual duvidosa"
+        return "leitura visual duvidosa"
     if m["leitura_visual"] != "clara":
         return "mudança sutil ou duvidosa na imagem"
     if m["voltando"] == "sim":
@@ -64,7 +68,7 @@ goat = head[head.index("<script data-goatcounter"):head.index("</body>")]
 icone = head[head.index('<link rel="icon"'):head.index('<link rel="apple-touch-icon"')]
 csp = head[head.index('<meta http-equiv="Content-Security-Policy"'):head.index('<meta name="viewport"')]
 TIT = "Onde a vegetação mudou em Niterói? Um estudo com imagens de satélite"
-DESC = (f"Imagens Sentinel-2 de 2019 a 2026 apontam {R['manchas']} manchas com queda persistente de vegetação "
+DESC = (f"Imagens Sentinel-2 de 2019 a 2026 apontam {NV} manchas com queda persistente de vegetação "
         f"em Niterói. Estudo acadêmico com antes e depois e pranchas no QGIS.")
 
 NAT, OBR = R["nativa"], R["obras"]
@@ -77,6 +81,10 @@ def lista(ids):
 
 def rotulo_nativa(m):
     return f"Vegetação nativa: {m['nativa_mapbiomas2019_pct']}% no MapBiomas 2019, {m['nativa_inea_pct']}% no INEA"
+
+
+def em_obra(m):
+    return bool(m["obra_publica"]) and int(m["obra_publica_pct"]) >= 50
 
 
 def rotulo_obra(m):
@@ -95,8 +103,8 @@ for m in G[1]:
     i = int(m["id"])
     uc = "Sim" if float(m["uc_integral_pct"]) > 50 else ("Em parte" if float(m["uc_integral_pct"]) > 0 else "Não")
     volta = '<p class="aviso sm">O índice já volta a subir.</p>' if m["voltando"] == "sim" else ""
-    selo_obra = f'<p class="obra sm">{rotulo_obra(m)}</p>' if m["obra_publica"] else ""
-    linhas.append(f"""<article class="card mc{' emobra' if m['obra_publica'] else ''}">
+    selo_obra = f'<p class="{"obra" if em_obra(m) else "selo"} sm">{rotulo_obra(m)}</p>' if m["obra_publica"] else ""
+    linhas.append(f"""<article class="card mc{' emobra' if em_obra(m) else ''}">
 <div class="mh"><span class="num">{i}</span><div><b>{m['bairro']}</b><small>{br(m['area_ha'], 2)} ha</small></div></div>
 <div class="par">
 <a href="{REL}/web/mancha{i:02d}_2019.jpg{V}" data-zoom><img src="{REL}/web/mancha{i:02d}_2019.jpg{V}" loading="lazy" alt="Mancha {i} no inverno de 2019"><span>2019</span></a>
@@ -110,7 +118,7 @@ for m in G[1]:
 
 
 def tabela(g, titulo):
-    tr = "".join(f'<tr{" class=emobra" if m["obra_publica"] else ""}><td>{m["id"]}</td><td>{m["bairro"]}</td><td>{br(m["area_ha"], 2)} ha</td><td>{m["nativa_mapbiomas2019_pct"]}%</td><td>{m["nativa_inea_pct"]}%</td><td>{observacao(m)}</td>'
+    tr = "".join(f'<tr{" class=emobra" if em_obra(m) else ""}><td>{m["id"]}</td><td>{m["bairro"]}</td><td>{br(m["area_ha"], 2)} ha</td><td>{m["nativa_mapbiomas2019_pct"]}%</td><td>{m["nativa_inea_pct"]}%</td><td>{observacao(m)}</td>'
                  f'<td><a href="https://www.google.com/maps?q={m["latitude"]},{m["longitude"]}&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr>'
                  for m in G[g])
     return (f'<details class="card grupo"><summary>{titulo}</summary><div class="rolar"><table><thead><tr><th>Nº</th><th>Bairro</th>'
@@ -118,12 +126,12 @@ def tabela(g, titulo):
 
 
 TIT2 = f"Mudança a confirmar: {NG[2]} manchas, {br(HA[2])} ha"
-TIT3 = f"Provável falso ou mudança esperada: {NG[3]} manchas, {br(HA[3])} ha"
+TIT3 = f"Provável falso, fora dos totais: {NG[3]} manchas, {br(HA[3])} ha"
 tabelas = tabela(2, TIT2) + tabela(3, TIT3)
 
-barras_max = max(h for _, _, h in R["por_bairro"][:8])
+barras_max = max(h for _, _, h in R["por_bairro_validas"][:8])
 barras = "".join(f'<div class="r"><b>{b}</b><div class="v"><u style="width:{h / barras_max * 78:.1f}%"></u>{br(h)} ha · {n}</div></div>'
-                 for b, n, h in R["por_bairro"][:8])
+                 for b, n, h in R["por_bairro_validas"][:8])
 PR = [("01_OndeMudou", "Prancha 01", "Onde mudou"), ("02_DiferencaNDVI", "Prancha 02", "Quanto mudou"),
       ("03_AntesDepois", "Prancha 03", "Antes e depois do grupo 1")]
 pranchas = "".join(f'<a href="{REL}/AmandaRodrigues_SR_Prancha{a}.pdf{V}" target="_blank" rel="noopener">'
@@ -232,14 +240,14 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <div class="nav"><a class="logo" href="index.html"><span class="dot"></span>Amanda M. P. Rodrigues</a><a class="btn" href="index.html#destaques">← Início</a></div>
 <span class="chip">Estudo de caso · Sensoriamento remoto · Geoprocessamento</span>
 <h1>Onde a vegetação <em>mudou em Niterói?</em> Um estudo com imagens de satélite</h1>
-<p class="mut">Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, conforme o quanto a mudança é evidente.</p>
+<p class="mut">Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, conforme o quanto a mudança é evidente. As de provável falso aparecem na lista, mas não entram nos totais.</p>
 <div class="tags" role="list" aria-label="Ferramentas e dados"><span role="listitem">Sentinel-2, 10 m</span><span role="listitem">NDVI</span><span role="listitem">Python</span><span role="listitem">GDAL</span><span role="listitem">QGIS 3.44</span><span role="listitem">Censo 2022</span><span role="listitem">SIGeo Niterói</span></div>
 </div></header>
 <section class="band" style="padding-block:6px"><div class="in ks">
-<div class="card k"><b>{R['manchas']}</b><span>manchas de 0,25 ha ou mais com queda persistente</span></div>
-<div class="card k"><b>{br(R['manchas_ha'])} ha</b><span>é a soma delas, de {br(R['vegetada_antes_ha'], 0)} ha que tinham vegetação</span></div>
+<div class="card k"><b>{NV}</b><span>manchas de 0,25 ha ou mais com queda persistente, sem contar {NG[3]} prováveis falsos</span></div>
+<div class="card k"><b>{br(HV)} ha</b><span>é a soma delas, de {br(R['vegetada_antes_ha'], 0)} ha que tinham vegetação</span></div>
 <div class="card k hot"><b>{NG[1]}</b><span>com mudança mais evidente, somando {br(HA[1])} ha</span></div>
-<div class="card k"><b>{R['em_todas_variacoes']} de {R['manchas']}</b><span>aparecem em todas as variações de corte e período testadas</span></div>
+<div class="card k"><b>{R['em_todas_variacoes']} de {NV}</b><span>aparecem em todas as variações de corte e período testadas</span></div>
 </div></section>
 <section class="band"><div class="in"><div class="card">
 <div class="seg" role="group" aria-label="O que comparar com 2019">
@@ -255,7 +263,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <input id="arraste" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar">
 </div>
 <div class="leg" data-leg="depois_2026"><span><i style="background:#ffd60a"></i>Contorno das manchas</span></div>
-<div class="leg" data-leg="manchas" hidden><span><i style="background:#8e44ad"></i>Em área de obra pública (numeradas)</span><span><i style="background:#c0392b"></i>Mudança mais evidente (numeradas)</span><span><i style="background:#f2a33c"></i>Mudança a confirmar</span><span><i style="background:#a7b0ba"></i>Provável falso ou esperado</span><span><i style="background:#bfe0c4"></i>Proteção integral</span><span><i style="background:#4f8fc4"></i>Cursos d'água</span></div>
+<div class="leg" data-leg="manchas" hidden><span><i style="background:#8e44ad"></i>Em área de obra pública (numeradas)</span><span><i style="background:#c0392b"></i>Mudança mais evidente (numeradas)</span><span><i style="background:#f2a33c"></i>Mudança a confirmar</span><span><i style="background:#a7b0ba"></i>Provável falso (fora dos totais)</span><span><i style="background:#bfe0c4"></i>Proteção integral</span><span><i style="background:#4f8fc4"></i>Cursos d'água</span></div>
 <div class="leg" data-leg="diferenca" hidden><span><i style="background:#b3261e"></i>Queda de 0,20 ou mais</span><span><i style="background:#f0a37c"></i>Queda de 0,10 a 0,20</span><span><i style="background:#f3f2ec"></i>Pouca mudança</span><span><i style="background:#5a9e6f"></i>Ganho de mais de 0,10</span></div>
 </div></div></section>
 <section class="band" style="padding-top:0"><div class="in">
@@ -271,24 +279,25 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 </div></section>
 <section class="band" style="padding-top:0"><div class="in two">
 <div class="card"><h2>Era <em>vegetação nativa?</em></h2>
-<p>Comparei dois mapas. Nos dois, {len(NAT['ambos'])} das {R['manchas']} manchas tinham metade ou mais da área sobre vegetação nativa: {lista(NAT['ambos'])}.</p>
-<ul><li>MapBiomas, mapa de 2019: <b>{NAT['mapbiomas_2019']} manchas</b></li><li>INEA, 1:25.000: <b>{NAT['inea']} manchas</b></li><li>nos dois e no grupo de mudança mais evidente: <b>manchas {lista(NAT['ambos_grupo1'])}</b></li><li>nos dois, mas no grupo de provável falso: <b>manchas {lista(NAT['ambos_grupo3'])}</b></li></ul>
+<p>Comparei dois mapas. Nos dois, {len(NAT['ambos'])} das {NV} manchas tinham metade ou mais da área sobre vegetação nativa: {lista(NAT['ambos'])}.</p>
+<ul><li>MapBiomas, mapa de 2019: <b>{NAT['mapbiomas_2019']} manchas</b></li><li>INEA, 1:25.000: <b>{NAT['inea']} manchas</b></li><li>nos dois e no grupo de mudança mais evidente: <b>manchas {lista(NAT['ambos_grupo1'])}</b></li></ul>
 <p class="mut sm">O MapBiomas mostra 2019, o começo do período, mas tem pixel de 30 m, grande para manchas pequenas: {br(NAT['ha']['urbana_2019'], 1)} dos {br(NAT['ha']['total'], 1)} ha caem em área urbana. O mapa do INEA é mais detalhado e não informa o ano. Onde os dois discordam, não dá para afirmar.</p></div>
 <div class="card"><h2>Há <em>obra pública?</em></h2>
-<p class="obra">No mapa, na lista e nos quadros, essas manchas aparecem em roxo.</p>
+<p class="obra">Aparecem em roxo as manchas com metade ou mais da área dentro do contorno de uma obra.</p>
 <ul>
-<li><b>Parque Orla de Piratininga</b>, inaugurado em 2024: manchas {lista(OBR[0]['dentro'])}; em parte, {lista(OBR[0]['em_parte'])}. <a href="{OBR[0]['fonte']}" target="_blank" rel="noopener">Notícia do parque</a></li>
-<li><b>Parque Poliesportivo da Concha Acústica</b>, com obras em andamento em 2025: mancha {lista(OBR[1]['dentro'])}. <a href="{OBR[1]['fonte']}" target="_blank" rel="noopener">Notícia do parque esportivo</a></li>
-<li><b>Terminal do Caramujo</b>, obra iniciada em 2024: mancha {lista(OBR[2]['em_parte'])}, só em parte. <a href="{OBR[2]['fonte']}" target="_blank" rel="noopener">Notícia do terminal</a></li>
+<li><b>Pista de atletismo da UFF</b>, no Gragoatá, com recuperação anunciada pela Prefeitura em 2022: mancha {lista(OBR[0]['dentro'])}. <a href="{OBR[0]['fonte']}" target="_blank" rel="noopener">Notícia da pista</a></li>
+<li><b>Parque Orla de Piratininga</b>, inaugurado em 2024: manchas {lista(OBR[1]['dentro'])}. Com menos da metade dentro, na cor do grupo: {lista(OBR[1]['em_parte'])}. <a href="{OBR[1]['fonte']}" target="_blank" rel="noopener">Notícia do parque</a></li>
+<li><b>Parque Poliesportivo da Concha Acústica</b>, com obras em andamento em 2025: mancha {lista(OBR[2]['dentro'])}. <a href="{OBR[2]['fonte']}" target="_blank" rel="noopener">Notícia do parque esportivo</a></li>
+<li><b>Terminal do Caramujo</b>, obra iniciada em 2024: mancha {lista(OBR[3]['em_parte'])}, com menos da metade dentro, na cor do grupo. <a href="{OBR[3]['fonte']}" target="_blank" rel="noopener">Notícia do terminal</a></li>
 </ul>
-<p class="mut sm">Estar dentro da área não prova que a obra causou a mudança. Os contornos são do OpenStreetMap, um mapa colaborativo. Não achar uma obra não quer dizer que as outras manchas não sejam de obra pública.</p></div>
+<p class="mut sm">Estar dentro da área não prova que a obra causou a mudança. Os contornos são do OpenStreetMap, um mapa colaborativo; o da pista, que não está lá, tracei sobre a imagem Esri World Imagery. Não achar uma obra não quer dizer que as outras manchas não sejam de obra pública.</p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in two">
 <div class="card"><h2>Bairros com <em>mais área</em></h2><p class="mut sm">Hectares e número de manchas. Bairros do Censo 2022.</p>{barras}</div>
 <div class="card"><h2>O resultado <em>muda</em> com o corte</h2><p class="mut sm">O tamanho da queda que entra na conta é uma escolha, e ela pesa. Área de pixels que tinham vegetação antes e continuaram baixos em 2025 e em 2026, ainda sem descartar as manchas pequenas:</p>
 <ul><li>queda de 0,15 ou mais: <b>{br(s['-0.15'])} ha</b></li><li>queda de 0,20 ou mais (a usada aqui): <b>{br(s['-0.2'])} ha</b></li><li>queda de 0,25 ou mais: <b>{br(s['-0.25'])} ha</b></li></ul>
 <p class="mut sm">A Prancha 02 e a camada Diferença mostram {br(R['dif_ha']['queda_020'], 0)} ha com queda de 0,20 ou mais porque contam todo pixel de terra, sem esses dois filtros.</p>
-<p class="mut sm">Mudando o corte, o período ou a vegetação mínima, o total de manchas vai de {min(var_n)} a {max(var_n)}, e {R['em_todas_variacoes']} das {R['manchas']} aparecem em todas as variações.</p>
+<p class="mut sm">Antes de separar os prováveis falsos, mudar o corte, o período ou a vegetação mínima leva o total de manchas de {min(var_n)} a {max(var_n)}. Das {NV} que ficaram, {R['em_todas_variacoes']} aparecem em todas as variações.</p>
 <p class="mut sm">Por isso este é um exercício de leitura de mudança, não uma medida de quanto Niterói desmatou.</p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs">{pranchas}</div></div></div></section>
@@ -298,9 +307,9 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <li><b>Imagens.</b> Sentinel-2 L2A, de junho a setembro, {cenas_n} datas com pouca nuvem entre 2019 e 2026. De cada inverno entra a mediana dos pixels sem nuvem.</li>
 <li><b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de 2024 a 2026. Assim uma única data ruim não decide o resultado. Em {desde_2021} manchas a queda já aparece em 2021, ainda dentro do período anterior. Nelas a mediana dos três anos tende a ficar com o valor de 2019 ou 2020, então a comparação continua valendo.</li>
 <li><b>O que entra.</b> Pixel com NDVI de 0,50 ou mais no antes, queda de 0,20 ou mais, e ainda pelo menos 0,15 abaixo em 2025 e em 2026. Manchas menores que 0,25 ha ficam de fora.</li>
-<li><b>Três grupos.</b> As {R['manchas']} foram comparadas nas imagens de 2019 e 2026: {leit['clara']} com mudança clara, {leit['sutil']} sutil, {leit['duvidosa']} duvidosa e {leit['esperada']} esperada. Essa leitura está na coluna leitura_visual do CSV. "Corte mais exigente" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. {fora_uc} manchas ficam inteiramente fora da proteção integral.</li>
+<li><b>Três grupos.</b> As {R['manchas']} foram comparadas nas imagens de 2019 e 2026: {leit['clara']} com mudança clara, {leit['sutil']} sutil e {leit['duvidosa']} duvidosa, que formam o grupo de provável falso. Essa leitura está na coluna leitura_visual do CSV. "Corte mais exigente" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. Das {NV} que entram nos totais, {fora_uc} ficam inteiramente fora da proteção integral.</li>
 <li><b>Validação.</b> Ainda não houve conferência com imagem de alta resolução nem visita a campo, então não sei quantas das manchas se confirmam.</li>
-<li><b>Vegetação nativa e obras.</b> A área de cada mancha foi cruzada com o MapBiomas de 2019 (30 m), com o mapa de uso do solo do INEA e com os contornos de três obras no OpenStreetMap. Esses cruzamentos não mudam os grupos.</li>
+<li><b>Vegetação nativa e obras.</b> A área de cada mancha foi cruzada com o MapBiomas de 2019 (30 m), com o mapa de uso do solo do INEA e com os contornos de quatro obras. Esses cruzamentos não mudam os grupos.</li>
 <li><b>O que não entra.</b> Causa, legalidade e licença não foram avaliadas, e não houve visita a campo. Relevo e sombra de inverno podem criar falso alarme.</li>
 <li><b>Referências.</b> Limite, vizinhos e bairros do IBGE (Censo 2022). Unidades de conservação do SIGeo Niterói e do INEA. Cursos d'água do Mapa 6 da Prefeitura (2019); a distância é em planta e não indica impacto. Água mascarada com ESA WorldCover 2021 e lagoas do Overture Maps, © OpenStreetMap contributors. Imagens: Copernicus Sentinel, dados modificados, via Earth Search na AWS. Consulta em 01/01/2027.</li>
 <li><b>Links das fontes.</b> {links}.</li>
@@ -310,7 +319,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 </div></div></section>
 <dialog id="zoom" aria-label="Imagem ampliada"><button type="button" aria-label="Fechar">✕</button><img alt=""></dialog>
 <script src="idioma/estudo-sensoriamento.js{V}"></script>
-<script src="idioma.js?v=4"></script>
+<script src="idioma.js?v=5"></script>
 <script>
 {{
 const $=i=>document.getElementById(i),BASE="{REL}/web/",V="{V}";

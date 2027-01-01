@@ -19,7 +19,7 @@ def _en(v, c=1):
 
 
 blocos, textos = {}, {}
-NOMES_OBRA = {"Parque Orla de Piratininga": "Piratininga Waterfront Park", "Terminal do Caramujo": "Caramujo Bus Terminal",
+NOMES_OBRA = {"Pista de atletismo da UFF": "UFF athletics track", "Parque Orla de Piratininga": "Piratininga Waterfront Park", "Terminal do Caramujo": "Caramujo Bus Terminal",
               "Parque Poliesportivo da Concha Acústica": "Concha Acústica Sports Park"}
 
 
@@ -40,15 +40,16 @@ def texto(pt, en):
 
 bloco('Onde a vegetação <em>mudou em Niterói?</em> Um estudo com imagens de satélite', 'Where did vegetation <em>change in Niterói?</em> A study with satellite imagery')
 texto("Estudo de caso · Sensoriamento remoto · Geoprocessamento", "Case study · Remote sensing · GIS")
-texto("Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, conforme o quanto a mudança é evidente.",
-      "I compared satellite images from the winters of 2019 to 2026 to find places where vegetation dropped and did not come back. The patches were split into three groups, according to how evident the change is.")
+texto("Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, conforme o quanto a mudança é evidente. As de provável falso aparecem na lista, mas não entram nos totais.",
+      "I compared satellite images from the winters of 2019 to 2026 to find places where vegetation dropped and did not come back. The patches were split into three groups, according to how evident the change is. The likely false ones appear in the list but are left out of the totals.")
 texto("Censo 2022", "2022 Census")
-texto("manchas de 0,25 ha ou mais com queda persistente", "patches of 0.25 ha or more with persistent loss")
+texto(f"manchas de 0,25 ha ou mais com queda persistente, sem contar {NG[3]} prováveis falsos",
+      f"patches of 0.25 ha or more with persistent loss, not counting {NG[3]} likely false ones")
 texto(f"é a soma delas, de {br(R['vegetada_antes_ha'], 0)} ha que tinham vegetação",
       f"is their total, out of {_en(R['vegetada_antes_ha'], 0)} ha that had vegetation")
-texto(f"{br(R['manchas_ha'])} ha", f"{_en(R['manchas_ha'])} ha")
+texto(f"{br(HV)} ha", f"{_en(HV)} ha")
 texto(f"com mudança mais evidente, somando {br(HA[1])} ha", f"with the most evident change, totalling {_en(HA[1])} ha")
-texto(f"{R['em_todas_variacoes']} de {R['manchas']}", f"{R['em_todas_variacoes']} of {R['manchas']}")
+texto(f"{R['em_todas_variacoes']} de {NV}", f"{R['em_todas_variacoes']} of {NV}")
 texto("aparecem em todas as variações de corte e período testadas", "show up in every threshold and period variation tested")
 texto("Imagem 2026", "2026 image")
 texto("Manchas", "Patches")
@@ -61,8 +62,8 @@ texto("O que comparar com 2019", "What to compare with 2019")
 texto("Niterói vista pelo Sentinel-2 no inverno de 2019", "Niterói seen by Sentinel-2 in winter 2019")
 texto("Camada comparada com a imagem de 2019", "Layer compared with the 2019 image")
 for pt, en in (("Contorno das manchas", "Patch outline"), ("Em área de obra pública (numeradas)", "Inside a public works area (numbered)"),
-               ("No mapa, na lista e nos quadros, essas manchas aparecem em roxo.", "On the map, in the list and in the cards, these patches are shown in purple."), ("Mudança mais evidente (numeradas)", "Most evident change (numbered)"), ("Mudança a confirmar", "Change to be confirmed"),
-               ("Provável falso ou esperado", "Likely false or expected"), ("Proteção integral", "Strict protection"),
+               ("Aparecem em roxo as manchas com metade ou mais da área dentro do contorno de uma obra.", "Patches with half or more of their area inside the outline of a works are shown in purple."), ("Mudança mais evidente (numeradas)", "Most evident change (numbered)"), ("Mudança a confirmar", "Change to be confirmed"),
+               ("Provável falso (fora dos totais)", "Likely false (left out of totals)"), ("Proteção integral", "Strict protection"),
                ("Cursos d'água", "Waterways"), ("Queda de 0,20 ou mais", "Drop of 0.20 or more"),
                ("Queda de 0,10 a 0,20", "Drop of 0.10 to 0.20"), ("Pouca mudança", "Little change"),
                ("Ganho de mais de 0,10", "Gain above 0.10")):
@@ -91,10 +92,10 @@ for m in G[1]:
 bloco('Os outros <em>dois grupos</em>', 'The other <em>two groups</em>')
 texto("Aqui a leitura é menos segura. Uma imagem de alta resolução ajudaria a confirmar.", "Here the reading is less certain. A high-resolution image would help to confirm it.")
 texto(TIT2, f"Change to be confirmed: {NG[2]} patches, {_en(HA[2])} ha")
-texto(TIT3, f"Likely false or expected change: {NG[3]} patches, {_en(HA[3])} ha")
+texto(TIT3, f"Likely false, left out of totals: {NG[3]} patches, {_en(HA[3])} ha")
 for pt, en in (("Nº", "No."), ("Bairro", "Neighbourhood"), ("Área", "Area"), ("Nativa 2019 (MapBiomas)", "Native 2019 (MapBiomas)"), ("Nativa (INEA)", "Native (INEA)"), ("Por que está aqui", "Why it is here"), ("Local", "Location"), ("mapa", "map")):
     texto(pt, en)
-MOTIVOS = {"mudança esperada (pista de atletismo)": "expected change (running track)", "leitura visual duvidosa": "unclear in the image",
+MOTIVOS = {"leitura visual duvidosa": "unclear in the image",
            "mudança sutil ou duvidosa na imagem": "subtle change in the image", "o índice já volta a subir": "index already rising again",
            "some com corte mais exigente": "disappears with a stricter threshold"}
 for m in G[2] + G[3]:
@@ -111,35 +112,37 @@ def lista_en(ids):
     return lista(ids).replace(" e ", " and ")
 
 
-texto(f"Comparei dois mapas. Nos dois, {len(NAT['ambos'])} das {R['manchas']} manchas tinham metade ou mais da área sobre vegetação nativa: {lista(NAT['ambos'])}.",
-      f"I compared two maps. On both, {len(NAT['ambos'])} of the {R['manchas']} patches had half or more of their area on native vegetation: {lista_en(NAT['ambos'])}.")
+texto(f"Comparei dois mapas. Nos dois, {len(NAT['ambos'])} das {NV} manchas tinham metade ou mais da área sobre vegetação nativa: {lista(NAT['ambos'])}.",
+      f"I compared two maps. On both, {len(NAT['ambos'])} of the {NV} patches had half or more of their area on native vegetation: {lista_en(NAT['ambos'])}.")
 bloco(f"MapBiomas, mapa de 2019: <b>{NAT['mapbiomas_2019']} manchas</b>", f"MapBiomas, 2019 map: <b>{NAT['mapbiomas_2019']} patches</b>")
 bloco(f"INEA, 1:25.000: <b>{NAT['inea']} manchas</b>", f"INEA, 1:25,000: <b>{NAT['inea']} patches</b>")
 bloco(f"nos dois e no grupo de mudança mais evidente: <b>manchas {lista(NAT['ambos_grupo1'])}</b>", f"on both and in the most evident change group: <b>patches {lista_en(NAT['ambos_grupo1'])}</b>")
-bloco(f"nos dois, mas no grupo de provável falso: <b>manchas {lista(NAT['ambos_grupo3'])}</b>", f"on both, but in the likely false group: <b>patches {lista_en(NAT['ambos_grupo3'])}</b>")
 texto(f"O MapBiomas mostra 2019, o começo do período, mas tem pixel de 30 m, grande para manchas pequenas: {br(NAT['ha']['urbana_2019'], 1)} dos {br(NAT['ha']['total'], 1)} ha caem em área urbana. O mapa do INEA é mais detalhado e não informa o ano. Onde os dois discordam, não dá para afirmar.",
       f"MapBiomas shows 2019, the start of the period, but its 30 m pixel is large for small patches: {br(NAT['ha']['urbana_2019'], 1).replace(',', '.')} of the {br(NAT['ha']['total'], 1).replace(',', '.')} ha fall on urban area. The INEA map is more detailed and does not state its year. Where the two disagree, nothing can be claimed.")
 bloco('Há <em>obra pública?</em>', 'Is there <em>public works?</em>')
-for pt, en in (("Parque Orla de Piratininga", "Piratininga Waterfront Park"), ("Parque Poliesportivo da Concha Acústica", "Concha Acústica Sports Park"),
+for pt, en in (("Pista de atletismo da UFF", "UFF athletics track"), ("Notícia da pista", "News on the track"), ("Parque Orla de Piratininga", "Piratininga Waterfront Park"), ("Parque Poliesportivo da Concha Acústica", "Concha Acústica Sports Park"),
                ("Terminal do Caramujo", "Caramujo Bus Terminal"), ("Notícia do parque", "News on the park"),
                ("Notícia do parque esportivo", "News on the sports park"), ("Notícia do terminal", "News on the terminal")):
     texto(pt, en)
-texto(f", inaugurado em 2024: manchas {lista(OBR[0]['dentro'])}; em parte, {lista(OBR[0]['em_parte'])}.",
-      f", opened in 2024: patches {lista(OBR[0]['dentro']).replace(' e ', ' and ')}; partly, {lista(OBR[0]['em_parte']).replace(' e ', ' and ')}.")
-texto(f", com obras em andamento em 2025: mancha {lista(OBR[1]['dentro'])}.", f", works in progress in 2025: patch {lista(OBR[1]['dentro'])}.")
-texto(f", obra iniciada em 2024: mancha {lista(OBR[2]['em_parte'])}, só em parte.", f", works started in 2024: patch {lista(OBR[2]['em_parte'])}, only in part.")
-texto("Estar dentro da área não prova que a obra causou a mudança. Os contornos são do OpenStreetMap, um mapa colaborativo. Não achar uma obra não quer dizer que as outras manchas não sejam de obra pública.",
-      "Being inside the area does not prove the works caused the change. The outlines come from OpenStreetMap, a collaborative map. Not finding works does not mean the other patches are not public works.")
+texto(f", no Gragoatá, com recuperação anunciada pela Prefeitura em 2022: mancha {lista(OBR[0]['dentro'])}.",
+      f", in Gragoatá, restoration announced by the City Hall in 2022: patch {lista(OBR[0]['dentro'])}.")
+texto(f", inaugurado em 2024: manchas {lista(OBR[1]['dentro'])}. Com menos da metade dentro, na cor do grupo: {lista(OBR[1]['em_parte'])}.",
+      f", opened in 2024: patches {lista_en(OBR[1]['dentro'])}. Less than half inside, in the group colour: {lista_en(OBR[1]['em_parte'])}.")
+texto(f", com obras em andamento em 2025: mancha {lista(OBR[2]['dentro'])}.", f", works in progress in 2025: patch {lista(OBR[2]['dentro'])}.")
+texto(f", obra iniciada em 2024: mancha {lista(OBR[3]['em_parte'])}, com menos da metade dentro, na cor do grupo.",
+      f", works started in 2024: patch {lista(OBR[3]['em_parte'])}, less than half inside, in the group colour.")
+texto("Estar dentro da área não prova que a obra causou a mudança. Os contornos são do OpenStreetMap, um mapa colaborativo; o da pista, que não está lá, tracei sobre a imagem Esri World Imagery. Não achar uma obra não quer dizer que as outras manchas não sejam de obra pública.",
+      "Being inside the area does not prove the works caused the change. The outlines come from OpenStreetMap, a collaborative map; the track is not there, so I traced it over Esri World Imagery. Not finding works does not mean the other patches are not public works.")
 texto("Uso do solo 1:25.000 (INEA)", "1:25,000 land use (INEA)")
 texto("MapBiomas Coleção 11, cobertura 30 m (CC BY 4.0)", "MapBiomas Collection 11, 30 m land cover (CC BY 4.0)")
-bloco("<b>Vegetação nativa e obras.</b> A área de cada mancha foi cruzada com o MapBiomas de 2019 (30 m), com o mapa de uso do solo do INEA e com os contornos de três obras no OpenStreetMap. Esses cruzamentos não mudam os grupos.",
-      "<b>Native vegetation and works.</b> Each patch was overlaid with the 2019 MapBiomas map (30 m), with INEA's land use map and with the outlines of three works on OpenStreetMap. These overlays do not change the groups.")
+bloco("<b>Vegetação nativa e obras.</b> A área de cada mancha foi cruzada com o MapBiomas de 2019 (30 m), com o mapa de uso do solo do INEA e com os contornos de quatro obras. Esses cruzamentos não mudam os grupos.",
+      "<b>Native vegetation and works.</b> Each patch was overlaid with the 2019 MapBiomas map (30 m), with INEA's land use map and with the outlines of four public works. These overlays do not change the groups.")
 texto("Ver o local no mapa →", "See the place on the map →")
 texto(f"A Prancha 02 e a camada Diferença mostram {br(R['dif_ha']['queda_020'], 0)} ha com queda de 0,20 ou mais porque contam todo pixel de terra, sem esses dois filtros.",
       f"Sheet 02 and the Difference layer show {_en(R['dif_ha']['queda_020'], 0)} ha with a drop of 0.20 or more because they count every land pixel, without these two filters.")
 bloco('Bairros com <em>mais área</em>', 'Neighbourhoods with <em>the most area</em>')
 texto("Hectares e número de manchas. Bairros do Censo 2022.", "Hectares and number of patches. Neighbourhoods from the 2022 Census.")
-for _b, n, h in R["por_bairro"][:8]:
+for _b, n, h in R["por_bairro_validas"][:8]:
     texto(f"{br(h)} ha · {n}", f"{_en(h)} ha · {n}")
 bloco('O resultado <em>muda</em> com o corte', 'The result <em>changes</em> with the threshold')
 texto("O tamanho da queda que entra na conta é uma escolha, e ela pesa. Área de pixels que tinham vegetação antes e continuaram baixos em 2025 e em 2026, ainda sem descartar as manchas pequenas:",
@@ -147,8 +150,8 @@ texto("O tamanho da queda que entra na conta é uma escolha, e ela pesa. Área d
 bloco(f"queda de 0,15 ou mais: <b>{br(s['-0.15'])} ha</b>", f"drop of 0.15 or more: <b>{_en(s['-0.15'])} ha</b>")
 bloco(f"queda de 0,20 ou mais (a usada aqui): <b>{br(s['-0.2'])} ha</b>", f"drop of 0.20 or more (used here): <b>{_en(s['-0.2'])} ha</b>")
 bloco(f"queda de 0,25 ou mais: <b>{br(s['-0.25'])} ha</b>", f"drop of 0.25 or more: <b>{_en(s['-0.25'])} ha</b>")
-texto(f"Mudando o corte, o período ou a vegetação mínima, o total de manchas vai de {min(var_n)} a {max(var_n)}, e {R['em_todas_variacoes']} das {R['manchas']} aparecem em todas as variações.",
-      f"Changing the threshold, the period or the minimum vegetation, the total goes from {min(var_n)} to {max(var_n)} patches, and {R['em_todas_variacoes']} of the {R['manchas']} show up in every variation.")
+texto(f"Antes de separar os prováveis falsos, mudar o corte, o período ou a vegetação mínima leva o total de manchas de {min(var_n)} a {max(var_n)}. Das {NV} que ficaram, {R['em_todas_variacoes']} aparecem em todas as variações.",
+      f"Before setting the likely false ones aside, changing the threshold, the period or the minimum vegetation moves the total from {min(var_n)} to {max(var_n)} patches. Of the {NV} kept, {R['em_todas_variacoes']} show up in every variation.")
 texto("Por isso este é um exercício de leitura de mudança, não uma medida de quanto Niterói desmatou.",
       "So this is an exercise in reading change, not a measure of how much Niterói has deforested.")
 bloco('O estudo <em>em prancha</em>', 'The study <em>as map sheets</em>')
@@ -168,8 +171,8 @@ bloco(f"<b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de
       f"<b>Before and after.</b> Before is the median of 2019 to 2021. After is 2024 to 2026. This way one bad date does not decide the result. In {desde_2021} patches the drop already shows in 2021, still inside the earlier period. There the three-year median tends to take the 2019 or 2020 value, so the comparison still holds.")
 bloco("<b>O que entra.</b> Pixel com NDVI de 0,50 ou mais no antes, queda de 0,20 ou mais, e ainda pelo menos 0,15 abaixo em 2025 e em 2026. Manchas menores que 0,25 ha ficam de fora.",
       "<b>What counts.</b> A pixel with NDVI of 0.50 or more before, a drop of 0.20 or more, and still at least 0.15 lower in both 2025 and 2026. Patches under 0.25 ha are left out.")
-bloco(f"<b>Três grupos.</b> As {R['manchas']} foram comparadas nas imagens de 2019 e 2026: {leit['clara']} com mudança clara, {leit['sutil']} sutil, {leit['duvidosa']} duvidosa e {leit['esperada']} esperada. Essa leitura está na coluna leitura_visual do CSV. \"Corte mais exigente\" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. {fora_uc} manchas ficam inteiramente fora da proteção integral.",
-      f"<b>Three groups.</b> All {R['manchas']} were compared on the 2019 and 2026 images: {leit['clara']} with a clear change, {leit['sutil']} subtle, {leit['duvidosa']} unclear and {leit['esperada']} expected. This reading is in the leitura_visual column of the CSV. A \"stricter threshold\" means the patch also shows up with a 0.25 drop, with a prior NDVI of 0.60 and without 2021 in the earlier period. {fora_uc} patches are entirely outside strict protection.")
+bloco(f"<b>Três grupos.</b> As {R['manchas']} foram comparadas nas imagens de 2019 e 2026: {leit['clara']} com mudança clara, {leit['sutil']} sutil e {leit['duvidosa']} duvidosa, que formam o grupo de provável falso. Essa leitura está na coluna leitura_visual do CSV. \"Corte mais exigente\" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. Das {NV} que entram nos totais, {fora_uc} ficam inteiramente fora da proteção integral.",
+      f"<b>Three groups.</b> All {R['manchas']} were compared on the 2019 and 2026 images: {leit['clara']} with a clear change, {leit['sutil']} subtle and {leit['duvidosa']} unclear, which make up the likely false group. This reading is in the leitura_visual column of the CSV. A \"stricter threshold\" means the patch also shows up with a 0.25 drop, with a prior NDVI of 0.60 and without 2021 in the earlier period. Of the {NV} in the totals, {fora_uc} are entirely outside strict protection.")
 bloco("<b>Validação.</b> Ainda não houve conferência com imagem de alta resolução nem visita a campo, então não sei quantas das manchas se confirmam.",
       "<b>Validation.</b> There has been no check against high-resolution imagery and no site visit yet, so I do not know how many of the patches hold up.")
 bloco("<b>O que não entra.</b> Causa, legalidade e licença não foram avaliadas, e não houve visita a campo. Relevo e sombra de inverno podem criar falso alarme.",

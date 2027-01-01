@@ -38,10 +38,11 @@ G1 = []
 for f in ds.GetLayerByName("manchas"):
     if f["grupo"] == 1:
         G1.append((f.items(), f.GetGeometryRef().GetEnvelope()))
-    if f["grupo"] == 1 or f["obra_publica"]:
+    em_obra = (f["obra_publica_pct"] or 0) >= 50
+    if f["grupo"] == 1 or em_obra:
         n = ogr.Feature(pt.GetLayerDefn())
         n["id"] = f["id"]
-        n["obra"] = 1 if f["obra_publica"] else 0
+        n["obra"] = 1 if em_obra else 0
         n.SetGeometry(f.GetGeometryRef().PointOnSurface())
         pt.CreateFeature(n)
 # afasta os números que ficariam um em cima do outro no mapa (menos de 400 m = 5 mm na escala)
@@ -65,8 +66,8 @@ ds = None
 # da maior para a menor (o número já é a posição por área)
 G1.sort(key=lambda t: t[0]["id"])
 GRUPOS = ((1, "Mudança mais evidente", "#c0392b", "#8e1b12"), (2, "Mudança a confirmar", "#f2a33c", "#9a5b0a"),
-          (3, "Provável falso ou mudança esperada", "#a7b0ba", "#5f6b78"))
-# manchas dentro (inteiras ou em parte) de obra pública têm cor própria no mapa; o grupo delas não muda
+          (3, "Provável falso, fora dos totais", "#a7b0ba", "#5f6b78"))
+# manchas com metade ou mais da área dentro de obra pública têm cor própria no mapa; o grupo delas não muda
 OBRA_COR, OBRA_BORDA = "#8e44ad", "#5b2c6f"
 
 # ---- estilo de referência (projeto da emergência) ----
@@ -139,7 +140,7 @@ uc_linha = [preench(vetor(REF, c, n + " (contorno)"), "0,0,0,0", "#1f6f45", 0.3)
 cursos = vetor(REF, "cursos", "Cursos d'água (Mapa 6, 2019)")
 cursos.setRenderer(QgsSingleSymbolRenderer(QgsLineSymbol.createSimple({"color": "#4f8fc4", "width": "0.25"})))
 manchas = vetor(MAN, "manchas", "Queda persistente de vegetação, por grupo")
-manchas.setRenderer(QgsCategorizedSymbolRenderer("""CASE WHEN coalesce("obra_publica", '') <> '' THEN 4 ELSE "grupo" END""", [
+manchas.setRenderer(QgsCategorizedSymbolRenderer("""CASE WHEN coalesce("obra_publica_pct", 0) >= 50 THEN 4 ELSE "grupo" END""", [
     QgsRendererCategory(g, QgsFillSymbol.createSimple({"color": cor, "outline_color": borda, "outline_width": "0.25"}), nome)
     for g, nome, cor, borda in GRUPOS + ((4, "Em área de obra pública", OBRA_COR, OBRA_BORDA),)]))
 manchas_c = preench(vetor(MAN, "manchas", "Contorno das manchas"), "0,0,0,0", "#ffd60a", 0.35)
@@ -165,7 +166,7 @@ top.setLabelsEnabled(True)
 CTX = os.path.join(DADOS, "contexto.gpkg")
 for camada_ctx, nome_ctx, cor in (("vegetacao_nativa_2019", "Vegetação nativa em 2019 (MapBiomas, 30 m)", "#1b7837"),
                                   ("vegetacao_nativa", "Vegetação nativa (INEA, 1:25.000)", "#5a9e6f"),
-                                  ("obras_publicas", "Obras públicas (contornos OpenStreetMap)", "#8e44ad")):
+                                  ("obras_publicas", "Obras públicas (OpenStreetMap; pista da UFF traçada)", "#8e44ad")):
     l = preench(vetor(CTX, camada_ctx, nome_ctx), "0,0,0,0", cor, 0.4)
     prj.layerTreeRoot().findLayer(l.id()).setItemVisibilityChecked(False)
 
@@ -223,7 +224,7 @@ def texto(lay, x, y, t):
 
 FONTES = ("Fontes: Copernicus Sentinel-2 L2A, invernos de 2019 a 2026 (Earth Search/AWS; contém dados Copernicus modificados); "
           "ESA WorldCover 10 m, 2021 (água); IBGE, Censo 2022 (limite, vizinhos e bairros) e malha municipal do RJ (localização); SIGeo Niterói e INEA "
-          "(unidades de conservação); MapBiomas Coleção 11, 2019 (CC BY 4.0) e INEA, 1:25.000 (vegetação nativa); Prefeitura de Niterói, Mapa 6, 2019 (cursos d'água); Overture Maps, © OpenStreetMap contributors (lagoas). Consulta em 01/01/2027.")
+          "(unidades de conservação); MapBiomas Coleção 11, 2019 (CC BY 4.0) e INEA, 1:25.000 (vegetação nativa); Prefeitura de Niterói, Mapa 6, 2019 (cursos d'água); Overture Maps, © OpenStreetMap contributors (lagoas); contorno da pista da UFF traçado sobre Esri World Imagery. Consulta em 01/01/2027.")
 
 
 def montar(num, nome, titulo, camadas, legenda, linhas, notas):
@@ -278,9 +279,9 @@ def grupo_txt(g):
 
 
 NOTAS_G = ("Grupo 1: mudança clara nas imagens, índice que não voltou a subir e que se mantém com corte mais exigente. "
-           "Grupo 3: leitura visual duvidosa ou mudança esperada. Grupo 2: o restante.\n"
+           "Grupo 3: leitura visual duvidosa, fora do total. Grupo 2: o restante.\n"
                       "Não é denúncia: estar em proteção integral no mapa não significa irregularidade.\n"
-           f"Roxo: {sum(len(o['dentro']) + len(o['em_parte']) for o in R['obras'])} manchas dentro ou em parte em obra pública; o grupo delas não muda.\n"
+           f"Roxo: {sum(len(o['dentro']) for o in R['obras'])} manchas com metade ou mais da área em obra pública; o grupo delas não muda.\n"
            f"{len(R['nativa']['ambos'])} manchas têm metade ou mais da área sobre vegetação nativa no MapBiomas 2019 e no INEA.\n"
            "Mancha: NDVI de 2019–2021 de 0,50 ou mais, queda de 0,20 ou mais em 2024–2026, pelo menos 0,25 ha. Pixel de 10 m.")
 p1 = montar("01", "Prancha 01 - Onde mudou", "ONDE A VEGETAÇÃO MUDOU  ·  TRÊS GRUPOS  ·  QUEDA DE NDVI 2019–2026",
@@ -290,8 +291,8 @@ p1 = montar("01", "Prancha 01 - Onde mudou", "ONDE A VEGETAÇÃO MUDOU  ·  TRÊ
              (vizinhos, "Municípios vizinhos (IBGE)")],
             [("1 · Mudança mais evidente", grupo_txt(1)),
              ("2 · Mudança a confirmar", grupo_txt(2)),
-             ("3 · Provável falso ou esperado", grupo_txt(3)),
-             ("Total detectado", f"{R['manchas']} · {br(R['manchas_ha'])} ha")], NOTAS_G)
+             ("Total dos grupos 1 e 2", f"{R['validas']['manchas']} · {br(R['validas']['ha'])} ha"),
+             ("3 · Provável falso, fora do total", grupo_txt(3))], NOTAS_G)
 
 a = gdal.Open(os.path.join(DADOS, "diferenca_ndvi.tif")).ReadAsArray()
 v = a[a != -9999]
