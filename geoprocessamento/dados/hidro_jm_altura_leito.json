@@ -1,0 +1,634 @@
+{
+ "limiar_km2": 0.5,
+ "area_bacia_km2": 13.88,
+ "tabela": [
+  {
+   "h": 0.0,
+   "km2": 0.0,
+   "pct": 0.0,
+   "vias_km": 0.0
+  },
+  {
+   "h": 0.1,
+   "km2": 0.308,
+   "pct": 2.2,
+   "vias_km": 10.1
+  },
+  {
+   "h": 0.2,
+   "km2": 0.454,
+   "pct": 3.3,
+   "vias_km": 12.3
+  },
+  {
+   "h": 0.3,
+   "km2": 0.565,
+   "pct": 4.1,
+   "vias_km": 13.9
+  },
+  {
+   "h": 0.4,
+   "km2": 0.666,
+   "pct": 4.8,
+   "vias_km": 15.5
+  },
+  {
+   "h": 0.5,
+   "km2": 0.808,
+   "pct": 5.8,
+   "vias_km": 17.3
+  },
+  {
+   "h": 0.6,
+   "km2": 0.935,
+   "pct": 6.7,
+   "vias_km": 19.3
+  },
+  {
+   "h": 0.7,
+   "km2": 1.052,
+   "pct": 7.6,
+   "vias_km": 21.3
+  },
+  {
+   "h": 0.8,
+   "km2": 1.156,
+   "pct": 8.3,
+   "vias_km": 23.2
+  },
+  {
+   "h": 0.9,
+   "km2": 1.259,
+   "pct": 9.1,
+   "vias_km": 25.0
+  },
+  {
+   "h": 1.0,
+   "km2": 1.364,
+   "pct": 9.8,
+   "vias_km": 26.7
+  },
+  {
+   "h": 1.1,
+   "km2": 1.476,
+   "pct": 10.6,
+   "vias_km": 28.5
+  },
+  {
+   "h": 1.2,
+   "km2": 1.591,
+   "pct": 11.5,
+   "vias_km": 30.2
+  },
+  {
+   "h": 1.3,
+   "km2": 1.7,
+   "pct": 12.2,
+   "vias_km": 32.0
+  },
+  {
+   "h": 1.4,
+   "km2": 1.804,
+   "pct": 13.0,
+   "vias_km": 33.7
+  },
+  {
+   "h": 1.5,
+   "km2": 1.91,
+   "pct": 13.8,
+   "vias_km": 35.2
+  },
+  {
+   "h": 1.6,
+   "km2": 2.013,
+   "pct": 14.5,
+   "vias_km": 36.9
+  },
+  {
+   "h": 1.7,
+   "km2": 2.111,
+   "pct": 15.2,
+   "vias_km": 38.6
+  },
+  {
+   "h": 1.8,
+   "km2": 2.217,
+   "pct": 16.0,
+   "vias_km": 40.5
+  },
+  {
+   "h": 1.9,
+   "km2": 2.322,
+   "pct": 16.7,
+   "vias_km": 42.5
+  },
+  {
+   "h": 2.0,
+   "km2": 2.423,
+   "pct": 17.5,
+   "vias_km": 44.5
+  },
+  {
+   "h": 2.1,
+   "km2": 2.529,
+   "pct": 18.2,
+   "vias_km": 46.6
+  },
+  {
+   "h": 2.2,
+   "km2": 2.629,
+   "pct": 18.9,
+   "vias_km": 48.6
+  },
+  {
+   "h": 2.3,
+   "km2": 2.734,
+   "pct": 19.7,
+   "vias_km": 50.5
+  },
+  {
+   "h": 2.4,
+   "km2": 2.834,
+   "pct": 20.4,
+   "vias_km": 52.4
+  },
+  {
+   "h": 2.5,
+   "km2": 2.929,
+   "pct": 21.1,
+   "vias_km": 54.4
+  },
+  {
+   "h": 2.6,
+   "km2": 3.016,
+   "pct": 21.7,
+   "vias_km": 55.9
+  },
+  {
+   "h": 2.7,
+   "km2": 3.1,
+   "pct": 22.3,
+   "vias_km": 57.1
+  },
+  {
+   "h": 2.8,
+   "km2": 3.191,
+   "pct": 23.0,
+   "vias_km": 58.4
+  },
+  {
+   "h": 2.9,
+   "km2": 3.272,
+   "pct": 23.6,
+   "vias_km": 59.8
+  },
+  {
+   "h": 3.0,
+   "km2": 3.348,
+   "pct": 24.1,
+   "vias_km": 61.2
+  },
+  {
+   "h": 3.1,
+   "km2": 3.418,
+   "pct": 24.6,
+   "vias_km": 62.3
+  },
+  {
+   "h": 3.2,
+   "km2": 3.485,
+   "pct": 25.1,
+   "vias_km": 63.3
+  },
+  {
+   "h": 3.3,
+   "km2": 3.548,
+   "pct": 25.6,
+   "vias_km": 64.4
+  },
+  {
+   "h": 3.4,
+   "km2": 3.611,
+   "pct": 26.0,
+   "vias_km": 65.3
+  },
+  {
+   "h": 3.5,
+   "km2": 3.672,
+   "pct": 26.5,
+   "vias_km": 66.5
+  },
+  {
+   "h": 3.6,
+   "km2": 3.724,
+   "pct": 26.8,
+   "vias_km": 67.3
+  },
+  {
+   "h": 3.7,
+   "km2": 3.782,
+   "pct": 27.2,
+   "vias_km": 68.4
+  },
+  {
+   "h": 3.8,
+   "km2": 3.836,
+   "pct": 27.6,
+   "vias_km": 69.4
+  },
+  {
+   "h": 3.9,
+   "km2": 3.888,
+   "pct": 28.0,
+   "vias_km": 70.4
+  },
+  {
+   "h": 4.0,
+   "km2": 3.936,
+   "pct": 28.4,
+   "vias_km": 71.3
+  },
+  {
+   "h": 4.1,
+   "km2": 3.986,
+   "pct": 28.7,
+   "vias_km": 72.3
+  },
+  {
+   "h": 4.2,
+   "km2": 4.034,
+   "pct": 29.1,
+   "vias_km": 73.3
+  },
+  {
+   "h": 4.3,
+   "km2": 4.079,
+   "pct": 29.4,
+   "vias_km": 74.2
+  },
+  {
+   "h": 4.4,
+   "km2": 4.122,
+   "pct": 29.7,
+   "vias_km": 75.0
+  },
+  {
+   "h": 4.5,
+   "km2": 4.169,
+   "pct": 30.0,
+   "vias_km": 75.7
+  },
+  {
+   "h": 4.6,
+   "km2": 4.217,
+   "pct": 30.4,
+   "vias_km": 76.5
+  },
+  {
+   "h": 4.7,
+   "km2": 4.263,
+   "pct": 30.7,
+   "vias_km": 77.4
+  },
+  {
+   "h": 4.8,
+   "km2": 4.311,
+   "pct": 31.1,
+   "vias_km": 78.3
+  },
+  {
+   "h": 4.9,
+   "km2": 4.357,
+   "pct": 31.4,
+   "vias_km": 79.0
+  },
+  {
+   "h": 5.0,
+   "km2": 4.401,
+   "pct": 31.7,
+   "vias_km": 79.9
+  }
+ ],
+ "sensibilidade": {
+  "0.1": {
+   "1.0": 2.43,
+   "2.0": 3.84,
+   "3.0": 4.74
+  },
+  "0.5": {
+   "1.0": 1.36,
+   "2.0": 2.42,
+   "3.0": 3.35
+  },
+  "1.0": {
+   "1.0": 0.86,
+   "2.0": 1.71,
+   "3.0": 2.56
+  }
+ },
+ "pontos": [
+  {
+   "codigo": "6",
+   "nome": "Rua Dr. Macário Picanço com Rua Ezíquio de Araújo",
+   "col": 215,
+   "lin": 824,
+   "limiares": {
+    "0.1": {
+     "hand_m": 0.9,
+     "min25_m": 0.72,
+     "max25_m": 1.59,
+     "ruas_ate_pct": 36.9,
+     "bacia_ate_pct": 16.3
+    },
+    "0.5": {
+     "hand_m": 0.91,
+     "min25_m": 0.73,
+     "max25_m": 1.6,
+     "ruas_ate_pct": 18.9,
+     "bacia_ate_pct": 9.2
+    },
+    "1.0": {
+     "hand_m": 1.51,
+     "min25_m": 1.32,
+     "max25_m": 2.19,
+     "ruas_ate_pct": 15.2,
+     "bacia_ate_pct": 8.8
+    }
+   }
+  },
+  {
+   "codigo": "S",
+   "nome": "Sensor de nível do rio (Av. Irene Lopes Sodré)",
+   "col": 773,
+   "lin": 556,
+   "limiares": {
+    "0.1": {
+     "hand_m": 0.0,
+     "min25_m": 0.0,
+     "max25_m": 2.3,
+     "ruas_ate_pct": 12.8,
+     "bacia_ate_pct": 2.6
+    },
+    "0.5": {
+     "hand_m": 0.0,
+     "min25_m": 0.0,
+     "max25_m": 2.3,
+     "ruas_ate_pct": 5.5,
+     "bacia_ate_pct": 1.3
+    },
+    "1.0": {
+     "hand_m": 0.0,
+     "min25_m": 0.0,
+     "max25_m": 2.3,
+     "ruas_ate_pct": 2.4,
+     "bacia_ate_pct": 0.7
+    }
+   }
+  },
+  {
+   "codigo": "G",
+   "nome": "Travessia da Estrada Francisco da Cruz Nunes",
+   "col": 260,
+   "lin": 800,
+   "limiares": {
+    "0.1": {
+     "hand_m": 2.15,
+     "min25_m": 0.0,
+     "max25_m": 4.08,
+     "ruas_ate_pct": 56.5,
+     "bacia_ate_pct": 28.9
+    },
+    "0.5": {
+     "hand_m": 2.15,
+     "min25_m": 0.0,
+     "max25_m": 4.08,
+     "ruas_ate_pct": 35.7,
+     "bacia_ate_pct": 18.6
+    },
+    "1.0": {
+     "hand_m": 2.15,
+     "min25_m": 0.0,
+     "max25_m": 4.08,
+     "ruas_ate_pct": 24.2,
+     "bacia_ate_pct": 13.4
+    }
+   }
+  }
+ ],
+ "ruas": [
+  {
+   "tipo": "Rua",
+   "nome": "São Sebastião",
+   "km_na_bacia": 2.45,
+   "cota_mediana_m": 26.1,
+   "fontes": [
+    [
+     "Coluna do Gilson",
+     "2016-01-18",
+     "https://colunadogilson.com.br/engenho-do-mato-vira-um-rio-quando-chove-forte/"
+    ],
+    [
+     "Coluna do Gilson",
+     "2023-01-06",
+     "https://colunadogilson.com.br/chuva-inunda-ruas-de-niteroi-e-isola-bairros-da-regiao-oceanica/"
+    ],
+    [
+     "A Seguir Niterói",
+     "2023-01-09",
+     "https://aseguirniteroi.com.br/noticias/chuva-deixa-engenho-do-mato-na-lama-em-niteroi/"
+    ]
+   ],
+   "ate_1m_pct": 24,
+   "posicao_1m_planicie_pct": 63,
+   "ate_2m_pct": 44,
+   "posicao_2m_planicie_pct": 51,
+   "ate_3m_pct": 64,
+   "posicao_3m_planicie_pct": 42
+  },
+  {
+   "tipo": "Rua",
+   "nome": "Bertha Motta Vieira",
+   "km_na_bacia": 1.82,
+   "cota_mediana_m": 28.3,
+   "fontes": [
+    [
+     "A Seguir Niterói",
+     "2023-01-06",
+     "https://aseguirniteroi.com.br/noticias/niteroi-sob-chuva/"
+    ]
+   ],
+   "ate_1m_pct": 23,
+   "posicao_1m_planicie_pct": 63,
+   "ate_2m_pct": 32,
+   "posicao_2m_planicie_pct": 44,
+   "ate_3m_pct": 49,
+   "posicao_3m_planicie_pct": 38
+  },
+  {
+   "tipo": "Avenida",
+   "nome": "Irene Lopes Sodré",
+   "km_na_bacia": 1.18,
+   "cota_mediana_m": 15.0,
+   "fontes": [
+    [
+     "A Seguir Niterói",
+     "2023-01-09",
+     "https://aseguirniteroi.com.br/noticias/chuva-deixa-engenho-do-mato-na-lama-em-niteroi/"
+    ]
+   ],
+   "ate_1m_pct": 16,
+   "posicao_1m_planicie_pct": 60,
+   "ate_2m_pct": 45,
+   "posicao_2m_planicie_pct": 51,
+   "ate_3m_pct": 84,
+   "posicao_3m_planicie_pct": 58
+  },
+  {
+   "tipo": "Rua",
+   "nome": "56",
+   "km_na_bacia": 0.19,
+   "cota_mediana_m": 14.6,
+   "fontes": [
+    [
+     "Folha do Leste (alagamento com esgoto)",
+     "2023-10-26",
+     "https://folhadoleste.com.br/esgotos-de-niteroi-emporcalham-rua-na-regiao-oceanica-2/"
+    ]
+   ],
+   "ate_1m_pct": 35,
+   "posicao_1m_planicie_pct": 70,
+   "ate_2m_pct": 100,
+   "posicao_2m_planicie_pct": 86,
+   "ate_3m_pct": 100,
+   "posicao_3m_planicie_pct": 72
+  }
+ ],
+ "conjunto": [
+  {
+   "limiar": 0.1,
+   "h": 1.0,
+   "ruas_citadas_pct": 46.3,
+   "bacia": {
+    "media_ruas_pct": 37.9,
+    "sorteios_iguais_ou_maiores_pct": 30.2
+   },
+   "planicie": {
+    "media_ruas_pct": 46.8,
+    "sorteios_iguais_ou_maiores_pct": 51.2
+   }
+  },
+  {
+   "limiar": 0.1,
+   "h": 2.0,
+   "ruas_citadas_pct": 79.2,
+   "bacia": {
+    "media_ruas_pct": 53.9,
+    "sorteios_iguais_ou_maiores_pct": 8.4
+   },
+   "planicie": {
+    "media_ruas_pct": 66.8,
+    "sorteios_iguais_ou_maiores_pct": 23.9
+   }
+  },
+  {
+   "limiar": 0.1,
+   "h": 3.0,
+   "ruas_citadas_pct": 90.3,
+   "bacia": {
+    "media_ruas_pct": 65.3,
+    "sorteios_iguais_ou_maiores_pct": 7.8
+   },
+   "planicie": {
+    "media_ruas_pct": 79.5,
+    "sorteios_iguais_ou_maiores_pct": 26.5
+   }
+  },
+  {
+   "limiar": 0.5,
+   "h": 1.0,
+   "ruas_citadas_pct": 24.5,
+   "bacia": {
+    "media_ruas_pct": 19.3,
+    "sorteios_iguais_ou_maiores_pct": 34.3
+   },
+   "planicie": {
+    "media_ruas_pct": 23.9,
+    "sorteios_iguais_ou_maiores_pct": 45.8
+   }
+  },
+  {
+   "limiar": 0.5,
+   "h": 2.0,
+   "ruas_citadas_pct": 55.3,
+   "bacia": {
+    "media_ruas_pct": 33.5,
+    "sorteios_iguais_ou_maiores_pct": 12.5
+   },
+   "planicie": {
+    "media_ruas_pct": 43.0,
+    "sorteios_iguais_ou_maiores_pct": 26.2
+   }
+  },
+  {
+   "limiar": 0.5,
+   "h": 3.0,
+   "ruas_citadas_pct": 74.2,
+   "bacia": {
+    "media_ruas_pct": 45.8,
+    "sorteios_iguais_ou_maiores_pct": 8.6
+   },
+   "planicie": {
+    "media_ruas_pct": 58.7,
+    "sorteios_iguais_ou_maiores_pct": 23.0
+   }
+  },
+  {
+   "limiar": 1.0,
+   "h": 1.0,
+   "ruas_citadas_pct": 18.2,
+   "bacia": {
+    "media_ruas_pct": 9.3,
+    "sorteios_iguais_ou_maiores_pct": 21.8
+   },
+   "planicie": {
+    "media_ruas_pct": 11.8,
+    "sorteios_iguais_ou_maiores_pct": 29.8
+   }
+  },
+  {
+   "limiar": 1.0,
+   "h": 2.0,
+   "ruas_citadas_pct": 47.7,
+   "bacia": {
+    "media_ruas_pct": 24.2,
+    "sorteios_iguais_ou_maiores_pct": 10.7
+   },
+   "planicie": {
+    "media_ruas_pct": 33.6,
+    "sorteios_iguais_ou_maiores_pct": 23.3
+   }
+  },
+  {
+   "limiar": 1.0,
+   "h": 3.0,
+   "ruas_citadas_pct": 66.7,
+   "bacia": {
+    "media_ruas_pct": 35.8,
+    "sorteios_iguais_ou_maiores_pct": 7.0
+   },
+   "planicie": {
+    "media_ruas_pct": 49.5,
+    "sorteios_iguais_ou_maiores_pct": 22.4
+   }
+  }
+ ],
+ "fora": [
+  "Maria Izabel Bolckau",
+  "Geremias de Mattos Fontes",
+  "Mercedes Ayres Neves",
+  "Doutor Cícero Barreto",
+  "Prefeito Altivo Mendes Linhares"
+ ],
+ "n_ruas": 237,
+ "n_planicie": 142
+}

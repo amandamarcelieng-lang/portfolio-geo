@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Bacia do rio João Mendes: projeto QGIS com caminhos relativos, quatro pranchas A3 e o mapa da página.
+"""Bacia do rio João Mendes: projeto QGIS com caminhos relativos, cinco pranchas A3 e o mapa da página.
 
 Uso: python-qgis-ltr.bat -P -s hidro_jm_5_qgis.py PASTA_RECORTES
 Lê os dados em estudos/hidrologia-joao-mendes/qgis/dados e os números em geoprocessamento/dados.
@@ -20,6 +20,7 @@ QG = EST / "qgis"
 DADOS, GRAF = QG / "dados", QG / "graficos"
 res = json.loads((AQUI / "dados/hidro_jm_resultados.json").read_text(encoding="utf-8"))
 MESES = "Janeiro/2027"
+alt_res = json.loads((AQUI / "dados/hidro_jm_altura_leito.json").read_text(encoding="utf-8"))   # passo 4b
 
 SRS = osr.SpatialReference(); SRS.ImportFromEPSG(31983); SRS.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
 
@@ -594,6 +595,103 @@ texto("Elaboração: Amanda M. P. Rodrigues, estudante de Engenharia", 2, 105.5,
 P.layoutManager().addLayout(L)
 mapa_pagina = L
 
+# ============================================================ altura acima do leito (hidro_jm_4b), triagem
+AZUIS = [(1.0, "#0a4fc4", "até 1 m"), (2.0, "#2e8be6", "1 a 2 m"), (3.0, "#8fd0ff", "2 a 3 m")]
+alt_leito = classes_raster(ras("altura_acima_leito_hand_m.tif", "Altura acima do leito (HAND), triagem"),
+                           AZUIS + [(float("inf"), "0,0,0,0", "acima de 3 m")], 0.85)
+sh = alt_leito.renderer().shader().rasterShaderFunction()
+sh.setColorRampItemList([QgsColorRampShader.ColorRampItem(v, QColor(c), r) for v, c, r in AZUIS]
+                        + [QgsColorRampShader.ColorRampItem(float("inf"), QColor(0, 0, 0, 0), "acima de 3 m")])
+ruas_cit = linha(vet("ruas_citadas", "Ruas citadas como alagadas", DADOS / "ruas_citadas_alagamento.gpkg"), "#ff9f0a", 0.9)
+grupo_alt = raiz.insertGroup(0, "Altura acima do leito (triagem)")
+for l in (ruas_cit, alt_leito):
+    P.addMapLayer(l, False); grupo_alt.addLayer(l)
+grupo_alt.setItemVisibilityChecked(False)
+camadas_alt = [oco, ruas_cit, rios_jm, bacia, lagoas, entorno, alt_leito, mdt, somb]
+
+
+def mapa_solto(x, y, w, h):
+    m = QgsLayoutItemMap(L); por(m, x, y, w, h); m.setCrs(crs)
+    m.setLayers(camadas_alt); m.setKeepLayerSet(True); m.setBackgroundColor(QColor("#ffffff"))
+    return m
+
+
+ext = bacia.extent()
+
+# ============================================================ prancha 05 (complementar)
+L = QgsPrintLayout(P); L.initializeDefaults(); L.setName("Prancha 05 - Altura acima do leito")
+L.pageCollection().page(0).setPageSize(QgsLayoutSize(420, 297))
+caixa(6, 6, 408, 285, "255,255,255,0", TINTA, 0.5)
+caixa(12, 10, 281, 11, CLARO, CLARO, 0)
+texto("BACIA DO RIO JOÃO MENDES  ·  ALTURA DO TERRENO ACIMA DO LEITO (TRIAGEM)", 12, 10, 281, 11, 13, neg=True,
+      alinhar=Qt.AlignHCenter, vert=Qt.AlignVCenter)
+m = mapa_solto(20, 25, 271, 240)
+cx, cy = ext.center().x(), ext.center().y()
+m.setExtent(QgsRectangle(cx - 271 * 12.5, cy - 240 * 12.5, cx + 271 * 12.5, cy + 240 * 12.5))
+m.setFrameEnabled(True); m.setFrameStrokeColor(QColor(TINTA)); m.setFrameStrokeWidth(QgsLayoutMeasurement(0.3))
+grade = QgsLayoutItemMapGrid("UTM 23S", m); m.grids().addGrid(grade)
+grade.setStyle(QgsLayoutItemMapGrid.Cross); grade.setIntervalX(1000); grade.setIntervalY(1000); grade.setCrossLength(2)
+grade.setLineSymbol(QgsLineSymbol.createSimple({"line_color": "#6b7885", "line_width": "0.15"}))
+grade.setAnnotationEnabled(True); grade.setAnnotationPrecision(0); grade.setAnnotationTextFormat(formato(5.5, SUAVE))
+for lado in (QgsLayoutItemMapGrid.Left, QgsLayoutItemMapGrid.Bottom):
+    grade.setAnnotationPosition(QgsLayoutItemMapGrid.OutsideMapFrame, lado)
+grade.setAnnotationDisplay(QgsLayoutItemMapGrid.HideAll, QgsLayoutItemMapGrid.Right)
+grade.setAnnotationDisplay(QgsLayoutItemMapGrid.HideAll, QgsLayoutItemMapGrid.Top)
+grade.setAnnotationDirection(QgsLayoutItemMapGrid.Vertical, QgsLayoutItemMapGrid.Left)
+caixa(280, 28, 8, 11); texto("▲\nN", 280, 28.8, 8, 10, 8.5, neg=True, alinhar=Qt.AlignHCenter)
+caixa(190, 252, 98, 10)
+e = QgsLayoutItemScaleBar(L); e.setStyle("Single Box"); e.setLinkedMap(m); e.setUnits(Qgis.DistanceUnit.Meters)
+e.setUnitLabel("m"); e.setNumberOfSegments(4); e.setNumberOfSegmentsLeft(0); e.setUnitsPerSegment(500); e.setHeight(1.6)
+e.setTextFormat(formato(6)); por(e, 194, 253.2)
+texto("Fontes: MDT 2019, Prefeitura de Niterói (Zenodo 15608807, CC BY 4.0), reamostrado a 5 m; hidrografia e logradouros, SIGeo Niterói.\n"
+      "Alagamento: PMSB de Niterói (2015), tabela 39. Ruas: Coluna do Gilson (2016 e 2023), A Seguir Niterói (2023) e Folha do Leste (2023); endereços na camada do projeto.\n"
+      "Direções de escoamento D8 no GRASS (r.watershed). Consulta em 01/01/2027.", 18, 272.5, 276, 14, 6.5)
+
+secao("LEGENDA", 299, 11)
+texto("Altura do terreno acima do leito", 299, 18.5, 80, 4, 7.5, neg=True)
+chaves = [(c, r, "area") for _, c, r in AZUIS] + [("#ff9f0a", "Rua citada como alagada", "linha"),
+          ("#e8590c", "Alagamento (PMSB)", "ponto"), ("#5f3dc4", "Sensor de nível", "ponto"),
+          ("#212529", "Galeria de 2005", "ponto"), ("#0b4a8f", "Rio João Mendes", "linha"), (TINTA, "Bacia no MDT", "linha")]
+for i, (cor, rot, tipo) in enumerate(chaves):
+    chave(299 + (i % 2) * 55, 23.5 + (i // 2) * 4.8, rot, cor, tipo)
+secao("ÁREA E VIAS", 299, 52)
+T = {t["h"]: t for t in alt_res["tabela"]}
+tabela(299, 59, (37, 24, 24, 24), [("Altura", "Área", "Da bacia", "Vias")] +
+       [(f"até {virg(h)} m", virg(T[h]["km2"], 2) + " km²", virg(T[h]["pct"]) + "%", virg(T[h]["vias_km"]) + " km") for h in (1.0, 2.0, 3.0)])
+secao("TESTE COM AS RUAS CITADAS", 299, 85)
+C = {x["h"]: x for x in alt_res["conjunto"] if x["limiar"] == alt_res["limiar_km2"]}
+tabela(299, 92, (25, 20, 20, 20, 24), [("Altura", "Citadas", "Bacia", "Planície", "Sorteios")] +
+       [(f"até {virg(h)} m", virg(C[h]["ruas_citadas_pct"], 0) + "%", virg(C[h]["bacia"]["media_ruas_pct"], 0) + "%",
+         virg(C[h]["planicie"]["media_ruas_pct"], 0) + "%", virg(C[h]["planicie"]["sorteios_iguais_ou_maiores_pct"], 0) + "%")
+        for h in (1.0, 2.0, 3.0)])
+texto("Parte da extensão das ruas dentro da mancha. Sorteios: quantas vezes "
+      f"{len(alt_res['ruas'])} ruas\nsorteadas na planície (cota mediana abaixo de 20 m) igualam ou superam as citadas.", 299, 114, 109, 9, 6.6)
+secao("COMO LER", 299, 127)
+S = alt_res["sensibilidade"]
+texto("Para cada célula de 5 m, a cota menos a cota do ponto do leito para onde aquele\nterreno escoa (método HAND). "
+      f"Leito: o que drena pelo menos {virg(alt_res['limiar_km2'])} km².\n"
+      f"A 2 m, a área seria de {virg(S['1.0']['2.0'], 2)} km² com 1,0 km² e de {virg(S['0.1']['2.0'], 2)} km² com 0,1 km².\n\n"
+      "Não é simulação hidráulica: não entram chuva, vazão, tempo, galerias, bueiros,\nmaré nem o nível da lagoa.\n\n"
+      "As fontes não dizem em que trecho de cada rua houve alagamento, e parte dos\nepisódios ocorreu durante obras de drenagem no bairro.", 299, 134, 109, 40, 7)
+caixa(299, 180, 109, 14, "#fff3e6", "#b03a12", 0.3)
+texto("A MANCHA NÃO ESTÁ VALIDADA.\nNão é mapa de inundação nem previsão.", 302, 182, 103, 11, 8.5, "#b03a12", True, vert=Qt.AlignVCenter)
+caixa(299, 250, 109, 37, CLARO, TINTA, 0.25)
+texto("CHUVA E ESCOAMENTO · BACIA DO RIO JOÃO MENDES", 303, 253, 103, 5, 8.2, neg=True)
+texto("Prancha 05 (complementar) · A3 · Escala 1:25.000 · Janeiro/2027\nProjeção UTM, fuso 23S · Datum SIRGAS 2000 (EPSG:31983)\n"
+      "Elaboração: Amanda M. P. Rodrigues, estudante de Engenharia\nFeito no QGIS 3.44 e GRASS 8.5", 303, 260, 103, 16, 7)
+texto("EXERCÍCIO ACADÊMICO. Sem ART/TRT.\nNão usar para projeto, obra ou alerta de inundação.", 303, 277, 103, 8, 6.6, "#b03a12", True)
+P.layoutManager().addLayout(L)
+prancha05 = L
+
+# ============================================================ imagem de capa do modelo 3D (só o mapa)
+L = QgsPrintLayout(P); L.initializeDefaults(); L.setName("Capa da página - altura acima do leito")
+largura, altura = 200.0, 200.0 * (ext.height() + 300) / (ext.width() + 300)
+L.pageCollection().page(0).setPageSize(QgsLayoutSize(largura, altura))
+m = mapa_solto(0, 0, largura, altura)
+r = QgsRectangle(ext); r.grow(150); m.setExtent(r)
+P.layoutManager().addLayout(L)
+capa = L
+
 # ------------------------------------------------------------ salvar e exportar
 canvas_ext = QgsRectangle(env[0] - 600, env[2] - 600, env[1] + 600, env[3] + 600)
 vs = P.viewSettings(); vs.setDefaultViewExtent(QgsReferencedRectangle(canvas_ext, crs))
@@ -611,6 +709,13 @@ img = QgsLayoutExporter.ImageExportSettings(); img.dpi = 300
 tmp = REC / "trabalho" / "mapa_pagina.png"
 assert QgsLayoutExporter(mapa_pagina).exportToImage(str(tmp), img) == QgsLayoutExporter.Success
 QImage(str(tmp)).save(str(EST / "AmandaRodrigues_JoaoMendes_Mapa_Ocorrencias.jpg"), "JPG", 90)
+x = QgsLayoutExporter(prancha05)
+pdf = QgsLayoutExporter.PdfExportSettings(); pdf.dpi = 300
+assert x.exportToPdf(str(EST / "AmandaRodrigues_JoaoMendes_Prancha05_AlturaAcimaDoLeito.pdf"), pdf) == QgsLayoutExporter.Success
+img = QgsLayoutExporter.ImageExportSettings(); img.dpi = 300
+tmp = REC / "trabalho" / "capa_altura.png"
+assert QgsLayoutExporter(capa).exportToImage(str(tmp), img) == QgsLayoutExporter.Success
+QImage(str(tmp)).save(str(EST / "3d/capa.jpg"), "JPG", 86)
 app.exitQgis()
 
 # tira do .qgz o nome do usuário do computador e confere se sobrou caminho absoluto
@@ -639,7 +744,7 @@ LEIAME = """Bacia do rio João Mendes (Niterói, RJ): chuva e escoamento
 Elaboração: Amanda M. P. Rodrigues, estudante de Engenharia. Janeiro/2027.
 
 Abrir: extraia a pasta inteira e abra bacia_joao_mendes.qgz no QGIS 3.44 ou mais novo.
-Os caminhos são relativos. As quatro pranchas A3 e o mapa da página estão em Projeto > Layouts.
+Os caminhos são relativos. As cinco pranchas A3 e o mapa da página estão em Projeto > Layouts.
 dados/    camadas do projeto, em SIRGAS 2000 / UTM 23S (EPSG:31983)
 graficos/ gráficos em SVG usados nas pranchas
 
@@ -651,6 +756,9 @@ MapBiomas Coleção 11, anos 1985 e 2024 (brasil.mapbiomas.org, CC BY 4.0); SGB/
 mar e municípios vizinhos: Mapa 6 da Revisão do Plano Diretor (Prefeitura de Niterói, 2019).
 
 Exercício acadêmico. Modelo não calibrado, sem ART/TRT. Não usar para projeto, obra ou alerta de inundação.
+
+Prancha 05 e grupo 'Altura acima do leito (triagem)': método HAND, não validado. Ruas citadas como alagadas em
+dados/ruas_citadas_alagamento.gpkg, com o endereço de cada notícia no atributo 'fontes'.
 """
 pacote = EST / "AmandaRodrigues_BaciaJoaoMendes_ProjetoQGIS.zip"
 with zipfile.ZipFile(pacote, "w", zipfile.ZIP_DEFLATED) as z:

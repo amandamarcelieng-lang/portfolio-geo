@@ -57,15 +57,20 @@ CAB_EN = {
     "Escoado": "Runoff", "Pico": "Peak", "Premissa de cobertura (TR 25)": "Land cover assumption (25-year storm)",
     "CN 1985": "CN 1985", "CN 2024": "CN 2024", "Volume a mais": "Extra volume", "O que comparei": "What I compared",
     "Neste estudo": "In this study", "Em outra fonte ou outro jeito": "Another source or method", "Dado": "Data",
-    "Órgão ou autor": "Agency or author", "Endereço": "Address", "Licença ou tipo": "Licence or type"}
+    "Órgão ou autor": "Agency or author", "Endereço": "Address", "Licença ou tipo": "Licence or type",
+    "Altura acima do leito": "Height above the channel", "Área": "Area", "Parte da bacia": "Share of the basin",
+    "Vias nessa área": "Streets in it", "Altura": "Height", "Ruas citadas": "Reported streets",
+    "Ruas da bacia": "All basin streets", "Ruas da planície": "Plain streets",
+    "Sorteios que igualam": "Random draws that match"}
 
 
-def tabela(cab, linhas):
-    th = "".join(f"<th scope=col>{c}</th>" for c in cab)
+def tabela(cab, linhas, ident=None, titulos=None):
+    th = "".join(f"<th scope=col>{c}</th>" for c in (titulos or cab))
     rot = [html.escape(c, quote=True) for c in cab]
     rot_en = [html.escape(CAB_EN[c], quote=True) for c in cab]
     tr = "".join("<tr>" + "".join(f'<td data-l="{rot[i]}" data-l-en="{rot_en[i]}">{c}</td>' for i, c in enumerate(l)) + "</tr>" for l in linhas)
-    return f'<div class="rol"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+    abre = f'<table id="{ident}">' if ident else "<table>"
+    return f'<div class="rol">{abre}<thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
 t_hist = tabela(["Tempo de retorno", "Chuva em 24 h", "Escoado 1985", "Escoado 2024", "Pico 1985", "Pico 2024"], [
@@ -104,6 +109,102 @@ t_conf = tabela(["O que comparei", "Neste estudo", "Em outra fonte ou outro jeit
      f"{v(lit['leal_2019']['edificado_km2'], 2)} km² edificados em ortofotos de 2014 (Leal e Rocha Leão)"],
     ["Galeria da Estrada Francisco da Cruz Nunes", f"{v(dist_g, 2)} km da foz, em linha reta", "1,35 km da laguna (Galvão)"],
     ["Posição do sensor de nível", "cruzamento do rio com a Avenida Irene Lopes Sodré", "a 7 m da coordenada publicada pela Prefeitura"]])
+
+# altura acima do leito (hidro_jm_4b_altura_leito.py): triagem, não validada
+R = json.loads((RAIZ / "geoprocessamento/dados/hidro_jm_altura_leito.json").read_text(encoding="utf-8"))
+T = {t["h"]: t for t in R["tabela"]}
+principal = str(R["limiar_km2"])
+C = {x["h"]: x for x in R["conjunto"] if x["limiar"] == R["limiar_km2"]}
+S = R["sensibilidade"]
+p6 = next(p for p in R["pontos"] if p["codigo"] == "6")["limiares"][principal]
+PRANCHA = f"{BASE}/{NOME}_Prancha05_AlturaAcimaDoLeito.pdf"
+PMSB = lit["pmsb_2015"]["url"]
+
+
+def link(url, rotulo):
+    return f'<a href="{url}" target="_blank" rel="noopener">{rotulo}</a>'
+
+
+def secao(en):
+    """Seção em um idioma. A estrutura é a mesma nos dois, para casar os blocos na tradução."""
+    def L(pt, ingles):
+        return ingles if en else pt
+
+    def n(x, casas=1):
+        return f"{x:,.{casas}f}" if en else v(x, casas)
+
+    def tab_alt(ident, cabecas, linhas):
+        cab = [L(pt, ingles) for pt, ingles in cabecas]
+        return tabela([pt for pt, _ in cabecas], linhas, ident=ident, titulos=cab)
+
+    nomes = [f"{r['tipo']} {r['nome']}" for r in R["ruas"]]
+    lista = ", ".join(nomes[:-1]) + L(" e ", " and ") + nomes[-1]
+    fontes = {}
+    for rua in R["ruas"]:
+        for veiculo, data, url in rua["fontes"]:
+            if en:
+                veiculo = veiculo.replace("alagamento com esgoto", "flooding mixed with sewage")
+            meses = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+            dia = f"{int(data[8:])} {meses[int(data[5:7]) - 1]} {data[:4]}" if en else f"{data[8:]}/{data[5:7]}/{data[:4]}"
+            fontes[url] = f"{veiculo}, {dia}"
+    alturas = tab_alt("t3d", [("Altura acima do leito", "Height above the channel"), ("Área", "Area"),
+                             ("Parte da bacia", "Share of the basin"), ("Vias nessa área", "Streets in it")],
+                     [[f"{n(h)} m", f"{n(T[h]['km2'], 2)} km²", f"{n(T[h]['pct'])}%", f"{n(T[h]['vias_km'])} km"] for h in (1.0, 2.0, 3.0)])
+    teste = tab_alt("tteste", [("Altura", "Height"), ("Ruas citadas", "Reported streets"), ("Ruas da bacia", "All basin streets"),
+                              ("Ruas da planície", "Plain streets"), ("Sorteios que igualam", "Random draws that match")],
+                   [[f"{n(h)} m", f"{n(C[h]['ruas_citadas_pct'], 0)}%", f"{n(C[h]['bacia']['media_ruas_pct'], 0)}%",
+                     f"{n(C[h]['planicie']['media_ruas_pct'], 0)}%", f"{n(C[h]['planicie']['sorteios_iguais_ou_maiores_pct'], 0)}%"]
+                    for h in (1.0, 2.0, 3.0)])
+    nr = len(R["ruas"])
+    sorteio2 = n(C[2.0]["planicie"]["sorteios_iguais_ou_maiores_pct"], 0)
+    titulo = L("Onde o terreno é baixo em relação ao <em>rio</em>", "Where the ground is low relative to the <em>river</em>")
+    aviso = L("<b>Triagem conceitual.</b> Não é mapa de inundação nem previsão. Testei contra os poucos registros que achei e <b>não está validada</b>.",
+              "<b>Conceptual screening.</b> This is not a flood map or a forecast. I tested it against the few records I found and it is <b>not validated</b>.")
+    metodo = L("Para cada célula de 5 m do modelo de terreno, calculei a altura até o ponto do leito para onde a água daquele terreno escoa (método HAND). No modelo 3D, o controle deslizante destaca em azul o que fica até a altura escolhida, e as ruas em laranja são as noticiadas como alagadas. Os marcadores mostram o ponto de alagamento (em vermelho), o sensor de nível e a galeria trocada em 2005; os dois últimos são só referências de posição.",
+               "For each 5 m cell of the terrain model, I computed its height above the channel point that the ground drains to (HAND method). In the 3D model, the slider highlights in blue what lies within the chosen height, and the orange streets are the ones reported as flooded. The markers show the flood point (in red), the level sensor and the culvert replaced in 2005; the last two are location references only.")
+    alt = L("Mapa da bacia do rio João Mendes com o terreno até 3 m acima do leito em tons de azul e as ruas noticiadas como alagadas em laranja",
+            "Map of the João Mendes river basin with ground up to 3 m above the channel in shades of blue and the reported streets in orange")
+    legenda = L("Na imagem, exportada do QGIS: terreno até 1, 2 e 3 m acima do leito, em três tons de azul.",
+                "Image exported from QGIS: ground up to 1, 2 and 3 m above the channel, in three shades of blue.")
+    abrir_pdf = link(PRANCHA, L("Abrir a prancha em PDF", "Open the map sheet (PDF, in Portuguese)"))
+    p_teste = L(f"Comparei a mancha com {nr} ruas que a imprensa cita como alagadas: {lista}. A medida é a parte da extensão de cada rua que cai dentro da mancha.",
+                f"I compared the highlighted area with {nr} streets that local news reports as flooded: {lista}. The measure is the share of each street's length that falls inside it.")
+    p_acaso = L(f"As ruas citadas ficam mais dentro da mancha que a média. Mas, na última coluna, grupos de {nr} ruas sorteadas na planície chegam ao mesmo valor ou mais com frequência: a 2 m, em {sorteio2}% dos sorteios. <b>Com tão poucas ruas, não dá para separar o resultado do acaso.</b>",
+                f"The reported streets fall inside the area more than average. But, as the last column shows, groups of {nr} streets drawn at random from the plain often reach the same figure or more: at 2 m, in {sorteio2}% of draws. <b>With so few streets, the result cannot be told apart from chance.</b>")
+    plano_pt, plano_en = link(PMSB, "plano de saneamento"), link(PMSB, "city sanitation plan")
+    p_ponto = L(f"O único ponto de alagamento com endereço que localizei no {plano_pt} fica {n(p6['hand_m'], 2)} m acima do leito.",
+                f"The only flood point with an address that I could locate in the {plano_en} is {n(p6['hand_m'], 2)} m above the channel.")
+    p_leito = L(f"Considerei leito o que drena pelo menos {n(R['limiar_km2'])} km². A 2 m de altura, a área destacada seria de {n(S['1.0']['2.0'], 2)} km² com 1,0 km² e de {n(S['0.1']['2.0'], 2)} km² com 0,1 km², contra {n(S[principal]['2.0'], 2)} km² com o valor adotado.",
+                f"I treated as channel whatever drains at least {n(R['limiar_km2'])} km². At 2 m, the highlighted area would be {n(S['1.0']['2.0'], 2)} km² with 1.0 km² and {n(S['0.1']['2.0'], 2)} km² with 0.1 km², against {n(S[principal]['2.0'], 2)} km² with the value I used.")
+    itens = [L("As fontes não dizem em que trecho de cada rua houve alagamento.", "The sources do not say which stretch of each street flooded."),
+             L("Parte dos episódios ocorreu durante obras de drenagem no bairro, que o modelo não representa.", "Some of the events happened during drainage works in the district, which the model does not represent."),
+             L("Na Rua 56, o relato mistura alagamento com esgoto.", "For Rua 56, the report mixes flooding with sewage."),
+             L("Chuva, vazão, tempo, galerias, bueiros, maré e o nível da lagoa não entram no cálculo.", "Rainfall, flow, timing, storm drains, culverts, tide and lagoon level are not part of the calculation.")]
+    lis = "\n".join(f"<li>{i}</li>" for i in itens)
+    noticias = L("Notícias: ", "News sources (in Portuguese): ") + "; ".join(link(u, v) for u, v in fontes.items()) + ". " + L("Consulta em 01/01/2027.", "Accessed on 1 January 2027.")
+    return f'''<section class="band" id="tresd"><div class="in"><div class="card"><h2>{titulo}</h2>
+<p class="es-flag">{aviso}</p>
+<p>{metodo}</p>
+<div id="q3d"><img src="{BASE}/3d/capa.jpg" width="2362" height="1886" loading="lazy" alt="{alt}"><button type="button" class="btn">{L("Abrir o modelo 3D", "Open the 3D model")}</button></div>
+<p class="mut sm">{legenda} {abrir_pdf}</p>
+{alturas}
+<h3>{L("O que o teste mostrou", "What the test showed")}</h3>
+<p>{p_teste}</p>
+{teste}
+<p>{p_acaso}</p>
+<p>{p_ponto}</p>
+<ul>
+{lis}
+</ul>
+<h3>{L("Quanto depende da escolha do leito", "How much depends on where the channel starts")}</h3>
+<p>{p_leito}</p>
+<p class="mut sm">{noticias}</p>
+</div></div></section>
+
+'''
+
+
+sec_pt, sec_en = secao(False), secao(True)
 
 FONTES = [
     ("Modelo digital de terreno, 2019", "Prefeitura de Niterói", "https://zenodo.org/records/15608807", "CC BY 4.0"),
@@ -193,6 +294,11 @@ td{white-space:normal}td:first-child{white-space:nowrap}#sens td:first-child,#pr
 #conf td,#fontes td{display:block;text-align:left;min-width:0!important}#conf td::before,#fontes td::before{display:block}
 html[lang="en"] .rol td:not(:first-child)::before{content:attr(data-l-en)}
 }
+#q3d{position:relative;margin:16px 0 4px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #d9e1ea}
+#q3d img{display:block;width:100%;height:auto;max-height:640px;object-fit:contain}
+#q3d button{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);border:0;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#q3d iframe{display:block;width:100%;height:760px;border:0}
+@media (max-width:600px){#q3d iframe{height:640px}#q3d button{position:static;transform:none;display:block;margin:0 auto 12px}}
 """
 
 def figura(arq, alt, alt_en):
@@ -251,7 +357,7 @@ pagina = f"""<!DOCTYPE html>
 <li>Com o solo já encharcado, a mesma chuva escoa {v(enchar['Pe_mm'])} mm em vez de {v(base['Pe_mm'])} mm.</li>
 <li>Ocupar os lotes vagos muda pouco: {v(ef['25']['provavel']['adensamento_pct'], 1)}% a mais de volume. Restam {v(vazios, 2)} km² de lotes não edificados ou subutilizados.</li>
 <li>Desde 1985 o modelo calcula mais {v(ef['25']['provavel']['historico_pct'])}% de volume, mas esse número é frágil: fica entre {v(fh[0])}% e {v(fh[1])}%.</li>
-<li>Não comparei o modelo com nenhuma medição nem com o alcance de um alagamento. Não encontrei publicada a série do sensor de nível do rio.</li>
+<li>Não comparei o cálculo de escoamento com nenhuma medição. O relevo em 3D foi comparado só com os poucos registros de alagamento que achei. Não encontrei publicada a série do sensor de nível do rio.</li>
 </ul></div></div></section>
 
 <section class="band" id="rio"><div class="in"><div class="card"><h2>O que já se sabe sobre o <em>rio</em></h2>
@@ -263,7 +369,7 @@ pagina = f"""<!DOCTYPE html>
 <li><b>A série de medições desse sensor não está publicada.</b> Procurei em 01/01/2027 no site da Defesa Civil, no Plano de Contingência e no mapa público da Prefeitura: há o local da estação e as cotas, mas não o histórico do nível. Sem ele não dá para testar o modelo contra o rio.</li>
 </ul></div></div></div></section>
 
-<section class="band"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Quatro pranchas em A3, feitas no QGIS. Toque para abrir o PDF.</p>
+{sec_pt}<section class="band"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Quatro pranchas em A3, feitas no QGIS. Toque para abrir o PDF.</p>
 <div class="prs">{pranchas}</div></div></div></section>
 
 <section class="band"><div class="in"><div class="card"><h2>Chuva e <em>escoamento</em> hoje</h2>
@@ -317,6 +423,7 @@ pagina = f"""<!DOCTYPE html>
 <a href="{BASE}/{NOME}_Prancha02_CoberturaSolos.pdf" target="_blank" rel="noopener">Prancha 02<small>Cobertura e solos, PDF A3</small></a>
 <a href="{BASE}/{NOME}_Prancha03_CNEscoamento.pdf" target="_blank" rel="noopener">Prancha 03<small>Escoamento, PDF A3</small></a>
 <a href="{BASE}/{NOME}_Prancha04_1985_2024.pdf" target="_blank" rel="noopener">Prancha 04<small>1985 e 2024, PDF A3</small></a>
+<a href="{PRANCHA}" target="_blank" rel="noopener">Prancha 05<small>Altura acima do leito, PDF A3</small></a>
 <a href="{BASE}/{NOME}_Resultados.xlsx" download>Planilha<small>Contas e hidrogramas (.xlsx)</small></a>
 <a href="{BASE}/{NOME}_Resultados.csv" download>Tabela<small>Resultados (.csv)</small></a>
 <a href="{BASE}/AmandaRodrigues_BaciaJoaoMendes_ProjetoQGIS.zip" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a>
@@ -324,9 +431,10 @@ pagina = f"""<!DOCTYPE html>
 
 <section class="band" id="fontes"><div class="in"><div class="card"><h2>Fontes</h2><p class="mut sm">Dados consultados em 01/01/2027.</p>
 {t_fontes}
-<p class="mut sm"><b>Ferramentas.</b> QGIS 3.44 (projeto e pranchas), GRASS 8.5 (delimitação), Python com NumPy e GDAL (chuva e escoamento), Matplotlib (gráficos), openpyxl e Excel (planilha). Scripts escritos com apoio do Claude Code.</p>
+<p class="mut sm"><b>Ferramentas.</b> QGIS 3.44 (projeto e pranchas), GRASS 8.5 (delimitação), Python com NumPy e GDAL (chuva e escoamento), Matplotlib (gráficos), openpyxl e Excel (planilha), three.js (vista 3D). Scripts escritos com apoio do Claude Code.</p>
 <p class="mut sm">Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia. Exercício acadêmico, sem responsabilidade técnica. Não usar para projeto, obra ou alerta de inundação.</p>
 </div></div></section>
+<script src="{BASE}/3d/abrir.js"></script>
 <script src="idioma/estudo-bacia-joao-mendes.js?v=1"></script>
 <script src="idioma.js?v=6"></script>
 <script data-goatcounter="https://amandaportfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>

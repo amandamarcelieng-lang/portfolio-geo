@@ -73,8 +73,8 @@ bloco(f"Ocupar os lotes vagos muda pouco: {v(ef['25']['provavel']['adensamento_p
       f"Building on the vacant lots changes little: {e(ef['25']['provavel']['adensamento_pct'], 1)}% more volume. There are {e(vazios, 2)} km² of unbuilt or underused lots left.")
 bloco(f"Desde 1985 o modelo calcula mais {v(ef['25']['provavel']['historico_pct'])}% de volume, mas esse número é frágil: fica entre {v(fh[0])}% e {v(fh[1])}%.",
       f"Since 1985 the model estimates {e(ef['25']['provavel']['historico_pct'])}% more volume, but this number is weak: it falls between {e(fh[0])}% and {e(fh[1])}%.")
-texto("Não comparei o modelo com nenhuma medição nem com o alcance de um alagamento. Não encontrei publicada a série do sensor de nível do rio.",
-      "I did not compare the model with any measurement or with the extent of a flood. I did not find the river level sensor series published.")
+texto("Não comparei o cálculo de escoamento com nenhuma medição. O relevo em 3D foi comparado só com os poucos registros de alagamento que achei. Não encontrei publicada a série do sensor de nível do rio.",
+      "I did not compare the runoff calculation with any measurement. The 3D terrain was compared only with the few flood records I found. I did not find the river level sensor series published.")
 
 # o rio
 bloco("O que já se sabe sobre o <em>rio</em>", "What is already known about the <em>river</em>")
@@ -271,10 +271,21 @@ for _pt, _en in (
         ("dado aberto", "open data"), ("artigo", "paper"), ("publicação municipal", "municipal publication"),
         ("trabalho acadêmico", "academic work"), ("dissertação", "dissertation")):
     texto(_pt, _en)
-bloco("<b>Ferramentas.</b> QGIS 3.44 (projeto e pranchas), GRASS 8.5 (delimitação), Python com NumPy e GDAL (chuva e escoamento), Matplotlib (gráficos), openpyxl e Excel (planilha). Scripts escritos com apoio do Claude Code.",
-      "<b>Tools.</b> QGIS 3.44 (project and sheets), GRASS 8.5 (delineation), Python with NumPy and GDAL (rainfall and runoff), Matplotlib (charts), openpyxl and Excel (spreadsheet). Scripts written with help from Claude Code.")
+bloco("<b>Ferramentas.</b> QGIS 3.44 (projeto e pranchas), GRASS 8.5 (delimitação), Python com NumPy e GDAL (chuva e escoamento), Matplotlib (gráficos), openpyxl e Excel (planilha), three.js (vista 3D). Scripts escritos com apoio do Claude Code.",
+      "<b>Tools.</b> QGIS 3.44 (project and sheets), GRASS 8.5 (delineation), Python with NumPy and GDAL (rainfall and runoff), Matplotlib (charts), openpyxl and Excel (spreadsheet), three.js (3D view). Scripts written with help from Claude Code.")
 texto("Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia. Exercício acadêmico, sem responsabilidade técnica. Não usar para projeto, obra ou alerta de inundação.",
       "Author: Amanda M. P. Rodrigues — Engineering student. Academic exercise, with no professional liability. Do not use for design, construction or flood warning.")
+
+# seção "altura acima do leito": o passo 7 monta o mesmo HTML nos dois idiomas, e os blocos casam na ordem
+_BLOCO = _re.compile(r"<(h2|h3|p|li|th|td|button)\b[^>]*>(.*?)</\1>", _re.S)
+_pts, _ens = [m.group(2) for m in _BLOCO.finditer(sec_pt)], [m.group(2) for m in _BLOCO.finditer(sec_en)]
+assert len(_pts) == len(_ens), "a seção em inglês não tem a mesma estrutura"
+for _a, _b in zip(_pts, _ens):
+    if _a != _b:
+        bloco(_a, _b)
+_ALT = _re.compile(r'alt="([^"]*)"')
+texto(_ALT.search(sec_pt).group(1), _ALT.search(sec_en).group(1))
+bloco("Prancha 05<small>Altura acima do leito, PDF A3</small>", "Sheet 05<small>Height above the channel, PDF A3</small>")
 
 # números soltos: vírgula decimal vira ponto (1:250,000 fica de fora, tem três casas)
 _padroes = """[
