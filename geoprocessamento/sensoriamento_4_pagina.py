@@ -12,7 +12,7 @@ M = [{k: v if k == "bairro" else v.replace(",", ".") for k, v in r.items()}
 # observações da conferência visual, uma por mancha confirmada: [PT, EN]
 OBS = json.load(open(os.path.join(DADOS, "conferencia_visual.json"), encoding="utf-8"))
 REL = "estudos/sensoriamento-remoto-niteroi"
-V = "?v=13"
+V = "?v=14"
 
 
 def br(v, c=1):
@@ -65,6 +65,75 @@ def motivo(m):
         return "o índice já volta a subir"
     return "some com corte mais exigente"
 
+
+# ---- piloto de inventário em um bairro (dados do passo 5) ----
+PDIR = os.path.join(EST, "piloto")
+PIL = list(csv.DictReader(open(os.path.join(PDIR, "piloto_sao_domingos.csv"), encoding="utf-8-sig"), delimiter=";"))
+PR5 = json.load(open(os.path.join(PDIR, "resumo_piloto.json"), encoding="utf-8"))
+novas = [i for i in PIL if i["situacao"] == "nova"]
+pequenas = sum(int(i["area_m2"]) < 2500 for i in novas)
+na_mancha = sum(i["mancha_do_estudo"] != "nenhuma" for i in novas)
+maior = max(novas, key=lambda i: int(i["area_m2"]))
+leves = sum(i["situacao"] == "estrutura leve" for i in PIL)
+obras = sum(i["situacao"] == "obra sem telhado" for i in PIL)
+duvidas = sum(i["situacao"] == "dúvida" for i in PIL)
+desenhados = sum(i["contorno"] != "Overture" for i in PIL)
+area_novas = round(sum(int(i["area_m2"]) for i in novas), -2)
+
+
+def inteiro(v):
+    return br(v, 0)
+
+
+T_PIL = 'E se contar <em>toda construção?</em>'
+PIL_1 = (f'O estudo acima só procura onde sumiu vegetação, em manchas de pelo menos 0,25 ha. Para ver o que falta para um inventário de construções, '
+         f'fiz um teste em um bairro inteiro, São Domingos, com {inteiro(PR5["area_ha"])} ha: a IA comparou a foto aérea de 2019 da Prefeitura com uma imagem recente em alta resolução, e eu conferi as {len(PIL)} marcações.')
+PIL_2 = (f'<b>{len(novas)} construções novas</b>, com cerca de {inteiro(area_novas)} m² de telhado. Também apareceram {leves} estrutura leve, '
+         f'{obras} obras sem telhado e {duvidas} casos de dúvida.')
+PIL_F1 = 'A foto aérea de 2019, com o que mudou desde então marcado.'
+PIL_F2 = 'Os mesmos contornos no Sentinel-2 de 2026. Com 10 m por pixel, a maioria quase não aparece.'
+T_MOSTRA = 'O que o teste mostra'
+PIL_M1 = (f'Das {len(novas)} construções novas, {pequenas} são menores que 0,25 ha, o mínimo do estudo principal, e só {na_mancha} tocam uma de suas manchas. '
+          f'A maior, com cerca de {inteiro(round(int(maior["area_m2"]), -2))} m², foi erguida sobretudo onde já havia pouca vegetação.')
+PIL_M2 = (f'Comparar contornos de mapas não basta. Dos contornos atuais saíram {PR5["candidatas"]} candidatas a construção nova, e só '
+          f'{PR5["candidatas_em_construcao_nova"]} caíram mesmo em construção nova.')
+PIL_M3 = (f'A base de contornos atuais usada tem menos prédios no bairro ({inteiro(PR5["predios_overture"])}) do que a da Prefeitura em 2019 '
+          f'({inteiro(PR5["predios_2019_sigeo"])}). Sozinha, ela não serve para dizer o que existe hoje.')
+PIL_M4 = 'Foi preciso olhar o bairro inteiro: parte do que mudou não estava em nenhum contorno.'
+T_LIM = 'Até onde vale'
+PIL_L1 = 'É um teste em um bairro só. Os números não valem para a cidade.'
+PIL_L2 = 'Não entraram ampliações, andares a mais nem construções com menos de uns 50 m².'
+PIL_L3 = f'{desenhados} contornos foram desenhados à mão sobre a imagem e são aproximados.'
+PIL_L4 = 'Conferi depois de ver a leitura da IA, então não foi uma conferência às cegas.'
+PIL_L5 = 'A imagem recente usada na comparação é da Esri World Imagery e não é reproduzida aqui. Construção nova não indica irregularidade.'
+SOBRE = {"nova": "Construção nova", "estrutura leve": "Estrutura leve", "obra sem telhado": "Obra sem telhado", "dúvida": "Dúvida"}
+T_TAB = f'As {len(PIL)} marcações'
+tr = "".join(f'<tr><td>{i["item"]}</td><td>{SOBRE[i["situacao"]]}</td><td>{i["descricao"]}</td><td>{inteiro(i["area_m2"])} m²</td>'
+             f'<td><a href="https://www.google.com/maps?q={i["latitude"]},{i["longitude"]}&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr>' for i in PIL)
+TAB_PIL = (f'<details class="grupo"><summary>{T_TAB}</summary><div class="rolar"><table><thead><tr><th>Item</th><th>Leitura</th><th>O que é</th>'
+           f'<th>Área aprox.</th><th>Local</th></tr></thead><tbody>{tr}</tbody></table></div></details>')
+PIL_FONTES = ('Foto aérea: <a href="https://geo.niteroi.rj.gov.br/arcgis/rest/services/Imagens/Mosaico_2019_mapservice/MapServer">Mosaico 2019 do SIGeo Niterói</a>, '
+              '<a href="https://www.sigeo.niteroi.rj.gov.br/pages/dados-abertos">uso livre com citação da fonte</a>. Contornos: '
+              '<a href="https://docs.overturemaps.org/attribution/">© OpenStreetMap contributors, Overture Maps Foundation</a> (ODbL), com Google Open Buildings (CC BY 4.0) e Microsoft. '
+              'Limite do bairro: IBGE, Censo 2022. Copernicus Sentinel, dados modificados. Consulta em 02/01/2027.')
+PIL_ZIP = f'{REL}/piloto/AmandaRodrigues_SR_Piloto_SaoDomingos.zip{V}'
+PIL_CSV = f'{REL}/piloto/piloto_sao_domingos.csv{V}'
+SECAO_PILOTO = f"""<section class="band" id="piloto" style="padding-top:0"><div class="in"><div class="card">
+<h2>{T_PIL}</h2>
+<p>{PIL_1}</p>
+<p>{PIL_2}</p>
+<style>.pil figure{{margin:0}}.pil img{{width:100%;display:block;border-radius:12px;border:1px solid #d5e0ec}}.pil figcaption{{margin-top:6px}}</style>
+<div class="two pil">
+<figure><a href="{REL}/piloto/web/piloto_2019.jpg{V}" data-zoom><img src="{REL}/piloto/web/piloto_2019.jpg{V}" loading="lazy" alt="Mapa de São Domingos com as marcações sobre a foto aérea de 2019"></a><figcaption class="mut sm">{PIL_F1}</figcaption></figure>
+<figure><a href="{REL}/piloto/web/piloto_2026.jpg{V}" data-zoom><img src="{REL}/piloto/web/piloto_2026.jpg{V}" loading="lazy" alt="Mapa de São Domingos com as marcações sobre o Sentinel-2 de 2026"></a><figcaption class="mut sm">{PIL_F2}</figcaption></figure>
+</div>
+<div class="two"><div><h3>{T_MOSTRA}</h3><ul><li>{PIL_M1}</li><li>{PIL_M2}</li><li>{PIL_M3}</li><li>{PIL_M4}</li></ul></div>
+<div><h3>{T_LIM}</h3><ul><li>{PIL_L1}</li><li>{PIL_L2}</li><li>{PIL_L3}</li><li>{PIL_L4}</li><li>{PIL_L5}</li></ul></div></div>
+{TAB_PIL}
+<div class="dl" style="margin-top:12px"><a href="{PIL_ZIP}">Projeto QGIS do piloto<small>ZIP com foto de 2019 e camadas</small></a><a href="{PIL_CSV}">Marcações do piloto<small>CSV</small></a></div>
+<p class="mut sm">{PIL_FONTES}</p>
+</div></div></section>
+"""
 
 head = open(os.path.join(REPO, "estudo-emergencia.html"), encoding="utf-8").read()
 goat = head[head.index("<script data-goatcounter"):head.index("</body>")]
@@ -364,7 +433,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <p class="mut sm">Mudar o corte, o período ou a vegetação mínima leva o total bruto detectado pelo satélite de {min(var_n)} a {max(var_n)} manchas. Das {NV} construções confirmadas, {R['em_todas_variacoes']} aparecem em todas as variações.</p>
 <p class="mut sm">Por isso este é um exercício de leitura de mudança, não uma medida de quanto Niterói desmatou.</p></div>
 </div></section>
-<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs">{pranchas}</div></div></div></section>
+{SECAO_PILOTO}<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs">{pranchas}</div></div></div></section>
 <section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl">{downloads}<a href="{REL}/qgis/dados/manchas.csv{V}" download>Lista das manchas<small>Todas as {R['manchas']} (com filtro de construção), CSV</small></a><a href="{REL}/AmandaRodrigues_SR_ProjetoQGIS.zip{V}" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>{T_IA}</h2>
 <div class="two">

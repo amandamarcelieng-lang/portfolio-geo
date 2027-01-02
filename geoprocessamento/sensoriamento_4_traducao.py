@@ -222,6 +222,39 @@ bloco(M5, 'The page and the maps are updated, with the date of each image.')
 bloco(LIM, 'Limits: the free high-resolution imagery is not updated on a fixed date, and 61 examples are too few to train a dedicated recognition model. Monitoring serves to know where to look, not to accuse anyone.')
 bloco(TAG_IA, 'AI')
 
+# piloto de inventário
+bloco(T_PIL, 'What if <em>every building</em> counted?')
+bloco(PIL_1, f'The study above only looks for places where vegetation was lost, in patches of at least 0.25 ha. To see what is missing for a building inventory, I ran a test on a whole neighbourhood, São Domingos, {_en(PR5["area_ha"], 0)} ha: AI compared the City Hall’s 2019 aerial photo with a recent high-resolution image, and I checked all {len(PIL)} markings.')
+bloco(PIL_2, f'<b>{len(novas)} new buildings</b>, about {_en(area_novas, 0)} m² of roof. There were also {leves} lightweight structure, {obras} works without a roof and {duvidas} doubtful cases.')
+bloco(PIL_F1, 'The 2019 aerial photo, with what changed since then marked.')
+bloco(PIL_F2, 'The same outlines on the 2026 Sentinel-2 image. At 10 m per pixel, most of them can barely be seen.')
+bloco(T_MOSTRA, 'What the test shows')
+bloco(PIL_M1, f'Of the {len(novas)} new buildings, {pequenas} are smaller than 0.25 ha, the minimum in the main study, and only {na_mancha} touch one of its patches. The largest, about {_en(round(int(maior["area_m2"]), -2), 0)} m², was built mostly where there was already little vegetation.')
+bloco(PIL_M2, f'Comparing map outlines is not enough. The current outlines gave {PR5["candidatas"]} candidates for new buildings, and only {PR5["candidatas_em_construcao_nova"]} actually fell on a new building.')
+bloco(PIL_M3, f'The current outline dataset used here has fewer buildings in the neighbourhood ({_en(PR5["predios_overture"], 0)}) than the City Hall’s 2019 one ({_en(PR5["predios_2019_sigeo"], 0)}). On its own, it cannot tell what exists today.')
+bloco(PIL_M4, 'The whole neighbourhood had to be looked at: part of what changed was not in any outline.')
+bloco(T_LIM, 'How far it holds')
+bloco(PIL_L1, 'It is a test on a single neighbourhood. The numbers do not apply to the city.')
+bloco(PIL_L2, 'Extensions, added floors and buildings under about 50 m² were not counted.')
+bloco(PIL_L3, f'{desenhados} outlines were drawn by hand over the image and are approximate.')
+bloco(PIL_L4, 'I checked after seeing the AI reading, so it was not a blind check.')
+bloco(PIL_L5, 'The recent image used in the comparison is Esri World Imagery and is not reproduced here. A new building does not imply any irregularity.')
+bloco(T_TAB, f'The {len(PIL)} markings')
+bloco(PIL_FONTES, 'Aerial photo: <a href="https://geo.niteroi.rj.gov.br/arcgis/rest/services/Imagens/Mosaico_2019_mapservice/MapServer">SIGeo Niterói 2019 mosaic</a>, <a href="https://www.sigeo.niteroi.rj.gov.br/pages/dados-abertos">free to use with the source cited</a>. Outlines: <a href="https://docs.overturemaps.org/attribution/">© OpenStreetMap contributors, Overture Maps Foundation</a> (ODbL), with Google Open Buildings (CC BY 4.0) and Microsoft. Neighbourhood boundary: IBGE, 2022 Census. Copernicus Sentinel, modified data. Accessed 2 January 2027.')
+for pt, en in (("Construção nova", "New building"), ("Estrutura leve", "Lightweight structure"), ("Obra sem telhado", "Works without a roof"), ("Dúvida", "Doubtful"),
+               ("Conjunto de módulos ao lado da pista", "Set of modules next to the track"), ("Prédio grande de cobertura branca", "Large building with a white roof"),
+               ("Prédio comprido junto à avenida", "Long building by the avenue"), ("Prédio menor ao lado do N03", "Smaller building next to N03"),
+               ("Torre em terreno antes limpo", "Tower on a previously cleared plot"), ("Segunda torre no mesmo terreno", "Second tower on the same plot"),
+               ("Estruturas ao lado do campo novo", "Structures next to the new pitch"), ("Galpão comprido, no lugar de construções menores", "Long shed, replacing smaller buildings"),
+               ("Cobertura grande entre prédios altos", "Large roof between tall buildings"), ("Estufas novas", "New greenhouses"),
+               ("Campo, quadra e arquibancada novos", "New pitch, court and stands"), ("Pátio e pisos novos junto ao prédio da UFF", "New yard and paving by the UFF building"),
+               ("Estrutura pequena ao lado da pista", "Small structure next to the track"), ("Base de um prédio alto, sem ver bem", "Base of a tall building, hard to see"),
+               ("Item", "Item"), ("Leitura", "Reading"), ("O que é", "What it is"), ("Área aprox.", "Approx. area"), ("Local", "Location"), ("mapa", "map"),
+               ("Projeto QGIS do piloto", "Pilot QGIS project"), ("ZIP com foto de 2019 e camadas", "ZIP with the 2019 photo and layers"), ("Marcações do piloto", "Pilot markings"),
+               ("Mapa de São Domingos com as marcações sobre a foto aérea de 2019", "Map of São Domingos with the markings on the 2019 aerial photo"),
+               ("Mapa de São Domingos com as marcações sobre o Sentinel-2 de 2026", "Map of São Domingos with the markings on the 2026 Sentinel-2 image")):
+    texto(pt, en)
+
 _pag = {"titulo": "Where was there construction over vegetation in Niterói? · Amanda M. P. Rodrigues",
         "aviso": "Map sheets and downloadable files are in Portuguese.", "blocos": blocos, "textos": textos}
 with open(os.path.join(REPO, "idioma", "estudo-sensoriamento.js"), "w", encoding="utf-8", newline="\n") as f:

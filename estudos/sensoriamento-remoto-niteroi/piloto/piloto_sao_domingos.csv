@@ -1,0 +1,15 @@
+﻿item;situacao;descricao;area_m2;contorno;como_apareceu;mancha_do_estudo;latitude;longitude
+N01;nova;Conjunto de módulos ao lado da pista;281;Overture;contorno atual;1;-22.896775;-43.130902
+N02;nova;Prédio grande de cobertura branca;4931;Overture;contorno atual;nenhuma;-22.896866;-43.127882
+N03;nova;Prédio comprido junto à avenida;242;Overture;contorno atual;nenhuma;-22.896373;-43.126827
+N04;nova;Prédio menor ao lado do N03;174;Overture;contorno atual;nenhuma;-22.896416;-43.127062
+N05;nova;Torre em terreno antes limpo;578;Overture;contorno atual;nenhuma;-22.898119;-43.128153
+N06;nova;Segunda torre no mesmo terreno;418;Overture;contorno atual;nenhuma;-22.897948;-43.127948
+N07;nova;Estruturas ao lado do campo novo;178;Overture;contorno atual;5;-22.897939;-43.128624
+N08;nova;Galpão comprido, no lugar de construções menores;460;aproximado (desenhado);só na varredura;nenhuma;-22.900328;-43.130262
+N09;nova;Cobertura grande entre prédios altos;1459;aproximado (desenhado);contorno atual;nenhuma;-22.899971;-43.128324
+L01;estrutura leve;Estufas novas;183;Overture;contorno atual;nenhuma;-22.900306;-43.133757
+O01;obra sem telhado;Campo, quadra e arquibancada novos;7460;aproximado (desenhado);só na varredura;5;-22.897496;-43.128963
+O02;obra sem telhado;Pátio e pisos novos junto ao prédio da UFF;2004;aproximado (desenhado);só na varredura;6;-22.899350;-43.134716
+D01;dúvida;Estrutura pequena ao lado da pista;144;Overture;contorno atual;1;-22.896543;-43.130711
+D02;dúvida;Base de um prédio alto, sem ver bem;106;Overture;contorno atual;nenhuma;-22.900382;-43.126874
