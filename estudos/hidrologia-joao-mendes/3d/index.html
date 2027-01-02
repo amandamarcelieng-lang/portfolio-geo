@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rio João Mendes em 3D — triagem conceitual</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0b1120;color:#eef2f7;font:15px/1.45 -apple-system,"Segoe UI",system-ui,sans-serif}
+  body{display:flex;flex-direction:column}
+  header{padding:14px 16px 8px}
+  h1{margin:0;font-size:19px}
+  .sub{color:#9fb0c6;font-size:13px}
+  .aviso{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;background:rgba(255,190,60,.14);color:#ffd27a;font-size:12px}
+  #cena{flex:1;min-height:320px;position:relative;overflow:hidden;touch-action:none}
+  #cena canvas{display:block}
+  .vidro{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .barra{position:absolute;left:12px;right:12px;top:8px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+  .seg{display:flex;flex-wrap:nowrap;border-radius:99px;padding:3px;pointer-events:auto}
+  .seg button{border:0;background:none;color:inherit;font:inherit;font-size:13px;padding:5px 13px;border-radius:99px;cursor:pointer;white-space:nowrap}
+  .seg button[aria-pressed="true"]{background:#0a84ff;color:#fff}
+  .painel{margin:0 12px 10px;border-radius:18px;padding:12px 16px}
+  label{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  output{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:#0a84ff}
+  .nums{display:flex;gap:10px;margin-top:6px}
+  .nums div{flex:1;font-size:12px;color:#9fb0c6}
+  .nums b{display:block;font-size:18px;color:#eef2f7;font-variant-numeric:tabular-nums}
+  footer{padding:0 16px 14px;color:#8a9bb2;font-size:12px}
+  footer a{color:#7db8ff}
+  summary{cursor:pointer;color:#cbd7e6}
+  .pino{position:absolute;left:0;top:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;transform-origin:0 0}
+  .pino span{white-space:nowrap;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(11,17,32,.72);border:1px solid rgba(255,255,255,.22)}
+  .pino i{width:1px;height:18px;background:#fff}
+  .pino b{width:9px;height:9px;margin-top:-1px;border-radius:50%;background:#c7d2e0;border:1.5px solid #fff}
+  .pino.alaga b{background:#ff5a4f}
+  .pino.alaga span{border-color:#ff5a4f}
+  #ocor{margin:8px 0 0;font-size:13px;color:#cbd7e6}
+  #legenda{margin:6px 0 0;font-size:13px;color:#cbd7e6;display:flex;gap:8px;align-items:center}
+  #legenda i{width:18px;height:4px;border-radius:2px;background:#ff9f0a}
+  .embed header,.embed footer{display:none}
+  .embed .painel{margin-top:4px}
+  html[lang="en"] .pt,html:not([lang="en"]) .en{display:none}
+  #erro{position:absolute;inset:0;display:none;place-content:center;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<header>
+  <h1 data-en="João Mendes river in 3D">Rio João Mendes em 3D</h1>
+  <div class="sub" data-en="Which ground is less than a given height above the nearest channel · Niterói (RJ), Brazil">Quais terrenos ficam a menos de uma certa altura acima do leito mais próximo · Niterói (RJ)</div>
+  <div class="aviso" data-en="Prototype · conceptual screening, not a flood forecast">Protótipo · triagem conceitual, não é previsão de inundação</div>
+</header>
+
+<main id="cena">
+  <div class="barra">
+    <div class="seg vidro" role="group" aria-label="Vista" data-en-label="View">
+      <button data-vista="persp" aria-pressed="true" data-en="Perspective">Perspectiva</button>
+      <button data-vista="topo" aria-pressed="false" data-en="Top">Topo</button>
+    </div>
+    <div class="seg vidro" role="group" aria-label="Exagero vertical" data-en-label="Vertical exaggeration">
+      <button data-exag="1" aria-pressed="false">1×</button>
+      <button data-exag="2.5" aria-pressed="true" data-en="2.5×">2,5×</button>
+      <button data-exag="4" aria-pressed="false">4×</button>
+    </div>
+  </div>
+  <div id="erro" data-en="The 3D terrain could not be drawn (WebGL is required).">Não foi possível desenhar o relevo 3D (é preciso WebGL e conexão para carregar a biblioteca three.js).</div>
+</main>
+
+<section class="painel vidro">
+  <label for="h"><span data-en="Height above the channel">Altura acima do leito</span><output id="hv"></output></label>
+  <input id="h" type="range" min="0" max="5" step="0.1" value="1">
+  <div class="nums">
+    <div><b id="km2"></b><span data-en="highlighted area">área destacada</span></div>
+    <div><b id="pct"></b><span data-en="of the basin">da bacia</span></div>
+    <div><b id="vias"></b><span data-en="of streets in it">de vias nessa área</span></div>
+  </div>
+  <p id="ocor"></p>
+  <p id="legenda"><i></i><span data-en="Streets reported as flooded in public sources">Ruas citadas como alagadas em fontes públicas</span></p>
+</section>
+
+<footer>
+  <details>
+    <summary data-en="How to read this and what the model does not do">Como ler e o que este modelo não faz</summary>
+    <p data-en="For each 5 m cell, the model takes the elevation difference down to the channel point that the ground drains to (HAND method). The blue area is what lies within the chosen height.">Para cada célula de 5 m, calcula-se a diferença de cota até o ponto do leito para onde a água daquele terreno escoa (método HAND). A área em azul é a que fica até a altura escolhida.</p>
+    <p data-en="This is not a hydraulic simulation: flow, timing, storm drains, culverts, tide and lagoon level are not considered, and the height does not correspond to a sensor reading or a return period.">Não é simulação hidráulica: não considera vazão, tempo, galerias, bueiros, maré nem o nível da lagoa, e a altura não corresponde a uma leitura de sensor nem a um tempo de retorno.</p>
+    <p id="sens"></p>
+    <p id="teste"></p>
+    <p class="pt">Fontes das ruas: <a href="https://colunadogilson.com.br/engenho-do-mato-vira-um-rio-quando-chove-forte/">Coluna do Gilson, 2016</a> e <a href="https://colunadogilson.com.br/chuva-inunda-ruas-de-niteroi-e-isola-bairros-da-regiao-oceanica/">2023</a>; A Seguir Niterói, <a href="https://aseguirniteroi.com.br/noticias/niteroi-sob-chuva/">06/01/2023</a> e <a href="https://aseguirniteroi.com.br/noticias/chuva-deixa-engenho-do-mato-na-lama-em-niteroi/">09/01/2023</a>; <a href="https://folhadoleste.com.br/esgotos-de-niteroi-emporcalham-rua-na-regiao-oceanica-2/">Folha do Leste, 2023</a>; <a href="https://www.prosustentavel.niteroi.rj.gov.br/wp-content/uploads/2024/11/diagnostico_drenagem.pdf">PMSB, 2015</a>. Consulta em 01/01/2027. Parte desses episódios ocorreu durante obras de drenagem no bairro, que este modelo não representa.</p>
+    <p class="en">Street sources: Coluna do Gilson, A Seguir Niterói and Folha do Leste (local news, in Portuguese) and the city sanitation plan (PMSB, 2015), accessed on 1 January 2027. Some of these events happened during drainage works in the district, which this model does not represent.</p>
+  </details>
+  <p class="pt">Fontes: MDT 2019 da Prefeitura de Niterói (<a href="https://zenodo.org/records/15608807">Zenodo 15608807</a>, CC BY 4.0), reamostrado a 5 m; vias e hidrografia do <a href="https://geo.niteroi.rj.gov.br/">SIGeo Niterói</a>, consulta em 01/01/2027.<br>
+  Feito com Python (GDAL, NumPy), GRASS GIS e three.js. Amanda M. P. Rodrigues — Estudante de Engenharia.</p>
+  <p class="en">Sources: 2019 terrain model by Niterói City Hall (<a href="https://zenodo.org/records/15608807">Zenodo 15608807</a>, CC BY 4.0), resampled to 5 m; streets and hydrography from <a href="https://geo.niteroi.rj.gov.br/">SIGeo Niterói</a>, accessed on 1 January 2027.<br>
+  Built with Python (GDAL, NumPy), GRASS GIS and three.js. Amanda M. P. Rodrigues — Engineering student.</p>
+</footer>
+
+<script src="dados.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

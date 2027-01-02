@@ -1,0 +1,6 @@
+three.js 0.160.0 (licença MIT, Three.js Authors)
+Baixado em 01/01/2027 de:
+https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js
+https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js
+SHA-256 de three.module.js (sem alteração): 76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495
+Em OrbitControls.js só o import de 'three' foi apontado para a cópia local.
