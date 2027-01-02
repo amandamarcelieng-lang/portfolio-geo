@@ -271,8 +271,8 @@ for _pt, _en in (
         ("dado aberto", "open data"), ("artigo", "paper"), ("publicação municipal", "municipal publication"),
         ("trabalho acadêmico", "academic work"), ("dissertação", "dissertation")):
     texto(_pt, _en)
-bloco("<b>Ferramentas.</b> QGIS 3.44 (projeto e pranchas), GRASS 8.5 (delimitação), Python com NumPy e GDAL (chuva e escoamento), Matplotlib (gráficos), openpyxl e Excel (planilha), three.js (vista 3D). Scripts escritos com apoio do Claude Code.",
-      "<b>Tools.</b> QGIS 3.44 (project and sheets), GRASS 8.5 (delineation), Python with NumPy and GDAL (rainfall and runoff), Matplotlib (charts), openpyxl and Excel (spreadsheet), three.js (3D view). Scripts written with help from Claude Code.")
+bloco("<b>Ferramentas.</b> QGIS 3.44 (projeto e pranchas), GRASS 8.5 (delimitação), Python com NumPy e GDAL (chuva e escoamento), Matplotlib (gráficos), openpyxl e Excel (planilha), three.js (vista 3D). Scripts escritos com apoio de IA.",
+      "<b>Tools.</b> QGIS 3.44 (project and sheets), GRASS 8.5 (delineation), Python with NumPy and GDAL (rainfall and runoff), Matplotlib (charts), openpyxl and Excel (spreadsheet), three.js (3D view). Scripts written with help from AI.")
 texto("Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia. Exercício acadêmico, sem responsabilidade técnica. Não usar para projeto, obra ou alerta de inundação.",
       "Author: Amanda M. P. Rodrigues — Engineering student. Academic exercise, with no professional liability. Do not use for design, construction or flood warning.")
 

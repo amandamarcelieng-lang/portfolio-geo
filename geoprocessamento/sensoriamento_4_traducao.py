@@ -116,8 +116,8 @@ texto(f", inaugurado em 2024: manchas {lista(OBR[1]['dentro'])}. Com menos da me
 texto(f", com obras em andamento em 2025: mancha {lista(OBR[2]['dentro'])}.", f", works in progress in 2025: patch {lista(OBR[2]['dentro'])}.")
 texto(f", obra iniciada em 2024: mancha {lista(OBR[3]['em_parte'])}, com menos da metade dentro, na cor do grupo.",
       f", works started in 2024: patch {lista(OBR[3]['em_parte'])}, less than half inside, in the group colour.")
-texto("Estar dentro da área não prova que a obra causou a mudança. Os contornos são do OpenStreetMap, um mapa colaborativo; o da pista, que não está lá, tracei sobre a imagem Esri World Imagery. Não achar uma obra não quer dizer que as outras manchas não sejam de obra pública.",
-      "Being inside the area does not prove the works caused the change. The outlines come from OpenStreetMap, a collaborative map; the track is not there, so I traced it over Esri World Imagery. Not finding works does not mean the other patches are not public works.")
+texto("Estar dentro da área não prova que a obra causou a mudança. Os contornos são do OpenStreetMap, um mapa colaborativo; o da pista, que não está lá, foi traçado sobre a imagem Esri World Imagery. Não achar uma obra não quer dizer que as outras manchas não sejam de obra pública.",
+      "Being inside the area does not prove the works caused the change. The outlines come from OpenStreetMap, a collaborative map; the track is not there, so it was traced over Esri World Imagery. Not finding works does not mean the other patches are not public works.")
 texto("Uso do solo 1:25.000 (INEA)", "1:25,000 land use (INEA)")
 texto("MapBiomas Coleção 11, cobertura 30 m (CC BY 4.0)", "MapBiomas Collection 11, 30 m land cover (CC BY 4.0)")
 bloco("<b>Vegetação nativa e obras.</b> A área de cada mancha foi cruzada com o MapBiomas de 2019 (30 m), com o mapa de uso do solo do INEA e com os contornos de quatro obras públicas. Esses cruzamentos não mudam os grupos.",
@@ -176,7 +176,7 @@ texto("Fechar", "Close")
 texto("Imagem ampliada", "Enlarged image")
 
 # textos explicativos definidos no passo 4
-bloco(LEAD, f'I wanted to find where Niterói had vegetation and now has buildings or works. I compared satellite images from 2019 to 2026 and then looked at each place up close.')
+bloco(LEAD, f'I wanted to find where Niterói had vegetation and now has buildings or works. I compared satellite images from 2019 to 2026 and then each place was checked in high resolution with AI assistance.')
 bloco(K1, f'places with construction or works. The satellite flagged {R["manchas"]}, and the other {NG[3]} were left out')
 bloco(K2, f'is their total area, close to {CAMPOS} football pitches')
 bloco(K3, f'are the firmest cases, totalling {_en(HA[1])} ha')
@@ -187,8 +187,8 @@ bloco(P_NDVI, f'For each 10 metre square I calculated NDVI, a vegetation index. 
 bloco(H_PASSOS, f'How I got to {NV}')
 bloco(L1, f'I gathered winter images of every year from 2019 to 2026, on {cenas_n} low-cloud dates.')
 bloco(L2, f'I marked where there was vegetation in 2019 to 2021 and the index dropped and stayed low in 2025 and 2026. That gave {R["manchas"]} patches.')
-bloco(L3, f'I checked each patch in high resolution, comparing the City Hall’s 2019 aerial photo with a recent Esri image.')
-bloco(L4, f'I kept the {NV} where construction or works are visible.')
+bloco(L3, f'Each patch was checked in high resolution with AI assistance, comparing the City Hall’s 2019 aerial photo with a recent Esri image.')
+bloco(L4, f'The {NV} where construction or works are visible are counted.')
 bloco(H_NAO, f'What the number does not say')
 bloco(N1, f'It is not the total number of works in Niterói. Works under 0.25 ha (about a third of a football pitch), on land that had no vegetation to begin with, or hidden under the trees are left out.')
 bloco(N2, f'It does not say whether the works are legal or who carried them out. Permits were not assessed, and there are both public and private works.')
@@ -198,12 +198,29 @@ bloco(H_MAPA, f'How to read the map')
 bloco(P_MAPA, f'Drag the bar to compare with 2019. The buttons change what appears on the other side: the 2026 image, the marked constructions or the index difference, where red is a drop and green is a gain.')
 bloco(DENUNCIA, f'<b>This is not an accusation.</b> The images show that construction or works took place, not whether there was a permit. It may be public works or a licensed development. Appearing in a protected area on the map does not mean anything irregular either, and nothing here points to anyone responsible.')
 bloco(G1_INTRO, f'These are the firmest cases: the index has not risen again and the patch still shows up under stricter rules.')
-bloco(FOTOS, f'The card photos come from the Sentinel-2 satellite, at 10 metres per pixel, which is why they look blurry. The bold sentence describes what I saw on the high-resolution image. Each card links to the place on Google Maps.')
+bloco(FOTOS, f'The card photos come from the Sentinel-2 satellite, at 10 metres per pixel, which is why they look blurry. The bold sentence describes what is visible on the high-resolution image. Each card links to the place on Google Maps.')
 bloco(EXEMPLO, f'<b>A reading example:</b> patch 9, in Camboinhas. The index went from {_en(m9["ndvi_2023"], 2)} in 2023 to {_en(m9["ndvi_2026"], 2)} in 2026. On the high-resolution image, the vegetated plot became a residential complex under construction.')
 bloco(G2_INTRO, f'These are the other constructions. Here the index has already risen again over part of the area, or the patch disappears under stricter rules.')
 bloco(FORA, f'Another {NG[3]} patches were left out of the maps and totals: {len(SOLO)} of bare soil or yards without clear buildings, {len(SECA)} of dried, dead or mowed vegetation and {SINT} lawn turned into synthetic turf. All are in the CSV.')
 bloco(NATIVA, f'Native vegetation is what belongs to the region, such as the Atlantic Forest, not lawns or gardens. I overlaid the patches with two maps. On both, {len(NAT["ambos"])} of the {NV} constructions had half or more of their area on native vegetation: {lista_en(NAT["ambos"])}.')
 bloco(CORTE, f'How far the index must drop to count is a choice, and it weighs on the result. This is the area that dropped and stayed low, before small patches are discarded:')
+
+# uso de IA
+bloco(T_IA, 'Where <em>AI</em> came in')
+bloco(H_FEZ, 'What AI did in this study')
+bloco(F1, 'It helped write the scripts that download the images, calculate the index and build the maps.')
+bloco(F2, 'It compared the 2019 photo with the recent image, patch by patch, and described what is visible.')
+bloco(F3, 'It helped draft the text on this page.')
+bloco(ERRA, 'AI also makes mistakes. A second review found three patches with visible construction left out (6, 26 and 46) and one with only excavation counted in (41). All four were fixed. That is why its reading needs to be checked by a person, and by a site visit when the decision matters.')
+bloco(H_MON, 'How AI could help with monitoring')
+bloco(P_MON, 'This is a proposal, it is not running yet.')
+bloco(M1, 'Every year, after winter, the script downloads the new images and redoes the calculation.')
+bloco(M2, 'New patches are set apart from those already on the list.')
+bloco(M3, 'AI does the first screening in high resolution: construction, dry vegetation, bare soil or unsure.')
+bloco(M4, 'A person checks, especially the unsure ones, before any number changes.')
+bloco(M5, 'The page and the maps are updated, with the date of each image.')
+bloco(LIM, 'Limits: the free high-resolution imagery is not updated on a fixed date, and 61 examples are too few to train a dedicated recognition model. Monitoring serves to know where to look, not to accuse anyone.')
+bloco(TAG_IA, 'AI')
 
 _pag = {"titulo": "Where was there construction over vegetation in Niterói? · Amanda M. P. Rodrigues",
         "aviso": "Map sheets and downloadable files are in Portuguese.", "blocos": blocos, "textos": textos}

@@ -431,7 +431,7 @@ pagina = f"""<!DOCTYPE html>
 
 <section class="band" id="fontes"><div class="in"><div class="card"><h2>Fontes</h2><p class="mut sm">Dados consultados em 01/01/2027.</p>
 {t_fontes}
-<p class="mut sm"><b>Ferramentas.</b> QGIS 3.44 (projeto e pranchas), GRASS 8.5 (delimitação), Python com NumPy e GDAL (chuva e escoamento), Matplotlib (gráficos), openpyxl e Excel (planilha), three.js (vista 3D). Scripts escritos com apoio do Claude Code.</p>
+<p class="mut sm"><b>Ferramentas.</b> QGIS 3.44 (projeto e pranchas), GRASS 8.5 (delimitação), Python com NumPy e GDAL (chuva e escoamento), Matplotlib (gráficos), openpyxl e Excel (planilha), three.js (vista 3D). Scripts escritos com apoio de IA.</p>
 <p class="mut sm">Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia. Exercício acadêmico, sem responsabilidade técnica. Não usar para projeto, obra ou alerta de inundação.</p>
 </div></div></section>
 <script src="{BASE}/3d/abrir.js"></script>

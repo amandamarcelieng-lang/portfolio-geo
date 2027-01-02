@@ -12,7 +12,7 @@ M = [{k: v if k == "bairro" else v.replace(",", ".") for k, v in r.items()}
 # observações da conferência visual, uma por mancha confirmada: [PT, EN]
 OBS = json.load(open(os.path.join(DADOS, "conferencia_visual.json"), encoding="utf-8"))
 REL = "estudos/sensoriamento-remoto-niteroi"
-V = "?v=12"
+V = "?v=13"
 
 
 def br(v, c=1):
@@ -104,7 +104,7 @@ def observacao(m):
 
 # textos explicativos (o inglês está em sensoriamento_4_traducao.py)
 CAMPOS = round(HV / 0.714)  # campo de 105 x 68 m
-LEAD = f'Quis descobrir onde, em Niterói, havia vegetação e hoje há construção. Comparei imagens de satélite de 2019 a 2026 e depois olhei cada lugar de perto.'
+LEAD = f'Quis descobrir onde, em Niterói, havia vegetação e hoje há construção. Comparei imagens de satélite de 2019 a 2026 e depois cada lugar foi conferido em alta resolução com apoio de IA.'
 K1 = f'lugares com construção ou obra. O satélite apontou {R["manchas"]}, e os outros {NG[3]} ficaram de fora'
 K2 = f'é a área somada, perto de {CAMPOS} campos de futebol'
 K3 = f'são os casos mais firmes, somando {br(HA[1])} ha'
@@ -115,8 +115,8 @@ P_NDVI = f'Para cada quadrado de 10 metros calculei o NDVI, um índice de vegeta
 H_PASSOS = f'Como cheguei aos {NV}'
 L1 = f'Juntei imagens de inverno de cada ano, de 2019 a 2026, em {cenas_n} datas com pouca nuvem.'
 L2 = f'Marquei onde havia vegetação em 2019 a 2021 e o índice caiu e seguiu baixo em 2025 e 2026. Saíram {R["manchas"]} manchas.'
-L3 = f'Olhei cada mancha em alta resolução, comparando a foto aérea de 2019 da Prefeitura com uma imagem recente da Esri.'
-L4 = f'Fiquei com as {NV} em que dá para ver construção ou obra.'
+L3 = f'Cada mancha foi conferida em alta resolução com apoio de IA, comparando a foto aérea de 2019 da Prefeitura com uma imagem recente da Esri.'
+L4 = f'Entram as {NV} em que dá para ver construção ou obra.'
 H_NAO = f'O que o número não diz'
 N1 = f'Não é o total de obras de Niterói. Obra menor que 0,25 ha (cerca de um terço de um campo de futebol), em terreno que já não tinha vegetação ou escondida sob as árvores fica de fora.'
 N2 = f'Não diz se a obra é regular nem quem fez. Licença não foi avaliada, e há obra pública e particular.'
@@ -126,12 +126,29 @@ H_MAPA = f'Como ler o mapa'
 P_MAPA = f'Arraste a barra para comparar com 2019. Os botões trocam o que aparece do outro lado: a imagem de 2026, as construções marcadas ou a diferença do índice, em que vermelho é queda e verde é ganho.'
 DENUNCIA = f'<b>Isto não é denúncia.</b> As imagens mostram que houve construção ou obra, não se havia licença. Pode ser obra pública ou empreendimento licenciado. Aparecer em área de proteção no mapa também não significa irregularidade, e nada aqui aponta responsável.'
 G1_INTRO = f'São os casos mais firmes: o índice não voltou a subir e a mancha continua aparecendo mesmo com regras mais rígidas.'
-FOTOS = f'As fotos dos cartões são do satélite Sentinel-2, com 10 metros por ponto, por isso parecem borradas. A frase em negrito descreve o que vi na imagem de alta resolução. O link de cada cartão abre o local no Google Maps.'
+FOTOS = f'As fotos dos cartões são do satélite Sentinel-2, com 10 metros por ponto, por isso parecem borradas. A frase em negrito descreve o que se vê na imagem de alta resolução. O link de cada cartão abre o local no Google Maps.'
 EXEMPLO = f'<b>Um exemplo de leitura:</b> mancha 9, em Camboinhas. O índice foi de {br(m9["ndvi_2023"], 2)} em 2023 para {br(m9["ndvi_2026"], 2)} em 2026. Na imagem de alta resolução, o terreno com vegetação virou um condomínio em construção.'
 G2_INTRO = f'São as demais construções. Nelas o índice já voltou a subir em parte da área, ou a mancha some quando as regras ficam mais rígidas.'
 FORA = f'Outras {NG[3]} manchas ficaram fora dos mapas e totais: {len(SOLO)} de terra exposta ou pátio sem edificação clara, {len(SECA)} de vegetação seca, morta ou roçada e {SINT} gramado que virou grama sintética. Todas estão no CSV.'
 CORTE = f'Quanto o índice precisa cair para contar é uma escolha, e ela pesa no resultado. Esta é a área que caiu e seguiu baixa, antes de descartar as manchas pequenas:'
 NATIVA = f'Vegetação nativa é a própria da região, como a Mata Atlântica, e não gramado ou jardim. Cruzei as manchas com dois mapas. Nos dois, {len(NAT["ambos"])} das {NV} construções tinham metade ou mais da área sobre vegetação nativa: {lista(NAT["ambos"])}.'
+
+# uso de IA
+T_IA = 'Onde entrou a <em>IA</em>'
+H_FEZ = 'O que a IA fez neste estudo'
+F1 = 'Ajudou a escrever os scripts que baixam as imagens, calculam o índice e montam os mapas.'
+F2 = 'Comparou, mancha por mancha, a foto de 2019 com a imagem recente e descreveu o que aparece.'
+F3 = 'Ajudou a redigir os textos desta página.'
+ERRA = 'A IA também erra. Numa segunda revisão, três manchas com construção visível estavam fora (6, 26 e 46) e uma só com escavação estava dentro (41). As quatro foram corrigidas. Por isso a leitura dela precisa de conferência de uma pessoa, e de visita a campo quando a decisão importar.'
+H_MON = 'Como a IA poderia ajudar a monitorar'
+P_MON = 'Isto é uma proposta, ainda não está funcionando.'
+M1 = 'Todo ano, depois do inverno, o script baixa as imagens novas e refaz o cálculo.'
+M2 = 'As manchas novas são separadas das que já estão na lista.'
+M3 = 'A IA faz a primeira triagem em alta resolução: construção, vegetação seca, terra exposta ou dúvida.'
+M4 = 'Uma pessoa confere, principalmente as dúvidas, antes de qualquer número mudar.'
+M5 = 'A página e os mapas são atualizados, com a data de cada imagem.'
+LIM = 'Limites: a imagem de alta resolução gratuita não é atualizada em data fixa, e 61 exemplos são pouco para treinar um modelo próprio de reconhecimento. O monitoramento serve para saber onde olhar, não para acusar ninguém.'
+TAG_IA = 'IA'
 
 
 linhas = []
@@ -280,7 +297,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <span class="chip">Estudo de caso · Sensoriamento remoto · Geoprocessamento</span>
 <h1>Onde houve <em>construção sobre vegetação</em> em Niterói?</h1>
 <p class="mut">{LEAD}</p>
-<div class="tags" role="list" aria-label="Ferramentas e dados"><span role="listitem">Sentinel-2, 10 m</span><span role="listitem">NDVI</span><span role="listitem">Python</span><span role="listitem">GDAL</span><span role="listitem">QGIS 3.44</span><span role="listitem">Censo 2022</span><span role="listitem">SIGeo Niterói</span></div>
+<div class="tags" role="list" aria-label="Ferramentas e dados"><span role="listitem">Sentinel-2, 10 m</span><span role="listitem">NDVI</span><span role="listitem">Python</span><span role="listitem">GDAL</span><span role="listitem">QGIS 3.44</span><span role="listitem">Censo 2022</span><span role="listitem">SIGeo Niterói</span><span role="listitem">{TAG_IA}</span></div>
 </div></header>
 <section class="band" style="padding-block:6px"><div class="in ks">
 <div class="card k"><b>{NV}</b><span>{K1}</span></div>
@@ -337,7 +354,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <li><b>Parque Poliesportivo da Concha Acústica</b>, com obras em andamento em 2025: mancha {lista(OBR[2]['dentro'])}. <a href="{OBR[2]['fonte']}" target="_blank" rel="noopener">Notícia do parque esportivo</a></li>
 <li><b>Terminal do Caramujo</b>, obra iniciada em 2024: mancha {lista(OBR[3]['em_parte'])}, com menos da metade dentro, na cor do grupo. <a href="{OBR[3]['fonte']}" target="_blank" rel="noopener">Notícia do terminal</a></li>
 </ul>
-<p class="mut sm">Estar dentro da área não prova que a obra causou a mudança. Os contornos são do OpenStreetMap, um mapa colaborativo; o da pista, que não está lá, tracei sobre a imagem Esri World Imagery. Não achar uma obra não quer dizer que as outras manchas não sejam de obra pública.</p></div>
+<p class="mut sm">Estar dentro da área não prova que a obra causou a mudança. Os contornos são do OpenStreetMap, um mapa colaborativo; o da pista, que não está lá, foi traçado sobre a imagem Esri World Imagery. Não achar uma obra não quer dizer que as outras manchas não sejam de obra pública.</p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in two">
 <div class="card"><h2>Bairros com <em>mais área</em></h2><p class="mut sm">Hectares e número de construções confirmadas. Bairros do Censo 2022.</p>{barras}</div>
@@ -349,6 +366,11 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 </div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs">{pranchas}</div></div></div></section>
 <section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl">{downloads}<a href="{REL}/qgis/dados/manchas.csv{V}" download>Lista das manchas<small>Todas as {R['manchas']} (com filtro de construção), CSV</small></a><a href="{REL}/AmandaRodrigues_SR_ProjetoQGIS.zip{V}" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>{T_IA}</h2>
+<div class="two">
+<div><h3>{H_FEZ}</h3><ul><li>{F1}</li><li>{F2}</li><li>{F3}</li></ul><p>{ERRA}</p></div>
+<div><h3>{H_MON}</h3><p><b>{P_MON}</b></p><ol><li>{M1}</li><li>{M2}</li><li>{M3}</li><li>{M4}</li><li>{M5}</li></ol><p class="mut sm">{LIM}</p></div>
+</div></div></div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>Como foi feito e <em>até onde vale</em></h2>
 <ul>
 <li><b>Imagens.</b> Sentinel-2 L2A, de junho a setembro, {cenas_n} datas com pouca nuvem entre 2019 e 2026. De cada inverno entra a mediana dos pixels sem nuvem.</li>
