@@ -280,8 +280,8 @@ def grupo_txt(g):
     return f"{d['manchas']} · {br(d['ha'])} ha"
 
 
-NOTAS_G = ("Das 61 manchas de queda de NDVI detectadas pelo Sentinel-2, 42 têm construção ou obra confirmada em alta resolução e entram no mapa e nos totais. "
-           "As 19 sem construção visível (solo exposto, pátio, vegetação seca ou grama sintética) ficam fora.\n"
+NOTAS_G = (f"Das {R['manchas']} manchas de queda de NDVI detectadas pelo Sentinel-2, {R['validas']['manchas']} têm construção ou obra confirmada em alta resolução e entram no mapa e nos totais. "
+           f"As {R['grupos']['3']['manchas']} sem construção visível (solo exposto, pátio, vegetação seca ou grama sintética) ficam fora.\n"
            "Grupo 1: índice não voltou a subir e resiste a corte mais exigente. Grupo 2: demais construções confirmadas.\n"
            "Não é denúncia: estar em proteção integral no mapa não significa irregularidade.\n"
            f"Roxo: {sum(len(o['dentro']) for o in R['obras'])} construções com metade ou mais da área em obra pública; o grupo delas não muda.\n"

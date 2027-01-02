@@ -528,16 +528,16 @@
  },
  "grupos": {
   "1": {
-   "manchas": 14,
-   "ha": 6.53
+   "manchas": 15,
+   "ha": 6.9
   },
   "2": {
-   "manchas": 28,
-   "ha": 12.48
+   "manchas": 29,
+   "ha": 12.77
   },
   "3": {
-   "manchas": 19,
-   "ha": 10.28
+   "manchas": 17,
+   "ha": 9.62
   }
  },
  "em_todas_variacoes": 15,
@@ -563,13 +563,13 @@
   "ambos_grupo1": [
    22
   ],
-  "nenhum_dos_dois": 25,
+  "nenhum_dos_dois": 26,
   "ha": {
-   "total": 19.0,
-   "urbana_2019": 12.9,
+   "total": 19.7,
+   "urbana_2019": 13.5,
    "sem_dado_2019": 0.2,
    "nativa_2019": 1.5,
-   "nativa_inea": 4.3
+   "nativa_inea": 4.4
   }
  },
  "obras": [
@@ -612,8 +612,8 @@
   }
  ],
  "validas": {
-  "manchas": 42,
-  "ha": 19.0
+  "manchas": 44,
+  "ha": 19.7
  },
  "por_bairro_validas": [
   [
@@ -623,8 +623,8 @@
   ],
   [
    "Piratininga",
-   6,
-   2.38
+   7,
+   2.67
   ],
   [
    "Centro",
@@ -687,6 +687,11 @@
    0.69
   ],
   [
+   "Engenhoca",
+   2,
+   0.68
+  ],
+  [
    "Itacoatiara",
    1,
    0.41
@@ -695,11 +700,6 @@
    "Baldeador",
    1,
    0.36
-  ],
-  [
-   "Engenhoca",
-   1,
-   0.31
   ],
   [
    "Serra Grande",

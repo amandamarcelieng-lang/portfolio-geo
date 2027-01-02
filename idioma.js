@@ -3,7 +3,7 @@
   var EN = {
     "Estudo de caso · Sensoriamento remoto · Geoprocessamento": "Case study · Remote sensing · GIS",
     "Onde houve construção sobre vegetação em Niterói?": "Where was there construction over vegetation in Niterói?",
-    "Imagens de satélite de 2019 a 2026 e conferência em alta resolução apontam 42 construções confirmadas (incluindo obras públicas) sobre áreas com vegetação. Estudo acadêmico com pranchas no QGIS.": "Satellite images from 2019 to 2026 and a high-resolution check confirm 42 constructions (including public works) over vegetated areas. An academic study with map sheets made in QGIS.",
+    "Imagens de satélite de 2019 a 2026 e conferência em alta resolução apontam 44 construções confirmadas (incluindo obras públicas) sobre áreas com vegetação. Estudo acadêmico com pranchas no QGIS.": "Satellite images from 2019 to 2026 and a high-resolution check confirm 44 constructions (including public works) over vegetated areas. An academic study with map sheets made in QGIS.",
     // topo
     "Ir para o conteúdo": "Skip to content",
     "Projetos": "Projects",

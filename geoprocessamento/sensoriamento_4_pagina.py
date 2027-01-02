@@ -12,7 +12,7 @@ M = [{k: v if k == "bairro" else v.replace(",", ".") for k, v in r.items()}
 # observações da conferência visual, uma por mancha confirmada: [PT, EN]
 OBS = json.load(open(os.path.join(DADOS, "conferencia_visual.json"), encoding="utf-8"))
 REL = "estudos/sensoriamento-remoto-niteroi"
-V = "?v=9"
+V = "?v=10"
 
 
 def br(v, c=1):
@@ -327,7 +327,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 </div></div></section>
 <dialog id="zoom" aria-label="Imagem ampliada"><button type="button" aria-label="Fechar">✕</button><img alt=""></dialog>
 <script src="idioma/estudo-sensoriamento.js{V}"></script>
-<script src="idioma.js?v=6"></script>
+<script src="idioma.js?v=7"></script>
 <script>
 {{
 const $=i=>document.getElementById(i),BASE="{REL}/web/",V="{V}";
