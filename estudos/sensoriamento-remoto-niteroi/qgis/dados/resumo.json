@@ -533,14 +533,14 @@
   },
   "2": {
    "manchas": 29,
-   "ha": 12.77
+   "ha": 13.4
   },
   "3": {
    "manchas": 17,
-   "ha": 9.62
+   "ha": 8.99
   }
  },
- "em_todas_variacoes": 15,
+ "em_todas_variacoes": 16,
  "nativa": {
   "mapbiomas_2019": 4,
   "inea": 11,
@@ -565,9 +565,9 @@
   ],
   "nenhum_dos_dois": 26,
   "ha": {
-   "total": 19.7,
-   "urbana_2019": 13.5,
-   "sem_dado_2019": 0.2,
+   "total": 20.3,
+   "urbana_2019": 14.3,
+   "sem_dado_2019": 0.1,
    "nativa_2019": 1.5,
    "nativa_inea": 4.4
   }
@@ -613,13 +613,13 @@
  ],
  "validas": {
   "manchas": 44,
-  "ha": 19.7
+  "ha": 20.3
  },
  "por_bairro_validas": [
   [
    "São Domingos",
-   2,
-   3.02
+   3,
+   3.95
   ],
   [
    "Piratininga",
@@ -662,11 +662,6 @@
    0.79
   ],
   [
-   "São Francisco",
-   2,
-   0.76
-  ],
-  [
    "Rio do Ouro",
    1,
    0.74
@@ -690,6 +685,11 @@
    "Engenhoca",
    2,
    0.68
+  ],
+  [
+   "São Francisco",
+   1,
+   0.46
   ],
   [
    "Itacoatiara",

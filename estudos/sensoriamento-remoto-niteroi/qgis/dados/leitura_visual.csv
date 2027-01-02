@@ -4,7 +4,7 @@
 3;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
 4;seca;vegetação seca, morta ou roçada;28/01/2026
 5;construcao;construção confirmada;28/01/2026
-6;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
+6;construcao;construção confirmada;28/01/2026
 7;construcao;construção confirmada;28/01/2026
 8;solo_sem_construcao;solo exposto ou pátio, sem construção clara;20/09/2025
 9;construcao;construção confirmada;28/01/2026
@@ -39,7 +39,7 @@
 38;construcao;construção confirmada;28/01/2026
 39;construcao;construção confirmada;20/09/2025
 40;construcao;construção confirmada;28/01/2026
-41;construcao;construção confirmada;28/01/2026
+41;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
 42;construcao;construção confirmada;28/01/2026
 43;construcao;construção confirmada;28/01/2026
 44;solo_sem_construcao;solo exposto ou pátio, sem construção clara;20/09/2025

@@ -12,7 +12,7 @@ M = [{k: v if k == "bairro" else v.replace(",", ".") for k, v in r.items()}
 # observações da conferência visual, uma por mancha confirmada: [PT, EN]
 OBS = json.load(open(os.path.join(DADOS, "conferencia_visual.json"), encoding="utf-8"))
 REL = "estudos/sensoriamento-remoto-niteroi"
-V = "?v=10"
+V = "?v=12"
 
 
 def br(v, c=1):
@@ -100,6 +100,38 @@ def rotulo_obra(m):
 def observacao(m):
     obs = OBS[m["id"]][0]
     return obs + (f" · {rotulo_obra(m)}" if m["obra_publica"] else "") + f" ({motivo(m)})"
+
+
+# textos explicativos (o inglês está em sensoriamento_4_traducao.py)
+CAMPOS = round(HV / 0.714)  # campo de 105 x 68 m
+LEAD = f'Quis descobrir onde, em Niterói, havia vegetação e hoje há construção. Comparei imagens de satélite de 2019 a 2026 e depois olhei cada lugar de perto.'
+K1 = f'lugares com construção ou obra. O satélite apontou {R["manchas"]}, e os outros {NG[3]} ficaram de fora'
+K2 = f'é a área somada, perto de {CAMPOS} campos de futebol'
+K3 = f'são os casos mais firmes, somando {br(HA[1])} ha'
+K4 = f'continuam aparecendo mesmo quando mudo as regras do cálculo'
+T_UM = f'Entenda em <em>um minuto</em>'
+H_NDVI = f'Como o satélite enxerga vegetação?'
+P_NDVI = f'Para cada quadrado de 10 metros calculei o NDVI, um índice de vegetação. Planta viva reflete muito infravermelho e absorve o vermelho. Por isso mata densa fica perto de 0,8, e telhado, asfalto ou terra ficam bem abaixo. Quando o número cai muito e não volta, algo mudou no chão.'
+H_PASSOS = f'Como cheguei aos {NV}'
+L1 = f'Juntei imagens de inverno de cada ano, de 2019 a 2026, em {cenas_n} datas com pouca nuvem.'
+L2 = f'Marquei onde havia vegetação em 2019 a 2021 e o índice caiu e seguiu baixo em 2025 e 2026. Saíram {R["manchas"]} manchas.'
+L3 = f'Olhei cada mancha em alta resolução, comparando a foto aérea de 2019 da Prefeitura com uma imagem recente da Esri.'
+L4 = f'Fiquei com as {NV} em que dá para ver construção ou obra.'
+H_NAO = f'O que o número não diz'
+N1 = f'Não é o total de obras de Niterói. Obra menor que 0,25 ha (cerca de um terço de um campo de futebol), em terreno que já não tinha vegetação ou escondida sob as árvores fica de fora.'
+N2 = f'Não diz se a obra é regular nem quem fez. Licença não foi avaliada, e há obra pública e particular.'
+N3 = f'Terreno só limpo ou escavado ficou fora. Decidir o que é construção foi uma leitura visual, com casos de fronteira, como pátio pavimentado.'
+N4 = f'A imagem recente usada na conferência é de setembro de 2025 ou janeiro de 2026.'
+H_MAPA = f'Como ler o mapa'
+P_MAPA = f'Arraste a barra para comparar com 2019. Os botões trocam o que aparece do outro lado: a imagem de 2026, as construções marcadas ou a diferença do índice, em que vermelho é queda e verde é ganho.'
+DENUNCIA = f'<b>Isto não é denúncia.</b> As imagens mostram que houve construção ou obra, não se havia licença. Pode ser obra pública ou empreendimento licenciado. Aparecer em área de proteção no mapa também não significa irregularidade, e nada aqui aponta responsável.'
+G1_INTRO = f'São os casos mais firmes: o índice não voltou a subir e a mancha continua aparecendo mesmo com regras mais rígidas.'
+FOTOS = f'As fotos dos cartões são do satélite Sentinel-2, com 10 metros por ponto, por isso parecem borradas. A frase em negrito descreve o que vi na imagem de alta resolução. O link de cada cartão abre o local no Google Maps.'
+EXEMPLO = f'<b>Um exemplo de leitura:</b> mancha 9, em Camboinhas. O índice foi de {br(m9["ndvi_2023"], 2)} em 2023 para {br(m9["ndvi_2026"], 2)} em 2026. Na imagem de alta resolução, o terreno com vegetação virou um condomínio em construção.'
+G2_INTRO = f'São as demais construções. Nelas o índice já voltou a subir em parte da área, ou a mancha some quando as regras ficam mais rígidas.'
+FORA = f'Outras {NG[3]} manchas ficaram fora dos mapas e totais: {len(SOLO)} de terra exposta ou pátio sem edificação clara, {len(SECA)} de vegetação seca, morta ou roçada e {SINT} gramado que virou grama sintética. Todas estão no CSV.'
+CORTE = f'Quanto o índice precisa cair para contar é uma escolha, e ela pesa no resultado. Esta é a área que caiu e seguiu baixa, antes de descartar as manchas pequenas:'
+NATIVA = f'Vegetação nativa é a própria da região, como a Mata Atlântica, e não gramado ou jardim. Cruzei as manchas com dois mapas. Nos dois, {len(NAT["ambos"])} das {NV} construções tinham metade ou mais da área sobre vegetação nativa: {lista(NAT["ambos"])}.'
 
 
 linhas = []
@@ -222,7 +254,7 @@ a{{color:var(--deep)}}:focus-visible{{outline:3px solid var(--blue);outline-offs
 .r{{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;font-size:15px}}.v{{display:flex;align-items:center;gap:8px;font-size:14px}}.v u{{display:block;height:9px;border-radius:5px;background:var(--red)}}
 .prs{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:16px 0 0}}.prs img{{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #d9e1ea}}.prs a{{text-decoration:none;font-weight:600;font-size:15px}}.prs span{{display:block;margin-top:8px}}
 .dl{{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}}.dl a{{background:#fff;border:1px solid #d5e0ec;border-radius:16px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:15px}}.dl small{{display:block;color:var(--mut);font-weight:500;font-size:13.5px}}
-ul{{padding-left:20px;margin:10px 0}}li{{margin:9px 0;max-width:72ch}}
+h3{{font-size:17px;font-weight:800;line-height:1.3;margin:16px 0 4px}}ol{{padding-left:20px;margin:8px 0}}ul{{padding-left:20px;margin:10px 0}}li{{margin:9px 0;max-width:72ch}}
 dialog{{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}}dialog::backdrop{{background:rgba(10,16,26,.82);backdrop-filter:blur(8px)}}
 dialog img{{display:block;max-width:96vw;max-height:88vh;border-radius:16px;width:min(96vw,900px);object-fit:contain}}
 dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}}
@@ -247,15 +279,21 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <div class="nav"><a class="logo" href="index.html"><span class="dot"></span>Amanda M. P. Rodrigues</a><a class="btn" href="index.html#destaques">← Início</a></div>
 <span class="chip">Estudo de caso · Sensoriamento remoto · Geoprocessamento</span>
 <h1>Onde houve <em>construção sobre vegetação</em> em Niterói?</h1>
-<p class="mut">Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou, e conferi cada mancha em alta resolução. Entram nos mapas e totais apenas as construções e obras confirmadas (incluindo obras públicas); áreas só com solo exposto, pátio, vegetação seca ou grama sintética ficam de fora.</p>
+<p class="mut">{LEAD}</p>
 <div class="tags" role="list" aria-label="Ferramentas e dados"><span role="listitem">Sentinel-2, 10 m</span><span role="listitem">NDVI</span><span role="listitem">Python</span><span role="listitem">GDAL</span><span role="listitem">QGIS 3.44</span><span role="listitem">Censo 2022</span><span role="listitem">SIGeo Niterói</span></div>
 </div></header>
 <section class="band" style="padding-block:6px"><div class="in ks">
-<div class="card k"><b>{NV}</b><span>construções confirmadas em alta resolução (de {R['manchas']} manchas detectadas pelo satélite; {NG[3]} sem construção ficam fora)</span></div>
-<div class="card k"><b>{br(HV)} ha</b><span>é a soma delas, de {br(R['vegetada_antes_ha'], 0)} ha que tinham vegetação</span></div>
-<div class="card k hot"><b>{NG[1]}</b><span>com sinal mais forte no satélite, somando {br(HA[1])} ha</span></div>
-<div class="card k"><b>{R['em_todas_variacoes']} de {NV}</b><span>aparecem em todas as variações de corte e período testadas</span></div>
+<div class="card k"><b>{NV}</b><span>{K1}</span></div>
+<div class="card k"><b>{br(HV)} ha</b><span>{K2}</span></div>
+<div class="card k hot"><b>{NG[1]}</b><span>{K3}</span></div>
+<div class="card k"><b>{R['em_todas_variacoes']} de {NV}</b><span>{K4}</span></div>
 </div></section>
+<section class="band" style="padding-block:18px 0"><div class="in"><div class="card">
+<h2>{T_UM}</h2>
+<div class="two">
+<div><h3>{H_NDVI}</h3><p>{P_NDVI}</p><h3>{H_PASSOS}</h3><ol><li>{L1}</li><li>{L2}</li><li>{L3}</li><li>{L4}</li></ol></div>
+<div><h3>{H_NAO}</h3><ul><li>{N1}</li><li>{N2}</li><li>{N3}</li><li>{N4}</li></ul><h3>{H_MAPA}</h3><p>{P_MAPA}</p></div>
+</div></div></div></section>
 <section class="band"><div class="in"><div class="card">
 <div class="seg" role="group" aria-label="O que comparar com 2019">
 <button type="button" data-k="depois_2026" aria-pressed="true">Imagem 2026</button>
@@ -270,24 +308,25 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <input id="arraste" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar">
 </div>
 <div class="leg" data-leg="depois_2026"><span><i style="background:#ffd60a"></i>Contorno das construções confirmadas</span></div>
-<div class="leg" data-leg="manchas" hidden><span><i style="background:#8e44ad"></i>Em área de obra pública (numeradas)</span><span><i style="background:#c0392b"></i>Construção confirmada — sinal mais forte (numeradas)</span><span><i style="background:#f2a33c"></i>Outras construções confirmadas</span><span><i style="background:#bfe0c4"></i>Proteção integral</span><span><i style="background:#4f8fc4"></i>Cursos d'água</span></div>
+<div class="leg" data-leg="manchas" hidden><span><i style="background:#8e44ad"></i>Em área de obra pública (numeradas)</span><span><i style="background:#c0392b"></i>Construção confirmada, sinal mais forte (numeradas)</span><span><i style="background:#f2a33c"></i>Outras construções confirmadas</span><span><i style="background:#bfe0c4"></i>Proteção integral</span><span><i style="background:#4f8fc4"></i>Cursos d'água</span></div>
 <div class="leg" data-leg="diferenca" hidden><span><i style="background:#b3261e"></i>Queda de 0,20 ou mais</span><span><i style="background:#f0a37c"></i>Queda de 0,10 a 0,20</span><span><i style="background:#f3f2ec"></i>Pouca mudança</span><span><i style="background:#5a9e6f"></i>Ganho de mais de 0,10</span></div>
 </div></div></section>
 <section class="band" style="padding-top:0"><div class="in">
 <h2>Construções com <em>sinal mais forte</em></h2>
-<p class="card comeco"><b>Isto não é denúncia.</b> O satélite e a imagem de alta resolução mostram que houve construção ou obra, não se havia licença ou autorização. Pode ser obra pública ou empreendimento licenciado. Aparecer dentro de proteção integral no mapa também não significa irregularidade, e nada aqui aponta responsável.</p>
-<p class="mut">Entram aqui as construções confirmadas cujo índice de vegetação não voltou a subir e que continuam aparecendo com um corte mais exigente. A frase em negrito descreve o que se vê na imagem de alta resolução.</p>
+<p class="card comeco">{DENUNCIA}</p>
+<p class="mut">{G1_INTRO}</p>
+<p class="mut sm">{FOTOS}</p>
 <p class="mut sm">Das {NG[1]}, {g1_uc} tocam uma unidade de proteção integral no mapa, o que não significa irregularidade.</p>
-<p class="card comeco"><b>Um exemplo de leitura:</b> mancha 9, em Camboinhas. O NDVI foi de {br(m9['ndvi_2023'], 2)} em 2023 para {br(m9['ndvi_2026'], 2)} em 2026, e na imagem de alta resolução o terreno verde deu lugar a um condomínio em construção.</p>
+<p class="card comeco">{EXEMPLO}</p>
 <div class="lista">{''.join(linhas)}</div>
 <h2 style="margin-top:34px">Outras <em>construções confirmadas</em></h2>
-<p class="mut">Aqui entram as demais construções e obras públicas confirmadas em alta resolução, em que o índice de vegetação já voltou a subir em parte da área ou a mancha some com um corte mais exigente.</p>
+<p class="mut">{G2_INTRO}</p>
 {tabelas}
-<p class="mut sm" style="margin-top:12px">As outras {NG[3]} manchas detectadas pelo satélite ({len(SOLO)} de solo exposto ou pátio sem edificação clara, {len(SECA)} de vegetação seca, morta ou roçada e {SINT} troca de gramado por grama sintética) ficam fora dos mapas e totais, mas constam no CSV para conferência.</p>
+<p class="mut sm" style="margin-top:12px">{FORA}</p>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in two">
 <div class="card"><h2>Era <em>vegetação nativa?</em></h2>
-<p>Comparei dois mapas. Nos dois, {len(NAT['ambos'])} das {NV} construções tinham metade ou mais da área sobre vegetação nativa: {lista(NAT['ambos'])}.</p>
+<p>{NATIVA}</p>
 <ul><li>MapBiomas, mapa de 2019: <b>{NAT['mapbiomas_2019']} manchas</b></li><li>INEA, 1:25.000: <b>{NAT['inea']} manchas</b></li><li>nos dois e no grupo de sinal mais forte: <b>{nat_g1_lbl}</b></li></ul>
 <p class="mut sm">O MapBiomas mostra 2019, o começo do período, mas tem pixel de 30 m, grande para manchas pequenas: {br(NAT['ha']['urbana_2019'], 1)} dos {br(NAT['ha']['total'], 1)} ha caem em área urbana. O mapa do INEA é mais detalhado e não informa o ano. Onde os dois discordam, não dá para afirmar.</p></div>
 <div class="card"><h2>Há <em>obra pública?</em></h2>
@@ -302,7 +341,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 </div></section>
 <section class="band" style="padding-top:0"><div class="in two">
 <div class="card"><h2>Bairros com <em>mais área</em></h2><p class="mut sm">Hectares e número de construções confirmadas. Bairros do Censo 2022.</p>{barras}</div>
-<div class="card"><h2>O resultado <em>muda</em> com o corte</h2><p class="mut sm">O tamanho da queda que entra na conta é uma escolha, e ela pesa. Área de pixels que tinham vegetação antes e continuaram baixos em 2025 e em 2026, ainda sem descartar as manchas pequenas:</p>
+<div class="card"><h2>O resultado <em>muda</em> com o corte</h2><p class="mut sm">{CORTE}</p>
 <ul><li>queda de 0,15 ou mais: <b>{br(s['-0.15'])} ha</b></li><li>queda de 0,20 ou mais (a usada aqui): <b>{br(s['-0.2'])} ha</b></li><li>queda de 0,25 ou mais: <b>{br(s['-0.25'])} ha</b></li></ul>
 <p class="mut sm">A Prancha 02 e a camada Diferença mostram {br(R['dif_ha']['queda_020'], 0)} ha com queda de 0,20 ou mais porque contam todo pixel de terra, sem esses dois filtros.</p>
 <p class="mut sm">Mudar o corte, o período ou a vegetação mínima leva o total bruto detectado pelo satélite de {min(var_n)} a {max(var_n)} manchas. Das {NV} construções confirmadas, {R['em_todas_variacoes']} aparecem em todas as variações.</p>

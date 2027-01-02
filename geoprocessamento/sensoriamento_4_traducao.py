@@ -40,17 +40,9 @@ def texto(pt, en):
 
 bloco('Onde houve <em>construção sobre vegetação</em> em Niterói?', 'Where was there <em>construction over vegetation</em> in Niterói?')
 texto("Estudo de caso · Sensoriamento remoto · Geoprocessamento", "Case study · Remote sensing · GIS")
-texto("Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou, e conferi cada mancha em alta resolução. Entram nos mapas e totais apenas as construções e obras confirmadas (incluindo obras públicas); áreas só com solo exposto, pátio, vegetação seca ou grama sintética ficam de fora.",
-      "I compared satellite images from the winters of 2019 to 2026 to find places where vegetation dropped and did not come back, then checked every patch on high-resolution imagery. Only confirmed constructions and works (including public works) enter the maps and totals; bare soil, yards, dry vegetation and synthetic turf are left out.")
 texto("Censo 2022", "2022 Census")
-texto(f"construções confirmadas em alta resolução (de {R['manchas']} manchas detectadas pelo satélite; {NG[3]} sem construção ficam fora)",
-      f"confirmed constructions on high-resolution imagery (out of {R['manchas']} satellite-detected patches; {NG[3]} without visible construction are left out)")
-texto(f"é a soma delas, de {br(R['vegetada_antes_ha'], 0)} ha que tinham vegetação",
-      f"is their total, out of {_en(R['vegetada_antes_ha'], 0)} ha that had vegetation")
 texto(f"{br(HV)} ha", f"{_en(HV)} ha")
-texto(f"com sinal mais forte no satélite, somando {br(HA[1])} ha", f"with the strongest satellite signal, totalling {_en(HA[1])} ha")
 texto(f"{R['em_todas_variacoes']} de {NV}", f"{R['em_todas_variacoes']} of {NV}")
-texto("aparecem em todas as variações de corte e período testadas", "show up in every threshold and period variation tested")
 texto("Imagem 2026", "2026 image")
 texto("Construções", "Constructions")
 texto("Construções confirmadas", "Confirmed constructions")
@@ -64,21 +56,15 @@ texto("Niterói vista pelo Sentinel-2 no inverno de 2019", "Niterói seen by Sen
 texto("Camada comparada com a imagem de 2019", "Layer compared with the 2019 image")
 for pt, en in (("Contorno das construções confirmadas", "Outline of confirmed constructions"), ("Em área de obra pública (numeradas)", "Inside a public works area (numbered)"),
                ("Aparecem em roxo as construções com metade ou mais da área dentro do contorno de uma obra pública.", "Constructions with half or more of their area inside a public works outline are shown in purple."),
-               ("Construção confirmada — sinal mais forte (numeradas)", "Confirmed construction — strongest signal (numbered)"),
+               ("Construção confirmada, sinal mais forte (numeradas)", "Confirmed construction — strongest signal (numbered)"),
                ("Outras construções confirmadas", "Other confirmed constructions"), ("Proteção integral", "Strict protection"),
                ("Cursos d'água", "Waterways"), ("Queda de 0,20 ou mais", "Drop of 0.20 or more"),
                ("Queda de 0,10 a 0,20", "Drop of 0.10 to 0.20"), ("Pouca mudança", "Little change"),
                ("Ganho de mais de 0,10", "Gain above 0.10")):
     texto(pt, en)
 bloco('Construções com <em>sinal mais forte</em>', 'Constructions with <em>strongest signal</em>')
-texto("Entram aqui as construções confirmadas cujo índice de vegetação não voltou a subir e que continuam aparecendo com um corte mais exigente. A frase em negrito descreve o que se vê na imagem de alta resolução.",
-      "This group holds the confirmed constructions whose vegetation index has not risen again and that still show up with a stricter threshold. The bold sentence describes what is visible on the high-resolution image.")
 texto(f"Das {NG[1]}, {g1_uc} tocam uma unidade de proteção integral no mapa, o que não significa irregularidade.",
       f"Of the {NG[1]}, {g1_uc} touch a strictly protected area on the map, which does not mean anything irregular.")
-bloco(f"<b>Um exemplo de leitura:</b> mancha 9, em Camboinhas. O NDVI foi de {br(m9['ndvi_2023'], 2)} em 2023 para {br(m9['ndvi_2026'], 2)} em 2026, e na imagem de alta resolução o terreno verde deu lugar a um condomínio em construção.",
-      f"<b>A reading example:</b> patch 9, in Camboinhas. NDVI went from {_en(m9['ndvi_2023'], 2)} in 2023 to {_en(m9['ndvi_2026'], 2)} in 2026, and on the high-resolution image the green plot gave way to a residential complex under construction.")
-bloco("<b>Isto não é denúncia.</b> O satélite e a imagem de alta resolução mostram que houve construção ou obra, não se havia licença ou autorização. Pode ser obra pública ou empreendimento licenciado. Aparecer dentro de proteção integral no mapa também não significa irregularidade, e nada aqui aponta responsável.",
-      "<b>This is not an accusation.</b> The satellite and high-resolution imagery show that construction or works took place, not whether permits were granted. It may be public works or a licensed development. Falling inside a strictly protected area on the map does not mean anything irregular either, and nothing here points to anyone responsible.")
 for m in G[1]:
     i = int(m["id"])
     texto(f"{br(m['area_ha'], 2)} ha", f"{_en(m['area_ha'], 2)} ha")
@@ -92,11 +78,7 @@ for m in G[1]:
     for ano in (2019, 2026):
         texto(f"Mancha {i} no inverno de {ano}", f"Patch {i} in winter {ano}")
 bloco('Outras <em>construções confirmadas</em>', 'Other <em>confirmed constructions</em>')
-texto("Aqui entram as demais construções e obras públicas confirmadas em alta resolução, em que o índice de vegetação já voltou a subir em parte da área ou a mancha some com um corte mais exigente.",
-      "This list holds the other constructions and public works confirmed on high-resolution imagery where the vegetation index has partly risen again or the patch disappears under a stricter threshold.")
 texto(TIT2, f"Other confirmed constructions: {NG[2]} patches, {_en(HA[2])} ha")
-texto(f"As outras {NG[3]} manchas detectadas pelo satélite ({len(SOLO)} de solo exposto ou pátio sem edificação clara, {len(SECA)} de vegetação seca, morta ou roçada e {SINT} troca de gramado por grama sintética) ficam fora dos mapas e totais, mas constam no CSV para conferência.",
-      f"The other {NG[3]} satellite-detected patches ({len(SOLO)} of bare soil or yards without clear buildings, {len(SECA)} of dried, dead or mowed vegetation and {SINT} natural-to-synthetic turf swap) are left out of the maps and totals, but remain in the CSV for inspection.")
 for pt, en in (("Nº", "No."), ("Bairro", "Neighbourhood"), ("Área", "Area"), ("Nativa 2019 (MapBiomas)", "Native 2019 (MapBiomas)"), ("Nativa (INEA)", "Native (INEA)"), ("O que se vê (e nota do satélite)", "What is visible (and satellite note)"), ("Local", "Location"), ("mapa", "map")):
     texto(pt, en)
 MOTIVOS = {"o índice já volta a subir": "index already rising again",
@@ -117,8 +99,6 @@ def lista_en(ids):
 
 
 nat_g1_en = f"patch {lista_en(NAT['ambos_grupo1'])}" if len(NAT["ambos_grupo1"]) == 1 else f"patches {lista_en(NAT['ambos_grupo1'])}"
-texto(f"Comparei dois mapas. Nos dois, {len(NAT['ambos'])} das {NV} construções tinham metade ou mais da área sobre vegetação nativa: {lista(NAT['ambos'])}.",
-      f"I compared two maps. On both, {len(NAT['ambos'])} of the {NV} constructions had half or more of their area on native vegetation: {lista_en(NAT['ambos'])}.")
 bloco(f"MapBiomas, mapa de 2019: <b>{NAT['mapbiomas_2019']} manchas</b>", f"MapBiomas, 2019 map: <b>{NAT['mapbiomas_2019']} patches</b>")
 bloco(f"INEA, 1:25.000: <b>{NAT['inea']} manchas</b>", f"INEA, 1:25,000: <b>{NAT['inea']} patches</b>")
 bloco(f"nos dois e no grupo de sinal mais forte: <b>{nat_g1_lbl}</b>", f"on both and in the strongest-signal group: <b>{nat_g1_en}</b>")
@@ -150,8 +130,6 @@ texto("Hectares e número de construções confirmadas. Bairros do Censo 2022.",
 for _b, n, h in R["por_bairro_validas"][:8]:
     texto(f"{br(h)} ha · {n}", f"{_en(h)} ha · {n}")
 bloco('O resultado <em>muda</em> com o corte', 'The result <em>changes</em> with the threshold')
-texto("O tamanho da queda que entra na conta é uma escolha, e ela pesa. Área de pixels que tinham vegetação antes e continuaram baixos em 2025 e em 2026, ainda sem descartar as manchas pequenas:",
-      "How large a drop must be to count is a choice, and it matters. Area of pixels that had vegetation before and stayed low in 2025 and 2026, before small patches are discarded:")
 bloco(f"queda de 0,15 ou mais: <b>{br(s['-0.15'])} ha</b>", f"drop of 0.15 or more: <b>{_en(s['-0.15'])} ha</b>")
 bloco(f"queda de 0,20 ou mais (a usada aqui): <b>{br(s['-0.2'])} ha</b>", f"drop of 0.20 or more (used here): <b>{_en(s['-0.2'])} ha</b>")
 bloco(f"queda de 0,25 ou mais: <b>{br(s['-0.25'])} ha</b>", f"drop of 0.25 or more: <b>{_en(s['-0.25'])} ha</b>")
@@ -196,6 +174,36 @@ texto("Exercício acadêmico, sem responsabilidade técnica. A lista mostra onde
       "Academic exercise, without technical liability. The list shows where imagery indicates construction and accuses no one.")
 texto("Fechar", "Close")
 texto("Imagem ampliada", "Enlarged image")
+
+# textos explicativos definidos no passo 4
+bloco(LEAD, f'I wanted to find where Niterói had vegetation and now has buildings or works. I compared satellite images from 2019 to 2026 and then looked at each place up close.')
+bloco(K1, f'places with construction or works. The satellite flagged {R["manchas"]}, and the other {NG[3]} were left out')
+bloco(K2, f'is their total area, close to {CAMPOS} football pitches')
+bloco(K3, f'are the firmest cases, totalling {_en(HA[1])} ha')
+bloco(K4, f'still show up when I change the rules of the calculation')
+bloco(T_UM, f'The study in <em>one minute</em>')
+bloco(H_NDVI, f'How does a satellite see vegetation?')
+bloco(P_NDVI, f'For each 10 metre square I calculated NDVI, a vegetation index. Living plants reflect a lot of infrared and absorb red light. So dense forest sits near 0.8, while roofs, asphalt and soil sit far below. When the number drops sharply and does not recover, something changed on the ground.')
+bloco(H_PASSOS, f'How I got to {NV}')
+bloco(L1, f'I gathered winter images of every year from 2019 to 2026, on {cenas_n} low-cloud dates.')
+bloco(L2, f'I marked where there was vegetation in 2019 to 2021 and the index dropped and stayed low in 2025 and 2026. That gave {R["manchas"]} patches.')
+bloco(L3, f'I checked each patch in high resolution, comparing the City Hall’s 2019 aerial photo with a recent Esri image.')
+bloco(L4, f'I kept the {NV} where construction or works are visible.')
+bloco(H_NAO, f'What the number does not say')
+bloco(N1, f'It is not the total number of works in Niterói. Works under 0.25 ha (about a third of a football pitch), on land that had no vegetation to begin with, or hidden under the trees are left out.')
+bloco(N2, f'It does not say whether the works are legal or who carried them out. Permits were not assessed, and there are both public and private works.')
+bloco(N3, f'Land that was only cleared or excavated was left out. Deciding what counts as construction was a visual reading, with borderline cases such as a paved yard.')
+bloco(N4, f'The recent image used for the check is from September 2025 or January 2026.')
+bloco(H_MAPA, f'How to read the map')
+bloco(P_MAPA, f'Drag the bar to compare with 2019. The buttons change what appears on the other side: the 2026 image, the marked constructions or the index difference, where red is a drop and green is a gain.')
+bloco(DENUNCIA, f'<b>This is not an accusation.</b> The images show that construction or works took place, not whether there was a permit. It may be public works or a licensed development. Appearing in a protected area on the map does not mean anything irregular either, and nothing here points to anyone responsible.')
+bloco(G1_INTRO, f'These are the firmest cases: the index has not risen again and the patch still shows up under stricter rules.')
+bloco(FOTOS, f'The card photos come from the Sentinel-2 satellite, at 10 metres per pixel, which is why they look blurry. The bold sentence describes what I saw on the high-resolution image. Each card links to the place on Google Maps.')
+bloco(EXEMPLO, f'<b>A reading example:</b> patch 9, in Camboinhas. The index went from {_en(m9["ndvi_2023"], 2)} in 2023 to {_en(m9["ndvi_2026"], 2)} in 2026. On the high-resolution image, the vegetated plot became a residential complex under construction.')
+bloco(G2_INTRO, f'These are the other constructions. Here the index has already risen again over part of the area, or the patch disappears under stricter rules.')
+bloco(FORA, f'Another {NG[3]} patches were left out of the maps and totals: {len(SOLO)} of bare soil or yards without clear buildings, {len(SECA)} of dried, dead or mowed vegetation and {SINT} lawn turned into synthetic turf. All are in the CSV.')
+bloco(NATIVA, f'Native vegetation is what belongs to the region, such as the Atlantic Forest, not lawns or gardens. I overlaid the patches with two maps. On both, {len(NAT["ambos"])} of the {NV} constructions had half or more of their area on native vegetation: {lista_en(NAT["ambos"])}.')
+bloco(CORTE, f'How far the index must drop to count is a choice, and it weighs on the result. This is the area that dropped and stayed low, before small patches are discarded:')
 
 _pag = {"titulo": "Where was there construction over vegetation in Niterói? · Amanda M. P. Rodrigues",
         "aviso": "Map sheets and downloadable files are in Portuguese.", "blocos": blocos, "textos": textos}
