@@ -1,0 +1,23 @@
+﻿num;leitura;conferencia;bairro;area_ha;o_que_se_ve;ndvi_2019;ndvi_2020;ndvi_2021;ndvi_2022;ndvi_2023;ndvi_2024;ndvi_2025;ndvi_2026;latitude;longitude
+F1;construção;sim;Largo da Batalha;0,91;Terreno com mato virou três torres;0,67;0,27;0,14;0,07;0,05;0,05;0,05;0,1;-22.905417;-43.067345
+F2;construção;sim;Várzea das Moças;0,72;Campo ao lado da rodovia virou área pavimentada com prédios;0,72;0,22;0,06;0,09;0,09;0,13;0,12;0,15;-22.901617;-42.961180
+F3;construção;sim;Boa Viagem;0,69;Encosta arborizada virou canteiro de um prédio grande;0,76;0,45;0,45;0,45;0,33;0,1;0,1;0,08;-22.907433;-43.129256
+F4;construção;sim;Cubango;0,52;Terreno com mato ralo virou torres;0,7;0,3;0,47;0,15;0,13;0,09;0,08;0,14;-22.893733;-43.099911
+F5;construção;sim;Vila Progresso;0,46;Gramado virou canteiro de obra;0,71;0,33;0,32;0,32;0,23;0,21;0,17;0,15;-22.885966;-43.029522
+F6;construção;sim;Camboinhas;0,43;Gramado virou um condomínio de prédios baixos;0,65;0,51;0,15;0,12;0,11;0,12;0,12;0,12;-22.961174;-43.053324
+F7;construção;sim;Sapê;0,4;Mata ao lado da estrada virou casa com piscina;0,86;0,68;0,44;0,81;0,77;0,47;0,29;0,45;-22.891962;-43.045405
+F8;construção;sim;Baldeador;0,37;Terreno com mato virou obra de prédios;0,57;0,41;0,48;0,56;0,63;0,51;0,04;0,03;-22.870677;-43.068743
+;dúvida;;Serra Grande;0,34;Terreno virou pátio com materiais, sem construção clara;0,68;0,17;0,16;0,55;0,63;0,16;0,09;0,14;-22.925156;-43.009511
+F9;construção;em parte;Itaipu;0,34;Árvores deram lugar a uma casa;0,67;0,68;0,4;0,33;0,36;0,29;0,29;0,32;-22.958746;-43.030953
+F10;construção;em parte;Engenho do Mato;0,33;Árvores deram lugar a uma casa maior com piscina;0,71;0,6;0,54;0,59;0,47;0,39;0,38;0,38;-22.928434;-43.005347
+;dúvida;;Rio do Ouro;0,33;Terra mexida com estruturas pequenas na borda;0,77;0,69;0,17;0,14;0,15;0,27;0,37;0,47;-22.911924;-42.991668
+F11;construção;em parte;Engenho do Mato;0,32;Campo ganhou um galpão;0,77;0,69;0,68;0,74;0,43;0,28;0,42;0,49;-22.929650;-42.989626
+F12;construção;sim;Engenho do Mato;0,3;Mata de esquina virou construção comprida;0,79;0,53;0,15;0,17;0,08;0,12;0,14;0,19;-22.936051;-43.011933
+F13;construção;em parte;Piratininga;0,3;Terreno com mato ganhou uma casa;0,66;0,58;0,51;0,31;0,31;0,31;0,3;0,32;-22.951061;-43.085576
+F14;construção;em parte;Santo Antônio;0,3;Terreno em terraplenagem virou condomínio;0,59;0,67;0,52;0,13;0,12;0,1;0,1;0,12;-22.943826;-43.047643
+F15;construção;sim;Serra Grande;0,27;Trecho de árvores ganhou construções e piscina;0,74;0,67;0,6;0,55;0,49;0,43;0,41;0,49;-22.919887;-43.005400
+;sem construção;;Charitas;0,27;Vegetação removida em pedreira, sem construção;0,69;0,59;0,24;0,13;0,16;0,13;0,06;0,13;-22.937882;-43.106365
+F16;construção;em parte;Itaipu;0,27;Mata virou rua nova com casas;0,7;0,69;0,39;0,36;0,39;0,3;0,24;0,23;-22.949030;-43.044692
+F17;construção;sim;Matapaca;0,26;Terreno com mato ganhou várias casas;0,82;0,74;0,41;0,51;0,53;0,58;0,39;0,49;-22.897956;-43.046782
+F18;construção;em parte;Matapaca;0,25;Mata ao lado de via nova virou obra;0,85;0,46;0,31;0,55;0,61;0,58;0,34;0,32;-22.896354;-43.040840
+F19;construção;em parte;Itaipu;0,25;Árvores deram lugar a casas;0,79;0,8;0,73;0,48;0,45;0,33;0,29;0,37;-22.952967;-43.023325

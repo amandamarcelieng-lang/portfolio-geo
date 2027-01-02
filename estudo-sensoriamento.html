@@ -99,7 +99,7 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <h2>Entenda em <em>um minuto</em></h2>
 <div class="two">
 <div><h3>Como o satélite enxerga vegetação?</h3><p>Para cada quadrado de 10 metros calculei o NDVI, um índice de vegetação. Planta viva reflete muito infravermelho e absorve o vermelho. Por isso mata densa fica perto de 0,8, e telhado, asfalto ou terra ficam bem abaixo. Quando o número cai muito e não volta, algo mudou no chão.</p><h3>Como cheguei aos 44</h3><ol><li>Juntei imagens de inverno de cada ano, de 2019 a 2026, em 40 datas com pouca nuvem.</li><li>Marquei onde havia vegetação em 2019 a 2021 e o índice caiu e seguiu baixo em 2025 e 2026. Saíram 61 manchas.</li><li>Cada mancha foi conferida em alta resolução com apoio de IA, comparando a foto aérea de 2019 da Prefeitura com uma imagem recente da Esri.</li><li>Entram as 44 em que dá para ver construção ou obra.</li></ol></div>
-<div><h3>O que o número não diz</h3><ul><li>Não é o total de obras de Niterói. Obra menor que 0,25 ha (cerca de um terço de um campo de futebol), em terreno que já não tinha vegetação ou escondida sob as árvores fica de fora.</li><li>Não diz se a obra é regular nem quem fez. Licença não foi avaliada, e há obra pública e particular.</li><li>Terreno só limpo ou escavado ficou fora. Decidir o que é construção foi uma leitura visual, com casos de fronteira, como pátio pavimentado.</li><li>A imagem recente usada na conferência é de setembro de 2025 ou janeiro de 2026.</li></ul><h3>Como ler o mapa</h3><p>Arraste a barra para comparar com 2019. Os botões trocam o que aparece do outro lado: a imagem de 2026, as construções marcadas ou a diferença do índice, em que vermelho é queda e verde é ganho.</p></div>
+<div><h3>O que o número não diz</h3><ul><li>Não é o total de obras de Niterói. Obra menor que 0,25 ha (cerca de um terço de um campo de futebol), em terreno que já não tinha vegetação ou escondida sob as árvores fica de fora. Também escaparam <a href="#fora">terrenos limpos logo no começo do período</a>.</li><li>A área somada é a das manchas onde o verde sumiu, e não a área construída. A obra pode ocupar só parte da mancha ou passar dela.</li><li>Não diz se a obra é regular nem quem fez. Licença não foi avaliada, e há obra pública e particular.</li><li>Terreno só limpo ou escavado ficou fora. Decidir o que é construção foi uma leitura visual, com casos de fronteira, como pátio pavimentado.</li><li>A imagem recente usada na conferência é de setembro de 2025 ou janeiro de 2026.</li></ul><h3>Como ler o mapa</h3><p>Arraste a barra para comparar com 2019. Os botões trocam o que aparece do outro lado: a imagem de 2026, as construções marcadas ou a diferença do índice, em que vermelho é queda e verde é ganho.</p></div>
 </div></div></div></section>
 <section class="band"><div class="in"><div class="card">
 <div class="seg" role="group" aria-label="O que comparar com 2019">
@@ -108,8 +108,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <button type="button" data-k="diferenca" aria-pressed="false">Diferença</button>
 </div>
 <div class="viewer">
-<img id="base" src="estudos/sensoriamento-remoto-niteroi/web/antes_2019.jpg?v=14" alt="Niterói vista pelo Sentinel-2 no inverno de 2019">
-<img id="over" src="estudos/sensoriamento-remoto-niteroi/web/depois_2026.jpg?v=14" alt="Camada comparada com a imagem de 2019">
+<img id="base" src="estudos/sensoriamento-remoto-niteroi/web/antes_2019.jpg?v=18" alt="Niterói vista pelo Sentinel-2 no inverno de 2019">
+<img id="over" src="estudos/sensoriamento-remoto-niteroi/web/depois_2026.jpg?v=18" alt="Camada comparada com a imagem de 2019">
 <div class="linha" id="linha"></div><div class="bola" id="bola">↔</div>
 <div class="hud" style="left:10px">Inverno de 2019</div><div class="hud" style="right:10px" id="hud">Inverno de 2026</div>
 <input id="arraste" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar">
@@ -128,8 +128,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <div class="lista"><article class="card mc">
 <div class="mh"><span class="num">9</span><div><b>Camboinhas</b><small>0,83 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha09_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha09_2019.jpg?v=14" loading="lazy" alt="Mancha 9 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha09_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha09_2026.jpg?v=14" loading="lazy" alt="Mancha 9 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha09_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha09_2019.jpg?v=18" loading="lazy" alt="Mancha 9 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha09_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha09_2026.jpg?v=18" loading="lazy" alt="Mancha 9 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Condomínio em construção, com fundações, lajes e prédios subindo.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 78% no INEA</p>
@@ -138,8 +138,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">10</span><div><b>Centro</b><small>0,78 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha10_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha10_2019.jpg?v=14" loading="lazy" alt="Mancha 10 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha10_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha10_2026.jpg?v=14" loading="lazy" alt="Mancha 10 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha10_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha10_2019.jpg?v=18" loading="lazy" alt="Mancha 10 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha10_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha10_2026.jpg?v=18" loading="lazy" alt="Mancha 10 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Cúpula branca nova e pátio pavimentado onde havia terreno com vegetação.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
@@ -148,8 +148,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">11</span><div><b>Centro</b><small>0,75 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha11_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha11_2019.jpg?v=14" loading="lazy" alt="Mancha 11 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha11_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha11_2026.jpg?v=14" loading="lazy" alt="Mancha 11 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha11_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha11_2019.jpg?v=18" loading="lazy" alt="Mancha 11 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha11_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha11_2026.jpg?v=18" loading="lazy" alt="Mancha 11 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Grande galpão de cobertura branca e pátio pavimentado novos.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
@@ -158,8 +158,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">15</span><div><b>Maria Paula</b><small>0,53 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha15_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha15_2019.jpg?v=14" loading="lazy" alt="Mancha 15 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha15_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha15_2026.jpg?v=14" loading="lazy" alt="Mancha 15 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha15_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha15_2019.jpg?v=18" loading="lazy" alt="Mancha 15 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha15_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha15_2026.jpg?v=18" loading="lazy" alt="Mancha 15 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Grande galpão comercial com estacionamento pavimentado onde havia mata.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
@@ -168,8 +168,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">18</span><div><b>São Francisco</b><small>0,46 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha18_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha18_2019.jpg?v=14" loading="lazy" alt="Mancha 18 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha18_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha18_2026.jpg?v=14" loading="lazy" alt="Mancha 18 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha18_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha18_2019.jpg?v=18" loading="lazy" alt="Mancha 18 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha18_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha18_2026.jpg?v=18" loading="lazy" alt="Mancha 18 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Canteiro com fundação e laje de edificação nova no meio do quarteirão.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
@@ -178,8 +178,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">20</span><div><b>Engenho do Mato</b><small>0,44 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha20_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha20_2019.jpg?v=14" loading="lazy" alt="Mancha 20 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha20_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha20_2026.jpg?v=14" loading="lazy" alt="Mancha 20 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha20_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha20_2019.jpg?v=18" loading="lazy" alt="Mancha 20 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha20_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha20_2026.jpg?v=18" loading="lazy" alt="Mancha 20 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Novas edificações e pátio de obra onde havia terreno com mato baixo.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
@@ -188,8 +188,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">22</span><div><b>Vila Progresso</b><small>0,42 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha22_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha22_2019.jpg?v=14" loading="lazy" alt="Mancha 22 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha22_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha22_2026.jpg?v=14" loading="lazy" alt="Mancha 22 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha22_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha22_2019.jpg?v=18" loading="lazy" alt="Mancha 22 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha22_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha22_2026.jpg?v=18" loading="lazy" alt="Mancha 22 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Fileiras de painéis solares fotovoltaicos instaladas em clareira na mata.</p>
 <p class="selo sm">Vegetação nativa: 100% no MapBiomas 2019, 53% no INEA</p>
@@ -198,8 +198,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">23</span><div><b>Itacoatiara</b><small>0,41 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha23_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha23_2019.jpg?v=14" loading="lazy" alt="Mancha 23 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha23_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha23_2026.jpg?v=14" loading="lazy" alt="Mancha 23 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha23_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha23_2019.jpg?v=18" loading="lazy" alt="Mancha 23 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha23_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha23_2026.jpg?v=18" loading="lazy" alt="Mancha 23 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Casas novas com telhados claros e painéis solares construídas na mata.</p>
 <p class="selo sm">Vegetação nativa: 41% no MapBiomas 2019, 82% no INEA</p>
@@ -208,8 +208,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">26</span><div><b>Engenhoca</b><small>0,37 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha26_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha26_2019.jpg?v=14" loading="lazy" alt="Mancha 26 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha26_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha26_2026.jpg?v=14" loading="lazy" alt="Mancha 26 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha26_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha26_2019.jpg?v=18" loading="lazy" alt="Mancha 26 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha26_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha26_2026.jpg?v=18" loading="lazy" alt="Mancha 26 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Edificação nova de cobertura branca, passarela e pátio onde havia mata.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
@@ -218,8 +218,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">28</span><div><b>Baldeador</b><small>0,36 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha28_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha28_2019.jpg?v=14" loading="lazy" alt="Mancha 28 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha28_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha28_2026.jpg?v=14" loading="lazy" alt="Mancha 28 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha28_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha28_2019.jpg?v=18" loading="lazy" alt="Mancha 28 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha28_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha28_2026.jpg?v=18" loading="lazy" alt="Mancha 28 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Cobertura, estruturas e pátio de obra junto ao Terminal do Caramujo.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p><p class="selo sm">Em parte na área de obra pública: Terminal do Caramujo</p>
@@ -228,8 +228,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">29</span><div><b>Piratininga</b><small>0,36 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha29_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha29_2019.jpg?v=14" loading="lazy" alt="Mancha 29 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha29_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha29_2026.jpg?v=14" loading="lazy" alt="Mancha 29 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha29_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha29_2019.jpg?v=18" loading="lazy" alt="Mancha 29 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha29_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha29_2026.jpg?v=18" loading="lazy" alt="Mancha 29 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Edificação nova e pátio pavimentado onde havia terreno verde.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 45% no INEA</p>
@@ -238,8 +238,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">34</span><div><b>Serra Grande</b><small>0,31 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha34_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha34_2019.jpg?v=14" loading="lazy" alt="Mancha 34 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha34_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha34_2026.jpg?v=14" loading="lazy" alt="Mancha 34 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha34_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha34_2019.jpg?v=18" loading="lazy" alt="Mancha 34 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha34_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha34_2026.jpg?v=18" loading="lazy" alt="Mancha 34 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Casas e edificações novas entre a mata e o bairro.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
@@ -248,8 +248,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">36</span><div><b>Camboinhas</b><small>0,31 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha36_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha36_2019.jpg?v=14" loading="lazy" alt="Mancha 36 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha36_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha36_2026.jpg?v=14" loading="lazy" alt="Mancha 36 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha36_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha36_2019.jpg?v=18" loading="lazy" alt="Mancha 36 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha36_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha36_2026.jpg?v=18" loading="lazy" alt="Mancha 36 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Edifício novo construído no lugar de casa antiga com jardim (vizinha da mancha 9).</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 47% no INEA</p>
@@ -258,8 +258,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">45</span><div><b>Santo Antônio</b><small>0,29 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha45_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha45_2019.jpg?v=14" loading="lazy" alt="Mancha 45 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha45_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha45_2026.jpg?v=14" loading="lazy" alt="Mancha 45 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha45_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha45_2019.jpg?v=18" loading="lazy" alt="Mancha 45 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha45_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha45_2026.jpg?v=18" loading="lazy" alt="Mancha 45 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Condomínio de casas novas construídas no terreno todo.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 0% no INEA</p>
@@ -268,8 +268,8 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 </article><article class="card mc">
 <div class="mh"><span class="num">49</span><div><b>Itaipu</b><small>0,28 ha</small></div></div>
 <div class="par">
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha49_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha49_2019.jpg?v=14" loading="lazy" alt="Mancha 49 no inverno de 2019"><span>2019</span></a>
-<a href="estudos/sensoriamento-remoto-niteroi/web/mancha49_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha49_2026.jpg?v=14" loading="lazy" alt="Mancha 49 no inverno de 2026"><span>2026</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha49_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha49_2019.jpg?v=18" loading="lazy" alt="Mancha 49 no inverno de 2019"><span>2019</span></a>
+<a href="estudos/sensoriamento-remoto-niteroi/web/mancha49_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/web/mancha49_2026.jpg?v=18" loading="lazy" alt="Mancha 49 no inverno de 2026"><span>2026</span></a>
 </div>
 <p class="obs">Residências novas construídas na borda da mata.</p>
 <p class="selo sm">Vegetação nativa: 0% no MapBiomas 2019, 96% no INEA</p>
@@ -304,23 +304,35 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <p class="mut sm">Mudar o corte, o período ou a vegetação mínima leva o total bruto detectado pelo satélite de 40 a 87 manchas. Das 44 construções confirmadas, 16 aparecem em todas as variações.</p>
 <p class="mut sm">Por isso este é um exercício de leitura de mudança, não uma medida de quanto Niterói desmatou.</p></div>
 </div></section>
+<section class="band" id="fora" style="padding-top:0"><div class="in"><div class="card">
+<h2>O que o método <em>deixou passar</em></h2>
+<p>Conferindo um terreno em Camboinhas, vi que a área que virou construção era bem maior que o contorno marcado. Ele tem cerca de 0,46 ha, e o cálculo só tinha pego dois pedaços, de 0,14 e 0,06 ha, pequenos demais para entrar.</p>
+<p>O motivo está no “antes”, que é a mediana de 2019, 2020 e 2021. Quando o terreno é limpo já em 2020 ou 2021, essa mediana abaixa e a queda parece menor do que foi.</p>
+<p>Refiz o cálculo na cidade toda comparando só com 2019, e também com 2019 e 2020. Apareceram 22 manchas fora das originais, e a IA viu construção ou obra em 19. Conferi essas 19: <b>em todas há construção nova, somando 7,7 ha.</b></p>
+<p>Elas aparecem à parte: as 44 construções e os 20,3 ha do estudo não mudaram.</p>
+<figure style="margin:14px auto 0;max-width:820px"><a href="estudos/sensoriamento-remoto-niteroi/fora_do_mapa/web/mapa.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/fora_do_mapa/web/mapa.jpg?v=18" loading="lazy" style="display:block;width:100%;border-radius:12px;border:1px solid #d5e0ec" alt="Mapa de Niterói com as construções do estudo e os terrenos que ficaram de fora"></a><figcaption class="mut sm" style="margin-top:6px">Em laranja, as 44 construções do estudo. Em rosa, os 19 terrenos que ficaram de fora.</figcaption></figure>
+<h3>Até onde vale</h3><ul><li>A primeira leitura foi da IA e depois conferi cada um. Em 2 eu tinha marcado que já existia em 2019 e mudei depois de olhar de novo com a IA. Não foi uma conferência às cegas.</li><li>A área é a da mancha onde o verde sumiu, não o tamanho da obra. Em 8 dos 19, só parte do contorno foi construída, e há obra que passa do contorno.</li><li>Também não é a lista completa. Áreas menores que 0,25 ha, ou já sem vegetação em 2019, continuam fora.</li><li>Em 13 dos 19, o índice já estava abaixo de 0,50 em 2020 ou 2021.</li><li>Trocar o “antes” só por 2019 não resolve: 2 das 44 construções do estudo deixariam de aparecer.</li><li>Construção nova não indica irregularidade. A imagem recente usada na leitura é da Esri World Imagery e não é reproduzida aqui.</li></ul>
+<details class="grupo"><summary>Os 19 terrenos</summary><div class="rolar"><table><thead><tr><th>Nº</th><th>Bairro</th><th>Área</th><th>O que se vê</th><th>Construção no contorno</th><th>Local</th></tr></thead><tbody><tr><td>F1</td><td>Largo da Batalha</td><td>0,91 ha</td><td>Terreno com mato virou três torres</td><td>Sim</td><td><a href="https://www.google.com/maps?q=-22.905417,-43.067345&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F2</td><td>Várzea das Moças</td><td>0,72 ha</td><td>Campo ao lado da rodovia virou área pavimentada com prédios</td><td>Sim</td><td><a href="https://www.google.com/maps?q=-22.901617,-42.961180&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F3</td><td>Boa Viagem</td><td>0,69 ha</td><td>Encosta arborizada virou canteiro de um prédio grande</td><td>Sim</td><td><a href="https://www.google.com/maps?q=-22.907433,-43.129256&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F4</td><td>Cubango</td><td>0,52 ha</td><td>Terreno com mato ralo virou torres</td><td>Sim</td><td><a href="https://www.google.com/maps?q=-22.893733,-43.099911&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F5</td><td>Vila Progresso</td><td>0,46 ha</td><td>Gramado virou canteiro de obra</td><td>Sim</td><td><a href="https://www.google.com/maps?q=-22.885966,-43.029522&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F6</td><td>Camboinhas</td><td>0,43 ha</td><td>Gramado virou um condomínio de prédios baixos</td><td>Sim</td><td><a href="https://www.google.com/maps?q=-22.961174,-43.053324&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F7</td><td>Sapê</td><td>0,40 ha</td><td>Mata ao lado da estrada virou casa com piscina</td><td>Sim</td><td><a href="https://www.google.com/maps?q=-22.891962,-43.045405&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F8</td><td>Baldeador</td><td>0,37 ha</td><td>Terreno com mato virou obra de prédios</td><td>Sim</td><td><a href="https://www.google.com/maps?q=-22.870677,-43.068743&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F9</td><td>Itaipu</td><td>0,34 ha</td><td>Árvores deram lugar a uma casa</td><td>Só em parte</td><td><a href="https://www.google.com/maps?q=-22.958746,-43.030953&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F10</td><td>Engenho do Mato</td><td>0,33 ha</td><td>Árvores deram lugar a uma casa maior com piscina</td><td>Só em parte</td><td><a href="https://www.google.com/maps?q=-22.928434,-43.005347&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F11</td><td>Engenho do Mato</td><td>0,32 ha</td><td>Campo ganhou um galpão</td><td>Só em parte</td><td><a href="https://www.google.com/maps?q=-22.929650,-42.989626&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F12</td><td>Engenho do Mato</td><td>0,30 ha</td><td>Mata de esquina virou construção comprida</td><td>Sim</td><td><a href="https://www.google.com/maps?q=-22.936051,-43.011933&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F13</td><td>Piratininga</td><td>0,30 ha</td><td>Terreno com mato ganhou uma casa</td><td>Só em parte</td><td><a href="https://www.google.com/maps?q=-22.951061,-43.085576&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F14</td><td>Santo Antônio</td><td>0,30 ha</td><td>Terreno em terraplenagem virou condomínio</td><td>Só em parte</td><td><a href="https://www.google.com/maps?q=-22.943826,-43.047643&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F15</td><td>Serra Grande</td><td>0,27 ha</td><td>Trecho de árvores ganhou construções e piscina</td><td>Sim</td><td><a href="https://www.google.com/maps?q=-22.919887,-43.005400&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F16</td><td>Itaipu</td><td>0,27 ha</td><td>Mata virou rua nova com casas</td><td>Só em parte</td><td><a href="https://www.google.com/maps?q=-22.949030,-43.044692&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F17</td><td>Matapaca</td><td>0,26 ha</td><td>Terreno com mato ganhou várias casas</td><td>Sim</td><td><a href="https://www.google.com/maps?q=-22.897956,-43.046782&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F18</td><td>Matapaca</td><td>0,25 ha</td><td>Mata ao lado de via nova virou obra</td><td>Só em parte</td><td><a href="https://www.google.com/maps?q=-22.896354,-43.040840&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>F19</td><td>Itaipu</td><td>0,25 ha</td><td>Árvores deram lugar a casas</td><td>Só em parte</td><td><a href="https://www.google.com/maps?q=-22.952967,-43.023325&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr></tbody></table></div></details>
+<div class="dl" style="margin-top:12px"><a href="estudos/sensoriamento-remoto-niteroi/fora_do_mapa/AmandaRodrigues_SR_ForaDoMapa.zip?v=18" download>Projeto QGIS dos terrenos<small>ZIP com mapa e camadas</small></a><a href="estudos/sensoriamento-remoto-niteroi/fora_do_mapa/fora_do_mapa.csv?v=18" download>Lista das 22 manchas<small>CSV, com o índice de cada ano</small></a></div>
+<p class="mut sm">Detecção: Copernicus Sentinel, dados modificados. Foto de 2019: SIGeo Niterói. Limite e bairros: IBGE, Censo 2022. Lagoas: Overture Maps, © OpenStreetMap contributors. Consulta em 02/01/2027.</p>
+</div></div></section>
 <section class="band" id="piloto" style="padding-top:0"><div class="in"><div class="card">
 <h2>E se contar <em>toda construção?</em></h2>
 <p>O estudo acima só procura onde sumiu vegetação, em manchas de pelo menos 0,25 ha. Para ver o que falta para um inventário de construções, fiz um teste em um bairro inteiro, São Domingos, com 72 ha: a IA comparou a foto aérea de 2019 da Prefeitura com uma imagem recente em alta resolução, e eu conferi as 14 marcações.</p>
 <p><b>9 construções novas</b>, com cerca de 8.700 m² de telhado. Também apareceram 1 estrutura leve, 2 obras sem telhado e 2 casos de dúvida.</p>
 <style>.pil figure{margin:0}.pil img{width:100%;display:block;border-radius:12px;border:1px solid #d5e0ec}.pil figcaption{margin-top:6px}</style>
 <div class="two pil">
-<figure><a href="estudos/sensoriamento-remoto-niteroi/piloto/web/piloto_2019.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/piloto/web/piloto_2019.jpg?v=14" loading="lazy" alt="Mapa de São Domingos com as marcações sobre a foto aérea de 2019"></a><figcaption class="mut sm">A foto aérea de 2019, com o que mudou desde então marcado.</figcaption></figure>
-<figure><a href="estudos/sensoriamento-remoto-niteroi/piloto/web/piloto_2026.jpg?v=14" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/piloto/web/piloto_2026.jpg?v=14" loading="lazy" alt="Mapa de São Domingos com as marcações sobre o Sentinel-2 de 2026"></a><figcaption class="mut sm">Os mesmos contornos no Sentinel-2 de 2026. Com 10 m por pixel, a maioria quase não aparece.</figcaption></figure>
+<figure><a href="estudos/sensoriamento-remoto-niteroi/piloto/web/piloto_2019.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/piloto/web/piloto_2019.jpg?v=18" loading="lazy" alt="Mapa de São Domingos com as marcações sobre a foto aérea de 2019"></a><figcaption class="mut sm">A foto aérea de 2019, com o que mudou desde então marcado.</figcaption></figure>
+<figure><a href="estudos/sensoriamento-remoto-niteroi/piloto/web/piloto_2026.jpg?v=18" data-zoom><img src="estudos/sensoriamento-remoto-niteroi/piloto/web/piloto_2026.jpg?v=18" loading="lazy" alt="Mapa de São Domingos com as marcações sobre o Sentinel-2 de 2026"></a><figcaption class="mut sm">Os mesmos contornos no Sentinel-2 de 2026. Com 10 m por pixel, a maioria quase não aparece.</figcaption></figure>
 </div>
 <div class="two"><div><h3>O que o teste mostra</h3><ul><li>Das 9 construções novas, 8 são menores que 0,25 ha, o mínimo do estudo principal, e só 2 tocam uma de suas manchas. A maior, com cerca de 4.900 m², foi erguida sobretudo onde já havia pouca vegetação.</li><li>Comparar contornos de mapas não basta. Dos contornos atuais saíram 32 candidatas a construção nova, e só 11 caíram mesmo em construção nova.</li><li>A base de contornos atuais usada tem menos prédios no bairro (983) do que a da Prefeitura em 2019 (1.347). Sozinha, ela não serve para dizer o que existe hoje.</li><li>Foi preciso olhar o bairro inteiro: parte do que mudou não estava em nenhum contorno.</li></ul></div>
 <div><h3>Até onde vale</h3><ul><li>É um teste em um bairro só. Os números não valem para a cidade.</li><li>Não entraram ampliações, andares a mais nem construções com menos de uns 50 m².</li><li>4 contornos foram desenhados à mão sobre a imagem e são aproximados.</li><li>Conferi depois de ver a leitura da IA, então não foi uma conferência às cegas.</li><li>A imagem recente usada na comparação é da Esri World Imagery e não é reproduzida aqui. Construção nova não indica irregularidade.</li></ul></div></div>
 <details class="grupo"><summary>As 14 marcações</summary><div class="rolar"><table><thead><tr><th>Item</th><th>Leitura</th><th>O que é</th><th>Área aprox.</th><th>Local</th></tr></thead><tbody><tr><td>N01</td><td>Construção nova</td><td>Conjunto de módulos ao lado da pista</td><td>281 m²</td><td><a href="https://www.google.com/maps?q=-22.896775,-43.130902&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>N02</td><td>Construção nova</td><td>Prédio grande de cobertura branca</td><td>4.931 m²</td><td><a href="https://www.google.com/maps?q=-22.896866,-43.127882&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>N03</td><td>Construção nova</td><td>Prédio comprido junto à avenida</td><td>242 m²</td><td><a href="https://www.google.com/maps?q=-22.896373,-43.126827&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>N04</td><td>Construção nova</td><td>Prédio menor ao lado do N03</td><td>174 m²</td><td><a href="https://www.google.com/maps?q=-22.896416,-43.127062&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>N05</td><td>Construção nova</td><td>Torre em terreno antes limpo</td><td>578 m²</td><td><a href="https://www.google.com/maps?q=-22.898119,-43.128153&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>N06</td><td>Construção nova</td><td>Segunda torre no mesmo terreno</td><td>418 m²</td><td><a href="https://www.google.com/maps?q=-22.897948,-43.127948&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>N07</td><td>Construção nova</td><td>Estruturas ao lado do campo novo</td><td>178 m²</td><td><a href="https://www.google.com/maps?q=-22.897939,-43.128624&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>N08</td><td>Construção nova</td><td>Galpão comprido, no lugar de construções menores</td><td>460 m²</td><td><a href="https://www.google.com/maps?q=-22.900328,-43.130262&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>N09</td><td>Construção nova</td><td>Cobertura grande entre prédios altos</td><td>1.459 m²</td><td><a href="https://www.google.com/maps?q=-22.899971,-43.128324&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>L01</td><td>Estrutura leve</td><td>Estufas novas</td><td>183 m²</td><td><a href="https://www.google.com/maps?q=-22.900306,-43.133757&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>O01</td><td>Obra sem telhado</td><td>Campo, quadra e arquibancada novos</td><td>7.460 m²</td><td><a href="https://www.google.com/maps?q=-22.897496,-43.128963&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>O02</td><td>Obra sem telhado</td><td>Pátio e pisos novos junto ao prédio da UFF</td><td>2.004 m²</td><td><a href="https://www.google.com/maps?q=-22.899350,-43.134716&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>D01</td><td>Dúvida</td><td>Estrutura pequena ao lado da pista</td><td>144 m²</td><td><a href="https://www.google.com/maps?q=-22.896543,-43.130711&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr><tr><td>D02</td><td>Dúvida</td><td>Base de um prédio alto, sem ver bem</td><td>106 m²</td><td><a href="https://www.google.com/maps?q=-22.900382,-43.126874&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr></tbody></table></div></details>
-<div class="dl" style="margin-top:12px"><a href="estudos/sensoriamento-remoto-niteroi/piloto/AmandaRodrigues_SR_Piloto_SaoDomingos.zip?v=14">Projeto QGIS do piloto<small>ZIP com foto de 2019 e camadas</small></a><a href="estudos/sensoriamento-remoto-niteroi/piloto/piloto_sao_domingos.csv?v=14">Marcações do piloto<small>CSV</small></a></div>
+<div class="dl" style="margin-top:12px"><a href="estudos/sensoriamento-remoto-niteroi/piloto/AmandaRodrigues_SR_Piloto_SaoDomingos.zip?v=18">Projeto QGIS do piloto<small>ZIP com foto de 2019 e camadas</small></a><a href="estudos/sensoriamento-remoto-niteroi/piloto/piloto_sao_domingos.csv?v=18">Marcações do piloto<small>CSV</small></a></div>
 <p class="mut sm">Foto aérea: <a href="https://geo.niteroi.rj.gov.br/arcgis/rest/services/Imagens/Mosaico_2019_mapservice/MapServer">Mosaico 2019 do SIGeo Niterói</a>, <a href="https://www.sigeo.niteroi.rj.gov.br/pages/dados-abertos">uso livre com citação da fonte</a>. Contornos: <a href="https://docs.overturemaps.org/attribution/">© OpenStreetMap contributors, Overture Maps Foundation</a> (ODbL), com Google Open Buildings (CC BY 4.0) e Microsoft. Limite do bairro: IBGE, Censo 2022. Copernicus Sentinel, dados modificados. Consulta em 02/01/2027.</p>
 </div></div></section>
-<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs"><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeMudou.pdf?v=14" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeMudou.jpg?v=14" loading="lazy" alt="Prancha 01: Onde houve construção"><span>Prancha 01 · Onde houve construção</span></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.pdf?v=14" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.jpg?v=14" loading="lazy" alt="Prancha 02: Quanto mudou"><span>Prancha 02 · Quanto mudou</span></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.pdf?v=14" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.jpg?v=14" loading="lazy" alt="Prancha 03: Antes e depois do grupo 1"><span>Prancha 03 · Antes e depois do grupo 1</span></a></div></div></div></section>
-<section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl"><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeMudou.pdf?v=14" target="_blank" rel="noopener">Prancha 01<small>Onde houve construção, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.pdf?v=14" target="_blank" rel="noopener">Prancha 02<small>Quanto mudou, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.pdf?v=14" target="_blank" rel="noopener">Prancha 03<small>Antes e depois do grupo 1, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/qgis/dados/manchas.csv?v=14" download>Lista das manchas<small>Todas as 61 (com filtro de construção), CSV</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_ProjetoQGIS.zip?v=14" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs"><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeMudou.pdf?v=18" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeMudou.jpg?v=18" loading="lazy" alt="Prancha 01: Onde houve construção"><span>Prancha 01 · Onde houve construção</span></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.pdf?v=18" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.jpg?v=18" loading="lazy" alt="Prancha 02: Quanto mudou"><span>Prancha 02 · Quanto mudou</span></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.pdf?v=18" target="_blank" rel="noopener"><img src="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.jpg?v=18" loading="lazy" alt="Prancha 03: Antes e depois do grupo 1"><span>Prancha 03 · Antes e depois do grupo 1</span></a></div></div></div></section>
+<section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl"><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha01_OndeMudou.pdf?v=18" target="_blank" rel="noopener">Prancha 01<small>Onde houve construção, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha02_DiferencaNDVI.pdf?v=18" target="_blank" rel="noopener">Prancha 02<small>Quanto mudou, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_Prancha03_AntesDepois.pdf?v=18" target="_blank" rel="noopener">Prancha 03<small>Antes e depois do grupo 1, PDF A3</small></a><a href="estudos/sensoriamento-remoto-niteroi/qgis/dados/manchas.csv?v=18" download>Lista das manchas<small>Todas as 61 (com filtro de construção), CSV</small></a><a href="estudos/sensoriamento-remoto-niteroi/AmandaRodrigues_SR_ProjetoQGIS.zip?v=18" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>Onde entrou a <em>IA</em></h2>
 <div class="two">
 <div><h3>O que a IA fez neste estudo</h3><ul><li>Ajudou a escrever os scripts que baixam as imagens, calculam o índice e montam os mapas.</li><li>Comparou, mancha por mancha, a foto de 2019 com a imagem recente e descreveu o que aparece.</li><li>Ajudou a redigir os textos desta página.</li></ul><p>A IA também erra. Numa segunda revisão, três manchas com construção visível estavam fora (6, 26 e 46) e uma só com escavação estava dentro (41). As quatro foram corrigidas. Por isso a leitura dela precisa de conferência de uma pessoa, e de visita a campo quando a decisão importar.</p></div>
@@ -329,7 +341,7 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>Como foi feito e <em>até onde vale</em></h2>
 <ul>
 <li><b>Imagens.</b> Sentinel-2 L2A, de junho a setembro, 40 datas com pouca nuvem entre 2019 e 2026. De cada inverno entra a mediana dos pixels sem nuvem.</li>
-<li><b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de 2024 a 2026. Assim uma única data ruim não decide o resultado. Em 10 das construções confirmadas a queda já aparece em 2021, ainda dentro do período anterior. Nelas a mediana dos três anos tende a ficar com o valor de 2019 ou 2020, então a comparação continua valendo.</li>
+<li><b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de 2024 a 2026. Assim uma única data ruim não decide o resultado. Em 10 das construções confirmadas a queda já aparece em 2021, ainda dentro do período anterior. Isso tem um custo: quando o terreno é limpo cedo, a mediana dos três anos abaixa e a mudança pode escapar, como mostra <a href="#fora">o que o método deixou passar</a>.</li>
 <li><b>O que entra.</b> Pixel com NDVI de 0,50 ou mais no antes, queda de 0,20 ou mais, e ainda pelo menos 0,15 abaixo em 2025 e em 2026. Manchas menores que 0,25 ha ficam de fora.</li>
 <li><b>Filtro de construções confirmadas.</b> Todas as 61 manchas detectadas pelo satélite foram conferidas em alta resolução: a ortofoto de 2019 da Prefeitura (antes) e a Esri World Imagery de 20/09/2025 ou 28/01/2026 (depois). Apenas as 44 em que há construção ou obra claramente visível (incluindo obras públicas) entram nos mapas e totais. As outras 17 (11 de solo exposto ou pátio sem edificação clara, 5 de vegetação seca, morta ou roçada e 1 troca de gramado por grama sintética) ficam fora, mas seguem registradas no CSV. A conferência foi feita com apoio de IA sobre as imagens em alta resolução; não substitui visita a campo nem mede o que o método deixou de detectar.</li>
 <li><b>Dois grupos no mapa.</b> O grupo 1 reúne as construções cujo índice não voltou a subir e que seguem aparecendo com um corte mais exigente; o 2, as demais construções confirmadas. "Corte mais exigente" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. Das 44 construções confirmadas, 36 ficam inteiramente fora da proteção integral.</li>
@@ -342,11 +354,11 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
 <p class="mut sm">Exercício acadêmico, sem responsabilidade técnica. A lista mostra onde as imagens indicam construções e não acusa ninguém.</p>
 </div></div></section>
 <dialog id="zoom" aria-label="Imagem ampliada"><button type="button" aria-label="Fechar">✕</button><img alt=""></dialog>
-<script src="idioma/estudo-sensoriamento.js?v=14"></script>
+<script src="idioma/estudo-sensoriamento.js?v=18"></script>
 <script src="idioma.js?v=7"></script>
 <script>
 {
-const $=i=>document.getElementById(i),BASE="estudos/sensoriamento-remoto-niteroi/web/",V="?v=14";
+const $=i=>document.getElementById(i),BASE="estudos/sensoriamento-remoto-niteroi/web/",V="?v=18";
 const NOMES={depois_2026:"Inverno de 2026",manchas:"Construções confirmadas",diferenca:"Diferença de NDVI"};
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
   const k=b.dataset.k;$('over').src=BASE+k+'.jpg'+V;$('hud').textContent=NOMES[k];

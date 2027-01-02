@@ -150,8 +150,8 @@ bloco("Projeto QGIS<small>Camadas e pranchas (.zip)</small>", "QGIS project<smal
 bloco('Como foi feito e <em>até onde vale</em>', 'How it was done and <em>how far it holds</em>')
 bloco(f"<b>Imagens.</b> Sentinel-2 L2A, de junho a setembro, {cenas_n} datas com pouca nuvem entre 2019 e 2026. De cada inverno entra a mediana dos pixels sem nuvem.",
       f"<b>Images.</b> Sentinel-2 L2A, June to September, {cenas_n} low-cloud dates between 2019 and 2026. Each winter is the median of the cloud-free pixels.")
-bloco(f"<b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de 2024 a 2026. Assim uma única data ruim não decide o resultado. Em {desde_2021} das construções confirmadas a queda já aparece em 2021, ainda dentro do período anterior. Nelas a mediana dos três anos tende a ficar com o valor de 2019 ou 2020, então a comparação continua valendo.",
-      f"<b>Before and after.</b> Before is the median of 2019 to 2021. After is 2024 to 2026. This way one bad date does not decide the result. In {desde_2021} of the confirmed constructions the drop already shows in 2021, still inside the earlier period. There the three-year median tends to take the 2019 or 2020 value, so the comparison still holds.")
+bloco(f"<b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de 2024 a 2026. Assim uma única data ruim não decide o resultado. Em {desde_2021} das construções confirmadas a queda já aparece em 2021, ainda dentro do período anterior. Isso tem um custo: quando o terreno é limpo cedo, a mediana dos três anos abaixa e a mudança pode escapar, como mostra <a href=\"#fora\">o que o método deixou passar</a>.",
+      f"<b>Before and after.</b> Before is the median of 2019 to 2021. After is 2024 to 2026. This way one bad date does not decide the result. In {desde_2021} of the confirmed constructions the drop already shows in 2021, still inside the earlier period. This has a cost: when land is cleared early, the three-year median drops and the change can slip through, as shown in <a href=\"#fora\">what the method missed</a>.")
 bloco("<b>O que entra.</b> Pixel com NDVI de 0,50 ou mais no antes, queda de 0,20 ou mais, e ainda pelo menos 0,15 abaixo em 2025 e em 2026. Manchas menores que 0,25 ha ficam de fora.",
       "<b>What counts.</b> A pixel with NDVI of 0.50 or more before, a drop of 0.20 or more, and still at least 0.15 lower in both 2025 and 2026. Patches under 0.25 ha are left out.")
 bloco(f"<b>Filtro de construções confirmadas.</b> Todas as {R['manchas']} manchas detectadas pelo satélite foram conferidas em alta resolução: a ortofoto de 2019 da Prefeitura (antes) e a Esri World Imagery de 20/09/2025 ou 28/01/2026 (depois). Apenas as {CONSTR} em que há construção ou obra claramente visível (incluindo obras públicas) entram nos mapas e totais. As outras {NG[3]} ({len(SOLO)} de solo exposto ou pátio sem edificação clara, {len(SECA)} de vegetação seca, morta ou roçada e {SINT} troca de gramado por grama sintética) ficam fora, mas seguem registradas no CSV. A conferência foi feita com apoio de IA sobre as imagens em alta resolução; não substitui visita a campo nem mede o que o método deixou de detectar.",
@@ -190,7 +190,7 @@ bloco(L2, f'I marked where there was vegetation in 2019 to 2021 and the index dr
 bloco(L3, f'Each patch was checked in high resolution with AI assistance, comparing the City Hall’s 2019 aerial photo with a recent Esri image.')
 bloco(L4, f'The {NV} where construction or works are visible are counted.')
 bloco(H_NAO, f'What the number does not say')
-bloco(N1, f'It is not the total number of works in Niterói. Works under 0.25 ha (about a third of a football pitch), on land that had no vegetation to begin with, or hidden under the trees are left out.')
+bloco(N1, f'It is not the total number of works in Niterói. Works under 0.25 ha (about a third of a football pitch), on land that had no vegetation to begin with, or hidden under the trees are left out. <a href="#fora">Plots cleared right at the start of the period</a> also slipped through.')
 bloco(N2, f'It does not say whether the works are legal or who carried them out. Permits were not assessed, and there are both public and private works.')
 bloco(N3, f'Land that was only cleared or excavated was left out. Deciding what counts as construction was a visual reading, with borderline cases such as a paved yard.')
 bloco(N4, f'The recent image used for the check is from September 2025 or January 2026.')
@@ -253,6 +253,39 @@ for pt, en in (("Construção nova", "New building"), ("Estrutura leve", "Lightw
                ("Projeto QGIS do piloto", "Pilot QGIS project"), ("ZIP com foto de 2019 e camadas", "ZIP with the 2019 photo and layers"), ("Marcações do piloto", "Pilot markings"),
                ("Mapa de São Domingos com as marcações sobre a foto aérea de 2019", "Map of São Domingos with the markings on the 2019 aerial photo"),
                ("Mapa de São Domingos com as marcações sobre o Sentinel-2 de 2026", "Map of São Domingos with the markings on the 2026 Sentinel-2 image")):
+    texto(pt, en)
+
+# terrenos que o método deixou passar
+bloco(T_FORA, 'What the method <em>missed</em>')
+bloco(FO_1, f'While checking a plot in Camboinhas, I saw that the area that became construction was much larger than the marked outline. It is about {_en(FR["exemplo_ha"], 2)} ha, and the calculation had only caught two pieces, of {_en(FR["exemplo_pedacos_ha"][0], 2)} and {_en(FR["exemplo_pedacos_ha"][1], 2)} ha, too small to count.')
+bloco(FO_2, 'The reason lies in the “before”, which is the median of 2019, 2020 and 2021. When land is cleared as early as 2020 or 2021, that median drops and the fall looks smaller than it was.')
+_res = (f'{FR["construcao"]} have new construction' if FR["ja_existia"] else 'all of them have new construction') + f', {_en(FR["construcao_ha"])} ha in total.'
+bloco(FO_3, f'I ran the calculation again for the whole city comparing with 2019 only, and also with 2019 and 2020. {FR["novas"]} patches showed up outside the original ones, and AI saw construction or works in {FR["vistas_ia"]}. I checked those {FR["vistas_ia"]}: <b>{_res}</b>'
+      + (f' In the other {FR["ja_existia"]}, what is visible already existed in 2019.' if FR["ja_existia"] else ''))
+bloco(FO_4, f'They are shown separately: the {NV} constructions and the {_en(HV)} ha of the study have not changed.')
+bloco(FO_F, f'In orange, the {NV} constructions in the study. In pink, the {FR["construcao"]} plots that were left out.')
+bloco(T_FLIM, 'How far it holds')
+bloco(FO_L1, 'The first reading was done by AI and then I checked each one. '
+      + (f'In {FR["revistos"]} I had marked that it already existed in 2019 and changed after looking again with AI. ' if FR["revistos"] else '')
+      + 'It was not a blind check.')
+bloco(FO_L6, f'The area is that of the patch where the green disappeared, not the size of the works. In {FR["em_parte"]} of the {FR["construcao"]}, only part of the outline was built on, and some works extend beyond it.')
+if FORA_NUM:
+    bloco(FO_SAIU, f'{" and ".join(FORA_NUM)} were removed from the table because they already existed in 2019. They remain in the CSV.')
+bloco(N5, 'The total area is that of the patches where the green disappeared, not the built area. The works may take up only part of a patch or extend beyond it.')
+bloco(FO_L2, 'This is not the complete list either. Areas under 0.25 ha, or already without vegetation in 2019, are still left out.')
+bloco(FO_L3, f'In {FR["queda_cedo"]} of the {FR["construcao"]}, the index was already below 0.50 in 2020 or 2021.')
+bloco(FO_L4, f'Using only 2019 as the “before” does not solve it: {FR["publicadas_que_somem_com_2019"]} of the {NV} constructions in the study would no longer show up.')
+bloco(FO_L5, 'A new building does not imply any irregularity. The recent image used for the reading is Esri World Imagery and is not reproduced here.')
+bloco(T_FTAB, f'The {FR["construcao"]} plots')
+bloco(FO_FONTES, 'Detection: Copernicus Sentinel, modified data. 2019 photo: SIGeo Niterói. Boundary and neighbourhoods: IBGE, 2022 Census. Lagoons: Overture Maps, © OpenStreetMap contributors. Accessed 2 January 2027.')
+_vis = {r["o_que_se_ve"]: r["what_is_visible"] for r in csv.DictReader(open(os.path.join(FDIR, "leitura_fora_do_mapa.csv"), encoding="utf-8-sig"), delimiter=";")}
+for i in FC:
+    texto(i["o_que_se_ve"], _vis[i["o_que_se_ve"]])
+    _a = i["area_ha"].replace(",", ".")
+    texto(f"{br(_a, 2)} ha", f"{_en(_a, 2)} ha")
+for pt, en in (("O que se vê", "What is visible"), ("Construção no contorno", "Construction in the outline"), ("Sim", "Yes"), ("Só em parte", "Only partly"), ("Projeto QGIS dos terrenos", "QGIS project of the plots"), ("ZIP com mapa e camadas", "ZIP with map and layers"),
+               (f"Lista das {FR['novas']} manchas", f"List of the {FR['novas']} patches"), ("CSV, com o índice de cada ano", "CSV, with the index for each year"),
+               ("Mapa de Niterói com as construções do estudo e os terrenos que ficaram de fora", "Map of Niterói with the constructions in the study and the plots left out")):
     texto(pt, en)
 
 _pag = {"titulo": "Where was there construction over vegetation in Niterói? · Amanda M. P. Rodrigues",

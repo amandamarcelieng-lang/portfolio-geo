@@ -12,7 +12,7 @@ M = [{k: v if k == "bairro" else v.replace(",", ".") for k, v in r.items()}
 # observações da conferência visual, uma por mancha confirmada: [PT, EN]
 OBS = json.load(open(os.path.join(DADOS, "conferencia_visual.json"), encoding="utf-8"))
 REL = "estudos/sensoriamento-remoto-niteroi"
-V = "?v=14"
+V = "?v=18"
 
 
 def br(v, c=1):
@@ -135,6 +135,58 @@ SECAO_PILOTO = f"""<section class="band" id="piloto" style="padding-top:0"><div 
 </div></div></section>
 """
 
+# ---- terrenos que o método deixou passar (dados do passo 6) ----
+FDIR = os.path.join(EST, "fora_do_mapa")
+FR = json.load(open(os.path.join(FDIR, "resumo_fora_do_mapa.json"), encoding="utf-8"))
+FM = list(csv.DictReader(open(os.path.join(FDIR, "fora_do_mapa.csv"), encoding="utf-8-sig"), delimiter=";"))
+FC = [i for i in FM if i["conferencia"] in ("sim", "em parte")]
+assert len(FC) == FR["construcao"] and len(FM) == FR["novas"] and FR["construcao"] + FR["ja_existia"] == FR["vistas_ia"]
+FORA_NUM = [i["num"] for i in FM if i["conferencia"] == "já existia em 2019"]
+T_FORA = 'O que o método <em>deixou passar</em>'
+FO_1 = (f'Conferindo um terreno em Camboinhas, vi que a área que virou construção era bem maior que o contorno marcado. '
+        f'Ele tem cerca de {br(FR["exemplo_ha"], 2)} ha, e o cálculo só tinha pego dois pedaços, de {br(FR["exemplo_pedacos_ha"][0], 2)} e '
+        f'{br(FR["exemplo_pedacos_ha"][1], 2)} ha, pequenos demais para entrar.')
+FO_2 = ('O motivo está no “antes”, que é a mediana de 2019, 2020 e 2021. Quando o terreno é limpo já em 2020 ou 2021, '
+        'essa mediana abaixa e a queda parece menor do que foi.')
+FO_RES = (f'em {FR["construcao"]} há construção nova' if FR["ja_existia"] else 'em todas há construção nova') + f', somando {br(FR["construcao_ha"])} ha.'
+FO_3 = (f'Refiz o cálculo na cidade toda comparando só com 2019, e também com 2019 e 2020. Apareceram {FR["novas"]} manchas fora das originais, '
+        f'e a IA viu construção ou obra em {FR["vistas_ia"]}. Conferi essas {FR["vistas_ia"]}: <b>{FO_RES}</b>'
+        + (f' Nas outras {FR["ja_existia"]}, o que aparece já existia em 2019.' if FR["ja_existia"] else ''))
+FO_4 = f'Elas aparecem à parte: as {NV} construções e os {br(HV)} ha do estudo não mudaram.'
+FO_F = f'Em laranja, as {NV} construções do estudo. Em rosa, os {FR["construcao"]} terrenos que ficaram de fora.'
+T_FLIM = 'Até onde vale'
+FO_L1 = ('A primeira leitura foi da IA e depois conferi cada um. '
+         + (f'Em {FR["revistos"]} eu tinha marcado que já existia em 2019 e mudei depois de olhar de novo com a IA. ' if FR["revistos"] else '')
+         + 'Não foi uma conferência às cegas.')
+FO_L6 = (f'A área é a da mancha onde o verde sumiu, não o tamanho da obra. Em {FR["em_parte"]} dos {FR["construcao"]}, só parte do contorno foi construída, e há obra que passa do contorno.')
+FO_L2 = 'Também não é a lista completa. Áreas menores que 0,25 ha, ou já sem vegetação em 2019, continuam fora.'
+FO_L3 = f'Em {FR["queda_cedo"]} dos {FR["construcao"]}, o índice já estava abaixo de 0,50 em 2020 ou 2021.'
+FO_L4 = (f'Trocar o “antes” só por 2019 não resolve: {FR["publicadas_que_somem_com_2019"]} das {NV} construções do estudo deixariam de aparecer.')
+FO_L5 = 'Construção nova não indica irregularidade. A imagem recente usada na leitura é da Esri World Imagery e não é reproduzida aqui.'
+T_FTAB = f'Os {FR["construcao"]} terrenos'
+trf = "".join(f'<tr><td>{i["num"]}</td><td>{i["bairro"]}</td><td>{br(i["area_ha"].replace(",", "."), 2)} ha</td><td>{i["o_que_se_ve"]}</td><td>{"Sim" if i["conferencia"] == "sim" else "Só em parte"}</td>'
+              f'<td><a href="https://www.google.com/maps?q={i["latitude"]},{i["longitude"]}&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr>' for i in FC)
+FO_SAIU = f'{" e ".join(FORA_NUM)} saíram da tabela porque já existiam em 2019. Continuam no CSV.' if FORA_NUM else ''
+FO_NOTA = f'<p class="mut sm">{FO_SAIU}</p>' if FO_SAIU else ''
+FO_FONTES = ('Detecção: Copernicus Sentinel, dados modificados. Foto de 2019: SIGeo Niterói. Limite e bairros: IBGE, Censo 2022. '
+             'Lagoas: Overture Maps, © OpenStreetMap contributors. Consulta em 02/01/2027.')
+FO_ZIP = f'{REL}/fora_do_mapa/AmandaRodrigues_SR_ForaDoMapa.zip{V}'
+FO_CSV = f'{REL}/fora_do_mapa/fora_do_mapa.csv{V}'
+FO_MAPA = f'{REL}/fora_do_mapa/web/mapa.jpg{V}'
+SECAO_FORA = f"""<section class="band" id="fora" style="padding-top:0"><div class="in"><div class="card">
+<h2>{T_FORA}</h2>
+<p>{FO_1}</p>
+<p>{FO_2}</p>
+<p>{FO_3}</p>
+<p>{FO_4}</p>
+<figure style="margin:14px auto 0;max-width:820px"><a href="{FO_MAPA}" data-zoom><img src="{FO_MAPA}" loading="lazy" style="display:block;width:100%;border-radius:12px;border:1px solid #d5e0ec" alt="Mapa de Niterói com as construções do estudo e os terrenos que ficaram de fora"></a><figcaption class="mut sm" style="margin-top:6px">{FO_F}</figcaption></figure>
+<h3>{T_FLIM}</h3><ul><li>{FO_L1}</li><li>{FO_L6}</li><li>{FO_L2}</li><li>{FO_L3}</li><li>{FO_L4}</li><li>{FO_L5}</li></ul>
+<details class="grupo"><summary>{T_FTAB}</summary><div class="rolar"><table><thead><tr><th>Nº</th><th>Bairro</th><th>Área</th><th>O que se vê</th><th>Construção no contorno</th><th>Local</th></tr></thead><tbody>{trf}</tbody></table></div>{FO_NOTA}</details>
+<div class="dl" style="margin-top:12px"><a href="{FO_ZIP}" download>Projeto QGIS dos terrenos<small>ZIP com mapa e camadas</small></a><a href="{FO_CSV}" download>Lista das {FR["novas"]} manchas<small>CSV, com o índice de cada ano</small></a></div>
+<p class="mut sm">{FO_FONTES}</p>
+</div></div></section>
+"""
+
 head = open(os.path.join(REPO, "estudo-emergencia.html"), encoding="utf-8").read()
 goat = head[head.index("<script data-goatcounter"):head.index("</body>")]
 icone = head[head.index('<link rel="icon"'):head.index('<link rel="apple-touch-icon"')]
@@ -187,7 +239,8 @@ L2 = f'Marquei onde havia vegetação em 2019 a 2021 e o índice caiu e seguiu b
 L3 = f'Cada mancha foi conferida em alta resolução com apoio de IA, comparando a foto aérea de 2019 da Prefeitura com uma imagem recente da Esri.'
 L4 = f'Entram as {NV} em que dá para ver construção ou obra.'
 H_NAO = f'O que o número não diz'
-N1 = f'Não é o total de obras de Niterói. Obra menor que 0,25 ha (cerca de um terço de um campo de futebol), em terreno que já não tinha vegetação ou escondida sob as árvores fica de fora.'
+N1 = f'Não é o total de obras de Niterói. Obra menor que 0,25 ha (cerca de um terço de um campo de futebol), em terreno que já não tinha vegetação ou escondida sob as árvores fica de fora. Também escaparam <a href="#fora">terrenos limpos logo no começo do período</a>.'
+N5 = 'A área somada é a das manchas onde o verde sumiu, e não a área construída. A obra pode ocupar só parte da mancha ou passar dela.'
 N2 = f'Não diz se a obra é regular nem quem fez. Licença não foi avaliada, e há obra pública e particular.'
 N3 = f'Terreno só limpo ou escavado ficou fora. Decidir o que é construção foi uma leitura visual, com casos de fronteira, como pátio pavimentado.'
 N4 = f'A imagem recente usada na conferência é de setembro de 2025 ou janeiro de 2026.'
@@ -378,7 +431,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <h2>{T_UM}</h2>
 <div class="two">
 <div><h3>{H_NDVI}</h3><p>{P_NDVI}</p><h3>{H_PASSOS}</h3><ol><li>{L1}</li><li>{L2}</li><li>{L3}</li><li>{L4}</li></ol></div>
-<div><h3>{H_NAO}</h3><ul><li>{N1}</li><li>{N2}</li><li>{N3}</li><li>{N4}</li></ul><h3>{H_MAPA}</h3><p>{P_MAPA}</p></div>
+<div><h3>{H_NAO}</h3><ul><li>{N1}</li><li>{N5}</li><li>{N2}</li><li>{N3}</li><li>{N4}</li></ul><h3>{H_MAPA}</h3><p>{P_MAPA}</p></div>
 </div></div></div></section>
 <section class="band"><div class="in"><div class="card">
 <div class="seg" role="group" aria-label="O que comparar com 2019">
@@ -433,7 +486,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <p class="mut sm">Mudar o corte, o período ou a vegetação mínima leva o total bruto detectado pelo satélite de {min(var_n)} a {max(var_n)} manchas. Das {NV} construções confirmadas, {R['em_todas_variacoes']} aparecem em todas as variações.</p>
 <p class="mut sm">Por isso este é um exercício de leitura de mudança, não uma medida de quanto Niterói desmatou.</p></div>
 </div></section>
-{SECAO_PILOTO}<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs">{pranchas}</div></div></div></section>
+{SECAO_FORA}{SECAO_PILOTO}<section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs">{pranchas}</div></div></div></section>
 <section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl">{downloads}<a href="{REL}/qgis/dados/manchas.csv{V}" download>Lista das manchas<small>Todas as {R['manchas']} (com filtro de construção), CSV</small></a><a href="{REL}/AmandaRodrigues_SR_ProjetoQGIS.zip{V}" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>{T_IA}</h2>
 <div class="two">
@@ -443,7 +496,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>Como foi feito e <em>até onde vale</em></h2>
 <ul>
 <li><b>Imagens.</b> Sentinel-2 L2A, de junho a setembro, {cenas_n} datas com pouca nuvem entre 2019 e 2026. De cada inverno entra a mediana dos pixels sem nuvem.</li>
-<li><b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de 2024 a 2026. Assim uma única data ruim não decide o resultado. Em {desde_2021} das construções confirmadas a queda já aparece em 2021, ainda dentro do período anterior. Nelas a mediana dos três anos tende a ficar com o valor de 2019 ou 2020, então a comparação continua valendo.</li>
+<li><b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de 2024 a 2026. Assim uma única data ruim não decide o resultado. Em {desde_2021} das construções confirmadas a queda já aparece em 2021, ainda dentro do período anterior. Isso tem um custo: quando o terreno é limpo cedo, a mediana dos três anos abaixa e a mudança pode escapar, como mostra <a href="#fora">o que o método deixou passar</a>.</li>
 <li><b>O que entra.</b> Pixel com NDVI de 0,50 ou mais no antes, queda de 0,20 ou mais, e ainda pelo menos 0,15 abaixo em 2025 e em 2026. Manchas menores que 0,25 ha ficam de fora.</li>
 <li><b>Filtro de construções confirmadas.</b> Todas as {R['manchas']} manchas detectadas pelo satélite foram conferidas em alta resolução: a ortofoto de 2019 da Prefeitura (antes) e a Esri World Imagery de 20/09/2025 ou 28/01/2026 (depois). Apenas as {CONSTR} em que há construção ou obra claramente visível (incluindo obras públicas) entram nos mapas e totais. As outras {NG[3]} ({len(SOLO)} de solo exposto ou pátio sem edificação clara, {len(SECA)} de vegetação seca, morta ou roçada e {SINT} troca de gramado por grama sintética) ficam fora, mas seguem registradas no CSV. A conferência foi feita com apoio de IA sobre as imagens em alta resolução; não substitui visita a campo nem mede o que o método deixou de detectar.</li>
 <li><b>Dois grupos no mapa.</b> O grupo 1 reúne as construções cujo índice não voltou a subir e que seguem aparecendo com um corte mais exigente; o 2, as demais construções confirmadas. "Corte mais exigente" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. Das {NV} construções confirmadas, {fora_uc} ficam inteiramente fora da proteção integral.</li>
