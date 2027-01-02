@@ -88,9 +88,9 @@ for r in linhas:
     voltando = serie[-1] - min(serie) >= VOLTA
     resiste = all(fica[v][i] for v in EXIGENTES)
     vista = leitura[i]
-    if vista in ("duvidosa", "esperada"):
+    if vista != "construcao":
         grupo = 3
-    elif vista == "clara" and not voltando and resiste:
+    elif not voltando and resiste:
         grupo = 1
     else:
         grupo = 2

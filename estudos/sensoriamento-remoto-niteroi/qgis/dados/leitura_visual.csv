@@ -1,62 +1,62 @@
 ﻿id;leitura;o_que_se_ve;imagem_depois
-1;clara;vegetação retirada;28/01/2026
-2;clara;vegetação seca ou morta;28/01/2026
-3;clara;vegetação retirada;28/01/2026
-4;clara;vegetação seca ou morta;28/01/2026
-5;clara;vegetação retirada;28/01/2026
-6;clara;vegetação retirada;28/01/2026
-7;clara;vegetação retirada;28/01/2026
-8;clara;vegetação retirada;20/09/2025
-9;clara;vegetação retirada;28/01/2026
-10;clara;vegetação retirada;28/01/2026
-11;clara;vegetação retirada;28/01/2026
-12;clara;vegetação retirada;20/09/2025
-13;clara;vegetação retirada;28/01/2026
-14;clara;vegetação seca ou morta;28/01/2026
-15;clara;vegetação retirada;20/09/2025
-16;clara;vegetação retirada;20/09/2025
-17;clara;vegetação retirada;28/01/2026
-18;clara;vegetação retirada;28/01/2026
-19;clara;vegetação retirada;28/01/2026
-20;clara;vegetação retirada;20/09/2025
-21;clara;vegetação retirada;28/01/2026
-22;clara;vegetação retirada;28/01/2026
-23;clara;vegetação retirada;28/01/2026
-24;clara;vegetação retirada;28/01/2026
-25;clara;vegetação retirada;20/09/2025
-26;clara;vegetação retirada;28/01/2026
-27;clara;vegetação seca ou morta;28/01/2026
-28;clara;vegetação retirada;28/01/2026
-29;clara;vegetação retirada;28/01/2026
+1;construcao;construção confirmada;28/01/2026
+2;seca;vegetação seca, morta ou roçada;28/01/2026
+3;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
+4;seca;vegetação seca, morta ou roçada;28/01/2026
+5;construcao;construção confirmada;28/01/2026
+6;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
+7;construcao;construção confirmada;28/01/2026
+8;solo_sem_construcao;solo exposto ou pátio, sem construção clara;20/09/2025
+9;construcao;construção confirmada;28/01/2026
+10;construcao;construção confirmada;28/01/2026
+11;construcao;construção confirmada;28/01/2026
+12;construcao;construção confirmada;20/09/2025
+13;construcao;construção confirmada;28/01/2026
+14;seca;vegetação seca, morta ou roçada;28/01/2026
+15;construcao;construção confirmada;20/09/2025
+16;construcao;construção confirmada;20/09/2025
+17;construcao;construção confirmada;28/01/2026
+18;construcao;construção confirmada;28/01/2026
+19;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
+20;construcao;construção confirmada;20/09/2025
+21;construcao;construção confirmada;28/01/2026
+22;construcao;construção confirmada;28/01/2026
+23;construcao;construção confirmada;28/01/2026
+24;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
+25;construcao;construção confirmada;20/09/2025
+26;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
+27;seca;vegetação seca, morta ou roçada;28/01/2026
+28;construcao;construção confirmada;28/01/2026
+29;construcao;construção confirmada;28/01/2026
 30;esperada;gramado trocado por grama sintética;28/01/2026
-31;clara;vegetação retirada;28/01/2026
-32;clara;vegetação retirada;28/01/2026
-33;clara;vegetação retirada;28/01/2026
-34;clara;vegetação retirada;20/09/2025
-35;clara;vegetação retirada;28/01/2026
-36;clara;vegetação retirada;28/01/2026
-37;clara;vegetação retirada;28/01/2026
-38;clara;vegetação retirada;28/01/2026
-39;clara;vegetação retirada;20/09/2025
-40;clara;vegetação retirada;28/01/2026
-41;clara;vegetação retirada;28/01/2026
-42;clara;vegetação retirada;28/01/2026
-43;clara;vegetação retirada;28/01/2026
-44;clara;vegetação retirada;20/09/2025
-45;clara;vegetação retirada;28/01/2026
-46;clara;vegetação retirada;28/01/2026
-47;clara;vegetação retirada;28/01/2026
-48;clara;vegetação retirada;20/09/2025
-49;clara;vegetação retirada;28/01/2026
-50;clara;vegetação retirada;28/01/2026
-51;clara;vegetação retirada;28/01/2026
-52;clara;vegetação retirada;28/01/2026
-53;clara;vegetação retirada;20/09/2025
-54;clara;vegetação retirada;20/09/2025
-55;clara;vegetação retirada;28/01/2026
-56;clara;vegetação retirada;28/01/2026
-57;clara;vegetação retirada;28/01/2026
-58;clara;vegetação retirada;28/01/2026
-59;clara;vegetação retirada;28/01/2026
-60;clara;vegetação retirada;28/01/2026
-61;clara;vegetação retirada;28/01/2026
+31;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
+32;construcao;construção confirmada;28/01/2026
+33;construcao;construção confirmada;28/01/2026
+34;construcao;construção confirmada;20/09/2025
+35;seca;vegetação seca, morta ou roçada;28/01/2026
+36;construcao;construção confirmada;28/01/2026
+37;construcao;construção confirmada;28/01/2026
+38;construcao;construção confirmada;28/01/2026
+39;construcao;construção confirmada;20/09/2025
+40;construcao;construção confirmada;28/01/2026
+41;construcao;construção confirmada;28/01/2026
+42;construcao;construção confirmada;28/01/2026
+43;construcao;construção confirmada;28/01/2026
+44;solo_sem_construcao;solo exposto ou pátio, sem construção clara;20/09/2025
+45;construcao;construção confirmada;28/01/2026
+46;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
+47;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
+48;solo_sem_construcao;solo exposto ou pátio, sem construção clara;20/09/2025
+49;construcao;construção confirmada;28/01/2026
+50;construcao;construção confirmada;28/01/2026
+51;solo_sem_construcao;solo exposto ou pátio, sem construção clara;28/01/2026
+52;construcao;construção confirmada;28/01/2026
+53;solo_sem_construcao;solo exposto ou pátio, sem construção clara;20/09/2025
+54;construcao;construção confirmada;20/09/2025
+55;construcao;construção confirmada;28/01/2026
+56;construcao;construção confirmada;28/01/2026
+57;construcao;construção confirmada;28/01/2026
+58;construcao;construção confirmada;28/01/2026
+59;construcao;construção confirmada;28/01/2026
+60;construcao;construção confirmada;28/01/2026
+61;construcao;construção confirmada;28/01/2026

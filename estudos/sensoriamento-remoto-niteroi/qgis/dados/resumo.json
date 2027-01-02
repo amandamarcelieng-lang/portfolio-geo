@@ -528,37 +528,29 @@
  },
  "grupos": {
   "1": {
-   "manchas": 20,
-   "ha": 10.1
+   "manchas": 14,
+   "ha": 6.53
   },
   "2": {
-   "manchas": 40,
-   "ha": 18.85
+   "manchas": 28,
+   "ha": 12.48
   },
   "3": {
-   "manchas": 1,
-   "ha": 0.34
+   "manchas": 19,
+   "ha": 10.28
   }
  },
- "em_todas_variacoes": 24,
+ "em_todas_variacoes": 15,
  "nativa": {
-  "mapbiomas_2019": 9,
-  "inea": 19,
+  "mapbiomas_2019": 4,
+  "inea": 11,
   "ambos": [
-   2,
-   14,
    17,
-   19,
    22,
-   27,
    39,
-   40,
-   53
+   40
   ],
   "so_inea": [
-   3,
-   4,
-   8,
    9,
    13,
    21,
@@ -569,16 +561,15 @@
   ],
   "so_mapbiomas": [],
   "ambos_grupo1": [
-   19,
    22
   ],
-  "nenhum_dos_dois": 31,
+  "nenhum_dos_dois": 25,
   "ha": {
-   "total": 29.0,
-   "urbana_2019": 17.5,
-   "sem_dado_2019": 1.3,
-   "nativa_2019": 4.9,
-   "nativa_inea": 10.3
+   "total": 19.0,
+   "urbana_2019": 12.9,
+   "sem_dado_2019": 0.2,
+   "nativa_2019": 1.5,
+   "nativa_inea": 4.3
   }
  },
  "obras": [
@@ -621,24 +612,19 @@
   }
  ],
  "validas": {
-  "manchas": 60,
-  "ha": 29.0
+  "manchas": 42,
+  "ha": 19.0
  },
  "por_bairro_validas": [
   [
    "São Domingos",
-   3,
-   3.95
-  ],
-  [
-   "Itaipu",
-   7,
-   3.36
+   2,
+   3.02
   ],
   [
    "Piratininga",
-   7,
-   2.67
+   6,
+   2.38
   ],
   [
    "Centro",
@@ -646,39 +632,19 @@
    1.78
   ],
   [
-   "Engenho do Mato",
-   5,
-   1.76
-  ],
-  [
-   "Cantagalo",
-   2,
-   1.69
-  ],
-  [
-   "Rio do Ouro",
-   2,
-   1.58
-  ],
-  [
    "Camboinhas",
    3,
    1.39
   ],
   [
-   "Jurujuba",
-   1,
-   1.23
-  ],
-  [
-   "Santo Antônio",
-   4,
-   1.1
-  ],
-  [
-   "São Francisco",
+   "Engenho do Mato",
    3,
-   1.08
+   1.19
+  ],
+  [
+   "Itaipu",
+   4,
+   1.19
   ],
   [
    "Ingá",
@@ -689,6 +655,21 @@
    "Maria Paula",
    2,
    0.8
+  ],
+  [
+   "Santo Antônio",
+   3,
+   0.79
+  ],
+  [
+   "São Francisco",
+   2,
+   0.76
+  ],
+  [
+   "Rio do Ouro",
+   1,
+   0.74
   ],
   [
    "Cafubá",
@@ -706,24 +687,9 @@
    0.69
   ],
   [
-   "Engenhoca",
-   2,
-   0.68
-  ],
-  [
-   "Serra Grande",
-   2,
-   0.58
-  ],
-  [
    "Itacoatiara",
    1,
    0.41
-  ],
-  [
-   "Barreto",
-   1,
-   0.4
   ],
   [
    "Baldeador",
@@ -731,19 +697,19 @@
    0.36
   ],
   [
+   "Engenhoca",
+   1,
+   0.31
+  ],
+  [
+   "Serra Grande",
+   1,
+   0.31
+  ],
+  [
    "Viradouro",
    1,
    0.3
-  ],
-  [
-   "Caramujo",
-   1,
-   0.28
-  ],
-  [
-   "Santa Bárbara",
-   1,
-   0.27
   ],
   [
    "Santa Rosa",

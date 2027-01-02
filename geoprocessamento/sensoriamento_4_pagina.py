@@ -9,10 +9,10 @@ R = json.load(open(os.path.join(DADOS, "resumo.json"), encoding="utf-8"))
 # o CSV usa vírgula decimal (Excel em português); aqui volta a ponto para calcular
 M = [{k: v if k == "bairro" else v.replace(",", ".") for k, v in r.items()}
      for r in csv.DictReader(open(os.path.join(DADOS, "manchas.csv"), encoding="utf-8-sig"), delimiter=";")]
-# observações da conferência visual, uma por mancha: [PT, EN]
+# observações da conferência visual, uma por mancha confirmada: [PT, EN]
 OBS = json.load(open(os.path.join(DADOS, "conferencia_visual.json"), encoding="utf-8"))
 REL = "estudos/sensoriamento-remoto-niteroi"
-V = "?v=8"
+V = "?v=9"
 
 
 def br(v, c=1):
@@ -28,7 +28,7 @@ LEIA = ("Projeto QGIS 3.44 do estudo de sensoriamento remoto em Niterói.\n"
         "manchas.csv usa ponto e vírgula entre colunas e vírgula decimal. Amanda M. P. Rodrigues, estudante de Engenharia. Exercício acadêmico.\n"
         "contexto.gpkg: vegetação nativa (MapBiomas Coleção 11, 2019, CC BY 4.0; INEA) e contornos de obras (© OpenStreetMap contributors, ODbL; "
         "pista da UFF traçada sobre Esri World Imagery).\n"
-        "leitura_visual.csv: conferência de cada mancha em imagem de alta resolução.\n")
+        "leitura_visual.csv: conferência de cada mancha em imagem de alta resolução (grupos 1 e 2 = construções confirmadas; grupo 3 = sem construção visível, fora dos mapas e totais).\n")
 with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
     z.write(os.path.join(QDIR, "sensoriamento_remoto_niteroi.qgz"), "sensoriamento_remoto_niteroi.qgz")
     for n in USADOS:
@@ -38,33 +38,29 @@ with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
 cenas_n = sum(len(v) for v in R["cenas"].values())
 # conferência em alta resolução: o que se vê em cada mancha
 VE = {r["id"]: r["o_que_se_ve"] for r in csv.DictReader(open(os.path.join(DADOS, "leitura_visual.csv"), encoding="utf-8-sig"), delimiter=";")}
-SECA = [int(i) for i, v in VE.items() if v == "vegetação seca ou morta"]
+CONSTR = sum(v == "construção confirmada" for v in VE.values())
+SOLO = [int(i) for i, v in VE.items() if v == "solo exposto ou pátio, sem construção clara"]
+SECA = [int(i) for i, v in VE.items() if v == "vegetação seca, morta ou roçada"]
 SINT = sum(v == "gramado trocado por grama sintética" for v in VE.values())
-TIRADA = len(VE) - len(SECA) - SINT
-assert len(VE) == R["manchas"]
-# totais sem o grupo 3 (mudança esperada)
+assert CONSTR + len(SOLO) + len(SECA) + SINT == R["manchas"]
+# totais apenas das construções confirmadas (grupos 1 e 2)
 VAL = [m for m in M if m["grupo"] != "3"]
 NV, HV = R["validas"]["manchas"], R["validas"]["ha"]
+assert NV == CONSTR
 # "fora" é quem não toca nenhuma unidade; manchas parcialmente dentro não entram
 fora_uc = sum(float(m["uc_integral_pct"]) == 0 for m in VAL)
 desde_2021 = sum(int(m["ano_queda"]) <= 2021 for m in VAL)
-# grupo 1: primeiro as que tocam proteção integral, depois da maior para a menor
 G = {g: [m for m in M if int(m["grupo"]) == g] for g in (1, 2, 3)}
 G[1].sort(key=lambda m: int(m["id"]))
 NG = {g: len(G[g]) for g in G}
 HA = {g: R["grupos"][str(g)]["ha"] for g in G}
 var_n = [v["manchas"] for v in R["variacoes"].values()]
-leit = {k: sum(m["leitura_visual"] == k for m in M) for k in ("clara", "sutil", "duvidosa", "esperada")}
 g1_uc = sum(float(m["uc_integral_pct"]) > 0 for m in G[1])
 m9 = next(m for m in M if m["id"] == "9")
 assert m9["grupo"] == "1", "revisar o exemplo de leitura"
 
 
 def motivo(m):
-    if m["grupo"] == "3":
-        return "troca de gramado por grama sintética"
-    if m["leitura_visual"] != "clara":
-        return "mudança sutil ou duvidosa na imagem"
     if m["voltando"] == "sim":
         return "o índice já volta a subir"
     return "some com corte mais exigente"
@@ -74,9 +70,9 @@ head = open(os.path.join(REPO, "estudo-emergencia.html"), encoding="utf-8").read
 goat = head[head.index("<script data-goatcounter"):head.index("</body>")]
 icone = head[head.index('<link rel="icon"'):head.index('<link rel="apple-touch-icon"')]
 csp = head[head.index('<meta http-equiv="Content-Security-Policy"'):head.index('<meta name="viewport"')]
-TIT = "Onde a vegetação mudou em Niterói? Um estudo com imagens de satélite"
-DESC = (f"Imagens Sentinel-2 de 2019 a 2026 apontam {NV} manchas com queda persistente de vegetação "
-        f"em Niterói. Estudo acadêmico com antes e depois e pranchas no QGIS.")
+TIT = "Onde houve construção sobre vegetação em Niterói? Um estudo com imagens de satélite"
+DESC = (f"Imagens Sentinel-2 de 2019 a 2026 e conferência em alta resolução apontam {NV} construções confirmadas "
+        f"(incluindo obras públicas) sobre áreas com vegetação em Niterói. Estudo acadêmico com pranchas no QGIS.")
 
 NAT, OBR = R["nativa"], R["obras"]
 
@@ -102,8 +98,8 @@ def rotulo_obra(m):
 
 
 def observacao(m):
-    seca = " · vegetação seca ou morta, sem construção" if int(m["id"]) in SECA else ""
-    return motivo(m) + seca + (f" · {rotulo_obra(m)}" if m["obra_publica"] else "")
+    obs = OBS[m["id"]][0]
+    return obs + (f" · {rotulo_obra(m)}" if m["obra_publica"] else "") + f" ({motivo(m)})"
 
 
 linhas = []
@@ -130,17 +126,18 @@ def tabela(g, titulo):
                  f'<td><a href="https://www.google.com/maps?q={m["latitude"]},{m["longitude"]}&amp;t=k" target="_blank" rel="noopener">mapa</a></td></tr>'
                  for m in G[g])
     return (f'<details class="card grupo"><summary>{titulo}</summary><div class="rolar"><table><thead><tr><th>Nº</th><th>Bairro</th>'
-            f'<th>Área</th><th>Nativa 2019 (MapBiomas)</th><th>Nativa (INEA)</th><th>Por que está aqui</th><th>Local</th></tr></thead><tbody>{tr}</tbody></table></div></details>')
+            f'<th>Área</th><th>Nativa 2019 (MapBiomas)</th><th>Nativa (INEA)</th><th>O que se vê (e nota do satélite)</th><th>Local</th></tr></thead><tbody>{tr}</tbody></table></div></details>')
 
 
-TIT2 = f"Mudança a confirmar: {NG[2]} manchas, {br(HA[2])} ha"
-TIT3 = f"Mudança esperada, fora dos totais: {NG[3]} mancha, {br(HA[3])} ha"
-tabelas = tabela(2, TIT2) + tabela(3, TIT3)
+TIT2 = f"Outras construções confirmadas: {NG[2]} manchas, {br(HA[2])} ha"
+tabelas = tabela(2, TIT2)
+
+nat_g1_lbl = f"mancha {lista(NAT['ambos_grupo1'])}" if len(NAT["ambos_grupo1"]) == 1 else f"manchas {lista(NAT['ambos_grupo1'])}"
 
 barras_max = max(h for _, _, h in R["por_bairro_validas"][:8])
 barras = "".join(f'<div class="r"><b>{b}</b><div class="v"><u style="width:{h / barras_max * 78:.1f}%"></u>{br(h)} ha · {n}</div></div>'
                  for b, n, h in R["por_bairro_validas"][:8])
-PR = [("01_OndeMudou", "Prancha 01", "Onde mudou"), ("02_DiferencaNDVI", "Prancha 02", "Quanto mudou"),
+PR = [("01_OndeMudou", "Prancha 01", "Onde houve construção"), ("02_DiferencaNDVI", "Prancha 02", "Quanto mudou"),
       ("03_AntesDepois", "Prancha 03", "Antes e depois do grupo 1")]
 pranchas = "".join(f'<a href="{REL}/AmandaRodrigues_SR_Prancha{a}.pdf{V}" target="_blank" rel="noopener">'
                    f'<img src="{REL}/AmandaRodrigues_SR_Prancha{a}.jpg{V}" loading="lazy" alt="{b}: {c}"><span>{b} · {c}</span></a>'
@@ -249,20 +246,20 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <header class="band" style="padding-bottom:10px"><div class="in">
 <div class="nav"><a class="logo" href="index.html"><span class="dot"></span>Amanda M. P. Rodrigues</a><a class="btn" href="index.html#destaques">← Início</a></div>
 <span class="chip">Estudo de caso · Sensoriamento remoto · Geoprocessamento</span>
-<h1>Onde a vegetação <em>mudou em Niterói?</em> Um estudo com imagens de satélite</h1>
-<p class="mut">Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou. As manchas foram separadas em três grupos, conforme o quanto a mudança é evidente. As de mudança esperada aparecem na lista, mas não entram nos totais.</p>
+<h1>Onde houve <em>construção sobre vegetação</em> em Niterói?</h1>
+<p class="mut">Comparei imagens de satélite dos invernos de 2019 a 2026 para achar lugares em que a vegetação caiu e não voltou, e conferi cada mancha em alta resolução. Entram nos mapas e totais apenas as construções e obras confirmadas (incluindo obras públicas); áreas só com solo exposto, pátio, vegetação seca ou grama sintética ficam de fora.</p>
 <div class="tags" role="list" aria-label="Ferramentas e dados"><span role="listitem">Sentinel-2, 10 m</span><span role="listitem">NDVI</span><span role="listitem">Python</span><span role="listitem">GDAL</span><span role="listitem">QGIS 3.44</span><span role="listitem">Censo 2022</span><span role="listitem">SIGeo Niterói</span></div>
 </div></header>
 <section class="band" style="padding-block:6px"><div class="in ks">
-<div class="card k"><b>{NV}</b><span>manchas de 0,25 ha ou mais com queda persistente, sem contar {NG[3]} troca de gramado por grama sintética</span></div>
+<div class="card k"><b>{NV}</b><span>construções confirmadas em alta resolução (de {R['manchas']} manchas detectadas pelo satélite; {NG[3]} sem construção ficam fora)</span></div>
 <div class="card k"><b>{br(HV)} ha</b><span>é a soma delas, de {br(R['vegetada_antes_ha'], 0)} ha que tinham vegetação</span></div>
-<div class="card k hot"><b>{NG[1]}</b><span>com mudança mais evidente, somando {br(HA[1])} ha</span></div>
+<div class="card k hot"><b>{NG[1]}</b><span>com sinal mais forte no satélite, somando {br(HA[1])} ha</span></div>
 <div class="card k"><b>{R['em_todas_variacoes']} de {NV}</b><span>aparecem em todas as variações de corte e período testadas</span></div>
 </div></section>
 <section class="band"><div class="in"><div class="card">
 <div class="seg" role="group" aria-label="O que comparar com 2019">
 <button type="button" data-k="depois_2026" aria-pressed="true">Imagem 2026</button>
-<button type="button" data-k="manchas" aria-pressed="false">Manchas</button>
+<button type="button" data-k="manchas" aria-pressed="false">Construções</button>
 <button type="button" data-k="diferenca" aria-pressed="false">Diferença</button>
 </div>
 <div class="viewer">
@@ -272,28 +269,29 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <div class="hud" style="left:10px">Inverno de 2019</div><div class="hud" style="right:10px" id="hud">Inverno de 2026</div>
 <input id="arraste" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar">
 </div>
-<div class="leg" data-leg="depois_2026"><span><i style="background:#ffd60a"></i>Contorno das manchas</span></div>
-<div class="leg" data-leg="manchas" hidden><span><i style="background:#8e44ad"></i>Em área de obra pública (numeradas)</span><span><i style="background:#c0392b"></i>Mudança mais evidente (numeradas)</span><span><i style="background:#f2a33c"></i>Mudança a confirmar</span><span><i style="background:#a7b0ba"></i>Mudança esperada (fora dos totais)</span><span><i style="background:#bfe0c4"></i>Proteção integral</span><span><i style="background:#4f8fc4"></i>Cursos d'água</span></div>
+<div class="leg" data-leg="depois_2026"><span><i style="background:#ffd60a"></i>Contorno das construções confirmadas</span></div>
+<div class="leg" data-leg="manchas" hidden><span><i style="background:#8e44ad"></i>Em área de obra pública (numeradas)</span><span><i style="background:#c0392b"></i>Construção confirmada — sinal mais forte (numeradas)</span><span><i style="background:#f2a33c"></i>Outras construções confirmadas</span><span><i style="background:#bfe0c4"></i>Proteção integral</span><span><i style="background:#4f8fc4"></i>Cursos d'água</span></div>
 <div class="leg" data-leg="diferenca" hidden><span><i style="background:#b3261e"></i>Queda de 0,20 ou mais</span><span><i style="background:#f0a37c"></i>Queda de 0,10 a 0,20</span><span><i style="background:#f3f2ec"></i>Pouca mudança</span><span><i style="background:#5a9e6f"></i>Ganho de mais de 0,10</span></div>
 </div></div></section>
 <section class="band" style="padding-top:0"><div class="in">
-<h2>Mudança <em>mais evidente</em></h2>
-<p class="card comeco"><b>Isto não é denúncia.</b> O satélite mostra que a vegetação mudou, não o motivo nem se havia autorização. Pode ser obra licenciada ou pública, poda, fogo ou erro da leitura. Aparecer dentro de proteção integral no mapa também não significa irregularidade, e nada aqui aponta responsável.</p>
-<p class="mut">Entram aqui as manchas em que a mudança é clara nas imagens, o índice não voltou a subir e que continuam aparecendo com um corte mais exigente. A frase em negrito descreve o que se vê. A imagem mostra o que mudou, mas não a causa: pode ser obra licenciada, poda, fogo ou pedreira.</p>
+<h2>Construções com <em>sinal mais forte</em></h2>
+<p class="card comeco"><b>Isto não é denúncia.</b> O satélite e a imagem de alta resolução mostram que houve construção ou obra, não se havia licença ou autorização. Pode ser obra pública ou empreendimento licenciado. Aparecer dentro de proteção integral no mapa também não significa irregularidade, e nada aqui aponta responsável.</p>
+<p class="mut">Entram aqui as construções confirmadas cujo índice de vegetação não voltou a subir e que continuam aparecendo com um corte mais exigente. A frase em negrito descreve o que se vê na imagem de alta resolução.</p>
 <p class="mut sm">Das {NG[1]}, {g1_uc} tocam uma unidade de proteção integral no mapa, o que não significa irregularidade.</p>
-<p class="card comeco"><b>Um exemplo de leitura:</b> mancha 9, em Camboinhas. O NDVI foi de {br(m9['ndvi_2023'], 2)} em 2023 para {br(m9['ndvi_2026'], 2)} em 2026, e na imagem o verde deu lugar a coberturas claras e solo exposto.</p>
+<p class="card comeco"><b>Um exemplo de leitura:</b> mancha 9, em Camboinhas. O NDVI foi de {br(m9['ndvi_2023'], 2)} em 2023 para {br(m9['ndvi_2026'], 2)} em 2026, e na imagem de alta resolução o terreno verde deu lugar a um condomínio em construção.</p>
 <div class="lista">{''.join(linhas)}</div>
-<h2 style="margin-top:34px">Os outros <em>dois grupos</em></h2>
-<p class="mut">No grupo 2, a mudança aparece na imagem de alta resolução, mas o índice já volta a subir ou a mancha some com um corte mais exigente.</p>
+<h2 style="margin-top:34px">Outras <em>construções confirmadas</em></h2>
+<p class="mut">Aqui entram as demais construções e obras públicas confirmadas em alta resolução, em que o índice de vegetação já voltou a subir em parte da área ou a mancha some com um corte mais exigente.</p>
 {tabelas}
+<p class="mut sm" style="margin-top:12px">As outras {NG[3]} manchas detectadas pelo satélite ({len(SOLO)} de solo exposto ou pátio sem edificação clara, {len(SECA)} de vegetação seca, morta ou roçada e {SINT} troca de gramado por grama sintética) ficam fora dos mapas e totais, mas constam no CSV para conferência.</p>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in two">
 <div class="card"><h2>Era <em>vegetação nativa?</em></h2>
-<p>Comparei dois mapas. Nos dois, {len(NAT['ambos'])} das {NV} manchas tinham metade ou mais da área sobre vegetação nativa: {lista(NAT['ambos'])}.</p>
-<ul><li>MapBiomas, mapa de 2019: <b>{NAT['mapbiomas_2019']} manchas</b></li><li>INEA, 1:25.000: <b>{NAT['inea']} manchas</b></li><li>nos dois e no grupo de mudança mais evidente: <b>manchas {lista(NAT['ambos_grupo1'])}</b></li></ul>
+<p>Comparei dois mapas. Nos dois, {len(NAT['ambos'])} das {NV} construções tinham metade ou mais da área sobre vegetação nativa: {lista(NAT['ambos'])}.</p>
+<ul><li>MapBiomas, mapa de 2019: <b>{NAT['mapbiomas_2019']} manchas</b></li><li>INEA, 1:25.000: <b>{NAT['inea']} manchas</b></li><li>nos dois e no grupo de sinal mais forte: <b>{nat_g1_lbl}</b></li></ul>
 <p class="mut sm">O MapBiomas mostra 2019, o começo do período, mas tem pixel de 30 m, grande para manchas pequenas: {br(NAT['ha']['urbana_2019'], 1)} dos {br(NAT['ha']['total'], 1)} ha caem em área urbana. O mapa do INEA é mais detalhado e não informa o ano. Onde os dois discordam, não dá para afirmar.</p></div>
 <div class="card"><h2>Há <em>obra pública?</em></h2>
-<p class="obra">Aparecem em roxo as manchas com metade ou mais da área dentro do contorno de uma obra.</p>
+<p class="obra">Aparecem em roxo as construções com metade ou mais da área dentro do contorno de uma obra pública.</p>
 <ul>
 <li><b>Pista de atletismo da UFF</b>, no Gragoatá, com recuperação anunciada pela Prefeitura em 2022: mancha {lista(OBR[0]['dentro'])}. <a href="{OBR[0]['fonte']}" target="_blank" rel="noopener">Notícia da pista</a></li>
 <li><b>Parque Orla de Piratininga</b>, inaugurado em 2024: manchas {lista(OBR[1]['dentro'])}. Com menos da metade dentro, na cor do grupo: {lista(OBR[1]['em_parte'])}. <a href="{OBR[1]['fonte']}" target="_blank" rel="noopener">Notícia do parque</a></li>
@@ -303,29 +301,29 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <p class="mut sm">Estar dentro da área não prova que a obra causou a mudança. Os contornos são do OpenStreetMap, um mapa colaborativo; o da pista, que não está lá, tracei sobre a imagem Esri World Imagery. Não achar uma obra não quer dizer que as outras manchas não sejam de obra pública.</p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in two">
-<div class="card"><h2>Bairros com <em>mais área</em></h2><p class="mut sm">Hectares e número de manchas. Bairros do Censo 2022.</p>{barras}</div>
+<div class="card"><h2>Bairros com <em>mais área</em></h2><p class="mut sm">Hectares e número de construções confirmadas. Bairros do Censo 2022.</p>{barras}</div>
 <div class="card"><h2>O resultado <em>muda</em> com o corte</h2><p class="mut sm">O tamanho da queda que entra na conta é uma escolha, e ela pesa. Área de pixels que tinham vegetação antes e continuaram baixos em 2025 e em 2026, ainda sem descartar as manchas pequenas:</p>
 <ul><li>queda de 0,15 ou mais: <b>{br(s['-0.15'])} ha</b></li><li>queda de 0,20 ou mais (a usada aqui): <b>{br(s['-0.2'])} ha</b></li><li>queda de 0,25 ou mais: <b>{br(s['-0.25'])} ha</b></li></ul>
 <p class="mut sm">A Prancha 02 e a camada Diferença mostram {br(R['dif_ha']['queda_020'], 0)} ha com queda de 0,20 ou mais porque contam todo pixel de terra, sem esses dois filtros.</p>
-<p class="mut sm">Mudar o corte, o período ou a vegetação mínima leva o total de manchas de {min(var_n)} a {max(var_n)}. Das {NV} que entram nos totais, {R['em_todas_variacoes']} aparecem em todas as variações.</p>
+<p class="mut sm">Mudar o corte, o período ou a vegetação mínima leva o total bruto detectado pelo satélite de {min(var_n)} a {max(var_n)} manchas. Das {NV} construções confirmadas, {R['em_todas_variacoes']} aparecem em todas as variações.</p>
 <p class="mut sm">Por isso este é um exercício de leitura de mudança, não uma medida de quanto Niterói desmatou.</p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>O estudo <em>em prancha</em></h2><p class="mut">Mapas em A3 feitos no QGIS. Toque para abrir o PDF.</p><div class="prs">{pranchas}</div></div></div></section>
-<section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl">{downloads}<a href="{REL}/qgis/dados/manchas.csv{V}" download>Lista das manchas<small>Todas as {R['manchas']}, com grupo, CSV</small></a><a href="{REL}/AmandaRodrigues_SR_ProjetoQGIS.zip{V}" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
+<section class="band" id="arquivos" style="padding-top:0"><div class="in"><div class="card"><h2>Arquivos</h2><div class="dl">{downloads}<a href="{REL}/qgis/dados/manchas.csv{V}" download>Lista das manchas<small>Todas as {R['manchas']} (com filtro de construção), CSV</small></a><a href="{REL}/AmandaRodrigues_SR_ProjetoQGIS.zip{V}" download>Projeto QGIS<small>Camadas e pranchas (.zip)</small></a></div></div></div></section>
 <section class="band" style="padding-top:0"><div class="in"><div class="card"><h2>Como foi feito e <em>até onde vale</em></h2>
 <ul>
 <li><b>Imagens.</b> Sentinel-2 L2A, de junho a setembro, {cenas_n} datas com pouca nuvem entre 2019 e 2026. De cada inverno entra a mediana dos pixels sem nuvem.</li>
-<li><b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de 2024 a 2026. Assim uma única data ruim não decide o resultado. Em {desde_2021} manchas a queda já aparece em 2021, ainda dentro do período anterior. Nelas a mediana dos três anos tende a ficar com o valor de 2019 ou 2020, então a comparação continua valendo.</li>
+<li><b>Antes e depois.</b> Antes é a mediana de 2019 a 2021. Depois é a de 2024 a 2026. Assim uma única data ruim não decide o resultado. Em {desde_2021} das construções confirmadas a queda já aparece em 2021, ainda dentro do período anterior. Nelas a mediana dos três anos tende a ficar com o valor de 2019 ou 2020, então a comparação continua valendo.</li>
 <li><b>O que entra.</b> Pixel com NDVI de 0,50 ou mais no antes, queda de 0,20 ou mais, e ainda pelo menos 0,15 abaixo em 2025 e em 2026. Manchas menores que 0,25 ha ficam de fora.</li>
-<li><b>Três grupos.</b> O grupo 1 reúne as manchas cujo índice não voltou a subir e que seguem aparecendo com um corte mais exigente; o 2, as demais; o 3, a mudança esperada. "Corte mais exigente" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. Das {NV} que entram nos totais, {fora_uc} ficam inteiramente fora da proteção integral.</li>
-<li><b>Conferência.</b> As {R['manchas']} manchas foram olhadas em imagem de alta resolução: a ortofoto de 2019 da Prefeitura (antes) e a Esri World Imagery de 20/09/2025 ou 28/01/2026 (depois). Em todas, a vegetação de 2019 mudou: em {TIRADA} foi retirada, no todo ou em parte; em {len(SECA)} está seca ou morta, sem construção (manchas {lista(sorted(SECA))}); e em {SINT} o gramado virou grama sintética. A leitura foi feita com apoio de IA (Claude). Não é uma conferência independente nem visita a campo, e não mede o que o método deixou de detectar.</li>
-<li><b>Vegetação nativa e obras.</b> A área de cada mancha foi cruzada com o MapBiomas de 2019 (30 m), com o mapa de uso do solo do INEA e com os contornos de quatro obras. Esses cruzamentos não mudam os grupos.</li>
-<li><b>O que não entra.</b> Causa, legalidade e licença não foram avaliadas, e não houve visita a campo. Relevo e sombra de inverno podem criar falso alarme.</li>
-<li><b>Referências.</b> Limite, vizinhos e bairros do IBGE (Censo 2022). Unidades de conservação do SIGeo Niterói e do INEA. Cursos d'água do Mapa 6 da Prefeitura (2019); a distância é em planta e não indica impacto. Água mascarada com ESA WorldCover 2021 e lagoas do Overture Maps, © OpenStreetMap contributors. Imagens: Copernicus Sentinel, dados modificados, via Earth Search na AWS. Conferência: Mosaico 2019 do SIGeo Niterói e Esri World Imagery (Esri, Vantor). Consulta em 01/01/2027.</li>
+<li><b>Filtro de construções confirmadas.</b> Todas as {R['manchas']} manchas detectadas pelo satélite foram conferidas em alta resolução: a ortofoto de 2019 da Prefeitura (antes) e a Esri World Imagery de 20/09/2025 ou 28/01/2026 (depois). Apenas as {CONSTR} em que há construção ou obra claramente visível (incluindo obras públicas) entram nos mapas e totais. As outras {NG[3]} ({len(SOLO)} de solo exposto ou pátio sem edificação clara, {len(SECA)} de vegetação seca, morta ou roçada e {SINT} troca de gramado por grama sintética) ficam fora, mas seguem registradas no CSV. A conferência foi feita com apoio de IA sobre as imagens em alta resolução; não substitui visita a campo nem mede o que o método deixou de detectar.</li>
+<li><b>Dois grupos no mapa.</b> O grupo 1 reúne as construções cujo índice não voltou a subir e que seguem aparecendo com um corte mais exigente; o 2, as demais construções confirmadas. "Corte mais exigente" quer dizer aparecer também com queda de 0,25, com NDVI anterior de 0,60 e sem o ano de 2021 no período anterior. Das {NV} construções confirmadas, {fora_uc} ficam inteiramente fora da proteção integral.</li>
+<li><b>Vegetação nativa e obras.</b> A área de cada mancha foi cruzada com o MapBiomas de 2019 (30 m), com o mapa de uso do solo do INEA e com os contornos de quatro obras públicas. Esses cruzamentos não mudam os grupos.</li>
+<li><b>O que não entra.</b> Legalidade e licença não foram avaliadas, e não houve visita a campo. Relevo e sombra de inverno podem criar falso alarme na detecção inicial.</li>
+<li><b>Referências.</b> Limite, vizinhos e bairros do IBGE (Censo 2022). Unidades de conservação do SIGeo Niterói e do INEA. Cursos d'água do Mapa 6 da Prefeitura (2019); a distância é em planta e não indica impacto. Água mascarada com ESA WorldCover 2021 e lagoas do Overture Maps, © OpenStreetMap contributors. Imagens: Copernicus Sentinel, dados modificados, via Earth Search na AWS. Conferência: Mosaico 2019 do SIGeo Niterói e Esri World Imagery (Esri, Vantor). Consulta em 01–02/01/2027.</li>
 <li><b>Links das fontes.</b> {links}.</li>
 </ul>
 <p class="mut sm">Autoria: Amanda M. P. Rodrigues — Estudante de Engenharia</p>
-<p class="mut sm">Exercício acadêmico, sem responsabilidade técnica. A lista mostra onde as imagens mudaram e não acusa ninguém.</p>
+<p class="mut sm">Exercício acadêmico, sem responsabilidade técnica. A lista mostra onde as imagens indicam construções e não acusa ninguém.</p>
 </div></div></section>
 <dialog id="zoom" aria-label="Imagem ampliada"><button type="button" aria-label="Fechar">✕</button><img alt=""></dialog>
 <script src="idioma/estudo-sensoriamento.js{V}"></script>
@@ -333,7 +331,7 @@ dialog button{{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px
 <script>
 {{
 const $=i=>document.getElementById(i),BASE="{REL}/web/",V="{V}";
-const NOMES={{depois_2026:"Inverno de 2026",manchas:"Manchas",diferenca:"Diferença de NDVI"}};
+const NOMES={{depois_2026:"Inverno de 2026",manchas:"Construções confirmadas",diferenca:"Diferença de NDVI"}};
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{{
   const k=b.dataset.k;$('over').src=BASE+k+'.jpg'+V;$('hud').textContent=NOMES[k];
   document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
